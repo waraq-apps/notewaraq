@@ -1418,9 +1418,6 @@
 @id	ui.this_cell_is_not_merged	Deze cel is niet samengevoegd.
 @id	ui.the_merged_cell_is_split	De samengevoegde cel is gesplitst.
 @id	ui.account	Account
-@id	ui.account_signed_out	Je bent niet aangemeld en dat is ook niet nodig.
-@id	ui.account_no_account_needed	NoteWaraq heeft geen account nodig. Je notitieblokken zijn mappen op deze computer en alles werkt zonder aanmelden.
-@id	ui.account_no_online_services	Deze versie maakt geen verbinding met online diensten. Er zijn geen accounts om toe te voegen, te koppelen of af te melden. Online notitieblokken zijn nog niet beschikbaar.
 @id	ui.your_name_on_your_changes	Je naam bij je wijzigingen
 @id	ui.your_name_on_your_changes_hint	Als je hier een naam opgeeft, wordt die voortaan vermeld op elke pagina die je wijzigt. Zo kun je je pagina’s vinden via Geschiedenis > Zoeken op auteur. De naam wordt opgeslagen in de instellingen van deze computer en opgenomen in de pagina’s die je wijzigt, zodat die ook in kopieën blijft staan. Op eerder gewijzigde pagina’s blijft de bestaande naam staan.
 @id	ui.your_name	Naam

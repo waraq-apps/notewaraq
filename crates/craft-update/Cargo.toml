@@ -1,5 +1,4 @@
 # Copied from storytold/craft-libs crates/update at commit 1b34eba (MIT OR Apache-2.0).
-# See README.md in this folder for what is changed here and why.
 [package]
 name = "craft-update"
 description = "Release checking, downloading, installing and self-updating for the Craft App Suite and ArtCraft Launcher"

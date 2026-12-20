@@ -16,6 +16,7 @@ default = []
 voice = ["notecraft-ui-egui/voice"]
 
 [dependencies]
+waraq-licence = { workspace = true }
 craft-update = { path = "../../crates/craft-update" }
 notecraft-engine = { workspace = true }
 notecraft-store = { workspace = true }

@@ -1419,9 +1419,6 @@
 @id	ui.this_cell_is_not_merged	$$$This cell is not a merged cell.@@@
 @id	ui.the_merged_cell_is_split	$$$The merged cell is split.@@@
 @id	ui.account	$$$Account@@@
-@id	ui.account_signed_out	$$$You are not signed in, and you do not need to be.@@@
-@id	ui.account_no_account_needed	$$$NoteWaraq needs no account. Your notebooks are folders on this computer, and everything works without signing in.@@@
-@id	ui.account_no_online_services	$$$This build connects to no online service: there are no accounts to add, connect or sign out of. Online notebooks are not built yet.@@@
 @id	ui.your_name_on_your_changes	$$$Your name on your changes@@@
 @id	ui.your_name_on_your_changes_hint	$$$With a name kept here, every page you change from now on notes it, so History > Find by Author can find your pages. The name is kept in this computer's settings and written into the pages you change, so a copy of a page carries it. Pages changed before keep what they had.@@@
 @id	ui.your_name	$$$Name@@@
@@ -2223,3 +2220,4 @@
 @id	transcribe.model_downloading	[!! Downloading the speech model: {percent}% !!]
 @id	transcribe.model_failed	[!! The speech model could not be downloaded: {error} !!]
 @id	ui.waraq_software	[!! Waraq Software !!]
+@id	ui.licence_account	[!! Licence and account !!]

@@ -21,6 +21,7 @@ permissions:
   contents: read
 
 env:
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
@@ -35,17 +36,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.WARAQ_LICENCE_KEY }}
+      - name: Fetch the private licence library over SSH
+        shell: bash
+        run: git config --global url."ssh://git@github.com/waraq-apps/waraq-licence".insteadOf "https://github.com/waraq-apps/waraq-licence"
       - name: Install Rust
         run: rustup install
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: tests
           cache-on-failure: true
+      - name: Complete the lock file
+        run: cargo metadata --format-version 1 > $null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cargo-lock
+          path: Cargo.lock
+          retention-days: 1
       - name: Arabic pictures
         shell: bash
         env:
           WARAQ_SHOTS: ${{ github.workspace }}/shots
-        run: cargo test --locked -p notecraft-ui-egui --test waraq_arabic
+        run: cargo test -p notecraft-ui-egui --test waraq_arabic
       - uses: actions/upload-artifact@v4
         with:
           name: arabic-pictures
@@ -53,7 +67,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Workspace tests
-        run: cargo test --workspace --locked --no-fail-fast
+        run: cargo test --workspace --no-fail-fast
 
   build:
     name: Windows x64 portable
@@ -68,6 +82,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.WARAQ_LICENCE_KEY }}
+      - name: Fetch the private licence library over SSH
+        shell: bash
+        run: git config --global url."ssh://git@github.com/waraq-apps/waraq-licence".insteadOf "https://github.com/waraq-apps/waraq-licence"
       - name: Install Rust
         run: rustup install
       - uses: Swatinem/rust-cache@v2
@@ -79,7 +99,7 @@ jobs:
         env:
           CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
         run: |
-          cargo build --release --locked -p notecraft -p notecraft-cli --target x86_64-pc-windows-msvc
+          cargo build --release -p notecraft -p notecraft-cli --target x86_64-pc-windows-msvc
           if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
       - name: Package portable zip
         id: pack

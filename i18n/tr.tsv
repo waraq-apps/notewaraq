@@ -1337,9 +1337,6 @@
 @id	ui.this_cell_is_not_merged	Bu hücre birleştirilmiş bir hücre değil.
 @id	ui.the_merged_cell_is_split	Birleştirilmiş hücre bölündü.
 @id	ui.account	Hesap
-@id	ui.account_signed_out	Oturum açmadınız ve açmanız da gerekmiyor.
-@id	ui.account_no_account_needed	NoteWaraq hesap gerektirmez. Not defterleriniz bu bilgisayardaki klasörlerdir ve her şey oturum açmadan çalışır.
-@id	ui.account_no_online_services	Bu sürüm hiçbir çevrimiçi hizmete bağlanmaz: eklenecek, bağlanılacak veya oturumu kapatılacak bir hesap yoktur. Çevrimiçi not defterleri henüz geliştirilmemiştir.
 @id	ui.your_name_on_your_changes	Değişikliklerinizdeki adınız
 @id	ui.your_name_on_your_changes_hint	Burada bir ad saklandığında, bundan sonra değiştirdiğiniz her sayfa bu adı kaydeder; böylece Geçmiş > Yazara Göre Bul sayfalarınızı bulabilir. Ad bu bilgisayarın ayarlarında saklanır ve değiştirdiğiniz sayfalara yazılır; dolayısıyla sayfanın bir kopyası da bunu taşır. Daha önce değiştirilen sayfalar mevcut adlarını korur.
 @id	ui.your_name	Ad

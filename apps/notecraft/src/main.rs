@@ -21,6 +21,8 @@ use std::path::{Path, PathBuf};
 struct Shell {
     windows: notecraft_ui_egui::windows::Host,
     _input_language_watcher: Option<notecraft_ui_egui::input_language::Watcher>,
+    /// The Waraq licence lock. It sits here, not in the app, so the interface tests run without it.
+    gate: waraq_licence::ui::Gate,
 }
 
 impl eframe::App for Shell {
@@ -47,6 +49,13 @@ impl eframe::App for Shell {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let lang = waraq_licence::ui::Lang::from_tag(&notecraft_ui_egui::i18n::current_code());
+        if self.gate.show(ui, lang) == waraq_licence::ui::Access::Blocked {
+            return; // the gate drew its own screen
+        }
+        if notecraft_ui_egui::take_licence_request() {
+            self.gate.open_account();
+        }
         self.windows.show(ui);
     }
 }
@@ -415,7 +424,16 @@ fn main() -> eframe::Result {
                 app.open_path(p);
             }
             applog::info("window ready");
-            Ok(Box::new(Shell { windows: notecraft_ui_egui::windows::Host::new(app), _input_language_watcher: input_language_watcher }))
+            let mut name = waraq_licence::ui::AppName::new("NoteWaraq", "NoteWaraq");
+            if let Some(mark) = icon() {
+                name = name.with_icon(mark.rgba, mark.width, mark.height);
+            }
+            // Refuse: the app saves as you type, so it has no read-only mode. The notes stay plain files on disk.
+            let gate = waraq_licence::ui::Gate::start(
+                waraq_licence::Config::new("note", env!("CARGO_PKG_VERSION")).policy(waraq_licence::LockPolicy::Refuse),
+                name,
+            );
+            Ok(Box::new(Shell { windows: notecraft_ui_egui::windows::Host::new(app), _input_language_watcher: input_language_watcher, gate }))
         }),
     );
     match &result {

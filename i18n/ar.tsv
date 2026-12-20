@@ -844,3 +844,4 @@
 @id	transcribe.model_downloading	جارٍ تنزيل نموذج الكلام: {percent}%
 @id	transcribe.model_failed	تعذّر تنزيل نموذج الكلام: {error}
 @id	ui.waraq_software	ورق للبرمجيات
+@id	ui.licence_account	الترخيص والحساب

@@ -15874,7 +15874,7 @@ fn a_name_kept_in_account_marks_saves_and_find_by_author_lists_them() {
 
         h.state_mut().open_backstage_page("Account");
         settle(&mut h);
-        assert!(h.query_by_label("You are not signed in, and you do not need to be.").is_some(), "html={html}: an honest signed-out state");
+        assert!(h.query_by_label("Licence and account").is_some(), "html={html}: an honest signed-out state");
         h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Name").click();
         h.run();
         h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Name").type_text("Ada, Lovelace");

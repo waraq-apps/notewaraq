@@ -10,6 +10,18 @@
 //! The crate depends on `egui` only. The window itself (eframe) lives in the app
 //! crate, so this crate can also be driven headlessly in tests.
 
+static LICENCE_REQUEST: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Ask the program that holds the licence lock to open its account window.
+pub fn request_licence() {
+    LICENCE_REQUEST.store(true, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether the account window was asked for since the last call.
+pub fn take_licence_request() -> bool {
+    LICENCE_REQUEST.swap(false, std::sync::atomic::Ordering::Relaxed)
+}
+
 pub mod accessibility;
 pub mod app;
 pub mod backstage;

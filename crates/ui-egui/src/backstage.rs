@@ -671,10 +671,10 @@ fn open_action(ui: &mut Ui, label: &str, width: f32, height: f32, t: &Tokens, pr
 /// History > Find by Author (issue #292).
 fn account_page(ui: &mut Ui, account: &mut AccountChoice, t: &Tokens, acts: &mut Vec<Act>) {
     heading(ui, crate::tl_id!("ui.account"), t);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.account_signed_out")).size(14.0).color(t.strong));
-    ui.label(egui::RichText::new(crate::tl_id!("ui.account_no_account_needed")).size(12.5).color(t.text));
-    ui.add_space(4.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.account_no_online_services")).size(11.5).color(t.muted));
+    if ui.button(crate::tl_id!("ui.licence_account")).clicked() {
+        crate::request_licence();
+        ui.ctx().request_repaint();
+    }
     ui.add_space(16.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.your_name_on_your_changes")).size(14.0).color(t.strong));
     ui.label(egui::RichText::new(crate::tl_id!("ui.your_name_on_your_changes_hint")).size(12.0).color(t.text));
