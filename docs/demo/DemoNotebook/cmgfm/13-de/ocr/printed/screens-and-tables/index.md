@@ -19,4 +19,3 @@ Eine Tabelle wird als Textzeilen gelesen. Ihre Zellen werden durch die Suche gef
 
 ![Eine Datentabelle mit Bestellungen: Bestellnummer, Datum, Kunde, Filiale, Produkt, Menge und Einzelpreis](assets/ocr-data-grid.png)
 
-Quellenangabe: Bildschirmfotos aus dem Projekt DashCraft, unter der Lizenz MIT oder Apache-2.0. Die Daten sind fiktiv.

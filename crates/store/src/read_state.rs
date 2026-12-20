@@ -9,7 +9,7 @@
 //! old page unread. Their own edits do not make a page unread: the window records the page as
 //! read whenever it saves it or leaves it.
 //!
-//! Stamps are compared as NoteCraft writes them, `YYYY-MM-DDTHH:MM:SSZ` in UTC, which sort in
+//! Stamps are compared as NoteWaraq writes them, `YYYY-MM-DDTHH:MM:SSZ` in UTC, which sort in
 //! time order as text.
 
 use crate::tree::page_file;

@@ -25,7 +25,7 @@ use notecraft_model::{NodeKind, PageFormat, kv, names, time::iso_now};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// A starting page that ships with NoteCraft.
+/// A starting page that ships with NoteWaraq.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct BuiltIn {
     /// What `template` names it by: `builtin:<id>`.

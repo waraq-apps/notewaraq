@@ -1494,7 +1494,7 @@ pub mod build {
             if !self.page_history {
                 decls.push(Decl { oid: metadata_oid, jcid: JCID_PROP_SET | 0x0031, props: metadata.finish() });
             }
-            // The revision-history case keeps the layout NoteCraft's own tests were written against:
+            // The revision-history case keeps the layout NoteWaraq's own tests were written against:
             // it has no section metadata root. Every other section has one, as OneNote writes it.
             let section_list = if self.page_history {
                 one.space_ids(1, &decls, section_oid, &extra)

@@ -1,4 +1,4 @@
-//! Headless UI screenshots: renders the whole NoteCraft window off screen (wgpu), so it works
+//! Headless UI screenshots: renders the whole NoteWaraq window off screen (wgpu), so it works
 //! with a locked screen or a hidden window and never takes focus.
 //!
 //! `cargo run -p notecraft-ui-egui --example ui_shot -- script.jsonl`

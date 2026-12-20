@@ -1,6 +1,6 @@
 //! Spoken words in recordings, for search (issue #550).
 //!
-//! NoteCraft hears nothing by itself: the words it can search are the ones a person approved
+//! NoteWaraq hears nothing by itself: the words it can search are the ones a person approved
 //! from a recording. Insert > Transcribe puts a link to the recording on the page and, under it,
 //! each line of the approved transcript with its time in the recording:
 //! `[00:01:05.200 - 00:01:09.800] the words`. Those lines are the index. A line belongs to the

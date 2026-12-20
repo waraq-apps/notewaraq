@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} دفترچه|{n} دفترچه
 @plural	{n} stroke|{n} strokes	{n} خط|{n} خط
 @id	language.name	فارسی
-@id	product.about	NoteCraft پروژه‌ای خالص به زبان Rust است که به‌صورت باز با کد مستقل و مستندات عمومی توسعه می‌یابد. هدف آن پیوند دادن سازمان‌دهی آشنای OneNote با فایل‌های محلی و قابل‌حمل است؛ فایل‌هایی که می‌توانید بررسی، پشتیبان‌گیری و با سرویس‌ها و ابزارهای دلخواهتان همگام‌سازی کنید.
-@id	product.long_description	NoteCraft بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است. دفترچه‌ها، بخش‌ها، صفحه‌ها، تصاویر و پیوست‌ها به‌صورت پوشه‌ها و فایل‌های معمولی روی دستگاه شما ذخیره می‌شوند. می‌توانید روش همگام‌سازی و پشتیبان‌گیری را با ابزارهایی که به آن‌ها اعتماد دارید انتخاب کنید؛ به سرور یا حساب NoteCraft نیازی نیست.
-@id	product.short_description	NoteCraft بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است که بر فایل‌های محلی تکیه دارد. یادداشت‌هایتان را روی دستگاه خود نگه دارید و با ابزارهای دلخواهتان آن‌ها را همگام‌سازی یا پشتیبان‌گیری کنید.
+@id	product.about	NoteWaraq پروژه‌ای خالص به زبان Rust است که به‌صورت باز با کد مستقل و مستندات عمومی توسعه می‌یابد. هدف آن پیوند دادن سازمان‌دهی آشنای OneNote با فایل‌های محلی و قابل‌حمل است؛ فایل‌هایی که می‌توانید بررسی، پشتیبان‌گیری و با سرویس‌ها و ابزارهای دلخواهتان همگام‌سازی کنید.
+@id	product.long_description	NoteWaraq بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است. دفترچه‌ها، بخش‌ها، صفحه‌ها، تصاویر و پیوست‌ها به‌صورت پوشه‌ها و فایل‌های معمولی روی دستگاه شما ذخیره می‌شوند. می‌توانید روش همگام‌سازی و پشتیبان‌گیری را با ابزارهایی که به آن‌ها اعتماد دارید انتخاب کنید؛ به سرور یا حساب NoteWaraq نیازی نیست.
+@id	product.short_description	NoteWaraq بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است که بر فایل‌های محلی تکیه دارد. یادداشت‌هایتان را روی دستگاه خود نگه دارید و با ابزارهای دلخواهتان آن‌ها را همگام‌سازی یا پشتیبان‌گیری کنید.
 @id	product.tagline	بازآفرینی مستقل تجربه دفترچه‌های OneNote؛ فایل‌های محلی و همگام‌سازی به انتخاب شما.
 @id	ui.a_bullet_list	یک فهرست گلوله‌ای
 @id	ui.a_column_left_of_the_caret_s	یک ستون در سمت چپ نشانگر
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	یک جدول: اندازه آن را انتخاب کنید
 @id	ui.a_tag_goes_on_a_line_of_text	یک برچسب روی یک خط متنی اعمال می‌شود
 @id	ui.a_to_do_box_on_this_line_ctrl_1	یک جعبه انجام کار در این خط (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	یک تور از NoteCraft که در صفحات مستقل نمایش داده می‌شود. در اولین راه‌اندازی به یک پوشه دفترچه خالی اضافه می‌شود؛ این گزینه آن را دوباره اضافه می‌کند یا اگر هنوز موجود باشد، آن را باز می‌کند.
-@id	ui.about_notecraft	درباره NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	یک تور از NoteWaraq که در صفحات مستقل نمایش داده می‌شود. در اولین راه‌اندازی به یک پوشه دفترچه خالی اضافه می‌شود؛ این گزینه آن را دوباره اضافه می‌کند یا اگر هنوز موجود باشد، آن را باز می‌کند.
+@id	ui.about_notecraft	درباره NoteWaraq
 @id	ui.accent_accent	تأکید: {accent}
 @id	ui.accept	پذیرش
 @id	ui.add	افزودن
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	همه آن‌ها در {folder} زندگی می‌کنند
 @id	ui.always_on_top	همیشه رو به بالا
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	یک معادله، نوشته شده با TeX: یکی را برای شروع انتخاب کنید
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	ترجیحات برنامه بازنشانی شد. برای اعمال تمام پیش‌فرض‌ها NoteCraft را مجدداً راه‌اندازی کنید.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	ترجیحات برنامه بازنشانی شد. برای اعمال تمام پیش‌فرض‌ها NoteWaraq را مجدداً راه‌اندازی کنید.
 @id	ui.appearance	ظاهر
 @id	ui.append_link	پیوند به انتها اضافه شود
 @id	ui.application_preferences	ترجیحات برنامه
@@ -82,7 +82,6 @@
 @id	ui.browse_for_a_notebook	جستجو برای یک دفترچه یادداشت…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	دفترچه‌های یادداشت را در {folder} مرور کنید یا پوشه دیگری را انتخاب کنید.
 @id	ui.brush_pen	قلم براش
-@id	ui.built_with	ساخته شده با
 @id	ui.bullets	لیست‌های نشانه‌دار
 @id	ui.cancel	لغو
 @id	ui.cancel_import	لغو وارد کردن
@@ -104,7 +103,7 @@
 @id	ui.choose_a_section_to_see_its_pages	یک بخش را انتخاب کنید تا صفحات آن را ببینید.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	یک نماد برای درج در مکان‌نما انتخاب کنید
 @id	ui.choose_how_to_insert_a_picture	انتخاب کنید که چگونه یک تصویر را درج کنید
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	انتخاب کنید NoteCraft چه چیزی را به‌صورت محلی ثبت کند. هیچ داده‌ای به‌طور خودکار آپلود نمی‌شود.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	انتخاب کنید NoteWaraq چه چیزی را به‌صورت محلی ثبت کند. هیچ داده‌ای به‌طور خودکار آپلود نمی‌شود.
 @id	ui.chosen_for_this_page	برای این صفحه انتخاب شده است
 @id	ui.circle	دایره
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	تمام جلسات تله‌متری محلی و فایل‌های ZIP تله‌متری صادرشده پاک شوند؟
@@ -139,7 +138,6 @@
 @id	ui.contact	تماس
 @id	ui.convert	تبدیل
 @id	ui.convert_to_gridcraft_2	تبدیل به \n GridCraft
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	تبدیل به GridCraft: GridCraft نصب نیست
 @id	ui.copied	کپی شد
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	فایل را کپی کرده و برای هر صفحه چاپ‌شده یک تصویر درج می‌کند.
 @id	ui.copy	کپی
@@ -218,7 +216,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	یک فایل را روی صفحه رها کنید تا اضافه شود
 @id	ui.edit	ویرایش
 @id	ui.editing	در حال ویرایش...
-@id	ui.egui_and_eframe	egui و eframe
 @id	ui.ellipse	بیضی
 @id	ui.email	ایمیل
 @id	ui.english	انگلیسی
@@ -257,8 +254,6 @@
 @id	ui.forward	جلو
 @id	ui.forward_to_the_page_after_alt_right	رفتن به صفحه بعدی (Alt+Right)
 @id	ui.fountain_pen	خودنویس
-@id	ui.from_camera	از دوربین
-@id	ui.from_online	از آنلاین
 @id	ui.full_page	تمام صفحه
 @id	ui.full_page_view_2	نمای\n تمام صفحه
 @id	ui.full_path_copied	مسیر کامل کپی شد
@@ -314,14 +309,13 @@
 @id	ui.interface_size	اندازهٔ رابط
 @id	ui.interface_size_hint	نوار ابزار، منوها و صفحه را در این نمایشگر بزرگ‌تر یا کوچک‌تر می‌کند.
 @id	ui.interface_size_percent	{percent}٪
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	مشکلات، نقشه راه و مستندات همه آنجا هستند. NoteCraft به خودی خود با هیچ سرویس دیگری ارتباط برقرار نمی‌کند.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	این مورد فهرست شده است تا پوشه صفحه مخفی نماند.
 @id	ui.italic	ایتالیک
 @id	ui.italic_ctrl_i	ایتالیک (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	تراز متن در یک بند اعمال می‌شود
 @id	ui.keep_this_window_above_the_others	این پنجره را بالای سایر پنجره‌ها نگه دارید
-@id	ui.kept_the_original_drawing_file_path	فایل طراحی این صفحه خط‌هایی داشت که NoteCraft نمی‌تواند ویرایش کند. فایل اصلی با نام {path} نگه داشته شد.
+@id	ui.kept_the_original_drawing_file_path	فایل طراحی این صفحه خط‌هایی داشت که NoteWaraq نمی‌تواند ویرایش کند. فایل اصلی با نام {path} نگه داشته شد.
 @id	ui.label	برچسب
 @id	ui.label_not_built_yet	{label}: هنوز ساخته نشده
 @id	ui.label_nothing_to_action	{label}: چیزی برای {action} وجود ندارد
@@ -349,12 +343,11 @@
 @id	ui.local_diagnostics	عیب‌یابی محلی
 @id	ui.local_diagnostics_and_usage	عیب‌یابی و استفاده محلی
 @id	ui.logging_folder_folder	پوشه ثبت: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	گزارش‌ها و داده‌های تشخیص از این دستگاه باقی می‌مانند. NoteCraft آن‌ها را به صورت خودکار ارسال نمی‌کند.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	گزارش‌ها و داده‌های تشخیص از این دستگاه باقی می‌مانند. NoteWaraq آن‌ها را به صورت خودکار ارسال نمی‌کند.
 @id	ui.magenta	سرخابی
 @id	ui.make_subpage	تبدیل به زیرصفحه
 @id	ui.make_the_page_larger	بزرگ‌تر کردن صفحه
 @id	ui.make_the_page_smaller	کوچک‌تر کردن صفحه
-@id	ui.many_thanks_to_its_authors_and_contributors	— تشکر فراوان از نویسندگان و مشارکت‌کنندگان.
 @id	ui.markdown	Markdown
 @id	ui.match_case	تطبیق با حالت بزرگ/کوچک
 @id	ui.math	ریاضی
@@ -369,8 +362,7 @@
 @id	ui.merge	ادغام
 @id	ui.mermaid	Mermaid
 @id	ui.mint	سبز نعنایی
-@id	ui.mit_license	مجوز MIT
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT یا Apache-2.0، به انتخاب شما. هنر تصویر کوالا تحت پوشش آن نیست؛ به ATTRIBUTION.md مراجعه کنید.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	حالت
 @id	ui.modify_tool	ابزار تغییر
 @id	ui.more	بیشتر...
@@ -420,7 +412,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	هنوز دفترچه‌ای وجود ندارد. از «دفترچه جدید» استفاده کنید.
 @id	ui.no_pages_in_this_section_yet	هنوز صفحه‌ای در این بخش وجود ندارد.
 @id	ui.no_pages_match	هیچ صفحه‌ای مطابقت ندارد.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	هنوز نسخه ذخیره‌شده‌ای وجود ندارد. NoteCraft هنگام تغییر صفحه یک کپی نگه می‌دارد.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	هنوز نسخه ذخیره‌شده‌ای وجود ندارد. NoteWaraq هنگام تغییر صفحه یک کپی نگه می‌دارد.
 @id	ui.none	هیچ‌کدام
 @id	ui.normal_view	نمای عادی\n
 @id	ui.not_built	ساخته نشده
@@ -428,7 +420,6 @@
 @id	ui.not_built_yet	هنوز ساخته نشده
 @id	ui.not_drawn_why	نقاشی نشده: {why}
 @id	ui.not_used_by_the_page	توسط صفحه استفاده نمی‌شود
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	یادداشت‌برداری و سازماندهی در Rust خالص. یادداشت‌های شما پوشه‌ها و فایل‌های ساده هستند.
 @id	ui.notebook	دفترچه
 @id	ui.notebook_closed_its_files_are_still_on_disk	دفترچه بسته شد؛ فایل‌های آن همچنان روی دیسک هستند
 @id	ui.notebook_created	دفترچه ایجاد شد
@@ -448,11 +439,11 @@
 @id	ui.notebooks_folder_folder	پوشه دفترچه‌ها: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	دفترچه‌هایی که باز می‌کنید اینجا ظاهر خواهند شد.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft پیوستی را یافت که توسط این صفحه ارجاع داده نشده است:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft پیوستی را یافت که آیکون تولید‌شده آن وجود ندارد:
-@id	ui.notecraft_ruled	خط‌دار NoteCraft
-@id	ui.notecraft_squares	مربع‌های NoteCraft
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq پیوستی را یافت که توسط این صفحه ارجاع داده نشده است:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq پیوستی را یافت که آیکون تولید‌شده آن وجود ندارد:
+@id	ui.notecraft_ruled	خط‌دار NoteWaraq
+@id	ui.notecraft_squares	مربع‌های NoteWaraq
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	یادداشت‌ها به عنوان پوشه‌های ساده. یک صفحه را باز کنید یا برای شروع دفترچه‌ای ایجاد کنید.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	هیچ چیز در {path}: پیوند به صفحه یا فایلی اشاره دارد که وجود ندارد
 @id	ui.nothing_here_can_show_this_kind_of_file	هیچ چیزی در اینجا نمی‌تواند این نوع فایل را نمایش دهد.
@@ -464,11 +455,9 @@
 @id	ui.off_2	خاموش
 @id	ui.office_document	سند اداری
 @id	ui.office_text_inspection	بازرسی متن اداری
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	تأیید
 @id	ui.one_tree_of_notebooks	یک درخت از دفترچه‌ها
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive و SharePoint: ساخته نشده است. NoteCraft را به پوشه‌ای که ابزار همگام‌سازی شما نظارت می‌کند هدایت کنید؛ همان کار را انجام می‌دهد.
-@id	ui.onenote_import	وارد کردن OneNote
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive و SharePoint: ساخته نشده است. NoteWaraq را به پوشه‌ای که ابزار همگام‌سازی شما نظارت می‌کند هدایت کنید؛ همان کار را انجام می‌دهد.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	دفترچه‌های آنلاین (OneDrive، SharePoint) ساخته نشده‌اند. دفترچه‌ای در پوشه‌ای که ابزار همگام‌سازی شما نظارت می‌کند توسط آن همگام می‌شود.
 @id	ui.only_a_list_item_can_be_indented	فقط یک مورد فهرست می‌تواند تورفتگی داشته باشد
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	تنها در صورتی آن را باز کنید که به فایل و شخصی که آن را ایجاد کرده اعتماد دارید.
@@ -483,7 +472,6 @@
 @id	ui.open_in_folder	باز کردن در پوشه
 @id	ui.open_name	باز کردن {name}
 @id	ui.open_telemetry_folder	باز کردن پوشه تلومیتری
-@id	ui.open_the_artcraft_discord	باز کردن دیسکورد ArtCraft
 @id	ui.open_this_notebook	باز کردن این دفترچه
 @id	ui.open_using_shell	باز کردن با استفاده از shell
 @id	ui.open_with_associated_app	باز کردن با برنامه مرتبط
@@ -537,14 +525,13 @@
 @id	ui.pictures	تصاویر
 @id	ui.plain	ساده
 @id	ui.plain_text	متن ساده
-@id	ui.powered_by	قدرت گرفته از
 @id	ui.pressure_sensitivity_now_of_100	حساسیت فشار {now} از 100
 @id	ui.pressure_sensitivity_unavailable	حساسیت فشار در دسترس نیست
 @id	ui.previous	قبلی
 @id	ui.previous_match_shift_enter	مطابقت قبلی (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	چاپ برای اسناد PDF و آفیس موجود است.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	حریم خصوصی اولویت ماست. تمام لاگ‌ها و داده‌های تشخیصی روی این دستگاه باقی می‌مانند. NoteCraft هرگز آن‌ها را به طور خودکار ارسال نمی‌کند.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	حریم خصوصی اولویت ماست. لاگ‌ها و داده‌های تشخیصی روی این دستگاه باقی می‌مانند. NoteCraft آن‌ها را برای ما ارسال نمی‌کند.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	حریم خصوصی اولویت ماست. تمام لاگ‌ها و داده‌های تشخیصی روی این دستگاه باقی می‌مانند. NoteWaraq هرگز آن‌ها را به طور خودکار ارسال نمی‌کند.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	حریم خصوصی اولویت ماست. لاگ‌ها و داده‌های تشخیصی روی این دستگاه باقی می‌مانند. NoteWaraq آن‌ها را برای ما ارسال نمی‌کند.
 @id	ui.promote_subpage	ارتقای زیرصفحه
 @id	ui.purple	بنفش
 @id	ui.put_a_sheet_to_draw_on_into_the_page	یک صفحه برای نقاشی کردن در صفحه قرار دهید
@@ -578,9 +565,9 @@
 @id	ui.replay	پخش مجدد
 @id	ui.reset_app_preferences	بازنشانی تنظیمات برنامه
 @id	ui.reset_app_preferences_2	بازنشانی تنظیمات برنامه…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	تنظیمات ذخیره شده NoteCraft به پیش‌فرض‌های داخلی بازنشانی شود؟
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	تنظیمات ذخیره شده NoteWaraq به پیش‌فرض‌های داخلی بازنشانی شود؟
 @id	ui.reset_preferences	بازنشانی تنظیمات
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	تم‌ها، چیدمان، انتخاب‌های نوار ابزار و سایر تنظیمات ذخیره شده NoteCraft را به پیش‌فرض‌ها بازنشانی کنید.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	تم‌ها، چیدمان، انتخاب‌های نوار ابزار و سایر تنظیمات ذخیره شده NoteWaraq را به پیش‌فرض‌ها بازنشانی کنید.
 @id	ui.restore	بازیابی
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	صفحات، بخش‌ها و گروه‌های حذف شده از این دفترچه را بازیابی کنید
 @id	ui.restored_the_saved_page_version	نسخه ذخیره شده صفحه بازیابی شد
@@ -659,7 +646,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	جهت اجرای متن
-@id	ui.thank_you_for_trying_notecraft	ممنون که NoteCraft را امتحان کردید!
+@id	ui.thank_you_for_trying_notecraft	ممنون که NoteWaraq را امتحان کردید!
 @id	ui.that_file_has_nothing_in_it_to_put_back	این فایل چیزی برای بازگرداندن ندارد
 @id	ui.that_file_is_not_in_this_page_s_folder	این فایل در پوشه این صفحه نیست
 @id	ui.that_is_not_something_a_page_can_hold	این چیزی است که یک صفحه نمی‌تواند نگه دارد
@@ -667,12 +654,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	این صفحه در دفترچه‌ای باز نیست
 @id	ui.the_attachment_returned_an_invalid_page_link	پیوست یک پیوند صفحه نامعتبر برگرداند
 @id	ui.the_built_in_default	پیش‌فرض داخلی
-@id	ui.the_code	کد
 @id	ui.the_diagnostics_folder_could_not_be_created_error	پوشه تشخیص خطا ایجاد نشد: {error}
 @id	ui.the_file_could_not_be_opened_error	فایل باز نشد: {error}
 @id	ui.the_file_is_gone	فایل از دست رفته است
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	فایل از دیسک حذف شده است. برگشت‌پذیر (Undo) فایل را بازنمی‌گرداند.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	فایل امن است. NoteCraft می‌تواند در انتهای صفحه به آن پیوند دهد.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	فایل امن است. NoteWaraq می‌تواند در انتهای صفحه به آن پیوند دهد.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	فایل ضمیمه نشد: دستور ضمیمه‌سازی نتیجه غیرمنتظره‌ای برگرداند.
 @id	ui.the_folder_could_not_be_opened_error	پوشه باز نشد: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	فرمت هنگام ایجاد صفحه تنظیم می‌شود
@@ -680,7 +666,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	ابزار آخر روی قفسه باقی می‌ماند
 @id	ui.the_notebook_could_not_be_deleted_error	دفترچه حذف نشد: {error}
 @id	ui.the_notebook_or_section_setting	تنظیم دفترچه یا بخش
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	فایل اصلی هنوز امن است. NoteCraft می‌تواند آیکون کنار آن را بازسازی کند.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	فایل اصلی هنوز امن است. NoteWaraq می‌تواند آیکون کنار آن را بازسازی کند.
 @id	ui.the_page_beside_the_notebooks	صفحه کناری دفترچه‌ها
 @id	ui.the_page_is_colour	صفحه {colour} است
 @id	ui.the_page_is_the_theme_s_own_colour	صفحه به رنگ خود تم است
@@ -691,7 +677,6 @@
 @id	ui.the_welcome_notebook	دفترچه خوش‌آمدگویی
 @id	ui.the_whole_page_reads_left_to_right	کل صفحه از چپ به راست خوانده می‌شود
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	کل صفحه از راست به چپ خوانده می‌شود (عربی، عبری)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	پنجره، با استفاده از GPU ترسیم شده است. آیکون‌ها با کد ترسیم می‌شوند. لوگو تنها تصویر است.
 @id	ui.theme	تم
 @id	ui.theme_theme	تم {theme}
 @id	ui.theme_theme_2	تم: {theme}
@@ -710,7 +695,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	این فایل توسط برنامه مرتبط با آن باز خواهد شد.
 @id	ui.this_notebook_s_recycle_bin_is_empty	سطل بازیافت این دفترچه خالی است.
 @id	ui.this_page	این صفحه
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	این صفحه نشانه‌گذاری NoteCraft که هنوز ویرایش نمی‌کند را نگه می‌دارد، بنابراین همان‌طور که خوانده می‌شود نمایش داده می‌شود.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	این صفحه نشانه‌گذاری NoteWaraq که هنوز ویرایش نمی‌کند را نگه می‌دارد، بنابراین همان‌طور که خوانده می‌شود نمایش داده می‌شود.
 @id	ui.this_page_reads_left_to_right	این صفحه از چپ به راست خوانده می‌شود
 @id	ui.this_page_reads_right_to_left	این صفحه از راست به چپ خوانده می‌شود
 @id	ui.this_paragraph_decides_from_its_own_first_letter	این پاراگراف از حرف اول خودش تصمیم می‌گیرد
@@ -745,13 +730,12 @@
 @id	ui.top	بالا
 @id	ui.triangle	مثلث
 @id	ui.type	نوع
-@id	ui.under_the	زیرِ
 @id	ui.undo	واگردانی
 @id	ui.undo_ctrl_z	واگردانی (Ctrl+Z)
 @id	ui.undo_stroke	واگردان\nخط
 @id	ui.unread	خوانده‌نشده
 @id	ui.updated_the_welcome_notebook	دفترچه خوشامدگویی به‌روز شد
-@id	ui.use_notecraft_s_own_title_bar	استفاده از نوار عنوان اختصاصی NoteCraft
+@id	ui.use_notecraft_s_own_title_bar	استفاده از نوار عنوان اختصاصی NoteWaraq
 @id	ui.use_the_system_title_bar	استفاده از نوار عنوان سیستم
 @id	ui.version_version_alpha	نسخه {version} (آلفا)
 @id	ui.very_large	بسیار بزرگ
@@ -760,7 +744,7 @@
 @id	ui.views	نماها
 @id	ui.warn	هشدار
 @id	ui.web_site_to_visit	وب‌سایت برای بازدید
-@id	ui.welcome_to_notecraft	به NoteCraft خوش آمدید
+@id	ui.welcome_to_notecraft	به NoteWaraq خوش آمدید
 @id	ui.what_should_happen_to_this_file	با این فایل چه باید کرد؟
 @id	ui.what_to_add	چه چیزی اضافه شود
 @id	ui.wide	پهن
@@ -780,7 +764,7 @@
 @id	ui.zoom_out	بزرگنمایی به خارج
 @id	ui.zoom_to_100	بزرگنمایی تا ۱۰۰٪
 @id	ui.welcome_format_title	قالب صفحه را انتخاب کنید
-@id	ui.welcome_format_body	NoteCraft هر صفحه را به صورت HTML (توصیه می‌شود) یا Markdown با CommonMark + GFM ذخیره می‌کند. صفحه‌های جدید با قالبی که اینجا انتخاب می‌کنید ساخته می‌شوند. بعدا می‌توانید آن را تغییر دهید.
+@id	ui.welcome_format_body	NoteWaraq هر صفحه را به صورت HTML (توصیه می‌شود) یا Markdown با CommonMark + GFM ذخیره می‌کند. صفحه‌های جدید با قالبی که اینجا انتخاب می‌کنید ساخته می‌شوند. بعدا می‌توانید آن را تغییر دهید.
 @id	ui.welcome_format_next	بعدی
 @id	ui.welcome_notebook_prompt_format	قالب: {format}.
 @id	ui.welcome_notebook_prompt_title	دفترچه خوش‌آمدگویی اضافه شود؟
@@ -792,9 +776,9 @@
 @id	ui.welcome_wizard_back	قبلی
 @id	ui.welcome_wizard_finish	پایان
 @id	ui.welcome_wizard_done_title	متشکریم
-@id	ui.welcome_wizard_done_body	NoteCraft آماده استفاده است. انتخاب‌های شما ذخیره شد. این راه‌اندازی تنها پس از بازنشانی تنظیمات دوباره نمایش داده می‌شود.
+@id	ui.welcome_wizard_done_body	NoteWaraq آماده استفاده است. انتخاب‌های شما ذخیره شد. این راه‌اندازی تنها پس از بازنشانی تنظیمات دوباره نمایش داده می‌شود.
 @id	ui.update_prompt.available	{app} {version} با آخرین امکانات و رفع اشکال در دسترس است.
-@id	ui.check_for_updates_hint	هر بار که NoteCraft شروع می‌شود و هنگام فشردن بررسی به‌روزرسانی، GitHub را برای نسخه‌ی جدیدتر بررسی می‌کند. تنها پس از فشردن به‌روزرسانی و راه‌اندازی مجدد دانلود و نصب می‌شود.
+@id	ui.check_for_updates_hint	هر بار که NoteWaraq شروع می‌شود و هنگام فشردن بررسی به‌روزرسانی، GitHub را برای نسخه‌ی جدیدتر بررسی می‌کند. تنها پس از فشردن به‌روزرسانی و راه‌اندازی مجدد دانلود و نصب می‌شود.
 @id	ui.update_check_off_at_start	هنگام راه‌اندازی به‌روزرسانی را بررسی نکن
 @id	ui.update_check_not_saved	تنظیم به‌روزرسانی ذخیره نشد: {error}
 @id	ui.update_prompt.newest_available	{app} {version} جدیدترین نسخه‌ی موجود است.
@@ -812,7 +796,7 @@
 @id	ui.update_prompt.close	بستن
 @id	ui.notebooks_folder	پوشه دفترچه‌ها
 @id	ui.notebooks_folder_hint	دفترچه‌های موجود در پوشه‌ای که انتخاب می‌کنید همین حالا باز می‌شوند. دفترچه‌های جدید از شروع بعدی آنجا ساخته می‌شوند. چیزی جابه‌جا نمی‌شود.
-@id	ui.notebooks_folder_current	NoteCraft دفترچه‌های جدید را در {folder} ذخیره می‌کند.
+@id	ui.notebooks_folder_current	NoteWaraq دفترچه‌های جدید را در {folder} ذخیره می‌کند.
 @id	ui.change_notebooks_folder	تغییر پوشه دفترچه‌ها...
 @id	ui.use_the_default_notebooks_folder	استفاده از پوشه پیش‌فرض
 @id	ui.choose_the_notebooks_folder	پوشه دفترچه‌ها را انتخاب کنید

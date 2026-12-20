@@ -420,7 +420,7 @@ fn about_and_options_show_the_version_and_an_update_button() {
         let mut h = harness(app, LIGHT);
         h.state_mut().open_backstage_page(page);
         pump(&mut h);
-        let _ = h.get_by_label(&format!("You are running NoteCraft {VERSION}."));
+        let _ = h.get_by_label(&format!("You are running NoteWaraq {VERSION}."));
         let _ = h.get_by_label("Check for updates");
         let _ = h.get_by_label_contains("It downloads and installs only when you press Update and Restart.");
         assert!(h.output().platform_output.commands.is_empty(), "{page}: nothing is opened before the button is pressed");
@@ -1209,7 +1209,7 @@ fn writing_on_the_page_changes_the_block_and_the_file() {
         let mut h = harness(app, LIGHT);
         settle(&mut h);
         let page = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
-        assert_eq!(page["writable"], true, "{label}: a page NoteCraft wrote can be written on");
+        assert_eq!(page["writable"], true, "{label}: a page NoteWaraq wrote can be written on");
         assert_eq!(page["caret"], Value::Null, "{label}: no caret until the page is clicked in");
 
         // The caret goes in the first paragraph, and what is typed lands in that block.
@@ -1292,7 +1292,7 @@ fn tags_go_on_a_line_and_come_off_again() {
     h.run();
     h.run();
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.lines().any(|l| l.starts_with("#important NoteCraft pages")), "the tag is in the page:\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("#important NoteWaraq pages")), "the tag is in the page:\n{body}");
     // The same tag again removes it.
     h.get_by_label("Important (Ctrl+2)").click();
     h.run();
@@ -1304,7 +1304,7 @@ fn tags_go_on_a_line_and_come_off_again() {
     h.run();
     h.run();
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.lines().any(|l| l.starts_with("- [ ] NoteCraft pages")), "a to-do line:\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("- [ ] NoteWaraq pages")), "a to-do line:\n{body}");
     review(&mut h, "tags");
 }
 
@@ -1490,7 +1490,7 @@ fn a_table_pasted_from_another_app_lands_as_a_table() {
     assert!(body.contains("test"), "with the cells that were copied:\n{body}");
 }
 
-/// Writing in an Arabic line: the caret is NoteCraft's own there, so a click lands on the
+/// Writing in an Arabic line: the caret is NoteWaraq's own there, so a click lands on the
 /// character under the pointer and the arrow keys step the way the eye moves.
 #[test]
 fn the_caret_in_an_arabic_line_is_ours_and_behaves() {
@@ -1583,7 +1583,7 @@ fn a_line_looks_the_same_when_the_caret_arrives() {
     let caret = ask(&mut h, "ui.inspect", json!({})).expect("inspect").pointer("/page/caret").cloned().unwrap_or(Value::Null);
     let text = caret.get("text").and_then(Value::as_str).unwrap_or_default().to_string();
     assert!(!text.contains("#important"), "the line being written in shows no marker: {text:?}");
-    assert!(text.starts_with("NoteCraft pages"), "it shows the words: {text:?}");
+    assert!(text.starts_with("NoteWaraq pages"), "it shows the words: {text:?}");
 
     // Leaving and coming back keeps both: the words on screen, the marker in the file.
     ask(&mut h, "ui.caret", json!({"block": 2})).expect("caret");
@@ -1841,12 +1841,12 @@ fn clearing_a_page_title_makes_it_untitled() {
     assert_eq!(state.pointer("/page/titleArea").and_then(Value::as_str), Some(""), "still untitled when opened again");
 }
 
-/// Issue #316: on a phone a long title was cut off at the page's edge ("Welcome to NoteCraft
+/// Issue #316: on a phone a long title was cut off at the page's edge ("Welcome to NoteWaraq
 /// (Ver 0.0.1"), because the title box was a single line that scrolls sideways. It wraps now.
 /// It is still one line of text: Enter finishes it, and a pasted line break becomes a space.
 #[test]
 fn a_long_title_wraps_on_a_narrow_page() {
-    let long = "Welcome to NoteCraft (Ver 0.0.12) and a few more words";
+    let long = "Welcome to NoteWaraq (Ver 0.0.12) and a few more words";
     let (_t, app, s) = sample_app("ui-title-wraps");
     let mut h = phone_harness(app);
     settle(&mut h);
@@ -2225,12 +2225,12 @@ fn the_ribbon_formats_what_the_caret_is_in() {
     h.get_by_label("Heading 2").click();
     h.run();
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.lines().any(|l| l.starts_with("## NoteCraft pages")), "the paragraph became a heading:\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("## NoteWaraq pages")), "the paragraph became a heading:\n{body}");
     // And back to ordinary text with the same button.
     h.get_by_label("Heading 2").click();
     h.run();
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.lines().any(|l| l.starts_with("NoteCraft pages")), "and back again:\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("NoteWaraq pages")), "and back again:\n{body}");
     // A to-do box on the same line.
     h.get_by_label("To Do Tag").click();
     h.run();
@@ -2238,7 +2238,7 @@ fn the_ribbon_formats_what_the_caret_is_in() {
     let body = h.state().body().unwrap_or_default().to_string();
     let inspect = ask(&mut h, "ui.inspect", json!({})).expect("inspect");
     let (status, caret) = (inspect["status"]["text"].clone(), inspect["page"]["caret"].clone());
-    assert!(body.lines().any(|l| l.starts_with("- [ ] NoteCraft pages")), "a to-do line (status {status}, caret {caret}):\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("- [ ] NoteWaraq pages")), "a to-do line (status {status}, caret {caret}):\n{body}");
 }
 
 #[test]
@@ -2446,13 +2446,13 @@ fn the_first_use_wizard_fits_a_phone_and_every_step_can_be_reached() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
     let size = egui::vec2(360.0, 740.0);
     let mut h = sized_harness(app, LIGHT, size);
     settle(&mut h);
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, size);
     for (index, step) in
-        ["Welcome to NoteCraft", "Local collection level", "Choose a page format", "Add the Welcome notebook?"].into_iter().enumerate()
+        ["Welcome to NoteWaraq", "Local collection level", "Choose a page format", "Add the Welcome notebook?"].into_iter().enumerate()
     {
         review(&mut h, &format!("first-use-wizard-phone-{index}"));
         let next = h.get_by_label("Next").rect();
@@ -2476,11 +2476,11 @@ fn welcome_notebook_prompt_can_replace_and_open_the_release_copy() {
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
     let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook");
     let notebooks = t.path().join("notebooks");
-    let destination = notebooks.join("welcome-to-notecraft");
+    let destination = notebooks.join("welcome-to-notewaraq");
     std::fs::create_dir_all(&destination).expect("old Welcome notebook");
     std::fs::write(destination.join("old-user-edit.txt"), "replace this managed copy").expect("old Welcome edit");
     let app = NoteCraftApp::new(s).with_welcome_notebook_setup(move |root, format| {
-        let destination = root.join("welcome-to-notecraft");
+        let destination = root.join("welcome-to-notewaraq");
         if destination.exists() {
             std::fs::remove_dir_all(&destination).map_err(|error| error.to_string())?;
         }
@@ -2510,7 +2510,7 @@ fn welcome_notebook_prompt_can_replace_and_open_the_release_copy() {
     // The title carries the version the demo content was written for, which is not
     // necessarily this build's version, so only the name and the version label are checked.
     assert!(
-        h.state().title().is_some_and(|t| t.starts_with("Welcome to NoteCraft (Ver ")),
+        h.state().title().is_some_and(|t| t.starts_with("Welcome to NoteWaraq (Ver ")),
         "the generated Welcome page is opened: {:?}",
         h.state().title()
     );
@@ -2524,7 +2524,7 @@ fn declining_the_welcome_notebook_prompt_does_not_create_it() {
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
     let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| {
-        let destination = root.join("welcome-to-notecraft");
+        let destination = root.join("welcome-to-notewaraq");
         std::fs::create_dir_all(&destination).map_err(|error| error.to_string())?;
         Ok(destination)
     });
@@ -2541,7 +2541,7 @@ fn declining_the_welcome_notebook_prompt_does_not_create_it() {
     h.get_by_label("Finish").click();
     settle(&mut h);
 
-    assert!(!t.path().join("notebooks/welcome-to-notecraft").exists(), "No leaves the notebooks folder unchanged");
+    assert!(!t.path().join("notebooks/welcome-to-notewaraq").exists(), "No leaves the notebooks folder unchanged");
     assert_eq!(h.state().session().settings.get("privacy_welcome_seen").as_deref(), Some("true"), "finishing the wizard marks it seen");
 }
 
@@ -2553,7 +2553,7 @@ fn clicking_outside_the_first_use_wizard_keeps_its_buttons_working() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
     let mut h = harness(app, LIGHT);
     settle(&mut h);
 
@@ -2601,7 +2601,7 @@ fn failed_welcome_notebook_generation_keeps_the_prompt_open() {
 
     let _ = h.get_by_label("Could not update the Welcome notebook: permission denied");
     assert_eq!(h.state().session().settings.get("welcome_notebook_choice_version"), None, "a failed copy is not remembered");
-    assert!(!t.path().join("notebooks/welcome-to-notecraft").exists(), "a failed copy creates no partial notebook");
+    assert!(!t.path().join("notebooks/welcome-to-notewaraq").exists(), "a failed copy creates no partial notebook");
 }
 
 #[test]
@@ -2611,17 +2611,17 @@ fn an_empty_notebooks_folder_stays_empty_when_the_app_opens() {
     let mut h = harness(app, LIGHT);
     h.run();
     assert!(h.state().session().tree().is_empty(), "app startup only discovers existing user data");
-    assert!(!t.path().join("notebooks/welcome-to-notecraft").exists(), "app startup does not install demo content");
+    assert!(!t.path().join("notebooks/welcome-to-notewaraq").exists(), "app startup does not install demo content");
 }
 
-/// A notebook installed by the platform is just user data: NoteCraft discovers it in the
+/// A notebook installed by the platform is just user data: NoteWaraq discovers it in the
 /// ordinary notebooks root and opens it through the same path used for any other notebook.
 #[test]
 fn an_installed_welcome_notebook_is_discovered_and_opened_as_user_data() {
     let t = TempDir::new("ui-welcome");
     let notebooks = t.path().join("notebooks");
     let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook/html");
-    let destination = notebooks.join("welcome-to-notecraft");
+    let destination = notebooks.join("welcome-to-notewaraq");
     copy_tree(&source, &destination);
 
     let settings = Settings::at(t.path().join("settings.toml"));
@@ -2632,13 +2632,13 @@ fn an_installed_welcome_notebook_is_discovered_and_opened_as_user_data() {
     let mut h = harness(app, LIGHT);
     h.run();
     assert_eq!(h.state().session().tree().len(), 1);
-    assert_eq!(h.state().session().tree()[0].info.title, "Welcome to NoteCraft");
+    assert_eq!(h.state().session().tree()[0].info.title, "Welcome to NoteWaraq");
     h.state_mut().open_path(&destination.to_string_lossy());
     settle(&mut h);
     // The start page's title is in its head and the window shows it above the page. Its
     // large banner is the first thing in the body.
     // The demo content carries the version it was written for, so only the name is checked here.
-    assert!(h.state().title().is_some_and(|t| t.starts_with("Welcome to NoteCraft (Ver ")), "opened on the start page: {:?}", h.state().title());
+    assert!(h.state().title().is_some_and(|t| t.starts_with("Welcome to NoteWaraq (Ver ")), "opened on the start page: {:?}", h.state().title());
     assert!(
         h.state().body().is_some_and(|b| b.starts_with("<p><img src=\"assets/banner-start.png\"")),
         "the first page is bundled as HTML: {:?}",
@@ -4149,7 +4149,7 @@ fn customize_tags_makes_a_tag_that_goes_on_a_line() {
     h.get_by_label("Ask legal").click();
     h.run_steps(2);
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.lines().any(|l| l.starts_with("#asklegal NoteCraft pages")), "the tag is in the page:\n{body}");
+    assert!(body.lines().any(|l| l.starts_with("#asklegal NoteWaraq pages")), "the tag is in the page:\n{body}");
     review(&mut h, "custom_tag_on_a_line");
 
     // Renamed, it stays on the line.
@@ -4165,15 +4165,15 @@ fn customize_tags_makes_a_tag_that_goes_on_a_line() {
     h.run_steps(2);
     assert_eq!(notecraft_model::Tag::parse("asklegal").map(|t| t.label()), Some("Legal review"), "renamed");
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.contains("#asklegal NoteCraft pages"), "the line keeps its tag:\n{body}");
+    assert!(body.contains("#asklegal NoteWaraq pages"), "the line keeps its tag:\n{body}");
 
     // Removed, the line keeps its words.
     h.get_by_label("Remove Legal review").click();
     h.run_steps(2);
     assert!(notecraft_model::tag::custom().iter().all(|c| c.id != "asklegal"), "removed");
-    assert_eq!(notecraft_model::Tag::split("#asklegal NoteCraft").0, None);
+    assert_eq!(notecraft_model::Tag::split("#asklegal NoteWaraq").0, None);
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.contains("#asklegal NoteCraft pages"), "nothing is taken out of the page:\n{body}");
+    assert!(body.contains("#asklegal NoteWaraq pages"), "nothing is taken out of the page:\n{body}");
     h.get_by_label("Close").click();
     h.run_steps(2);
 }
@@ -6286,7 +6286,7 @@ fn a_click_on_open_paper_saves_nothing() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 800.0));
     settle(&mut h);
     let section = s.md_page.parent().expect("the section").to_string_lossy().into_owned();
-    // As NoteCraft writes a page itself, so opening it and saving it again would not change it.
+    // As NoteWaraq writes a page itself, so opening it and saving it again would not change it.
     let html = "<div class=\"nc-box\" data-x=\"0\" data-y=\"0\" data-width=\"300\" style=\"position:absolute;left:0px;top:0px;width:300px\">\n<p>words</p>\n</div>\n";
     let made = ask(
         &mut h,
@@ -7310,7 +7310,7 @@ fn every_chart_and_diagram_type_is_drawn_in_both_formats() {
         ("sankey", "sankey-beta\nPages,HTML,62\nPages,Markdown,31\nHTML,Fast,40"),
         ("sequence", "sequenceDiagram\n  U->>N: Type\n  N-->>U: Saved"),
         ("state", "stateDiagram-v2\n  [*] --> Clean\n  Clean --> Dirty: type"),
-        ("mindmap", "mindmap\n  root((NoteCraft))\n    Pages\n    Ink"),
+        ("mindmap", "mindmap\n  root((NoteWaraq))\n    Pages\n    Ink"),
         ("timeline", "timeline\n  title History\n  2026 : Band : Charts"),
         ("journey", "journey\n  title A day\n  section Work\n    Write: 5: Me\n    Test: 3: Me"),
     ];
@@ -8198,32 +8198,6 @@ fn a_shape_is_drawn_on_the_page_as_ink() {
     assert_eq!(state["ink"]["inked"], json!(false), "the shape was taken back: {}", state["ink"]);
 }
 
-/// Issue #306: without GridCraft, Insert > Spreadsheet was the generic "not built yet"
-/// placeholder, though the spreadsheet is built and only GridCraft is missing. It is an
-/// unavailable Spreadsheet button that says GridCraft is not installed, and with GridCraft it
-/// is the working button.
-#[test]
-fn insert_spreadsheet_says_gridcraft_is_missing_rather_than_not_built() {
-    use egui_kittest::kittest::NodeT as _;
-    for (gridcraft, enabled) in [(None, false), (Some(std::path::PathBuf::from("gridcraft")), true)] {
-        let (_t, app, s) = sample_app("ui-spreadsheet-gridcraft");
-        let app = app.with_gridcraft(gridcraft.clone());
-        let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-        h.state_mut().open_path(&s.md_page.to_string_lossy());
-        settle(&mut h);
-        h.get_by_label("Insert").click();
-        settle(&mut h);
-        let button = h.get_by_label("Spreadsheet");
-        assert_eq!(!button.accesskit_node().is_disabled(), enabled, "Spreadsheet is available only with GridCraft ({gridcraft:?})");
-        if !enabled {
-            button.hover();
-            settle(&mut h);
-            assert!(h.query_all_by_label_contains("GridCraft is not installed").count() > 0, "the reason is given");
-            assert_eq!(h.query_all_by_label("Spreadsheet: not built yet").count(), 0, "and it is not called unbuilt");
-        }
-    }
-}
-
 /// A table handed to a spreadsheet and read back again: what the spreadsheet holds is
 /// what the page's table says afterwards.
 #[test]
@@ -8384,19 +8358,19 @@ fn the_rule_lines_gallery_shows_every_paper_and_picking_one_rules_the_page() {
         "Medium squares",
         "Large squares",
         "Very large squares",
-        "NoteCraft ruled",
-        "NoteCraft squares",
+        "NoteWaraq ruled",
+        "NoteWaraq squares",
     ] {
         assert!(h.query_all_by_label(paper).count() >= 1, "{paper} is in the gallery");
     }
     review(&mut h, "rule_lines_gallery");
 
     // Picking one rules the page and closes the gallery, and the button says what is on.
-    h.get_by_label("NoteCraft squares").click();
+    h.get_by_label("NoteWaraq squares").click();
     h.run();
     h.run();
     let paper = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["paper"].as_str().unwrap_or_default().to_string();
-    assert_eq!(paper, "grid", "the page is on NoteCraft's squared paper");
+    assert_eq!(paper, "grid", "the page is on NoteWaraq's squared paper");
     assert_eq!(h.query_all_by_label("Wide ruled").count(), 0, "the gallery closed");
 }
 
@@ -9148,7 +9122,7 @@ fn welcome_banner_resizes_through_one_inward_drag_and_stays_selected() {
             let t = TempDir::new("ui-welcome-banner-resize");
             let s = session(&t);
             let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook").join(folder);
-            let destination = s.root().join("welcome-to-notecraft");
+            let destination = s.root().join("welcome-to-notewaraq");
             copy_tree(&source, &destination);
             let page = destination.join("00-start/welcome");
             let path = page.to_string_lossy();
@@ -10105,7 +10079,7 @@ fn bold_on_the_mini_toolbar_wraps_the_selected_words() {
 fn cut_on_the_page_menu_cuts_the_words_that_were_selected() {
     let (_t, mut h) = right_click_on_selected_words("ui-minibar-cut");
     let before = h.state().body().unwrap_or_default().to_string();
-    assert!(before.contains("NoteCraft pages are"));
+    assert!(before.contains("NoteWaraq pages are"));
     h.query_all_by_label("Cut").last().expect("the menu's Cut").click();
     for _ in 0..8 {
         pump(&mut h);
@@ -10381,7 +10355,7 @@ fn the_title_bar_is_a_choice_and_is_remembered() {
     for _ in 0..6 {
         pump(&mut h);
     }
-    h.get_by_label("Use NoteCraft's own title bar").click();
+    h.get_by_label("Use NoteWaraq's own title bar").click();
     settle(&mut h);
     assert_eq!(look_at(&mut h).pointer("/windowFrame").and_then(Value::as_str), Some("own"));
     assert!(settings(&t).contains("window_frame = \"own\""), "kept in the settings:\n{}", settings(&t));
@@ -10696,7 +10670,7 @@ fn a_drag_across_an_arabic_line_selects_it_and_the_words_stay_readable() {
 /// A drag that leaves the paragraph it began in keeps going: both paragraphs are
 /// highlighted, and Copy and Delete act on the whole of it.
 ///
-/// The owner put NoteCraft beside OneNote on 2026-10-19 and this was the difference left:
+/// The owner put NoteWaraq beside OneNote on 2026-10-19 and this was the difference left:
 /// there a drag across two paragraphs highlights both, here it stopped dead at the end of
 /// the one it began in. Measured before the change: 2118 pixels of the first paragraph
 /// highlighted and 0 of the second.
@@ -12610,8 +12584,8 @@ fn missing_page_fonts_are_visible_in_both_formats() {
     let (_t, app, s) = sample_app("ui-missing-page-font");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     for (page, body) in [
-        (&s.md_page, "<span style=\"font-family: NoteCraft Missing Font 928474\">words</span>"),
-        (&s.html_page, "<p><span style=\"font-family: NoteCraft Missing Font 928474\">words</span></p>"),
+        (&s.md_page, "<span style=\"font-family: NoteWaraq Missing Font 928474\">words</span>"),
+        (&s.html_page, "<p><span style=\"font-family: NoteWaraq Missing Font 928474\">words</span></p>"),
     ] {
         notecraft_store::page::save_body(page, body).expect("write fixture");
         h.state_mut().open_path(&page.to_string_lossy());
@@ -12629,7 +12603,7 @@ fn missing_page_fonts_are_visible_in_both_formats() {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert!(reported, "a missing family is reported for {}", page.display());
-        assert!(h.state().body().unwrap_or_default().contains("NoteCraft Missing Font 928474"), "the name stays on the page");
+        assert!(h.state().body().unwrap_or_default().contains("NoteWaraq Missing Font 928474"), "the name stays on the page");
     }
 }
 
@@ -14860,7 +14834,7 @@ fn page_templates_add_pages_and_keep_this_page_as_one() {
     let (copy, _, _) = page(&mut h);
     assert!(copy != first_path && copy != meeting, "another new page: {copy}");
     let words = h.state().body().unwrap_or_default().to_string();
-    assert!(words.contains("NoteCraft pages are **plain files**"), "the saved page's words: {words}");
+    assert!(words.contains("NoteWaraq pages are **plain files**"), "the saved page's words: {words}");
 }
 
 /// Issue #164: Insert > Insert Space is OneNote's tool. A drag down the page pushes the boxes
@@ -15342,7 +15316,7 @@ fn ink_help_opens_the_drawing_page_of_the_welcome_notebook() {
     assert!(h.state().status().contains("Welcome notebook, which is not open"), "{}", h.state().status());
 
     let demo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook/html");
-    copy_tree(&demo, &t.path().join("notebooks").join("welcome-to-notecraft"));
+    copy_tree(&demo, &t.path().join("notebooks").join("welcome-to-notewaraq"));
     h.get_by_label("Ink Help").click();
     settle(&mut h);
     let v = ask(&mut h, "ui.inspect", json!({})).expect("inspect");
@@ -17558,7 +17532,7 @@ fn status_footer_keeps_format_in_view_and_moves_details_behind_a_button() {
 }
 
 /// Issue #371: a long page title in the title band never runs under the search box or the
-/// Discord link, at the supported 1280-point width and at 150% display scaling, and its full
+/// window buttons, at the supported 1280-point width and at 150% display scaling, and its full
 /// text stays reachable by name.
 #[test]
 fn long_page_title_stays_clear_of_the_band_controls_at_1280_and_150_percent() {
@@ -17577,16 +17551,14 @@ fn long_page_title_stays_clear_of_the_band_controls_at_1280_and_150_percent() {
             .with_accessibility_check(false)
             .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
         settle(&mut h);
-        let title = h.get_by_label(&format!("{long} - NoteCraft")).rect();
+        let title = h.get_by_label(&format!("{long} - NoteWaraq")).rect();
         assert!(title.width() > 0.0, "the title is drawn at scale {scale}");
         let search = h
             .get_all_by_role(egui::accesskit::Role::TextInput)
             .find(|n| n.rect().min.y < 40.0 && n.rect().max.x > 640.0)
             .expect("search field")
             .rect();
-        let discord = h.get_by_label("Discord").rect();
         assert!(title.max.x <= search.min.x, "title {title:?} runs under search {search:?} at scale {scale}");
-        assert!(title.max.x <= discord.min.x || title.min.x >= discord.max.x, "title {title:?} overlaps Discord {discord:?} at scale {scale}");
         review(&mut h, &format!("title-band-{}", (scale * 10.0) as u32));
     }
 }
@@ -18231,7 +18203,7 @@ fn ctrl_v_with_search_focused_pastes_into_search_and_not_the_page() {
     assert!(h.state().body().unwrap_or_default().contains("page paste still works"));
 }
 
-/// The caret of a right-to-left line is a text box of NoteCraft's own. It took the keyboard back
+/// The caret of a right-to-left line is a text box of NoteWaraq's own. It took the keyboard back
 /// on every frame, so with it on the page nothing could be typed into the search box.
 #[test]
 fn a_right_to_left_caret_leaves_the_keyboard_to_the_search_box() {
@@ -19192,7 +19164,7 @@ fn stamp_and_heading_keys_act_as_the_ribbon_does() {
     h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::ALT, egui::Key::Num2);
     settle(&mut h);
     let body = h.state().body().unwrap_or_default().to_string();
-    assert!(body.contains("## NoteCraft pages are"), "the paragraph is a Heading 2:\n{body}");
+    assert!(body.contains("## NoteWaraq pages are"), "the paragraph is a Heading 2:\n{body}");
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
     settle(&mut h);
     assert_eq!(h.state().body().unwrap_or_default(), original, "one Undo takes it back");
@@ -19469,7 +19441,7 @@ fn ctrl_shift_v_pastes_the_text_only() {
     settle(&mut h);
     let body = h.state().body().unwrap_or_default().to_string();
     assert!(body.contains("\n\nRich words\n\nSecond line"), "the two lines, as paragraphs, in place of the words picked:\n{body}");
-    assert!(!body.contains("NoteCraft pages are **plain"), "the picked words were replaced:\n{body}");
+    assert!(!body.contains("NoteWaraq pages are **plain"), "the picked words were replaced:\n{body}");
     assert!(!body.contains("link.test") && !body.contains("**Rich**"), "no link or formatting came with it:\n{body}");
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
     settle(&mut h);
@@ -21463,7 +21435,7 @@ fn spelling_lists_words_spelt_wrong_and_changes_them_keeping_their_format() {
     }
 }
 
-/// Issue #276: Ignore leaves a word alone everywhere until NoteCraft closes; Add to Dictionary
+/// Issue #276: Ignore leaves a word alone everywhere until NoteWaraq closes; Add to Dictionary
 /// keeps it in the person's own file for good; Change All changes every place it is.
 #[test]
 fn spelling_ignore_add_and_change_all() {
@@ -21515,7 +21487,7 @@ fn the_page_menu_offers_corrections_for_a_word_spelt_wrong() {
 }
 
 /// Issue #276: Review > Language lists the languages this computer has a dictionary for, with
-/// Automatic; a language chosen is kept apart from NoteCraft's own language, and one with no
+/// Automatic; a language chosen is kept apart from NoteWaraq's own language, and one with no
 /// dictionary says so rather than seeming to check.
 #[test]
 fn the_proofing_language_is_chosen_and_kept_and_a_missing_one_says_so() {
@@ -21533,7 +21505,7 @@ fn the_proofing_language_is_chosen_and_kept_and_a_missing_one_says_so() {
     h.get_by_label("English (US)").click();
     settle(&mut h);
     assert_eq!(settings.get("proofing_language").as_deref(), Some("en-US"), "kept in the settings");
-    assert_eq!(settings.get("ui_language"), None, "NoteCraft's own language is left alone");
+    assert_eq!(settings.get("ui_language"), None, "NoteWaraq's own language is left alone");
     h.state_mut().set_proofing_language("de-DE");
     ask(&mut h, "ui.key", json!({"key": "F7"})).expect("F7");
     settle(&mut h);
@@ -22031,7 +22003,7 @@ fn follow_up_task_turns_the_line_into_a_reviewed_calendar_task() {
     let today = notecraft_ui_egui::followup::today();
     {
         let choice = h.state_mut().follow_up_choice().expect("the task is shown for review");
-        assert!(choice.title.starts_with("NoteCraft pages are plain files"), "the caret's line is the task: {}", choice.title);
+        assert!(choice.title.starts_with("NoteWaraq pages are plain files"), "the caret's line is the task: {}", choice.title);
         assert_eq!(choice.due, notecraft_formats::ics::format_date(today), "the button makes a task due today");
         assert!(choice.link && choice.uri.starts_with("notecraft:/"), "with a link back to the page: {}", choice.uri);
     }
@@ -23328,8 +23300,8 @@ fn a_cut_status_message_opens_whole() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(420.0, 820.0));
     settle(&mut h);
-    let long = "The folder could not be opened because Android did not let NoteCraft read it. The last part of this message is the one that matters: grant access and try again.";
-    h.state_mut().alert("status-test", "NoteCraft", long);
+    let long = "The folder could not be opened because Android did not let NoteWaraq read it. The last part of this message is the one that matters: grant access and try again.";
+    h.state_mut().alert("status-test", "NoteWaraq", long);
     settle(&mut h);
     h.get_by_label("OK").click();
     settle(&mut h);

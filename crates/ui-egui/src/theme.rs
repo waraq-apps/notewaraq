@@ -61,7 +61,7 @@ impl ModePref {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Accent {
-    /// The NoteCraft purple on neutral surfaces.
+    /// The NoteWaraq purple on neutral surfaces.
     Default,
     Red,
     Green,

@@ -109,7 +109,7 @@ pub const FILE: &str = "ink.svg";
 
 /// Whether an image block is the page's own ink, which the page names so that its words
 /// and what is on it agree, and so another program opening the page sees the handwriting.
-/// NoteCraft itself does not draw it as a picture: it draws the layer.
+/// NoteWaraq itself does not draw it as a picture: it draws the layer.
 pub fn is_page_ink(src: &str) -> bool {
     src.trim() == FILE
 }
@@ -118,7 +118,7 @@ pub fn is_page_ink(src: &str) -> bool {
 ///
 /// Said of a line whose file may be gone, so the file itself cannot be asked: a picture
 /// beside the page file (not in `assets/`), an SVG, with `Ink` for its words. That is the
-/// line NoteCraft writes, and no line a person would write by hand for a picture of
+/// line NoteWaraq writes, and no line a person would write by hand for a picture of
 /// their own, which lives in `assets/` and says what it is a picture of.
 pub fn is_ink_line(src: &str, alt: &str) -> bool {
     let src = src.trim();
@@ -129,7 +129,7 @@ pub fn is_ink_line(src: &str, alt: &str) -> bool {
         && alt.trim().eq_ignore_ascii_case("Ink")
 }
 
-/// An earlier version of NoteCraft put a drawing into the page as a picture, pointing at
+/// An earlier version of NoteWaraq put a drawing into the page as a picture, pointing at
 /// `assets/drawing-1.svg`. Nothing draws those now, so such a page showed a broken picture
 /// where its drawing had been. This says whether an image block is one of them.
 pub fn is_old_sheet(src: &str) -> bool {
@@ -2455,14 +2455,14 @@ mod tests {
             assert_eq!(std::fs::read_to_string(&kept).expect("kept"), text, "{label}: kept as it was");
             assert!(!crate::inkpad::is_old_sheet("ink.svg.bak"));
 
-            // Saving again does not keep another copy: the file is NoteCraft's own now.
+            // Saving again does not keep another copy: the file is NoteWaraq's own now.
             assert!(pad.drawing.add(stroke(20.0)));
             pad.save().expect("saved again");
             assert_eq!(pad.kept_original, None, "{label}");
             assert!(!page.join("ink-2.svg.bak").exists(), "{label}");
         }
 
-        // A file of NoteCraft's own, read whole, is written over as before, with nothing kept.
+        // A file of NoteWaraq's own, read whole, is written over as before, with nothing kept.
         let t = TempDir::new("ink-keep-own");
         let page = t.path().to_path_buf();
         let mut pad = Pad::of_page(&page);

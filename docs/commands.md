@@ -2,7 +2,7 @@
 
 Generated from the command registry. Do not edit by hand: run
 `UPDATE_DOCS=1 cargo test -p notecraft-engine commands_doc` to refresh it.
-Every front end (window, `notecraft-cli run`, the control channel) uses these ids.
+Every front end (window, `notewaraq-cli run`, the control channel) uses these ids.
 
 ## `notebook.create`
 

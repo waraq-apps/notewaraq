@@ -14,4 +14,4 @@ Kamu malı bir veri kümesinden alınmış el yazısı bir Arapça sayfa. Kelime
 
 ![Çizgili kağıt üzerinde kısa bir el yazısı İngilizce mektup: bir kelimenin üstü çizilmiş ve üstüne yeni bir kelime yazılmış, bir kelimenin altı çizilmiş, bir kelime karalanmış](assets/ocr-letter-en.png)
 
-Düzeltmeleriyle el yazısı bir İngilizce mektup; NoteCraft'ta yazma kipinde mürekkebin çalışma biçimini gösterir. El yazısı henüz okunmaz.
+Düzeltmeleriyle el yazısı bir İngilizce mektup; NoteWaraq'ta yazma kipinde mürekkebin çalışma biçimini gösterir. El yazısı henüz okunmaz.

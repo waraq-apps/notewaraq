@@ -1,7 +1,7 @@
 //! Insert > Record Video (issue #261): the camera recorded to a file beside the page by a video
 //! recorder the computer has.
 //!
-//! NoteCraft has no camera code of its own. It runs FFmpeg when it is installed, with the
+//! NoteWaraq has no camera code of its own. It runs FFmpeg when it is installed, with the
 //! system's camera and microphone (DirectShow on Windows, AVFoundation on macOS, Video4Linux and
 //! PulseAudio on Linux), or a recording command the person chooses. Pause ends the part being
 //! recorded and Resume starts the next; FFmpeg joins the parts into one file at Stop, and with
@@ -187,7 +187,7 @@ mod tests {
     #[test]
     fn a_chosen_command_must_say_where_the_video_goes() {
         assert!(command(Some("recorder --out {file}")).is_ok());
-        assert!(command(Some("recorder --out video.mkv")).is_err(), "no {{file}}: NoteCraft would not know the file");
+        assert!(command(Some("recorder --out video.mkv")).is_err(), "no {{file}}: NoteWaraq would not know the file");
         assert!(command(Some("\"recorder {file}")).is_err());
     }
 }

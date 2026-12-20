@@ -11,7 +11,7 @@ tags: []
 
 Diese Seite gehört zur OCR-Demo. Status: **MVP**.
 
-Hier ist das Foto eines Kassenbons. NoteCraft liest jede Zeile und hält den Text neben dem Bild. Suche nach einem Preis oder Artikel, und die Seite mit diesem Bon wird gefunden.
+Hier ist das Foto eines Kassenbons. NoteWaraq liest jede Zeile und hält den Text neben dem Bild. Suche nach einem Preis oder Artikel, und die Seite mit diesem Bon wird gefunden.
 
 ![Ein Papierbon eines Cafés mit Milchkaffee, Sauerteigbrot, Orangensaft und einer Summe von 13,75](assets/ocr-receipt.png)
 

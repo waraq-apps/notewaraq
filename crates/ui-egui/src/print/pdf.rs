@@ -32,7 +32,7 @@ pub fn write(pages: &[Page<'_>], title: &str) -> Vec<u8> {
     object(&mut out, &mut offsets, b"<< /Type /Catalog /Pages 2 0 R >>");
     let kids: Vec<String> = page_ids.iter().map(|id| format!("{id} 0 R")).collect();
     object(&mut out, &mut offsets, format!("<< /Type /Pages /Kids [{}] /Count {} >>", kids.join(" "), pages.len()).as_bytes());
-    object(&mut out, &mut offsets, format!("<< /Title {} /Producer (NoteCraft) >>", text_string(title)).as_bytes());
+    object(&mut out, &mut offsets, format!("<< /Title {} /Producer (NoteWaraq) >>", text_string(title)).as_bytes());
     for (i, page) in pages.iter().enumerate() {
         let id = page_ids[i];
         let (w, h) = (number(page.width_pt), number(page.height_pt));

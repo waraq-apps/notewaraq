@@ -20,7 +20,7 @@
 //! ```
 //!
 //! This is how OneNote's own HTML export lays a page out too: one positioned `div` per outline.
-//! The `data-` attributes are what NoteCraft reads; the `style` is for a browser, so a page opens
+//! The `data-` attributes are what NoteWaraq reads; the `style` is for a browser, so a page opens
 //! looking like the window. In Markdown the blank lines after the opening tag and before the
 //! closing one keep the inside ordinary Markdown.
 //!

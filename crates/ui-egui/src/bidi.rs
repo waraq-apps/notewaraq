@@ -726,7 +726,7 @@ fn joined(mut rects: Vec<Rect>, space: f32) -> Vec<Rect> {
 /// caret between them is in a place the eye cannot see, and the next Backspace takes the
 /// vowel off a letter that looks untouched.
 ///
-/// The ranges here are the ones NoteCraft's own scripts need. A general answer is Unicode's
+/// The ranges here are the ones NoteWaraq's own scripts need. A general answer is Unicode's
 /// grapheme breaking, which wants a crate of its own; until that is weighed, this covers
 /// Arabic, Hebrew and the Latin combining accents, and anything else steps as it did.
 fn is_mark(c: char) -> bool {

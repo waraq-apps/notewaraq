@@ -1,10 +1,10 @@
-//! OneNote handwriting and drawings as NoteCraft ink.
+//! OneNote handwriting and drawings as NoteWaraq ink.
 
 use notecraft_formats::ink::{InkData, Point, Stroke as Original};
 use notecraft_ink::{Dab, Drawing, MAX_DABS, MAX_STROKES, Rgb, Stroke, Tool, svg, thin};
 use notecraft_onenote::{Ink, InkStroke};
 
-/// NoteCraft's page units in half an inch, the unit of OneNote's page positions.
+/// NoteWaraq's page units in half an inch, the unit of OneNote's page positions.
 pub(crate) const PER_HALF_INCH: f32 = 48.0;
 
 /// How far, in page units, a dropped reading may lie from the line through those kept. A
@@ -89,7 +89,7 @@ fn drawing_within(ink: &Ink, wanted: usize, limit: usize) -> Option<Written> {
     }
 }
 
-/// One OneNote stroke as NoteCraft's: thinned, and cut where it is longer than a stroke may be.
+/// One OneNote stroke as NoteWaraq's: thinned, and cut where it is longer than a stroke may be.
 fn pieces(source: &InkStroke, tolerance: f32) -> Vec<Stroke> {
     let tool = if source.highlighter { Tool::Highlighter } else { Tool::Pen };
     let colour = source.colour.map_or(Rgb::BLACK, |(r, g, b)| Rgb(r, g, b));

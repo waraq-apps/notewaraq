@@ -21,7 +21,7 @@ pub const RECENT_CAP: usize = 8;
 
 /// Indices of the `items` matching `query`, ignoring case: exact matches, then names starting with
 /// it, then names containing it, each group in list order. A blank query matches everything.
-/// (WordCraft's ranking; NoteCraft used list order only before this.)
+/// (WordCraft's ranking; NoteWaraq used list order only before this.)
 pub fn matches(query: &str, items: &[String]) -> Vec<usize> {
     let q = query.trim().to_lowercase();
     if q.is_empty() {

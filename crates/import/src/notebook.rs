@@ -1,6 +1,6 @@
 //! One OneNote notebook into the notebooks folder: what the window's Import does (issue #19).
 //!
-//! NoteCraft's own reader comes first, so a section arrives with its pages, sub-pages,
+//! NoteWaraq's own reader comes first, so a section arrives with its pages, sub-pages,
 //! pictures and attached files. A section it cannot read is given to the OfficeIMO bridge
 //! when one is installed. Nothing is made until a section arrives: a notebook or a section
 //! group that would hold nothing never appears, and whatever could not be brought over is
@@ -42,7 +42,7 @@ fn bridge_format(format: PageFormat) -> Format {
     }
 }
 
-/// A folder, or a file NoteCraft's reader knows.
+/// A folder, or a file NoteWaraq's reader knows.
 fn is_onenote(source: &Path) -> bool {
     source.is_dir()
         || crate::package::is_package(source)
@@ -100,7 +100,7 @@ pub fn import_with(
         run(&options, &mut relay)?
     };
 
-    // The sections NoteCraft could not read go to the bridge, one at a time.
+    // The sections NoteWaraq could not read go to the bridge, one at a time.
     let mut bridged = 0;
     let mut combined = 0;
     if let Some(bridge) = bridge {
@@ -150,7 +150,7 @@ pub fn import_with(
     Ok(summary(&title, &report, bridged, combined))
 }
 
-/// Whether a section NoteCraft left out may be read by the bridge instead. A password, or a
+/// Whether a section NoteWaraq left out may be read by the bridge instead. A password, or a
 /// section already there, is not something the bridge changes.
 fn worth_the_bridge(s: &Skipped) -> bool {
     s.file.is_some() && s.reason != "password protected" && s.reason != "already in the destination"
@@ -210,7 +210,7 @@ fn summary(title: &str, report: &Report, bridged: usize, combined: usize) -> Str
         if report.pages == 1 { "page" } else { "pages" },
     );
     if bridged > 0 {
-        text.push_str(&format!(" OfficeIMO converted {bridged} of them that NoteCraft could not read."));
+        text.push_str(&format!(" OfficeIMO converted {bridged} of them that NoteWaraq could not read."));
     }
     if combined > 0 {
         text.push_str(&format!(" {combined} of those came as one combined page each; their own page boundaries are unavailable."));
@@ -242,7 +242,7 @@ mod tests {
         fs::write(dir.join(file), one.finish()).expect("write");
     }
 
-    /// Bytes that are not a OneNote section NoteCraft can read.
+    /// Bytes that are not a OneNote section NoteWaraq can read.
     fn unreadable(dir: &Path, file: &str) {
         fs::create_dir_all(dir).expect("dir");
         fs::write(dir.join(file), vec![7u8; 4096]).expect("write");
@@ -312,7 +312,7 @@ mod tests {
         assert!(errors.contains("Old"), "{errors}");
     }
 
-    /// With a bridge given, a section NoteCraft cannot read is offered to it. One that fails
+    /// With a bridge given, a section NoteWaraq cannot read is offered to it. One that fails
     /// there too is reported with both reasons and still leaves no empty group. (The bridge
     /// converting a section is covered by the opt-in test with a real installed bridge.)
     #[test]

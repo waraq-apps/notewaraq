@@ -88,7 +88,7 @@ pub fn anchor_paragraph(dir: &Path, block: usize) -> Result<String> {
     let prints = block_prints(format, &body_of(format, &text));
     let print = *prints.get(block).ok_or_else(|| StoreError::invalid("there is no such paragraph on the page"))?;
     let mut list = anchors::parse(&line(format, &text, ANCHORS));
-    // An id whose paragraph moved outside NoteCraft is put back on it first, so the block asked
+    // An id whose paragraph moved outside NoteWaraq is put back on it first, so the block asked
     // for is not given a second id.
     let ids: Vec<String> = list.iter().map(|a| a.id.clone()).collect();
     let mut found = Anchors::default();

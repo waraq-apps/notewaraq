@@ -80,7 +80,7 @@ impl eframe::App for PressureCanvas {
         egui::Frame::new().fill(page_bg).inner_margin(egui::Margin::same(16)).show(ui, |ui| {
             ui.spacing_mut().item_spacing = egui::vec2(10.0, 8.0);
 
-            ui.heading(egui::RichText::new("NoteCraft pressure canvas").color(text));
+            ui.heading(egui::RichText::new("NoteWaraq pressure canvas").color(text));
             ui.label(egui::RichText::new("Compare the raw tablet reading with the rendered width. Draw with a pen, then with a mouse.").color(muted));
             ui.horizontal(|ui| {
                 ui.label(egui::RichText::new(format!("PRESSURE  {:.3}", sample.pressure)).size(22.0).strong().color(text));
@@ -215,7 +215,7 @@ impl eframe::App for PressureCanvas {
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([1000.0, 760.0]).with_title("NoteCraft pressure canvas"),
+        viewport: egui::ViewportBuilder::default().with_inner_size([1000.0, 760.0]).with_title("NoteWaraq pressure canvas"),
         ..Default::default()
     };
     eframe::run_native("notecraft-pressure-canvas", options, Box::new(|_cc| Ok(Box::<PressureCanvas>::default())))

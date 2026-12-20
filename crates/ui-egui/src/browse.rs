@@ -1,8 +1,8 @@
 //! Folders and files, browsed in the window (issues #636, #657).
 //!
 //! Android's own pickers (the Storage Access Framework) answer an activity through
-//! `onActivityResult` with a `content://` address, and NoteCraft reads notebooks as plain folders
-//! with ordinary paths. Once Android allows NoteCraft into shared storage ("All files access"),
+//! `onActivityResult` with a `content://` address, and NoteWaraq reads notebooks as plain folders
+//! with ordinary paths. Once Android allows NoteWaraq into shared storage ("All files access"),
 //! those folders can be read directly, so the window lists them itself: the phone's storage, an
 //! SD card, a folder Syncthing or a cloud app keeps in step.
 //!
@@ -37,7 +37,7 @@ pub struct Place {
 pub enum Outcome {
     Chosen(PathBuf),
     Cancelled,
-    /// They asked to let NoteCraft into shared storage.
+    /// They asked to let NoteWaraq into shared storage.
     AskAccess,
 }
 
@@ -107,7 +107,7 @@ impl Browser {
         };
         for entry in read.flatten() {
             let name = entry.file_name().to_string_lossy().into_owned();
-            // Hidden files and folders: NoteCraft's own (.notecraft) and the system's.
+            // Hidden files and folders: NoteWaraq's own (.notecraft) and the system's.
             if name.starts_with('.') {
                 continue;
             }
@@ -133,7 +133,7 @@ impl Browser {
     }
 
     /// Draws the browser's contents in a dialog's `ui`. `needs_access` says Android has not yet
-    /// let NoteCraft into shared storage, which the browser then offers to ask for.
+    /// let NoteWaraq into shared storage, which the browser then offers to ask for.
     pub fn ui(&mut self, ui: &mut Ui, tokens: &Tokens, needs_access: bool) -> Option<Outcome> {
         let mut outcome = None;
         if needs_access {

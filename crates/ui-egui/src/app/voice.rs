@@ -196,7 +196,7 @@ fn system_name() -> &'static str {
     }
 }
 
-/// Whether this system has a microphone privacy page NoteCraft can open.
+/// Whether this system has a microphone privacy page NoteWaraq can open.
 const MIC_SETTINGS: bool = cfg!(any(target_os = "windows", target_os = "macos"));
 
 #[cfg(any(target_os = "windows", target_os = "macos"))]

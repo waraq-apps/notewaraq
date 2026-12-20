@@ -4,7 +4,7 @@ title: Sağdan sola
 
 # Sağdan sola
 
-Arapça, İbranice, Farsça ve Urduca sağdan okunur. NoteCraft bunları o şekilde çizer: harfler birleşir, bu
+Arapça, İbranice, Farsça ve Urduca sağdan okunur. NoteWaraq bunları o şekilde çizer: harfler birleşir, bu
 satırlar sağ kenardan başlar ve iki yönü birden içeren bir satır Unicode algoritmasıyla düzenlenir; böylece
 bir fiyatın sayısı doğru yönde kalır:
 
@@ -25,7 +25,7 @@ kurulu olmayan bir bilgisayarda da aynı görünür. İbranice ve Hintçenin de 
 | **Paragraf** | **Temel Metin** içindeki hizalama menüsü | İmlecin olduğu paragrafın hangi yönde okunacağı |
 | **Çalıştır** | Yön grubundaki **Daha fazla...** | Seçimin ya da bir sonraki yazacağınızın hangi yönde olacağı |
 
-Sayfa yönü NoteCraft'ın kendi ayarıdır; insanların geldiği uygulamalarda böyle bir ayar yoktur ve Arapça
+Sayfa yönü NoteWaraq'ın kendi ayarıdır; insanların geldiği uygulamalarda böyle bir ayar yoktur ve Arapça
 yazılmış bir defterin buna ihtiyacı vardır.
 
 ## Ayarın saklandığı yer

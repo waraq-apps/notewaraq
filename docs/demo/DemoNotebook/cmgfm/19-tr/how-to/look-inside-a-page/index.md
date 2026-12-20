@@ -8,7 +8,7 @@ tags: []
 ---
 
 Birçok not uygulaması bütün bir defteri tek bir ikili dosyada tutar ve bir metin düzenleyicisi
-gürültüden başka bir şey göstermez. Bir NoteCraft sayfası düz dosyalardan oluşan bir klasördür ve kod
+gürültüden başka bir şey göstermez. Bir NoteWaraq sayfası düz dosyalardan oluşan bir klasördür ve kod
 görünümü size o klasörü, dosya dosya gösterir. Şimdi deneyin: bu sayfanın yanındaki `< >` düğmesine basın.
 
 ## Ne göreceksiniz

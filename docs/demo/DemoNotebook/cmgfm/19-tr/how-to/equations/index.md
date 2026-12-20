@@ -7,7 +7,7 @@ updated: 2026-10-18T00:00:00Z
 tags: []
 ---
 
-NoteCraft TeX matematiğini kendisi, gerçek matematik yazı tipleriyle çizer. Bu sayfadaki her formül düz
+NoteWaraq TeX matematiğini kendisi, gerçek matematik yazı tipleriyle çizer. Bu sayfadaki her formül düz
 metindir: TeX'ini görmek için `< >` düğmesine basın.
 
 ## Satır içinde ya da kendi başına
@@ -67,7 +67,7 @@ $$
 Ekle, sonra Denklem, başlamak için bir denklem listesi açar. Birini seçin; TeX'i imlecin olduğu yere
 girer.
 
-Bir formül yanlışsa NoteCraft onu gizlemek yerine metnini gösterir.
+Bir formül yanlışsa NoteWaraq onu gizlemek yerine metnini gösterir.
 
 Sonraki: [Bir satırı etiketlemek](../tag-a-line/).
 

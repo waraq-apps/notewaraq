@@ -1,11 +1,11 @@
 //! File > About and File > Options: "Check for updates" (issue #253).
 //!
-//! Nothing here runs until the button is pressed. Then NoteCraft asks GitHub for the newest
+//! Nothing here runs until the button is pressed. Then NoteWaraq asks GitHub for the newest
 //! release, and if it is newer than this copy, downloads the file made for this computer,
 //! checks it against the SHA-256 the release publishes, and puts it in place:
 //!
-//! - Windows, installed: the MSI runs with a progress bar only, then NoteCraft starts again.
-//! - Windows, portable: the zip is unpacked and copied over this folder, then NoteCraft starts
+//! - Windows, installed: the MSI runs with a progress bar only, then NoteWaraq starts again.
+//! - Windows, portable: the zip is unpacked and copied over this folder, then NoteWaraq starts
 //!   again.
 //! - Linux, AppImage: the new AppImage replaces this one, then it starts.
 //! - Linux, deb or rpm: the package is handed to the system's software installer.
@@ -19,11 +19,11 @@
 use std::path::{Path, PathBuf};
 
 /// The newest published release, as GitHub's API describes it.
-pub const RELEASES_API: &str = "https://api.github.com/repos/AlienTechSoftware/notecraft/releases/latest";
-/// Every file NoteCraft downloads comes from under here: NoteCraft's own releases on GitHub.
-pub const DOWNLOADS: &str = "https://github.com/AlienTechSoftware/notecraft/releases/download/";
+pub const RELEASES_API: &str = "https://api.github.com/repos/waraq-apps/notewaraq/releases/latest";
+/// Every file NoteWaraq downloads comes from under here: NoteWaraq's own releases on GitHub.
+pub const DOWNLOADS: &str = "https://github.com/waraq-apps/notewaraq/releases/download/";
 
-/// Whether a file's address is one of NoteCraft's own release downloads. Anything else in the
+/// Whether a file's address is one of NoteWaraq's own release downloads. Anything else in the
 /// release answer is never fetched.
 pub fn is_release_download(url: &str) -> bool {
     url.strip_prefix(DOWNLOADS).is_some_and(|rest| !rest.is_empty() && !rest.contains("..") && !rest.contains(['?', '#', '\\']))
@@ -137,7 +137,7 @@ fn is_hex_digest(text: &str) -> bool {
     text.len() == 64 && text.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
-/// How this copy of NoteCraft was installed, which decides the file to download.
+/// How this copy of NoteWaraq was installed, which decides the file to download.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Install {
     WindowsMsi,
@@ -222,8 +222,8 @@ fn starts_with_ignore_case(path: &Path, prefix: &Path) -> bool {
     path.starts_with(&format!("{prefix}\\"))
 }
 
-/// The `.app` folder an executable sits in: `/Applications/NoteCraft.app/Contents/MacOS/notecraft`
-/// gives `/Applications/NoteCraft.app`.
+/// The `.app` folder an executable sits in: `/Applications/NoteWaraq.app/Contents/MacOS/notecraft`
+/// gives `/Applications/NoteWaraq.app`.
 pub fn bundle_of(exe: &Path) -> Option<PathBuf> {
     exe.ancestors().find(|p| p.extension().is_some_and(|e| e == "app")).map(Path::to_path_buf)
 }
@@ -361,12 +361,12 @@ pub fn mac_script(pid: u32, dmg: &Path, bundle: &Path) -> String {
     )
 }
 
-/// The batch file that runs the MSI with a progress bar only, then starts NoteCraft again.
+/// The batch file that runs the MSI with a progress bar only, then starts NoteWaraq again.
 pub fn msi_script(pid: u32, msi: &Path, exe: &Path) -> String {
     format!("@echo off\r\n{}msiexec /i {} /passive /norestart\r\nstart \"\" {}\r\n", cmd_wait(pid), cmd_quote(msi), cmd_quote(exe))
 }
 
-/// The batch file that copies an unpacked portable zip over this folder, then starts NoteCraft again.
+/// The batch file that copies an unpacked portable zip over this folder, then starts NoteWaraq again.
 pub fn portable_script(pid: u32, unpacked: &Path, folder: &Path, exe: &Path) -> String {
     format!(
         "@echo off\r\n{}robocopy {} {} /E /IS /IT /NFL /NDL /NJH /NJS /NP >nul\r\nstart \"\" {}\r\n",
@@ -393,7 +393,7 @@ mod net {
 
     fn agent() -> ureq::Agent {
         let config = ureq::Agent::config_builder()
-            .user_agent(format!("NoteCraft/{}", crate::backstage::VERSION))
+            .user_agent(format!("NoteWaraq/{}", crate::backstage::VERSION))
             .timeout_connect(Some(Duration::from_secs(15)))
             .timeout_recv_response(Some(Duration::from_secs(30)))
             // The system's own certificates, so a network behind a company proxy that the
@@ -458,9 +458,9 @@ mod net {
             Some(h) => h.clone(),
             None => {
                 let sums = release.assets.iter().find(|a| a.name == "SHA256SUMS.txt").ok_or("the release has no checksums")?;
-                // `parse_release` keeps only NoteCraft's own downloads; checked again before fetching.
+                // `parse_release` keeps only NoteWaraq's own downloads; checked again before fetching.
                 if !is_release_download(&sums.url) {
-                    return Err("the checksum list is not one of NoteCraft's release files".into());
+                    return Err("the checksum list is not one of NoteWaraq's release files".into());
                 }
                 let text = agent
                     .get(&sums.url)
@@ -511,7 +511,7 @@ mod net {
         version: &str,
     ) -> Result<(), String> {
         if !is_release_download(&asset.url) {
-            return Err(format!("{} is not one of NoteCraft's release files", asset.url));
+            return Err(format!("{} is not one of NoteWaraq's release files", asset.url));
         }
         let mut response = agent.get(&asset.url).call().map_err(|e| e.to_string())?;
         let total = asset.size.or_else(|| response.headers().get("content-length").and_then(|v| v.to_str().ok()).and_then(|v| v.parse().ok()));
@@ -563,7 +563,7 @@ mod net {
                 let unpacked = dir.join("unpacked");
                 let _ = std::fs::remove_dir_all(&unpacked);
                 unzip(file, &unpacked)?;
-                let folder = exe.parent().ok_or("NoteCraft's folder is unknown")?;
+                let folder = exe.parent().ok_or("NoteWaraq's folder is unknown")?;
                 let script = dir.join("install.cmd");
                 std::fs::write(&script, portable_script(pid, &unpacked_root(&unpacked), folder, &exe)).map_err(|e| e.to_string())?;
                 run_cmd(&script)?;
@@ -586,7 +586,7 @@ mod net {
                 Ok(Status::Restart { version })
             }
             Install::MacApp => {
-                let bundle = bundle_of(&exe).ok_or("NoteCraft's app bundle is unknown")?;
+                let bundle = bundle_of(&exe).ok_or("NoteWaraq's app bundle is unknown")?;
                 let script = dir.join("install.sh");
                 std::fs::write(&script, mac_script(pid, file, &bundle)).map_err(|e| e.to_string())?;
                 run_sh(&script)?;
@@ -653,10 +653,10 @@ mod tests {
     fn a_release_answer_gives_its_version_and_files() {
         let r = release();
         assert_eq!(r.version, semver::Version::new(0, 0, 8));
-        assert_eq!(r.page, "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.8");
+        assert_eq!(r.page, "https://github.com/waraq-apps/notewaraq/releases/tag/v0.0.8");
         assert!(r.assets.iter().any(|a| a.name == "SHA256SUMS.txt"));
         let msi = r.assets.iter().find(|a| a.name.ends_with(".msi")).expect("msi");
-        assert!(msi.url.starts_with("https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.8/"));
+        assert!(msi.url.starts_with("https://github.com/waraq-apps/notewaraq/releases/download/v0.0.8/"));
         assert_eq!(msi.size, Some(71_909_664));
         assert_eq!(
             msi.sha256.as_deref(),
@@ -667,13 +667,13 @@ mod tests {
 
     #[test]
     fn only_notecraft_release_files_are_downloaded() {
-        assert!(is_release_download("https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.8/SHA256SUMS.txt"));
+        assert!(is_release_download("https://github.com/waraq-apps/notewaraq/releases/download/v0.0.8/SHA256SUMS.txt"));
         assert!(!is_release_download("https://github.com/someone-else/notecraft/releases/download/v0.0.8/x.msi"));
-        assert!(!is_release_download("https://example.com/AlienTechSoftware/notecraft/releases/download/v1/x.msi"));
-        assert!(!is_release_download("http://github.com/AlienTechSoftware/notecraft/releases/download/v1/x.msi"));
-        assert!(!is_release_download("https://github.com/AlienTechSoftware/notecraft/releases/download/../../x"));
-        assert!(!is_release_download("https://github.com/AlienTechSoftware/notecraft/releases/download/"));
-        // A file in the answer that is not one of NoteCraft's downloads is left out of the release.
+        assert!(!is_release_download("https://example.com/waraq-apps/notewaraq/releases/download/v1/x.msi"));
+        assert!(!is_release_download("http://github.com/waraq-apps/notewaraq/releases/download/v1/x.msi"));
+        assert!(!is_release_download("https://github.com/waraq-apps/notewaraq/releases/download/../../x"));
+        assert!(!is_release_download("https://github.com/waraq-apps/notewaraq/releases/download/"));
+        // A file in the answer that is not one of NoteWaraq's downloads is left out of the release.
         let mut json: serde_json::Value = serde_json::from_str(RELEASE).expect("fixture parses");
         json["assets"][0]["browser_download_url"] = "https://example.com/evil.AppImage".into();
         let r = parse_release(&json).expect("a release");
@@ -729,8 +729,8 @@ mod tests {
     #[test]
     fn the_install_kind_follows_where_notecraft_runs_from() {
         let windows = |exe: &str| Machine { os: "windows", exe: exe.into(), program_files: vec![r"C:\Program Files".into()], ..Machine::default() };
-        assert_eq!(Install::of(&windows(r"C:\Program Files\NoteCraft\notecraft.exe")), Install::WindowsMsi);
-        assert_eq!(Install::of(&windows(r"c:\program files\NoteCraft\notecraft.exe")), Install::WindowsMsi);
+        assert_eq!(Install::of(&windows(r"C:\Program Files\NoteWaraq\notecraft.exe")), Install::WindowsMsi);
+        assert_eq!(Install::of(&windows(r"c:\program files\NoteWaraq\notecraft.exe")), Install::WindowsMsi);
         assert_eq!(Install::of(&windows(r"C:\Program Files Extra\notecraft.exe")), Install::WindowsPortable);
         assert_eq!(Install::of(&windows(r"D:\Tools\notecraft\notecraft.exe")), Install::WindowsPortable);
         let linux = |exe: &str, appimage: Option<&str>, debian: bool, redhat: bool| Machine {
@@ -741,13 +741,13 @@ mod tests {
             redhat,
             ..Machine::default()
         };
-        assert_eq!(Install::of(&linux("/tmp/.mount_x/usr/bin/notecraft", Some("/home/a/NoteCraft.AppImage"), true, false)), Install::LinuxAppImage);
+        assert_eq!(Install::of(&linux("/tmp/.mount_x/usr/bin/notecraft", Some("/home/a/NoteWaraq.AppImage"), true, false)), Install::LinuxAppImage);
         assert_eq!(Install::of(&linux("/usr/bin/notecraft", None, true, false)), Install::LinuxDeb);
         assert_eq!(Install::of(&linux("/usr/bin/notecraft", None, false, true)), Install::LinuxRpm);
         assert_eq!(Install::of(&linux("/home/a/notecraft/notecraft", None, true, false)), Install::Other);
-        let mac = Machine { os: "macos", exe: "/Applications/NoteCraft.app/Contents/MacOS/notecraft".into(), ..Machine::default() };
+        let mac = Machine { os: "macos", exe: "/Applications/NoteWaraq.app/Contents/MacOS/notecraft".into(), ..Machine::default() };
         assert_eq!(Install::of(&mac), Install::MacApp);
-        assert_eq!(bundle_of(&mac.exe), Some(PathBuf::from("/Applications/NoteCraft.app")));
+        assert_eq!(bundle_of(&mac.exe), Some(PathBuf::from("/Applications/NoteWaraq.app")));
         assert_eq!(Install::of(&Machine { os: "macos", exe: "/Users/a/target/release/notecraft".into(), ..Machine::default() }), Install::Other);
     }
 
@@ -800,15 +800,15 @@ mod tests {
     fn paths_in_scripts_keep_spaces_quotes_and_percent_signs() {
         assert_eq!(sh_quote(Path::new("/home/a b/it's.AppImage")), r"'/home/a b/it'\''s.AppImage'");
         assert_eq!(cmd_quote(Path::new(r"C:\Users\100% me\x.msi")), r#""C:\Users\100%% me\x.msi""#);
-        let msi = msi_script(42, Path::new(r"C:\T\n.msi"), Path::new(r"C:\Program Files\NoteCraft\notecraft.exe"));
+        let msi = msi_script(42, Path::new(r"C:\T\n.msi"), Path::new(r"C:\Program Files\NoteWaraq\notecraft.exe"));
         assert!(msi.contains("PID eq 42"), "{msi}");
         assert!(msi.contains(r#"msiexec /i "C:\T\n.msi" /passive /norestart"#), "{msi}");
-        assert!(msi.ends_with("start \"\" \"C:\\Program Files\\NoteCraft\\notecraft.exe\"\r\n"), "{msi}");
+        assert!(msi.ends_with("start \"\" \"C:\\Program Files\\NoteWaraq\\notecraft.exe\"\r\n"), "{msi}");
         let portable = portable_script(7, Path::new(r"C:\T\u\p"), Path::new(r"D:\nc"), Path::new(r"D:\nc\notecraft.exe"));
         assert!(portable.contains(r#"robocopy "C:\T\u\p" "D:\nc" /E"#), "{portable}");
-        let mac = mac_script(9, Path::new("/tmp/N.dmg"), Path::new("/Applications/NoteCraft.app"));
+        let mac = mac_script(9, Path::new("/tmp/N.dmg"), Path::new("/Applications/NoteWaraq.app"));
         assert!(mac.contains("kill -0 9"), "{mac}");
-        assert!(mac.contains("ditto \"$src\" '/Applications/NoteCraft.app.new'"), "{mac}");
+        assert!(mac.contains("ditto \"$src\" '/Applications/NoteWaraq.app.new'"), "{mac}");
     }
 
     /// The AppImage script really waits for the old process, swaps the file and starts the new
@@ -817,10 +817,10 @@ mod tests {
     #[test]
     fn the_appimage_script_waits_then_swaps_and_starts_the_new_file() {
         let dir = notecraft_store::testing::TempDir::new("update-appimage");
-        let target = dir.path().join("NoteCraft one.AppImage");
+        let target = dir.path().join("NoteWaraq one.AppImage");
         let marker = dir.path().join("started");
         std::fs::write(&target, "old").expect("old");
-        let new = dir.path().join("NoteCraft one.AppImage.new");
+        let new = dir.path().join("NoteWaraq one.AppImage.new");
         std::fs::write(&new, format!("#!/bin/sh\necho new > {}\n", sh_quote(&marker))).expect("new");
         // A process that is still running for a moment stands for the window being closed.
         // It is reaped on a thread of its own, or it would linger as a zombie that `kill -0`

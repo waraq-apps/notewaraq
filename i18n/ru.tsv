@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} блокнот|{n} блокнота|{n} блокнотов
 @plural	{n} stroke|{n} strokes	{n} штрих|{n} штриха|{n} штрихов
 @id	language.name	Русский
-@id	product.about	NoteCraft — проект на Rust, разрабатываемый открыто на основе собственного кода и публичной документации. Его цель — сочетать привычную структуру OneNote с локальными переносимыми файлами, которые можно просматривать, резервировать и синхронизировать с помощью сервисов и инструментов на ваш выбор.
-@id	product.long_description	NoteCraft — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом. Блокноты, разделы, страницы, изображения и вложения хранятся как обычные папки и файлы на вашем устройстве. Вы сами решаете, как синхронизировать и резервировать их, — с помощью инструментов, которым уже доверяете, без сервера или аккаунта NoteCraft.
-@id	product.short_description	NoteCraft — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом, построенная вокруг локальных файлов. Заметки хранятся на вашем устройстве, а синхронизацию и резервное копирование вы организуете с помощью любых удобных вам инструментов.
+@id	product.about	NoteWaraq — проект на Rust, разрабатываемый открыто на основе собственного кода и публичной документации. Его цель — сочетать привычную структуру OneNote с локальными переносимыми файлами, которые можно просматривать, резервировать и синхронизировать с помощью сервисов и инструментов на ваш выбор.
+@id	product.long_description	NoteWaraq — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом. Блокноты, разделы, страницы, изображения и вложения хранятся как обычные папки и файлы на вашем устройстве. Вы сами решаете, как синхронизировать и резервировать их, — с помощью инструментов, которым уже доверяете, без сервера или аккаунта NoteWaraq.
+@id	product.short_description	NoteWaraq — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом, построенная вокруг локальных файлов. Заметки хранятся на вашем устройстве, а синхронизацию и резервное копирование вы организуете с помощью любых удобных вам инструментов.
 @id	product.tagline	Независимая реализация блокнотов OneNote — локальные файлы и синхронизация на ваших условиях.
 @id	ui.a_bullet_list	Маркированный список
 @id	ui.a_column_left_of_the_caret_s	Столбец слева от курсора
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	Таблица: выберите её размер
 @id	ui.a_tag_goes_on_a_line_of_text	Метка применяется к строке текста
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Чекбокс на этой строке (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Экскурсия по NoteCraft, отображаемая на отдельных страницах. Добавляется в пустую папку блокнотов при первом запуске; это действие добавит его снова или откроет, если он всё ещё здесь.
-@id	ui.about_notecraft	О NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Экскурсия по NoteWaraq, отображаемая на отдельных страницах. Добавляется в пустую папку блокнотов при первом запуске; это действие добавит его снова или откроет, если он всё ещё здесь.
+@id	ui.about_notecraft	О NoteWaraq
 @id	ui.accent_accent	Акцент: {accent}
 @id	ui.accept	Принять
 @id	ui.add	Добавить
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	Все они находятся в {folder}
 @id	ui.always_on_top	Поверх всех окон
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	Уравнение, записанное в TeX: выберите шаблон для начала
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Настройки приложения сброшены. Перезапустите NoteCraft, чтобы применить все значения по умолчанию.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Настройки приложения сброшены. Перезапустите NoteWaraq, чтобы применить все значения по умолчанию.
 @id	ui.appearance	Внешний вид
 @id	ui.append_link	Добавить ссылку
 @id	ui.application_preferences	Настройки приложения
@@ -82,7 +82,6 @@
 @id	ui.browse_for_a_notebook	Выбрать блокнот…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	Просматривайте блокноты в {folder} или выберите другую папку.
 @id	ui.brush_pen	Кисть
-@id	ui.built_with	Создано с помощью
 @id	ui.bullets	Маркеры
 @id	ui.cancel	Отмена
 @id	ui.cancel_import	Отменить импорт
@@ -104,7 +103,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Выберите раздел, чтобы увидеть его страницы.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Выберите символ для вставки в позицию курсора
 @id	ui.choose_how_to_insert_a_picture	Выберите способ вставки изображения
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Выберите, что NoteCraft записывает локально. Ничего не загружается автоматически.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Выберите, что NoteWaraq записывает локально. Ничего не загружается автоматически.
 @id	ui.chosen_for_this_page	выбрано для этой страницы
 @id	ui.circle	Круг
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Очистить все локальные сессии телеметрии и экспортированные ZIP-файлы телеметрии?
@@ -139,7 +138,6 @@
 @id	ui.contact	Контакт
 @id	ui.convert	Преобразовать
 @id	ui.convert_to_gridcraft_2	Преобразовать в \n GridCraft
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	Преобразовать в GridCraft: GridCraft не установлен
 @id	ui.copied	Скопировано
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Копирует файл и вставляет по одному изображению для каждой напечатанной страницы.
 @id	ui.copy	Копировать
@@ -218,7 +216,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	Перетащите файл на страницу, чтобы добавить его
 @id	ui.edit	Правка
 @id	ui.editing	Редактирование...
-@id	ui.egui_and_eframe	egui и eframe
 @id	ui.ellipse	Эллипс
 @id	ui.email	Электронная почта
 @id	ui.english	Английский
@@ -257,8 +254,6 @@
 @id	ui.forward	Вперёд
 @id	ui.forward_to_the_page_after_alt_right	Перейти к следующей странице (Alt+Стрелка вправо)
 @id	ui.fountain_pen	Перьевая ручка
-@id	ui.from_camera	Из камеры
-@id	ui.from_online	Из интернета
 @id	ui.full_page	На всю страницу
 @id	ui.full_page_view_2	Просмотр\n
 @id	ui.full_path_copied	Полный путь скопирован
@@ -314,14 +309,13 @@
 @id	ui.interface_size	Размер интерфейса
 @id	ui.interface_size_hint	Увеличивает или уменьшает ленту, меню и страницу на этом экране.
 @id	ui.interface_size_percent	{percent} %
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	Здесь есть проблемы, дорожная карта и документация. NoteCraft не связывается с ней или другими сервисами самостоятельно.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	Она указана, чтобы папка страницы не была секретом.
 @id	ui.italic	Курсив
 @id	ui.italic_ctrl_i	Курсив (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	Выравнивание применяется к абзацу текста
 @id	ui.keep_this_window_above_the_others	Держать это окно поверх остальных
-@id	ui.kept_the_original_drawing_file_path	Файл рисунка этой страницы содержал линии, которые NoteCraft не может изменить. Исходный файл сохранён как {path}.
+@id	ui.kept_the_original_drawing_file_path	Файл рисунка этой страницы содержал линии, которые NoteWaraq не может изменить. Исходный файл сохранён как {path}.
 @id	ui.label	метка
 @id	ui.label_not_built_yet	{label}: ещё не реализовано
 @id	ui.label_nothing_to_action	{label}: нечего {action}
@@ -349,12 +343,11 @@
 @id	ui.local_diagnostics	Локальная диагностика
 @id	ui.local_diagnostics_and_usage	Локальная диагностика и использование
 @id	ui.logging_folder_folder	Папка журналов: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Журналы и телеметрия остаются на этом устройстве. NoteCraft не отправляет их автоматически.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Журналы и телеметрия остаются на этом устройстве. NoteWaraq не отправляет их автоматически.
 @id	ui.magenta	Маджента
 @id	ui.make_subpage	Сделать подстраницей
 @id	ui.make_the_page_larger	Увеличить страницу
 @id	ui.make_the_page_smaller	Уменьшить страницу
-@id	ui.many_thanks_to_its_authors_and_contributors	— большое спасибо авторам и участникам.
 @id	ui.markdown	Markdown
 @id	ui.match_case	С учётом регистра
 @id	ui.math	Математика
@@ -369,8 +362,7 @@
 @id	ui.merge	Объединить
 @id	ui.mermaid	Mermaid
 @id	ui.mint	мята
-@id	ui.mit_license	Лицензия MIT
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT или Apache-2.0, на ваш выбор. Искусство с коалой не подпадает под него; см. ATTRIBUTION.md.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	Режим
 @id	ui.modify_tool	Изменить инструмент
 @id	ui.more	Ещё...
@@ -420,7 +412,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Блокнотов пока нет. Используйте «Новый блокнот».
 @id	ui.no_pages_in_this_section_yet	В этом разделе пока нет страниц.
 @id	ui.no_pages_match	Нет совпадений.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Сохранённых версий пока нет. NoteCraft сохраняет копию при изменении страницы.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Сохранённых версий пока нет. NoteWaraq сохраняет копию при изменении страницы.
 @id	ui.none	Нет
 @id	ui.normal_view	Обычный\nвид
 @id	ui.not_built	Не реализовано
@@ -428,7 +420,6 @@
 @id	ui.not_built_yet	Ещё не реализовано
 @id	ui.not_drawn_why	Не нарисовано: {why}
 @id	ui.not_used_by_the_page	не используется страницей
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	Заметки и организация на чистом Rust. Ваши заметки — это обычные папки и файлы.
 @id	ui.notebook	Блокнот
 @id	ui.notebook_closed_its_files_are_still_on_disk	Блокнот закрыт; его файлы остаются на диске
 @id	ui.notebook_created	Блокнот создан
@@ -448,11 +439,11 @@
 @id	ui.notebooks_folder_folder	Папка блокнотов: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Открытые вами блокноты появятся здесь.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft обнаружила вложение, на которое не ссылается эта страница:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft обнаружила вложение без сгенерированной иконки:
-@id	ui.notecraft_ruled	Линейка NoteCraft
-@id	ui.notecraft_squares	Клетки NoteCraft
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq обнаружила вложение, на которое не ссылается эта страница:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq обнаружила вложение без сгенерированной иконки:
+@id	ui.notecraft_ruled	Линейка NoteWaraq
+@id	ui.notecraft_squares	Клетки NoteWaraq
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Заметки как обычные папки. Откройте страницу или создайте блокнот, чтобы начать.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Ничего по адресу {path}: ссылка указывает на несуществующую страницу или файл
 @id	ui.nothing_here_can_show_this_kind_of_file	Здесь нельзя отобразить этот тип файла.
@@ -464,11 +455,9 @@
 @id	ui.off_2	выкл
 @id	ui.office_document	Документ Office
 @id	ui.office_text_inspection	Анализ текста Office
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	ОК
 @id	ui.one_tree_of_notebooks	Одно дерево блокнотов
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive и SharePoint: не реализовано. Укажите NoteCraft на папку, которую уже отслеживает ваш инструмент синхронизации, и всё будет работать.
-@id	ui.onenote_import	Импорт из OneNote
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive и SharePoint: не реализовано. Укажите NoteWaraq на папку, которую уже отслеживает ваш инструмент синхронизации, и всё будет работать.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Онлайн-блокноты (OneDrive, SharePoint) не реализованы. Блокнот в папке, отслеживаемой вашим инструментом синхронизации, будет синхронизироваться этим инструментом.
 @id	ui.only_a_list_item_can_be_indented	Отступить можно только элемент списка
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Открывайте его только если вы доверяете файлу и человеку, который его создал.
@@ -483,7 +472,6 @@
 @id	ui.open_in_folder	Открыть в папке
 @id	ui.open_name	Открыть {name}
 @id	ui.open_telemetry_folder	Открыть папку телеметрии
-@id	ui.open_the_artcraft_discord	Открыть Discord ArtCraft
 @id	ui.open_this_notebook	Открыть этот блокнот
 @id	ui.open_using_shell	Открыть через оболочку
 @id	ui.open_with_associated_app	Открыть с помощью связанного приложения
@@ -537,14 +525,13 @@
 @id	ui.pictures	Изображения
 @id	ui.plain	Обычный
 @id	ui.plain_text	Простой текст
-@id	ui.powered_by	Работает на базе
 @id	ui.pressure_sensitivity_now_of_100	Чувствительность к давлению {now} из 100
 @id	ui.pressure_sensitivity_unavailable	Чувствительность к давлению недоступна
 @id	ui.previous	Предыдущий
 @id	ui.previous_match_shift_enter	Предыдущее совпадение (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	Печать доступна для PDF и документов Office.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Конфиденциальность — наш главный приоритет. Все журналы и телеметрия остаются на этом устройстве. NoteCraft никогда не отправляет их автоматически.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Конфиденциальность — наш главный приоритет. Журналы и телеметрия остаются на этом устройстве. NoteCraft не отправляет их нам.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Конфиденциальность — наш главный приоритет. Все журналы и телеметрия остаются на этом устройстве. NoteWaraq никогда не отправляет их автоматически.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Конфиденциальность — наш главный приоритет. Журналы и телеметрия остаются на этом устройстве. NoteWaraq не отправляет их нам.
 @id	ui.promote_subpage	Повысить подстраницу
 @id	ui.purple	Фиолетовый
 @id	ui.put_a_sheet_to_draw_on_into_the_page	Добавить лист для рисования на страницу
@@ -578,9 +565,9 @@
 @id	ui.replay	Повтор
 @id	ui.reset_app_preferences	Сбросить настройки приложения
 @id	ui.reset_app_preferences_2	Сбросить настройки приложения…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Сбросить сохранённые настройки NoteCraft до встроенных по умолчанию?
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Сбросить сохранённые настройки NoteWaraq до встроенных по умолчанию?
 @id	ui.reset_preferences	Сбросить настройки
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Сбросить темы, макет, элементы ленты и другие сохранённые настройки NoteCraft до значений по умолчанию.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Сбросить темы, макет, элементы ленты и другие сохранённые настройки NoteWaraq до значений по умолчанию.
 @id	ui.restore	Восстановить
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	Восстановить страницы, разделы и группы, удалённые из этого блокнота
 @id	ui.restored_the_saved_page_version	Сохранённая версия страницы восстановлена
@@ -659,7 +646,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Направление текста
-@id	ui.thank_you_for_trying_notecraft	Спасибо за использование NoteCraft!
+@id	ui.thank_you_for_trying_notecraft	Спасибо за использование NoteWaraq!
 @id	ui.that_file_has_nothing_in_it_to_put_back	В этом файле нет данных для восстановления
 @id	ui.that_file_is_not_in_this_page_s_folder	Этот файл не находится в папке этой страницы
 @id	ui.that_is_not_something_a_page_can_hold	Страница не может содержать такой объект
@@ -667,12 +654,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	Эта страница не находится в открытом блокноте
 @id	ui.the_attachment_returned_an_invalid_page_link	Вложение вернуло недействительную ссылку на страницу
 @id	ui.the_built_in_default	встроенное значение по умолчанию
-@id	ui.the_code	Код
 @id	ui.the_diagnostics_folder_could_not_be_created_error	Не удалось создать папку диагностики: {error}
 @id	ui.the_file_could_not_be_opened_error	Не удалось открыть файл: {error}
 @id	ui.the_file_is_gone	Файл отсутствует
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Файл удален с диска. Отмена не восстанавливает файл.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Файл в безопасности. NoteCraft может добавить ссылку на него в конец страницы.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Файл в безопасности. NoteWaraq может добавить ссылку на него в конец страницы.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Файл не был приложен: команда добавления вернула неожиданный результат.
 @id	ui.the_folder_could_not_be_opened_error	Не удалось открыть папку: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	Формат задается при создании страницы
@@ -680,7 +666,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Последний инструмент остается на панели
 @id	ui.the_notebook_could_not_be_deleted_error	Не удалось удалить блокнот: {error}
 @id	ui.the_notebook_or_section_setting	настройка блокнота или раздела
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Оригинальный файл в безопасности. NoteCraft может пересоздать иконку рядом с ним.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Оригинальный файл в безопасности. NoteWaraq может пересоздать иконку рядом с ним.
 @id	ui.the_page_beside_the_notebooks	Страница рядом с блокнотами
 @id	ui.the_page_is_colour	Страница — {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	Страница в фирменном цвете темы
@@ -691,7 +677,6 @@
 @id	ui.the_welcome_notebook	Блокнот «Добро пожаловать»
 @id	ui.the_whole_page_reads_left_to_right	Вся страница читается слева направо
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	Вся страница читается справа налево (арабский, иврит)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	Окно отрисовывается на GPU. Иконки рисуются кодом. Логотип — единственная картинка.
 @id	ui.theme	Тема
 @id	ui.theme_theme	Тема {theme}
 @id	ui.theme_theme_2	Тема: {theme}
@@ -710,7 +695,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	Этот файл будет открыт в связанном приложении.
 @id	ui.this_notebook_s_recycle_bin_is_empty	Корзина этого блокнота пуста.
 @id	ui.this_page	Эта страница
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	На этой странице разметка, которую NoteCraft ещё не редактирует, поэтому она отображается как есть.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	На этой странице разметка, которую NoteWaraq ещё не редактирует, поэтому она отображается как есть.
 @id	ui.this_page_reads_left_to_right	Эта страница читается слева направо
 @id	ui.this_page_reads_right_to_left	Эта страница читается справа налево
 @id	ui.this_paragraph_decides_from_its_own_first_letter	Этот абзац определяется по первой букве
@@ -745,13 +730,12 @@
 @id	ui.top	Верх
 @id	ui.triangle	Треугольник
 @id	ui.type	Тип
-@id	ui.under_the	под
 @id	ui.undo	Отменить
 @id	ui.undo_ctrl_z	Отменить (Ctrl+Z)
 @id	ui.undo_stroke	Отменить\nstroke
 @id	ui.unread	Непрочитанные
 @id	ui.updated_the_welcome_notebook	Обновлена приветственная тетрадь
-@id	ui.use_notecraft_s_own_title_bar	Использовать собственную строку заголовка NoteCraft
+@id	ui.use_notecraft_s_own_title_bar	Использовать собственную строку заголовка NoteWaraq
 @id	ui.use_the_system_title_bar	Использовать системную строку заголовка
 @id	ui.version_version_alpha	Версия {version} (альфа)
 @id	ui.very_large	Очень большой
@@ -760,7 +744,7 @@
 @id	ui.views	Виды
 @id	ui.warn	предупреждение
 @id	ui.web_site_to_visit	Сайт для перехода
-@id	ui.welcome_to_notecraft	Добро пожаловать в NoteCraft
+@id	ui.welcome_to_notecraft	Добро пожаловать в NoteWaraq
 @id	ui.what_should_happen_to_this_file	Что сделать с этим файлом?
 @id	ui.what_to_add	Что добавить
 @id	ui.wide	Широкий
@@ -780,7 +764,7 @@
 @id	ui.zoom_out	Уменьшить
 @id	ui.zoom_to_100	Масштаб 100%
 @id	ui.welcome_format_title	Выберите формат страниц
-@id	ui.welcome_format_body	NoteCraft сохраняет каждую страницу как HTML (рекомендуется) или как Markdown CommonMark + GFM. Новые страницы используют формат, выбранный здесь. Его можно изменить позже.
+@id	ui.welcome_format_body	NoteWaraq сохраняет каждую страницу как HTML (рекомендуется) или как Markdown CommonMark + GFM. Новые страницы используют формат, выбранный здесь. Его можно изменить позже.
 @id	ui.welcome_format_next	Далее
 @id	ui.welcome_notebook_prompt_format	Формат: {format}.
 @id	ui.welcome_notebook_prompt_title	Добавить приветственный блокнот?
@@ -792,9 +776,9 @@
 @id	ui.welcome_wizard_back	Назад
 @id	ui.welcome_wizard_finish	Готово
 @id	ui.welcome_wizard_done_title	Спасибо
-@id	ui.welcome_wizard_done_body	NoteCraft готов к работе. Ваш выбор сохранён. Эта настройка появится снова только после сброса параметров.
+@id	ui.welcome_wizard_done_body	NoteWaraq готов к работе. Ваш выбор сохранён. Эта настройка появится снова только после сброса параметров.
 @id	ui.update_prompt.available	Доступна {app} {version} с новыми функциями и исправлениями.
-@id	ui.check_for_updates_hint	Проверяет GitHub на более новую версию при каждом запуске NoteCraft и при нажатии «Проверить обновления». Загрузка и установка начинаются только после нажатия «Обновить и перезапустить».
+@id	ui.check_for_updates_hint	Проверяет GitHub на более новую версию при каждом запуске NoteWaraq и при нажатии «Проверить обновления». Загрузка и установка начинаются только после нажатия «Обновить и перезапустить».
 @id	ui.update_check_off_at_start	Не проверять обновления при запуске
 @id	ui.update_check_not_saved	Не удалось сохранить настройку обновлений: {error}
 @id	ui.update_prompt.newest_available	{app} {version} — самая новая доступная версия.
@@ -812,7 +796,7 @@
 @id	ui.update_prompt.close	Закрыть
 @id	ui.notebooks_folder	Папка блокнотов
 @id	ui.notebooks_folder_hint	Блокноты в выбранной папке открываются сразу. Новые блокноты будут создаваться там с следующего запуска. Ничего не перемещается.
-@id	ui.notebooks_folder_current	NoteCraft создаёт новые блокноты в папке {folder}.
+@id	ui.notebooks_folder_current	NoteWaraq создаёт новые блокноты в папке {folder}.
 @id	ui.change_notebooks_folder	Изменить папку блокнотов...
 @id	ui.use_the_default_notebooks_folder	Использовать папку по умолчанию
 @id	ui.choose_the_notebooks_folder	Выберите папку блокнотов

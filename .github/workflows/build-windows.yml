@@ -1,0 +1,207 @@
+# NoteWaraq: the only workflow of this repository.
+# Builds the Windows x64 portable zip (no MSI, no signing), runs the tests, renders Arabic
+# pictures for review, and publishes v<version>-waraq.<N> only when build and tests passed.
+name: Build Windows (NoteWaraq)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a GitHub release when everything passes"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  tests:
+    name: Tests and Arabic pictures
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: tests
+          cache-on-failure: true
+      - name: Arabic pictures
+        shell: bash
+        env:
+          WARAQ_SHOTS: ${{ github.workspace }}/shots
+        run: cargo test --locked -p notecraft-ui-egui --test waraq_arabic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arabic-pictures
+          path: shots
+          if-no-files-found: error
+          retention-days: 1
+      - name: Workspace tests
+        run: cargo test --workspace --locked --no-fail-fast
+
+  build:
+    name: Windows x64 portable
+    runs-on: windows-latest
+    timeout-minutes: 120
+    outputs:
+      name: ${{ steps.pack.outputs.name }}
+      tag: ${{ steps.pack.outputs.tag }}
+      sha: ${{ steps.pack.outputs.sha }}
+      size: ${{ steps.pack.outputs.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: release
+          cache-on-failure: true
+      - name: Build (release, static CRT)
+        shell: pwsh
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --release --locked -p notecraft -p notecraft-cli --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
+      - name: Package portable zip
+        id: pack
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $inPkg = $false; $Version = $null
+          foreach ($line in Get-Content Cargo.toml) {
+            if ($line -match '^\s*\[') { $inPkg = ($line.Trim() -eq '[workspace.package]'); continue }
+            if ($inPkg -and $line -match '^\s*version\s*=\s*"([^"]+)"') { $Version = $Matches[1]; break }
+          }
+          if (-not $Version) { throw 'no workspace version' }
+          # N counts the published releases of this version, so the first is waraq.1.
+          $published = @(git ls-remote --tags origin "v$Version-waraq.*").Count
+          $Suffix = "waraq.$($published + 1)"
+          $Tag = "v$Version-$Suffix"
+          $Name = "NoteWaraq-$Version-$Suffix-windows-x64-portable"
+          $Dir = Join-Path 'dist' $Name
+          New-Item -ItemType Directory -Force -Path $Dir | Out-Null
+          $Bin = 'target\x86_64-pc-windows-msvc\release'
+          Copy-Item (Join-Path $Bin 'notecraft.exe') (Join-Path $Dir 'NoteWaraq.exe')
+          Copy-Item (Join-Path $Bin 'notecraft-cli.exe') (Join-Path $Dir 'notewaraq-cli.exe')
+
+          # PE checks: x64, GUI subsystem for the app, console for the CLI, Waraq version information.
+          foreach ($check in @(@('NoteWaraq.exe', 2), @('notewaraq-cli.exe', 3))) {
+            $path = Join-Path $Dir $check[0]
+            $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $path))
+            $pe = [BitConverter]::ToInt32($bytes, 0x3C)
+            if ([BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw "$($check[0]) is not x64" }
+            if ([BitConverter]::ToUInt16($bytes, $pe + 0x5C) -ne $check[1]) { throw "$($check[0]) has the wrong PE subsystem" }
+            $product = (Get-Item $path).VersionInfo.ProductName
+            if ($product -ne 'NoteWaraq') { throw "$($check[0]) has product name '$product'" }
+          }
+
+          # Speech recognizer. The script also downloads the model and proves the two work together;
+          # the model is then left out: the app downloads it when the user asks.
+          $Voice = Join-Path $Dir 'voice'
+          cmake "-DBIN_DIR=$Voice" "-DMODEL_DIR=$Voice" "-DWORK_DIR=$PWD\target\transcription" -P packaging\stage-transcription.cmake
+          if ($LASTEXITCODE -ne 0) { throw 'transcription staging failed' }
+          Remove-Item (Join-Path $Voice 'ggml-base-q5_1.bin')
+
+          # Welcome notebook: English and Arabic, in both page formats.
+          foreach ($format in 'html', 'cmgfm') {
+            $from = "docs\demo\DemoNotebook\$format"
+            $to = Join-Path $Dir "demo\welcome-to-notewaraq\$format"
+            New-Item -ItemType Directory -Force -Path $to | Out-Null
+            Copy-Item "$from\_node.toml" $to
+            foreach ($part in '00-start', '10-en', '20-ar') { Copy-Item "$from\$part" $to -Recurse }
+            $start = Get-ChildItem "$to\00-start\welcome\index.*" | Select-Object -First 1
+            $lines = Get-Content -LiteralPath $start.FullName -Encoding utf8 | Where-Object { $_ -notmatch '\.\./\.\./(1[1-9]|2[1-3])-' }
+            [System.IO.File]::WriteAllLines($start.FullName, [string[]]$lines)
+          }
+
+          # The sample screenshots page is left out of the shipped Welcome notebook.
+          Get-ChildItem (Join-Path $Dir 'demo') -Recurse -Directory -Filter 'screens-and-tables' | Remove-Item -Recurse -Force
+          Get-ChildItem (Join-Path $Dir 'demo') -Recurse -File -Include index.md, index.html | ForEach-Object {
+            $kept = Get-Content -LiteralPath $_.FullName -Encoding utf8 | Where-Object { $_ -notmatch 'screens-and-tables' }
+            [System.IO.File]::WriteAllLines($_.FullName, [string[]]$kept)
+          }
+
+          # OneNote import helper (OfficeIMO, MIT).
+          $Bridge = "$PWD\target\officeimo"
+          New-Item -ItemType Directory -Force -Path $Bridge | Out-Null
+          .\tools\officeimo\package.ps1 -BridgeProject 'tools\officeimo\OfficeIMO.NoteCraft.Bridge\OfficeIMO.NoteCraft.Bridge.csproj' -Rid 'win-x64' -Version $Version -OutputRoot $Bridge
+          Copy-Item "$Bridge\importers" $Dir -Recurse
+          if (-not (Test-Path "$Dir\importers\officeimo\win-x64\officeimo-notewaraq.exe")) { throw 'import helper missing' }
+
+          Copy-Item README.md, LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md $Dir
+          Copy-Item licenses $Dir -Recurse
+          New-Item -ItemType Directory -Force -Path "$Dir\licenses\fonts" | Out-Null
+          Copy-Item assets\fonts\OFL-*.txt "$Dir\licenses\fonts"
+
+          & "$Dir\notewaraq-cli.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'notewaraq-cli --version failed' }
+          $Zip = "dist\$Name.zip"
+          Compress-Archive -Path $Dir -DestinationPath $Zip
+          $Sha = (Get-FileHash -Algorithm SHA256 $Zip).Hash.ToLowerInvariant()
+          $Size = (Get-Item $Zip).Length
+          Write-Output "$Name.zip  $Size bytes  sha256 $Sha"
+          "zip=$Zip" >> $env:GITHUB_OUTPUT
+          "name=$Name" >> $env:GITHUB_OUTPUT
+          "tag=$Tag" >> $env:GITHUB_OUTPUT
+          "sha=$Sha" >> $env:GITHUB_OUTPUT
+          "size=$Size" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.name }}
+          path: ${{ steps.pack.outputs.zip }}
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only by hand, with "release" ticked, and only when the build AND the tests passed.
+  release:
+    name: GitHub release
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: [build, tests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.name }}
+          path: dist
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ needs.build.outputs.name }}
+          TAG: ${{ needs.build.outputs.tag }}
+          SHA256: ${{ needs.build.outputs.sha }}
+          SIZE: ${{ needs.build.outputs.size }}
+        run: |
+          set -euo pipefail
+          zip="dist/$NAME.zip"
+          echo "$SHA256  $zip" | sha256sum -c -
+          echo "$SHA256  $NAME.zip" > dist/SHA256SUMS.txt
+          {
+            echo "NoteWaraq portable build for Windows x64 (alpha)."
+            echo
+            echo "- File: \`$NAME.zip\` ($SIZE bytes)"
+            echo "- SHA-256: \`$SHA256\`"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Not code-signed."
+          } > notes.md
+          gh release create "$TAG" "$zip" dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "NoteWaraq $TAG" --notes-file notes.md

@@ -22,8 +22,8 @@ pub trait Backend {
 }
 
 /// What a `ui.*` tool answers with when nothing is running.
-pub const NEEDS_APP: &str = "that needs a running NoteCraft window. Start one with `notecraft --control 0`, \
-then run the MCP server with `notecraft-cli mcp --connect PORT`.";
+pub const NEEDS_APP: &str = "that needs a running NoteWaraq window. Start one with `notecraft --control 0`, \
+then run the MCP server with `notewaraq-cli mcp --connect PORT`.";
 
 /// A notebooks folder opened by the server itself: no window, no control channel.
 pub struct Headless {
@@ -89,7 +89,7 @@ impl Remote {
             _ => {
                 let file = key_dir.join(format!("control-key.local-{port}"));
                 std::fs::read_to_string(&file)
-                    .map_err(|e| format!("cannot read the window's key from {}: {e}. Is NoteCraft running with --control {port}?", file.display()))?
+                    .map_err(|e| format!("cannot read the window's key from {}: {e}. Is NoteWaraq running with --control {port}?", file.display()))?
                     .trim()
                     .to_string()
             }
@@ -132,7 +132,7 @@ impl Backend for Remote {
     }
 
     fn describe(&self) -> String {
-        format!("the NoteCraft window on 127.0.0.1:{} (what the person is looking at)", self.port)
+        format!("the NoteWaraq window on 127.0.0.1:{} (what the person is looking at)", self.port)
     }
 }
 

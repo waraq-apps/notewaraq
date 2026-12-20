@@ -2,7 +2,7 @@
 //! person records, with pause and resume.
 //!
 //! The microphone is open only while recording: Pause closes it and Resume opens it again, so the
-//! system's own microphone light says when NoteCraft is listening. The file is written as the
+//! system's own microphone light says when NoteWaraq is listening. The file is written as the
 //! sound comes in. Stop, an error, or the recorder being dropped all close it as a file that plays,
 //! holding everything heard until then.
 

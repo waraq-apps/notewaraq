@@ -1,6 +1,6 @@
 //! Insert > Stickers (issue #286): a small gallery of pictures to put on a page.
 //!
-//! Every sticker is NoteCraft's own drawing, made for this project as plain SVG shapes with no
+//! Every sticker is NoteWaraq's own drawing, made for this project as plain SVG shapes with no
 //! text and no fonts, and licensed with the code (see `ATTRIBUTION.md`). A sticker put on a
 //! page is copied into the page's own folder, as any picture is, so the page owns it in both
 //! formats and it opens anywhere; the gallery is only where it was chosen from.

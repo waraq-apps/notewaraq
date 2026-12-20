@@ -1,11 +1,11 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
-// NoteCraft is a GUI app on Windows in every profile. Diagnostics go to the local log/session
+// NoteWaraq is a GUI app on Windows in every profile. Diagnostics go to the local log/session
 // files rather than opening a console beside the window.
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
-//! NoteCraft desktop app: a native window over the engine.
+//! NoteWaraq desktop app: a native window over the engine.
 //!
 //! Usage: `notecraft [PATH] [--notebooks FOLDER] [--open PATH] [--expand-all] [--control PORT]`. The notebooks folder defaults to the
-//! `NOTECRAFT_NOTEBOOKS` environment variable, then `Documents/NoteCraft` in the home folder.
+//! `NOTECRAFT_NOTEBOOKS` environment variable, then `Documents/NoteWaraq` in the home folder.
 //! PATH is a notebook, section group, section or page, relative to the notebooks folder or a
 //! full path; anything but a page opens on its first page. A notebook kept elsewhere is opened.
 
@@ -80,12 +80,12 @@ fn demo_payload(executable: &Path) -> Option<PathBuf> {
 
     #[cfg(target_os = "windows")]
     if let Some(parent) = executable.parent() {
-        candidates.push(parent.join("demo").join("welcome-to-notecraft"));
+        candidates.push(parent.join("demo").join("welcome-to-notewaraq"));
     }
 
     #[cfg(target_os = "macos")]
     if let Some(parent) = executable.parent().and_then(|parent| parent.parent()) {
-        candidates.push(parent.join("Resources/demo/welcome-to-notecraft"));
+        candidates.push(parent.join("Resources/demo/welcome-to-notewaraq"));
     }
 
     #[cfg(target_os = "linux")]
@@ -94,14 +94,14 @@ fn demo_payload(executable: &Path) -> Option<PathBuf> {
     #[cfg(target_os = "freebsd")]
     {
         if let Some(root) = executable.parent().and_then(|parent| parent.parent()) {
-            candidates.push(root.join("share/notecraft/demo/welcome-to-notecraft"));
+            candidates.push(root.join("share/notecraft/demo/welcome-to-notewaraq"));
         }
-        candidates.push(PathBuf::from("/usr/local/share/notecraft/demo/welcome-to-notecraft"));
+        candidates.push(PathBuf::from("/usr/local/share/notecraft/demo/welcome-to-notewaraq"));
     }
 
     #[cfg(not(any(target_os = "windows", target_os = "linux", target_os = "macos", target_os = "freebsd")))]
     if let Some(parent) = executable.parent() {
-        candidates.push(parent.join("demo").join("welcome-to-notecraft"));
+        candidates.push(parent.join("demo").join("welcome-to-notewaraq"));
     }
 
     let fallback = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook");
@@ -115,12 +115,12 @@ fn demo_payload(executable: &Path) -> Option<PathBuf> {
 fn linux_demo_payload_candidates(executable: &Path, appdir: Option<PathBuf>) -> Vec<PathBuf> {
     let mut candidates = Vec::new();
     if let Some(root) = executable.parent().and_then(|parent| parent.parent()) {
-        candidates.push(root.join("share/notecraft/demo/welcome-to-notecraft"));
+        candidates.push(root.join("share/notecraft/demo/welcome-to-notewaraq"));
     }
     if let Some(appdir) = appdir {
-        candidates.push(appdir.join("usr/share/notecraft/demo/welcome-to-notecraft"));
+        candidates.push(appdir.join("usr/share/notecraft/demo/welcome-to-notewaraq"));
     }
-    candidates.push(PathBuf::from("/usr/share/notecraft/demo/welcome-to-notecraft"));
+    candidates.push(PathBuf::from("/usr/share/notecraft/demo/welcome-to-notewaraq"));
     candidates
 }
 
@@ -183,16 +183,16 @@ fn icon() -> Option<egui::IconData> {
 /// also goes into a box; otherwise the window would just never appear.
 fn fail(message: &str) -> ! {
     eprintln!("{message}");
-    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("NoteCraft").set_description(message).show();
+    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("NoteWaraq").set_description(message).show();
     std::process::exit(1);
 }
 
-/// The NoteCraft copy installed for everyone, when there is one (Windows).
+/// The NoteWaraq copy installed for everyone, when there is one (Windows).
 fn installed_copy() -> Option<PathBuf> {
     #[cfg(windows)]
     {
         let program_files = std::env::var_os("ProgramFiles").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Program Files"));
-        let exe = program_files.join("NoteCraft").join("notecraft.exe");
+        let exe = program_files.join("NoteWaraq").join("NoteWaraq.exe");
         exe.is_file().then_some(exe)
     }
     #[cfg(not(windows))]
@@ -246,7 +246,7 @@ fn main() -> eframe::Result {
         }
     }));
     applog::info(&format!(
-        "start: NoteCraft {} exe={:?} args={args:?} settings={:?}",
+        "start: NoteWaraq {} exe={:?} args={args:?} settings={:?}",
         env!("CARGO_PKG_VERSION"),
         std::env::current_exe().ok(),
         Settings::default_location().path()
@@ -260,7 +260,7 @@ fn main() -> eframe::Result {
         return Ok(());
     }
     // A development run tests an update against the installed copy: it hands `--new-version` to
-    // the installed NoteCraft, which then downloads and installs over itself.
+    // the installed NoteWaraq, which then downloads and installs over itself.
     #[allow(clippy::collapsible_if)]
     if cfg!(debug_assertions) && args.iter().any(|a| a == "--new-version" || a == "--set-version") {
         if let Some(installed) = installed_copy() {
@@ -282,7 +282,7 @@ fn main() -> eframe::Result {
         Ok(s) => s,
         Err(e) => {
             applog::line("ERROR", &format!("cannot open the notebooks folder {}: {e}", root.display()));
-            fail(&format!("NoteCraft cannot open the notebooks folder {}: {e}", root.display()));
+            fail(&format!("NoteWaraq cannot open the notebooks folder {}: {e}", root.display()));
         }
     };
     // An explicit command-line root becomes the next launch's remembered notebook root.
@@ -299,12 +299,12 @@ fn main() -> eframe::Result {
         startup_alerts.push(("first-use", message));
     }
 
-    // NoteCraft draws its own title bar unless the settings say the system's is wanted.
+    // NoteWaraq draws its own title bar unless the settings say the system's is wanted.
     let own_frame = session.settings.get("window_frame").as_deref() != Some("system");
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size([1280.0, 800.0])
         .with_min_inner_size([820.0, 520.0])
-        .with_title("NoteCraft")
+        .with_title("NoteWaraq")
         .with_app_id("com.alientechsoftware.notecraft")
         .with_decorations(!own_frame);
     if let Some(icon) = icon() {
@@ -332,7 +332,7 @@ fn main() -> eframe::Result {
         }
     };
     let result = eframe::run_native(
-        "NoteCraft",
+        "NoteWaraq",
         options,
         Box::new(move |cc| {
             let setup_payload = payload.clone();
@@ -342,7 +342,7 @@ fn main() -> eframe::Result {
                 })
                 .with_clipboard(clipboard);
             for (key, message) in startup_alerts.drain(..) {
-                app.alert(key, "NoteCraft", &message);
+                app.alert(key, "NoteWaraq", &message);
             }
             let input_language_watcher = cc.window_handle().ok().and_then(|window| match window.as_raw() {
                 RawWindowHandle::Win32(handle) => {
@@ -360,10 +360,10 @@ fn main() -> eframe::Result {
             if let Some(port) = control_port {
                 match notecraft_ui_egui::control::start(port, &key_dir, cc.egui_ctx.clone()) {
                     Ok((server, rx)) => {
-                        println!("NoteCraft control channel on 127.0.0.1:{}; key in {}", server.port, server.key_file.display());
+                        println!("NoteWaraq control channel on 127.0.0.1:{}; key in {}", server.port, server.key_file.display());
                         app = app.with_control(server, rx);
                     }
-                    Err(e) => eprintln!("NoteCraft: the control channel is off: {e}"),
+                    Err(e) => eprintln!("NoteWaraq: the control channel is off: {e}"),
                 }
             }
             // `--new-version` shows a newer version; `--new-version 0.0.14` names it. Nothing is downloaded.
@@ -477,7 +477,7 @@ mod tests {
     fn notebook_root_candidates_follow_cli_settings_local_default_precedence() {
         let configured = PathBuf::from("configured-notebooks");
         let local = PathBuf::from("my-notebooks");
-        let fallback = PathBuf::from("Documents/NoteCraft");
+        let fallback = PathBuf::from("Documents/NoteWaraq");
         let args = Vec::new();
 
         assert_eq!(notebooks_dir_from(&args, Some(configured.clone()), Some(local.clone()), fallback.clone()), configured);
@@ -512,7 +512,7 @@ mod tests {
     #[test]
     fn a_temp_notebooks_root_is_not_persisted_as_the_production_default() {
         assert!(!should_remember_notebooks_root(&std::env::temp_dir()));
-        assert!(should_remember_notebooks_root(std::path::Path::new("Documents/NoteCraft")));
+        assert!(should_remember_notebooks_root(std::path::Path::new("Documents/NoteWaraq")));
     }
 
     #[test]
@@ -561,7 +561,7 @@ mod tests {
         let t = notecraft_store::testing::TempDir::new("demo-payload-portable");
         let root = t.path().join("Applications/notecraft");
         let executable = root.join("bin/notecraft");
-        let payload = root.join("share/notecraft/demo/welcome-to-notecraft");
+        let payload = root.join("share/notecraft/demo/welcome-to-notewaraq");
         std::fs::create_dir_all(executable.parent().expect("bin folder")).expect("create bin");
         std::fs::create_dir_all(&payload).expect("create portable payload");
 

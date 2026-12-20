@@ -320,7 +320,7 @@ fn char_at_laid(ui: &Ui, job: LayoutJob, text: &str, offset: egui::Vec2) -> usiz
 /// inside it. Asking again for a run that already has one takes it off.
 ///
 /// The characters are invisible and are part of the text, so the run keeps its direction in
-/// any other editor too. What NoteCraft cannot do yet is draw a mixed line in the right
+/// any other editor too. What NoteWaraq cannot do yet is draw a mixed line in the right
 /// order; that needs the bidi algorithm (`docs/gaps.md`).
 pub fn isolate(text: &str, selection: (usize, usize), dir: notecraft_model::Dir) -> (String, (usize, usize)) {
     const PDI: char = '\u{2069}';
@@ -2021,7 +2021,7 @@ pub fn merge_cell_words(block: &mut Block, a: (usize, usize), b: (usize, usize))
 }
 
 /// egui blinks a text cursor from the last time the field itself was clicked or typed in. A field
-/// NoteCraft puts the caret in (a click on open paper starting a box, an arrow from the line
+/// NoteWaraq puts the caret in (a click on open paper starting a box, an arrow from the line
 /// above) has no such time, so its cursor could stay dark for up to half a blink after the click,
 /// and the click seemed slow to take. The blink is kept here instead, from when the caret came to
 /// where it is (`at`: its block, words and selection) or last changed there.
@@ -2824,7 +2824,7 @@ pub fn show_blocks(
                 (Block::Paragraph(_, _) | Block::Heading { .. }, Some(a)) => preview::egui_align(a),
                 _ => natural,
             };
-            // A line with right-to-left text in it is written in by NoteCraft's own caret;
+            // A line with right-to-left text in it is written in by NoteWaraq's own caret;
             // everything else stays with egui's text box, which does it well.
             let ours = needs_our_caret(&c.text) && !matches!(block, Block::Code { .. } | Block::MathBlock(_, _));
             if ours {
@@ -3957,7 +3957,7 @@ pub struct Wrote {
 /// egui's own text box cannot do it: it treats a glyph index as a character offset, so in a
 /// shaped script the caret lands in the wrong place and the text appears to jump
 /// (`crates/ui-egui/tests/arabic_layout.rs`). So the line is drawn by the bidi painter,
-/// which puts the runs where the Unicode algorithm says, and the caret is NoteCraft's own:
+/// which puts the runs where the Unicode algorithm says, and the caret is NoteWaraq's own:
 /// a click asks parley which character is under the pointer, and the arrow keys step the
 /// way the eye moves, not the way the bytes run. `page` is the page's direction, which the
 /// line reads in when it has no mark of its own, the same as when it is not being written in.
@@ -4843,7 +4843,7 @@ pub fn to_body(format: notecraft_model::PageFormat, blocks: &[Block]) -> String 
 }
 
 /// Whether a page can be written on as blocks: its own text must survive the trip through
-/// them. A page NoteCraft wrote always does; one with markup the block model does not know
+/// them. A page NoteWaraq wrote always does; one with markup the block model does not know
 /// would lose that markup, so it stays read-only and the source pane is offered instead.
 pub fn round_trips(format: notecraft_model::PageFormat, body: &str) -> bool {
     // Markup the block model cannot hold would be dropped on the way back out.
@@ -5709,7 +5709,7 @@ A note to self.
         assert!(html.contains("<h1>Title</h1>") && html.contains("<p>Words</p>"), "{html}");
     }
 
-    /// Every page NoteCraft itself writes can be written on. If one of these fails, the
+    /// Every page NoteWaraq itself writes can be written on. If one of these fails, the
     /// user sees a page that is read-only for no good reason.
     #[test]
     fn the_pages_notecraft_writes_can_be_written_on() {
@@ -5731,7 +5731,7 @@ A note to self.
 
     #[test]
     fn a_page_the_editor_would_damage_is_left_alone() {
-        // What NoteCraft writes round-trips.
+        // What NoteWaraq writes round-trips.
         assert!(round_trips(PageFormat::Html, "<h1>T</h1>\n<p>Words with <b>bold</b>.</p>\n"));
         assert!(round_trips(PageFormat::Cmgfm, "# T\n\n- one\n- two\n"));
         // Markup the block model does not know does not round-trip, so it is read-only.

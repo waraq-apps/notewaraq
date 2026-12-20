@@ -19,4 +19,3 @@ Un tableau se lit comme des lignes de texte. Ses cellules se trouvent par la rec
 
 ![Un tableau de données de commandes avec numéro, dates, client, magasin, produit, quantité et prix unitaire](assets/ocr-data-grid.png)
 
-Crédit : captures d'écran du projet DashCraft, sous sa licence MIT ou Apache-2.0. Les données sont fictives.

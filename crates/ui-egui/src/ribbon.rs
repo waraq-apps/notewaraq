@@ -272,7 +272,7 @@ pub enum Act {
         end: usize,
         with: String,
     },
-    /// Pass over this word everywhere until NoteCraft is closed.
+    /// Pass over this word everywhere until NoteWaraq is closed.
     SpellingIgnore(String),
     /// Add this word to the person's dictionary.
     SpellingAdd(String),
@@ -392,7 +392,7 @@ pub enum Act {
     /// Open the Page Templates pane: new pages from templates, and this page kept as one
     /// (issue #173).
     PageTemplates,
-    /// Something OneNote has that NoteCraft does not: say so plainly.
+    /// Something OneNote has that NoteWaraq does not: say so plainly.
     NotBuilt(&'static str),
     /// Change the shape of the table the caret is in.
     Table(crate::pageedit::TableEdit),
@@ -533,7 +533,7 @@ pub enum RuleLines {
     GridMedium,
     GridLarge,
     GridHuge,
-    /// NoteCraft's own two: the same paper with every fifth line drawn stronger, which is
+    /// NoteWaraq's own two: the same paper with every fifth line drawn stronger, which is
     /// easier to count down and across than a plain grid.
     CraftLines,
     CraftGrid,
@@ -543,7 +543,7 @@ impl RuleLines {
     /// Every choice, in the order the menu shows them: the ruled ones, then the squares.
     pub const RULED: [RuleLines; 4] = [RuleLines::Narrow, RuleLines::College, RuleLines::Standard, RuleLines::Wide];
     pub const GRIDS: [RuleLines; 4] = [RuleLines::GridSmall, RuleLines::GridMedium, RuleLines::GridLarge, RuleLines::GridHuge];
-    /// NoteCraft's own, offered under the other two.
+    /// NoteWaraq's own, offered under the other two.
     pub const CRAFT: [RuleLines; 2] = [RuleLines::CraftLines, RuleLines::CraftGrid];
 
     pub fn id(self) -> &'static str {
@@ -573,8 +573,8 @@ impl RuleLines {
             RuleLines::GridMedium => "Medium squares",
             RuleLines::GridLarge => "Large squares",
             RuleLines::GridHuge => "Very large squares",
-            RuleLines::CraftLines => "NoteCraft ruled",
-            RuleLines::CraftGrid => "NoteCraft squares",
+            RuleLines::CraftLines => "NoteWaraq ruled",
+            RuleLines::CraftGrid => "NoteWaraq squares",
         }
     }
 
@@ -643,7 +643,7 @@ impl RuleLines {
         matches!(self, RuleLines::GridSmall | RuleLines::GridMedium | RuleLines::GridLarge | RuleLines::GridHuge | RuleLines::CraftGrid)
     }
 
-    /// True where every fifth line is drawn stronger: NoteCraft's own two papers.
+    /// True where every fifth line is drawn stronger: NoteWaraq's own two papers.
     pub fn fives(self) -> bool {
         matches!(self, RuleLines::CraftLines | RuleLines::CraftGrid)
     }
@@ -657,7 +657,7 @@ impl RuleLines {
         if want == "none" {
             return Some(RuleLines::None);
         }
-        // "lines" and "grid" are NoteCraft's own two, and the ids the first version wrote.
+        // "lines" and "grid" are NoteWaraq's own two, and the ids the first version wrote.
         RuleLines::RULED.into_iter().chain(RuleLines::GRIDS).chain(RuleLines::CRAFT).find(|r| r.id() == want)
     }
 }
@@ -1698,8 +1698,6 @@ fn pictures_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) -> bool {
                 acts.push(Act::AddPicture);
                 ui.close();
             }
-            let _ = picture_menu_row(ui, Icon::Attach, crate::tl_id!("ui.from_camera"), t, false);
-            let _ = picture_menu_row(ui, Icon::Link, crate::tl_id!("ui.from_online"), t, false);
         });
     });
     // Escape closes the list and gives the keyboard back to the part that opened it.
@@ -2729,7 +2727,7 @@ fn sticker_gallery(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
 
 /// OneNote's alignment button: a menu of alignment, then the paragraph's direction under a
 /// separator, in that order. Left, centre and right are not built and say so; Justify is,
-/// and is the one of the four NoteCraft has an answer for that no other note taking
+/// and is the one of the four NoteWaraq has an answer for that no other note taking
 /// application does (see `notecraft_text::kashida`).
 fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = small(
@@ -3010,7 +3008,7 @@ fn mark_row_on(ui: &mut Ui, mark: Mark, label: &str, tip: &str, on: bool, t: &To
     let painter = ui.painter_at(rect);
     small_back(&painter, rect, &resp, on, t);
     let left = Rect::from_center_size(egui::pos2(rect.min.x + 11.0, rect.center().y), vec2(15.0, 15.0));
-    // Fluent icons where NoteCraft has them: Format Painter in colour, Cut and Copy in monochrome
+    // Fluent icons where NoteWaraq has them: Format Painter in colour, Cut and Copy in monochrome
     // at the 16px size Fluent draws for small controls.
     match mark {
         Mark::Painter => icons::paint_colour_svg(ui, left, "paint_brush", include_bytes!("../assets/fluent-color/paint_brush.svg"), ui.is_enabled()),
@@ -3277,7 +3275,7 @@ fn mark_button(ui: &mut Ui, mark: Mark, label: &str, tip: &str, on: bool, t: &To
     resp.on_hover_text(tip)
 }
 
-/// OneNote's Insert tab, group for group and in its order. What NoteCraft can do is
+/// OneNote's Insert tab, group for group and in its order. What NoteWaraq can do is
 /// wired; what it cannot is greyed and says so, so the tab is an honest map of where the
 /// work is rather than a short list of what happens to exist.
 fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
@@ -3317,16 +3315,6 @@ fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
             {
                 acts.push(Act::NewGridCraft);
             }
-        } else {
-            // Built, but GridCraft is what makes the spreadsheet: without it the button is
-            // unavailable and says why, as Table > Convert to GridCraft does (#306).
-            let dim = Tokens { accent: t.muted, text: t.muted, ..*t };
-            let resp = ui
-                .add_enabled_ui(false, |ui| {
-                    big(ui, Icon::Spreadsheet, crate::tl_id!("ui.spreadsheet"), crate::tl_id!("ui.gridcraft_is_not_installed"), &dim)
-                })
-                .inner;
-            resp.on_disabled_hover_text(crate::tl_id!("ui.spreadsheet_gridcraft_is_not_installed"));
         }
     });
     group(ui, crate::tl_id!("ui.images"), t, |ui| {
@@ -3396,7 +3384,7 @@ fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
         }
     });
     group(ui, crate::tl_id!("ui.more_2"), t, |ui| {
-        // NoteCraft's own addition to OneNote's group: a diagram kept as its source, so it
+        // NoteWaraq's own addition to OneNote's group: a diagram kept as its source, so it
         // can be read and changed in any editor rather than being a picture of one.
         if big(ui, Icon::Diagram, crate::tl_id!("ui.diagram"), crate::tl_id!("ui.a_mermaid_diagram_kept_as_its_source"), t).clicked() {
             acts.push(Act::Insert("diagram"));
@@ -3409,7 +3397,7 @@ fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 /// a paper is picking a look, so the look is what is shown; the name is there to say it.
 fn paper_swatch(ui: &mut Ui, r: RuleLines, here: bool, t: &Tokens) -> egui::Response {
     // Half size. At that scale the closest two papers still differ by two lines, and
-    // NoteCraft's own show their stronger fifth line, which is the whole point of them.
+    // NoteWaraq's own show their stronger fifth line, which is the whole point of them.
     const SCALE: f32 = 0.5;
     const PAPER: egui::Vec2 = egui::vec2(78.0, 66.0);
     const CAPTION: f32 = 15.0;
@@ -3737,11 +3725,6 @@ fn table_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
                         acts.push(Act::NewGridCraft);
                         picked = true;
                     }
-                } else {
-                    ui.add_enabled(
-                        false,
-                        egui::Label::new(egui::RichText::new(crate::tl_id!("ui.new_gridcraft_spreadsheet_not_installed")).color(t.muted)),
-                    );
                 }
             });
         })
@@ -3960,7 +3943,7 @@ fn rule_lines_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
                     shelf(ui, "No lines", &[RuleLines::None], acts, &mut picked);
                     shelf(ui, "Rule lines", &RuleLines::RULED, acts, &mut picked);
                     shelf(ui, "Grid lines", &RuleLines::GRIDS, acts, &mut picked);
-                    shelf(ui, "NoteCraft's own", &RuleLines::CRAFT, acts, &mut picked);
+                    shelf(ui, "NoteWaraq's own", &RuleLines::CRAFT, acts, &mut picked);
                     ui.add_space(1.0);
                     ui.label(
                         egui::RichText::new(crate::tl_id!("ui.every_fifth_line_is_slightly_stronger_for_easier_counting")).small().color(t.muted),
@@ -4873,7 +4856,7 @@ fn review_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 }
 
 /// Review > Language (issue #276): the language spelling is checked in, apart from the language
-/// NoteCraft's own words are in. Automatic follows the system's language; the others are the
+/// NoteWaraq's own words are in. Automatic follows the system's language; the others are the
 /// languages this computer has a dictionary for. A language with none is not offered: it would
 /// only seem to check.
 fn proofing_language_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
@@ -4966,7 +4949,7 @@ fn history_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 }
 
 /// OneNote's Draw tab, group for group, and built the way OneNote builds it: big buttons
-/// with the mark each one makes above its name. What NoteCraft cannot do yet is greyed and
+/// with the mark each one makes above its name. What NoteWaraq cannot do yet is greyed and
 /// says so, rather than being left out, so the tab is an honest map of the ink work.
 fn draw_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     group(ui, crate::tl_id!("ui.undo"), t, |ui| {
@@ -5126,7 +5109,7 @@ fn draw_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     });
 }
 
-/// OneNote's Table tab, which appears while the caret is in a table. What NoteCraft can
+/// OneNote's Table tab, which appears while the caret is in a table. What NoteWaraq can
 /// do to a table is wired; the rest is greyed where a OneNote user looks for it.
 fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     use crate::pageedit::TableEdit as E;
@@ -5214,7 +5197,7 @@ fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
         }
     });
     group(ui, crate::tl_id!("ui.convert"), t, |ui| {
-        // Where OneNote converts a table to an Excel spreadsheet, NoteCraft hands it to
+        // Where OneNote converts a table to an Excel spreadsheet, NoteWaraq hands it to
         // GridCraft, the open spreadsheet from the same workshop. Greyed when GridCraft
         // is not installed, because there is nowhere to hand it to.
         if view.gridcraft {
@@ -5243,21 +5226,13 @@ fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
             {
                 acts.push(Act::FromGridCraft);
             }
-        } else {
-            let dim = Tokens { accent: t.muted, text: t.muted, ..*t };
-            let resp = ui
-                .add_enabled_ui(false, |ui| {
-                    big(ui, Icon::Spreadsheet, crate::tl_id!("ui.convert_to_gridcraft_2"), crate::tl_id!("ui.gridcraft_is_not_installed"), &dim)
-                })
-                .inner;
-            resp.on_hover_text(crate::tl_id!("ui.convert_to_gridcraft_gridcraft_is_not_installed"));
         }
     });
 }
 
 fn view_tab(ui: &mut Ui, source: bool, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     // The groups OneNote's View tab has, in its order: Views, Layout, Tools, Page Setup,
-    // Zoom, Window. What NoteCraft does not have says so rather than being left out.
+    // Zoom, Window. What NoteWaraq does not have says so rather than being left out.
     group(ui, crate::tl_id!("ui.views"), t, |ui| {
         // Issue #376: the view in use is marked, so Normal and Full Page read as a choice.
         if big_on(ui, Icon::Page, crate::tl_id!("ui.normal_view"), crate::tl_id!("ui.the_page_beside_the_notebooks"), !view.full_page, t).clicked()
@@ -5632,7 +5607,7 @@ mod tests {
         assert!(RuleLines::CraftGrid.squares() && !RuleLines::CraftLines.squares());
         assert!(RuleLines::CRAFT.iter().all(|r| r.fives()));
         assert!(RuleLines::RULED.iter().chain(RuleLines::GRIDS.iter()).all(|r| !r.fives()), "OneNote's papers are evenly weighted");
-        // The ids the first version wrote are NoteCraft's own two, so a settings file
+        // The ids the first version wrote are NoteWaraq's own two, so a settings file
         // written before the other papers existed keeps the paper it had.
         assert_eq!(RuleLines::parse("lines"), Some(RuleLines::CraftLines));
         assert_eq!(RuleLines::parse("grid"), Some(RuleLines::CraftGrid));

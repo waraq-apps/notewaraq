@@ -625,7 +625,7 @@ impl Dialog {
 pub fn pdf_name(title: &str) -> String {
     let clean: String = title.chars().filter(|c| !matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') && !c.is_control()).collect();
     let clean = clean.trim();
-    format!("{}.pdf", if clean.is_empty() { "NoteCraft" } else { clean })
+    format!("{}.pdf", if clean.is_empty() { "NoteWaraq" } else { clean })
 }
 
 #[cfg(test)]
@@ -679,7 +679,7 @@ mod tests {
         let landscape = layout(paper).sheet_pt();
         assert!(portrait.1 > portrait.0 && landscape.0 > landscape.1);
         assert_eq!(pdf_name("Plans: 2027/Q1?"), "Plans 2027Q1.pdf");
-        assert_eq!(pdf_name("  "), "NoteCraft.pdf");
+        assert_eq!(pdf_name("  "), "NoteWaraq.pdf");
     }
 
     // ---------- real pages, drawn as the window draws them ----------

@@ -2,7 +2,7 @@
 //! recognised, in a bar along the bottom of the window.
 //!
 //! What is captioned is said on screen: the microphone chosen in the bar, and nothing else.
-//! Sound that NoteCraft or another program plays is not heard, because nothing here records the
+//! Sound that NoteWaraq or another program plays is not heard, because nothing here records the
 //! computer's own output. Words are recognised on this computer by the same Whisper program
 //! Insert > Transcribe and dictation use; nothing is sent to a service.
 //!
@@ -218,7 +218,7 @@ impl NoteCraftApp {
         Ok(())
     }
 
-    /// The Whisper program and model: the ones that come with NoteCraft, or else the ones chosen
+    /// The Whisper program and model: the ones that come with NoteWaraq, or else the ones chosen
     /// for dictation. `None` when there are neither.
     fn caption_recogniser(&self) -> Option<WhisperConfig> {
         let cache = super::voice_cache_root(&self.session).ok()?;

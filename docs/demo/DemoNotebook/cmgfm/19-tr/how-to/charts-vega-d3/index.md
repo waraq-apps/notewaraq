@@ -7,8 +7,8 @@ updated: 2026-10-18T00:00:00Z
 tags: []
 ---
 
-NoteCraft Mermaid grafik bloklarını doğrudan sayfaya çizer. Aşağıdaki örnekler çizilmiş grafiklerdir.
-Vega belirtimleri ve D3 programları grafikleri tanımlamanın da yararlı yollarıdır, ancak NoteCraft şu anda
+NoteWaraq Mermaid grafik bloklarını doğrudan sayfaya çizer. Aşağıdaki örnekler çizilmiş grafiklerdir.
+Vega belirtimleri ve D3 programları grafikleri tanımlamanın da yararlı yollarıdır, ancak NoteWaraq şu anda
 bunları kod olarak tutar; onları çalıştırmaz ya da grafik olarak çizmez.
 
 ## Çizilmiş grafikler
@@ -64,7 +64,7 @@ gantt
 
 ## Vega kaynağı: bir çubuk grafik
 
-Bu belirtim, NoteCraft tarafından henüz çizilmeyen bir JSON kaynağı olarak gösterilir.
+Bu belirtim, NoteWaraq tarafından henüz çizilmeyen bir JSON kaynağı olarak gösterilir.
 
 ```json
 {
@@ -106,7 +106,7 @@ Bu belirtim, NoteCraft tarafından henüz çizilmeyen bir JSON kaynağı olarak 
 
 ## D3 kaynağı: bir çubuk grafik
 
-Bu JavaScript bir D3 grafiğinin kaynak kodudur. NoteCraft kodu gösterir ama çalıştırmaz.
+Bu JavaScript bir D3 grafiğinin kaynak kodudur. NoteWaraq kodu gösterir ama çalıştırmaz.
 
 ```javascript
 const data = [
@@ -164,7 +164,7 @@ svg.append("path")
   .attr("d", line);
 ```
 
-Sayfada grafikleri görmek için çizilmiş Mermaid bloklarına bakın. Vega ve D3 örneklerini, NoteCraft bu
+Sayfada grafikleri görmek için çizilmiş Mermaid bloklarına bakın. Vega ve D3 örneklerini, NoteWaraq bu
 biçimleri desteklemeye başlayana kadar kod olarak tutun.
 
 Sonraki: [Sağdan sola](../right-to-left/).

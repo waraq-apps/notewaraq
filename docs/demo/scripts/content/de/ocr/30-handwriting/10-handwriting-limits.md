@@ -16,4 +16,4 @@ Eine handschriftliche arabische Seite aus einem Datensatz der Public Domain. Die
 
 ![Ein liniertes Blatt mit einem kurzen handschriftlichen englischen Brief: ein durchgestrichenes und ersetztes Wort, ein unterstrichenes und ein verkritzeltes](assets/ocr-letter-en.png)
 
-Ein handschriftlicher englischer Brief mit Korrekturen, so wie Tinte im Schreibmodus von NoteCraft funktioniert. Handschrift wird noch nicht gelesen.
+Ein handschriftlicher englischer Brief mit Korrekturen, so wie Tinte im Schreibmodus von NoteWaraq funktioniert. Handschrift wird noch nicht gelesen.

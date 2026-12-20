@@ -1,6 +1,6 @@
 //! Handing a table to GridCraft, the spreadsheet beside this one.
 //!
-//! OneNote's Table tab ends with Convert to Excel Spreadsheet. NoteCraft has no Excel to
+//! OneNote's Table tab ends with Convert to Excel Spreadsheet. NoteWaraq has no Excel to
 //! hand a table to, and would not reach for one: GridCraft is the open spreadsheet from
 //! the same workshop, so the table goes there instead.
 //!

@@ -19,4 +19,3 @@ tags: []
 
 ![订单数据表，包含订单号、日期、客户、门店、产品、数量和单价](assets/ocr-data-grid.png)
 
-致谢：截图来自 DashCraft 项目，采用其 MIT 或 Apache-2.0 许可。数据为虚构。

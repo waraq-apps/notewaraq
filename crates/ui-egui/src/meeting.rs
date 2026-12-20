@@ -2,7 +2,7 @@
 //! the page as ordinary words.
 //!
 //! The calendar is a file the person chose (`.ics`, as every calendar exports and every
-//! invitation carries), read with `notecraft_formats::ics`. NoteCraft connects to no calendar
+//! invitation carries), read with `notecraft_formats::ics`. NoteWaraq connects to no calendar
 //! service and sends nothing; the file is only read. What goes on the page is text the person
 //! can change like any other: nothing on the page stays tied to the calendar.
 

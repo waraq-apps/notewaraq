@@ -1,7 +1,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-pub const NOTEBOOK_NAME: &str = "welcome-to-notecraft";
+pub const NOTEBOOK_NAME: &str = "welcome-to-notewaraq";
 
 /// Finds the separate notebook folder beside the setup app on a mounted macOS DMG.
 pub fn macos_dmg_payload(executable: &Path) -> Option<PathBuf> {
@@ -30,7 +30,7 @@ pub fn install_edition(payload: &Path, notebooks_root: &Path, format: &str) -> i
     }
     let had_previous = destination.exists();
     if had_previous && let Err(error) = rename_with_retry(&destination, &backup) {
-        // On Windows a folder cannot be moved while a file under it is open, by NoteCraft
+        // On Windows a folder cannot be moved while a file under it is open, by NoteWaraq
         // itself, a virus scanner, a search indexer or a sync client: "Access is denied"
         // (issue #486). The files themselves can still be written, so the edition is put in
         // place file by file instead.
@@ -148,23 +148,9 @@ fn validate_edition(payload: &Path, format: &str) -> io::Result<()> {
             ));
         }
     }
-    let language_count = std::fs::read_dir(&format_root)?
-        .filter_map(Result::ok)
-        .filter(|entry| {
-            if !entry.file_type().is_ok_and(|kind| kind.is_dir()) {
-                return false;
-            }
-            let name = entry.file_name();
-            let Some(name) = name.to_str() else { return false };
-            let Some((number, language)) = name.split_once('-') else { return false };
-            matches!(number.parse::<u8>(), Ok(10..=23)) && language.len() == 2 && language.bytes().all(|byte| byte.is_ascii_lowercase())
-        })
-        .count();
-    if language_count != 14 {
-        return Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            format!("the {format} User Assistance notebook has {language_count} language folders; expected 14"),
-        ));
+    // NoteWaraq ships the Welcome notebook in English and Arabic.
+    if let Some(missing) = ["10-en", "20-ar"].iter().find(|language| !format_root.join(language).is_dir()) {
+        return Err(io::Error::new(io::ErrorKind::InvalidData, format!("the User Assistance payload is incomplete: missing {format}/{missing}")));
     }
     Ok(())
 }
@@ -248,14 +234,14 @@ mod tests {
     fn fixture() -> (TempDir, PathBuf, PathBuf) {
         let temp = TempDir::new("notecraft-setup");
         let source = payload(temp.path());
-        let notebooks = temp.path().join("Documents/NoteCraft");
+        let notebooks = temp.path().join("Documents/NoteWaraq");
         (temp, source, notebooks)
     }
 
     #[test]
     fn macos_setup_app_finds_the_sibling_dmg_notebook_payload() {
         let temp = TempDir::new("notecraft-dmg-payload");
-        let executable = temp.path().join("Install NoteCraft Welcome Notebook.app/Contents/MacOS/notecraft-setup");
+        let executable = temp.path().join("Install NoteWaraq Welcome Notebook.app/Contents/MacOS/notecraft-setup");
         fs::create_dir_all(executable.parent().expect("setup executable parent")).expect("create setup bundle");
         fs::write(&executable, b"setup helper").expect("write setup helper fixture");
         let payload = temp.path().join("Welcome Notebook");
@@ -267,7 +253,7 @@ mod tests {
     #[test]
     fn macos_setup_app_treats_an_omitted_dmg_payload_as_absent() {
         let temp = TempDir::new("notecraft-dmg-no-payload");
-        let executable = temp.path().join("Install NoteCraft Welcome Notebook.app/Contents/MacOS/notecraft-setup");
+        let executable = temp.path().join("Install NoteWaraq Welcome Notebook.app/Contents/MacOS/notecraft-setup");
         fs::create_dir_all(executable.parent().expect("setup executable parent")).expect("create setup bundle");
         fs::write(&executable, b"setup helper").expect("write setup helper fixture");
 
@@ -406,7 +392,7 @@ mod tests {
         let destination = notebooks.join(NOTEBOOK_NAME);
         fs::create_dir_all(&destination).expect("create current demo");
         fs::write(destination.join("keep.txt"), "current").expect("write current demo");
-        fs::remove_dir_all(source.join("html/23-he")).expect("remove one generated language");
+        fs::remove_dir_all(source.join("html/20-ar")).expect("remove one generated language");
 
         assert_eq!(install_edition(&source, &notebooks, "html").expect_err("reject incomplete languages").kind(), io::ErrorKind::InvalidData);
         assert_eq!(fs::read(destination.join("keep.txt")).expect("current demo"), b"current");

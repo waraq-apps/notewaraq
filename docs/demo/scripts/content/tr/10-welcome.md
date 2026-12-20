@@ -4,18 +4,18 @@ title: Hoş geldiniz
 
 # Hoş geldiniz
 
-![NoteCraft koalası, bir defterde yazı yazıyor](assets/banner-en.png)
+![NoteWaraq koalası, bir defterde yazı yazıyor](assets/banner-en.png)
 
 *Notlar düz dosyalar olarak, düz klasörlerde.*
 
-NoteCraft notlarınızı dosyaları tuttuğunuz gibi tutar: bir defter bir klasördür, bir bölüm bir
+NoteWaraq notlarınızı dosyaları tuttuğunuz gibi tutar: bir defter bir klasördür, bir bölüm bir
 klasördür, bir sayfa ise içinde bir dosya ve resimleri olan bir klasördür. Hiçbir şey bir veritabanına
 kilitlenmez; eşitleme aracınızın zaten izlediği her klasör eşitlenen bir deftere dönüşür ve bir
 yedek de sadece bir kopyadır.
 
 ## Burada neler yapabilirsiniz
 
-Bu bölümdeki her sayfa NoteCraft'ın bir parçasını sayfanın kendisinde gösterir:
+Bu bölümdeki her sayfa NoteWaraq'ın bir parçasını sayfanın kendisinde gösterir:
 
 - [Sayfa yazmak](../write-a-page/): başlıklar, listeler, kalın yazı, bağlantılar, denklemler ve tuşlar.
 - [Bir satırı etiketlemek](../tag-a-line/): yapılacaklar kutuları ve diğer işaretler.

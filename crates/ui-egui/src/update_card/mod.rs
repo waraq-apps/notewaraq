@@ -1,4 +1,4 @@
-//! The update card and its state machine, in NoteCraft's own UI layer. The shared logic
+//! The update card and its state machine, in NoteWaraq's own UI layer. The shared logic
 //! (checks, downloads, installs) is in the `craft-update` crate; this module only draws it.
 pub mod dialog;
 pub mod macos;
@@ -10,7 +10,7 @@ mod tests {
     use craft_update::release::Release;
     use std::sync::Arc;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteCraft", "test", "AlienTechSoftware/notecraft");
+    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// The card's button follows the decision made once, not a fresh check while drawing: with
     /// `installable` set, the prompt is installable even when the system would say no.
@@ -19,7 +19,7 @@ mod tests {
         let release = Release {
             tag: "v9.9.9".to_string(),
             version: craft_update::version::parse("9.9.9"),
-            html_url: "https://github.com/AlienTechSoftware/notecraft/releases/tag/v9.9.9".to_string(),
+            html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v9.9.9".to_string(),
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
@@ -48,7 +48,7 @@ mod tests {
         let release = Release {
             tag: "v9.9.9".to_string(),
             version: craft_update::version::parse("9.9.9"),
-            html_url: "https://github.com/AlienTechSoftware/notecraft/releases/tag/v9.9.9".to_string(),
+            html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v9.9.9".to_string(),
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
@@ -77,10 +77,10 @@ mod macos_route_tests {
     use super::macos::manual_update_page;
     use super::updater::Updater;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteCraft", "test", "AlienTechSoftware/notecraft");
+    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// On macOS, Update and Restart opens the GitHub releases page instead of installing, and on
-    /// other systems nothing changes. Pinned until NoteCraft is signed for macOS.
+    /// other systems nothing changes. Pinned until NoteWaraq is signed for macOS.
     #[test]
     fn macos_update_opens_the_releases_page_and_other_systems_do_not() {
         let pins = std::env::temp_dir().join("notecraft-macos-route-no-pins").join("versions.json");
@@ -100,7 +100,7 @@ mod version_rule_tests {
     use craft_update::release::Release;
     use std::sync::Arc;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteCraft", "test", "AlienTechSoftware/notecraft");
+    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// Runs one check against a release `version`, from an installed copy at `running`, and says
     /// whether the card opened an offer.
@@ -108,7 +108,7 @@ mod version_rule_tests {
         let release = Release {
             tag: format!("v{version}"),
             version: craft_update::version::parse(version),
-            html_url: "https://github.com/AlienTechSoftware/notecraft/releases/tag/v".to_string() + version,
+            html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v".to_string() + version,
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
@@ -158,7 +158,7 @@ mod version_rule_tests {
         let dest = dir.join("dest.msi");
         let url = format!("file:///{}", src.display().to_string().replace(char::from(92u8), "/"));
         let wrong = "0".repeat(64);
-        let http = craft_update::Http::new("NoteCraft-test/0").expect("http");
+        let http = craft_update::Http::new("NoteWaraq-test/0").expect("http");
         let stop = craft_update::Stop::default();
         let result = http.download(&url, &dest, 28, &wrong, &stop, &mut |_| {});
         assert!(result.is_err(), "a mismatched checksum is refused");
@@ -174,7 +174,7 @@ mod version_rule_tests {
         std::fs::write(&src, b"file").expect("write the test file");
         let dest = dir.join("dest.msi");
         let url = format!("file:///{}", src.display().to_string().replace(char::from(92u8), "/"));
-        let http = craft_update::Http::new("NoteCraft-test/0").expect("http");
+        let http = craft_update::Http::new("NoteWaraq-test/0").expect("http");
         let stop = craft_update::Stop::default();
         let result = http.download(&url, &dest, 4, "", &stop, &mut |_| {});
         assert!(result.is_err(), "a release with no checksum is refused");

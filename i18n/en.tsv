@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} notebook|{n} notebooks
 @plural	{n} stroke|{n} strokes	{n} stroke|{n} strokes
 @id	language.name	English
-@id	product.about	NoteCraft is a pure-Rust project developed in the open from original, independently written code and public documentation. Its goal is to pair the familiar organization of OneNote with local, portable files that you can inspect, back up, and sync with the services and tools you choose.
-@id	product.long_description	NoteCraft is an open-source, clean-room recreation of the OneNote notebook experience. It keeps notebooks, sections, pages, pictures and attachments as ordinary folders and files on your device. You can choose how to sync and back them up, using tools you already trust, without a NoteCraft server or account.
-@id	product.short_description	NoteCraft is an open-source, clean-room recreation of the OneNote notebook experience, built around local files. Keep your notes on your device and sync or back them up with the tools you choose.
+@id	product.about	NoteWaraq is a pure-Rust project developed in the open from original, independently written code and public documentation. Its goal is to pair the familiar organization of OneNote with local, portable files that you can inspect, back up, and sync with the services and tools you choose.
+@id	product.long_description	NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience. It keeps notebooks, sections, pages, pictures and attachments as ordinary folders and files on your device. You can choose how to sync and back them up, using tools you already trust, without a NoteWaraq server or account.
+@id	product.short_description	NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience, built around local files. Keep your notes on your device and sync or back them up with the tools you choose.
 @id	product.tagline	A clean-room OneNote recreation for local files and sync on your terms.
 @id	ui.a_bullet_list	A bullet list
 @id	ui.a_column_left_of_the_caret_s	A column left of the caret's
@@ -30,8 +30,8 @@
 @id	ui.a_table_pick_its_size	A table: pick its size
 @id	ui.a_tag_goes_on_a_line_of_text	A tag goes on a line of text
 @id	ui.a_to_do_box_on_this_line_ctrl_1	A to-do box on this line (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	A tour of NoteCraft, shown on its own pages. It is added to an empty notebooks folder on the first start; this adds it again, or opens it if it is still here.
-@id	ui.about_notecraft	About NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	A tour of NoteWaraq, shown on its own pages. It is added to an empty notebooks folder on the first start; this adds it again, or opens it if it is still here.
+@id	ui.about_notecraft	About NoteWaraq
 @id	ui.accent_accent	Accent: {accent}
 @id	ui.accept	Accept
 @id	ui.add	Add
@@ -51,8 +51,8 @@
 @id	ui.added_a_tool	Added a {tool}
 @id	ui.address	Address
 @id	ui.all_backups	All backups
-@id	ui.android_no_file_picker	Android cannot show this file dialog yet. Notebooks are in Android/data/com.alientechsoftware.notecraft/files/NoteCraft.
-@id	ui.browse_access_note	Android has not let NoteCraft into the phone's shared storage yet, so only NoteCraft's own folders can be read. Allow "All files access" to open notebooks kept anywhere, such as a synced folder.
+@id	ui.android_no_file_picker	Android cannot show this file dialog yet. Notebooks are in Android/data/com.alientechsoftware.notecraft/files/NoteWaraq.
+@id	ui.browse_access_note	Android has not let NoteWaraq into the phone's shared storage yet, so only NoteWaraq's own folders can be read. Allow "All files access" to open notebooks kept anywhere, such as a synced folder.
 @id	ui.browse_allow_access	Allow access…
 @id	ui.browse_empty	Nothing here.
 @id	ui.browse_place_notebooks	Notebooks
@@ -93,7 +93,7 @@
 @id	ui.choose_the_folder_for_the_task	Choose the folder for the task file
 @id	ui.follow_up_task	Follow-up Task
 @id	ui.follow_up_task_due	Due
-@id	ui.follow_up_task_explainer	The task goes to your task list as a calendar task file (.ics), with a link back to this page. NoteCraft signs in to nothing and sends nothing. Check it first. The page and its To Do tags are not changed.
+@id	ui.follow_up_task_explainer	The task goes to your task list as a calendar task file (.ics), with a link back to this page. NoteWaraq signs in to nothing and sends nothing. Check it first. The page and its To Do tags are not changed.
 @id	ui.follow_up_task_tip	Make a task from the selected words, with a due day and a link back to this page. You see it before it goes anywhere.
 @id	ui.follow_up_task_title	Follow-up task
 @id	ui.task_due	Due
@@ -123,7 +123,7 @@
 @id	ui.all_of_them_live_in_folder	All of them live in {folder}
 @id	ui.always_on_top	Always on top
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	An equation, written in TeX: pick one to start from
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	App preferences reset. Restart NoteCraft to apply every default.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	App preferences reset. Restart NoteWaraq to apply every default.
 @id	ui.appearance	Appearance
 @id	ui.append_link	Append link
 @id	ui.application_preferences	Application preferences
@@ -209,7 +209,6 @@
 @id	ui.browse_for_a_notebook	Browse for a notebook…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	Browse notebooks in {folder} or choose another folder.
 @id	ui.brush_pen	Brush Pen
-@id	ui.built_with	Built with
 @id	ui.bullets	Bullets
 @id	ui.cancel	Cancel
 @id	ui.cancel_import	Cancel import
@@ -232,7 +231,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Choose a section to see its pages.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Choose a symbol to insert at the caret
 @id	ui.choose_how_to_insert_a_picture	Choose how to insert a picture
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Choose what NoteCraft records locally. Nothing is uploaded automatically.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Choose what NoteWaraq records locally. Nothing is uploaded automatically.
 @id	ui.chosen_for_this_page	chosen for this page
 @id	ui.circle	Circle
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Clear all local telemetry sessions and exported telemetry ZIP files?
@@ -268,7 +267,6 @@
 @id	ui.contact	Contact
 @id	ui.convert	Convert
 @id	ui.convert_to_gridcraft_2	Convert to\nGridCraft
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	Convert to GridCraft: GridCraft is not installed
 @id	ui.copied	Copied
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Copies the file and inserts one picture for each printed page.
 @id	ui.copy	Copy
@@ -346,7 +344,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	Drop a file onto the page to add it
 @id	ui.edit	Edit
 @id	ui.editing	Editing...
-@id	ui.egui_and_eframe	egui and eframe
 @id	ui.ellipse	Ellipse
 @id	ui.email	Email
 @id	ui.english	English
@@ -390,8 +387,6 @@
 @id	ui.forward	Forward
 @id	ui.forward_to_the_page_after_alt_right	Forward to the page after (Alt+Right)
 @id	ui.fountain_pen	Fountain Pen
-@id	ui.from_camera	From Camera
-@id	ui.from_online	From Online
 @id	ui.full_page	Full page
 @id	ui.full_page_view_2	Full Page\nView
 @id	ui.full_path_copied	Full path copied
@@ -454,14 +449,13 @@
 @id	ui.interface_size	Interface size
 @id	ui.interface_size_hint	Makes the ribbon, the menus and the page larger or smaller on this screen.
 @id	ui.interface_size_percent	{percent}%
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	Issues, the roadmap and the documentation are all there. Nothing in NoteCraft talks to it, or to any other service, by itself.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	It is listed so the page's folder is not a secret.
 @id	ui.italic	Italic
 @id	ui.italic_ctrl_i	Italic (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	Justification goes on a paragraph of text
 @id	ui.keep_this_window_above_the_others	Keep this window above the others
-@id	ui.kept_the_original_drawing_file_path	This page's drawing file held lines NoteCraft cannot edit. The file as it was is kept as {path}.
+@id	ui.kept_the_original_drawing_file_path	This page's drawing file held lines NoteWaraq cannot edit. The file as it was is kept as {path}.
 @id	ui.label	label
 @id	ui.label_not_built_yet	{label}: not built yet
 @id	ui.label_nothing_to_action	{label}: nothing to {action}
@@ -489,14 +483,13 @@
 @id	ui.local_diagnostics	Local diagnostics
 @id	ui.local_diagnostics_and_usage	Local diagnostics and usage
 @id	ui.logging_folder_folder	Logging folder: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logs and telemetry stay on this device. NoteCraft does not send them automatically.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logs and telemetry stay on this device. NoteWaraq does not send them automatically.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Make Subpage
 @id	ui.make_the_page_larger	Make the page larger
 @id	ui.make_the_page_smaller	Make the page smaller
 @id	ui.making_a_printout_of_name	Making a printout of {name}…
 @id	ui.making_a_printout_of_name_page_done_of_total	Making a printout of {name}: page {done} of {total}
-@id	ui.many_thanks_to_its_authors_and_contributors	— many thanks to its authors and contributors.
 @id	ui.markdown	Markdown
 @id	ui.match_case	Match case
 @id	ui.math	Math
@@ -511,8 +504,7 @@
 @id	ui.merge	Merge
 @id	ui.mermaid	Mermaid
 @id	ui.mint	mint
-@id	ui.mit_license	MIT license
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option. The koala artwork is not covered by it; see ATTRIBUTION.md.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	Mode
 @id	ui.modify_tool	Modify Tool
 @id	ui.more	More...
@@ -563,7 +555,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	No notebooks yet. Use "New notebook".
 @id	ui.no_pages_in_this_section_yet	No pages in this section yet.
 @id	ui.no_pages_match	No pages match.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	No saved versions yet. NoteCraft keeps a copy when the page changes.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	No saved versions yet. NoteWaraq keeps a copy when the page changes.
 @id	ui.none	None
 @id	ui.normal_view	Normal\nview
 @id	ui.not_built	Not built
@@ -571,7 +563,7 @@
 @id	ui.not_built_yet	Not built yet
 @id	ui.not_drawn_why	Not drawn: {why}
 @id	ui.not_used_by_the_page	not used by the page
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	Note taking and organization in pure Rust. Your notes are plain folders and files.
+@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	Notes as plain files on your computer.
 @id	ui.notebook	Notebook
 @id	ui.notebook_closed_its_files_are_still_on_disk	Notebook closed; its files are still on disk
 @id	ui.notebook_created	Notebook created
@@ -592,11 +584,11 @@
 @id	ui.notebooks_folder_folder	Notebooks folder: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Notebooks you open will appear here.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft found an attachment that is not referenced by this page:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft found an attachment without its generated icon:
-@id	ui.notecraft_ruled	NoteCraft ruled
-@id	ui.notecraft_squares	NoteCraft squares
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq found an attachment that is not referenced by this page:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq found an attachment without its generated icon:
+@id	ui.notecraft_ruled	NoteWaraq ruled
+@id	ui.notecraft_squares	NoteWaraq squares
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notes as plain folders. Open a page, or create a notebook to start.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Nothing at {path}: the link points to a page or file that is not there
 @id	ui.nothing_here_can_show_this_kind_of_file	Nothing here can show this kind of file.
@@ -608,11 +600,9 @@
 @id	ui.off_2	off
 @id	ui.office_document	Office document
 @id	ui.office_text_inspection	Office text inspection
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	One tree of notebooks
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive and SharePoint: not built. Point NoteCraft at a folder your sync tool already watches and it is the same thing.
-@id	ui.onenote_import	OneNote import
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive and SharePoint: not built. Point NoteWaraq at a folder your sync tool already watches and it is the same thing.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Online notebooks (OneDrive, SharePoint) are not built. A notebook in a folder your sync tool watches is synced by it.
 @id	ui.only_a_list_item_can_be_indented	Only a list item can be indented
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Only open it if you trust the file and the person who created it.
@@ -627,7 +617,6 @@
 @id	ui.open_in_folder	Open in folder
 @id	ui.open_name	Open {name}
 @id	ui.open_telemetry_folder	Open telemetry folder
-@id	ui.open_the_artcraft_discord	Open the ArtCraft Discord
 @id	ui.open_this_notebook	Open this notebook
 @id	ui.open_using_shell	Open using shell
 @id	ui.open_with_associated_app	Open with associated app
@@ -681,7 +670,6 @@
 @id	ui.pictures	Pictures
 @id	ui.plain	Plain
 @id	ui.plain_text	Plain text
-@id	ui.powered_by	Powered by
 @id	ui.pressure_sensitivity_now_of_100	Pressure sensitivity {now} of 100
 @id	ui.pressure_sensitivity_tip	How readily the pen answers pressure: turned up, a light hand lays down more ink
 @id	ui.pressure_sensitivity_unavailable	Pressure sensitivity unavailable
@@ -691,8 +679,8 @@
 @id	ui.previous	Previous
 @id	ui.previous_match_shift_enter	Previous match (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	Printout is available for PDF and Office documents.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Privacy is our top priority. All logs and telemetry stay on this device. NoteCraft never sends them automatically.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Privacy is our top priority. Logs and telemetry stay on this device. NoteCraft does not send them to us.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Privacy is our top priority. All logs and telemetry stay on this device. NoteWaraq never sends them automatically.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Privacy is our top priority. Logs and telemetry stay on this device. NoteWaraq does not send them to us.
 @id	ui.promote_subpage	Promote Subpage
 @id	ui.purple	Purple
 @id	ui.put_a_sheet_to_draw_on_into_the_page	Put a sheet to draw on into the page
@@ -732,9 +720,9 @@
 @id	ui.replay	Replay
 @id	ui.reset_app_preferences	Reset app preferences
 @id	ui.reset_app_preferences_2	Reset app preferences…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Reset NoteCraft's saved preferences to their built-in defaults?
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Reset NoteWaraq's saved preferences to their built-in defaults?
 @id	ui.reset_preferences	Reset preferences
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Reset themes, layout, ribbon choices, and other saved NoteCraft preferences to their defaults.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Reset themes, layout, ribbon choices, and other saved NoteWaraq preferences to their defaults.
 @id	ui.restore	Restore
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	Restore pages, sections and groups removed from this notebook
 @id	ui.restored_the_saved_page_version	Restored the saved page version
@@ -818,7 +806,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Text run direction
-@id	ui.thank_you_for_trying_notecraft	Thank you for trying NoteCraft!
+@id	ui.thank_you_for_trying_notecraft	Thank you for trying NoteWaraq!
 @id	ui.that_file_has_nothing_in_it_to_put_back	That file has nothing in it to put back
 @id	ui.that_file_is_not_in_this_page_s_folder	That file is not in this page's folder
 @id	ui.that_is_not_something_a_page_can_hold	That is not something a page can hold
@@ -826,12 +814,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	That page is not in a notebook that is open
 @id	ui.the_attachment_returned_an_invalid_page_link	The attachment returned an invalid page link
 @id	ui.the_built_in_default	the built-in default
-@id	ui.the_code	The code
 @id	ui.the_diagnostics_folder_could_not_be_created_error	The diagnostics folder could not be created: {error}
 @id	ui.the_file_could_not_be_opened_error	The file could not be opened: {error}
 @id	ui.the_file_is_gone	The file is gone
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	The file is removed from disk. Undo does not bring a file back.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	The file is safe. NoteCraft can append a link to it at the end of the page.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	The file is safe. NoteWaraq can append a link to it at the end of the page.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	The file was not attached: the attach command returned an unexpected result.
 @id	ui.the_folder_could_not_be_opened_error	The folder could not be opened: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	The format is set when the page is created
@@ -839,7 +826,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	The last tool stays on the rack
 @id	ui.the_notebook_could_not_be_deleted_error	The notebook could not be deleted: {error}
 @id	ui.the_notebook_or_section_setting	the notebook or section setting
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	The original file is still safe. NoteCraft can regenerate the icon beside it.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	The original file is still safe. NoteWaraq can regenerate the icon beside it.
 @id	ui.the_page_beside_the_notebooks	The page beside the notebooks
 @id	ui.the_page_is_colour	The page is {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	The page is the theme's own colour
@@ -850,7 +837,6 @@
 @id	ui.the_welcome_notebook	The welcome notebook
 @id	ui.the_whole_page_reads_left_to_right	The whole page reads left to right
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	The whole page reads right to left (Arabic, Hebrew)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	The window, drawn on the GPU. The icons are drawn in code. The logo is the only picture.
 @id	ui.theme	Theme
 @id	ui.theme_theme	Theme {theme}
 @id	ui.theme_theme_2	Theme: {theme}
@@ -871,7 +857,7 @@
 @id	ui.this_is_the_last_page	This is the last page
 @id	ui.this_notebook_s_recycle_bin_is_empty	This notebook's recycle bin is empty.
 @id	ui.this_page	This page
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	This page holds markup NoteCraft does not edit yet, so it is shown as it reads.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	This page holds markup NoteWaraq does not edit yet, so it is shown as it reads.
 @id	ui.this_page_reads_left_to_right	This page reads left to right
 @id	ui.this_page_reads_right_to_left	This page reads right to left
 @id	ui.this_paragraph_decides_from_its_own_first_letter	This paragraph decides from its own first letter
@@ -906,13 +892,12 @@
 @id	ui.top	Top
 @id	ui.triangle	Triangle
 @id	ui.type	Type
-@id	ui.under_the	under the
 @id	ui.undo	Undo
 @id	ui.undo_ctrl_z	Undo (Ctrl+Z)
 @id	ui.undo_stroke	Undo\nstroke
 @id	ui.unread	Unread
 @id	ui.updated_the_welcome_notebook	Updated the welcome notebook
-@id	ui.use_notecraft_s_own_title_bar	Use NoteCraft's own title bar
+@id	ui.use_notecraft_s_own_title_bar	Use NoteWaraq's own title bar
 @id	ui.use_the_system_title_bar	Use the system title bar
 @id	ui.version_version_alpha	Version {version} (alpha)
 @id	ui.very_large	Very large
@@ -921,7 +906,7 @@
 @id	ui.views	Views
 @id	ui.warn	warn
 @id	ui.web_site_to_visit	Web site to visit
-@id	ui.welcome_to_notecraft	Welcome to NoteCraft
+@id	ui.welcome_to_notecraft	Welcome to NoteWaraq
 @id	ui.what_should_happen_to_this_file	What should happen to this file?
 @id	ui.what_to_add	What to add
 @id	ui.wide	Wide
@@ -941,7 +926,7 @@
 @id	ui.zoom_out	Zoom Out
 @id	ui.zoom_to_100	Zoom to 100%
 @id	ui.welcome_format_title	Choose a page format
-@id	ui.welcome_format_body	NoteCraft saves each page as HTML (recommended) or as CommonMark + GFM Markdown. New pages use the format you choose here. You can change it later.
+@id	ui.welcome_format_body	NoteWaraq saves each page as HTML (recommended) or as CommonMark + GFM Markdown. New pages use the format you choose here. You can change it later.
 @id	ui.welcome_format_next	Next
 @id	ui.welcome_notebook_prompt_format	Format: {format}.
 @id	ui.welcome_notebook_prompt_title	Add the Welcome notebook?
@@ -953,7 +938,7 @@
 @id	ui.welcome_wizard_back	Back
 @id	ui.welcome_wizard_finish	Finish
 @id	ui.welcome_wizard_done_title	Thank you
-@id	ui.welcome_wizard_done_body	NoteCraft is ready to use. Your choices are saved. This setup appears again only after you reset the preferences.
+@id	ui.welcome_wizard_done_body	NoteWaraq is ready to use. Your choices are saved. This setup appears again only after you reset the preferences.
 @id	ui.kept_in_this_tab	Kept in this tab
 @id	ui.session_only_storage_notice	Session-only notes: changes disappear when you reload or close this tab.
 @id	ui.session_storage_guard_failed	Could not enable a tab-close warning. Copy your notes before reloading or closing this tab.
@@ -1015,20 +1000,20 @@
 @id	ui.redo_stroke	Redo\nstroke
 @id	ui.put_back_the_stroke_undo_stroke_took_back	Put back the stroke Undo stroke took back
 @id	ui.version_and_updates	Version and updates
-@id	ui.you_are_running_version	You are running NoteCraft {version}.
+@id	ui.you_are_running_version	You are running NoteWaraq {version}.
 @id	ui.check_for_updates	Check for updates
-@id	ui.check_for_updates_hint	Checks GitHub for a newer release each time NoteCraft starts, and when you press Check for Updates. It downloads and installs only when you press Update and Restart.
+@id	ui.check_for_updates_hint	Checks GitHub for a newer release each time NoteWaraq starts, and when you press Check for Updates. It downloads and installs only when you press Update and Restart.
 @id	ui.update_check_off_at_start	Don't check for updates at start up
 @id	ui.update_check_not_saved	The update setting could not be saved: {error}
 @id	ui.open_the_releases_page	Open the releases page
 @id	ui.update_checking	Looking for a newer version…
-@id	ui.update_up_to_date	NoteCraft is up to date. The newest release is {version}.
-@id	ui.update_downloading_of	Downloading NoteCraft {version}: {done} of {total} MB…
-@id	ui.update_downloading	Downloading NoteCraft {version}: {done} MB…
-@id	ui.update_verifying	Checking the download of NoteCraft {version} against its published checksum…
-@id	ui.update_restarting	NoteCraft {version} is ready. NoteCraft closes now to put it in place, then starts again.
-@id	ui.update_handed	NoteCraft {version} was downloaded and opened in your system's software installer.
-@id	ui.update_manual	NoteCraft {version} is out, but it cannot be installed from here on this computer. Download it from the releases page.
+@id	ui.update_up_to_date	NoteWaraq is up to date. The newest release is {version}.
+@id	ui.update_downloading_of	Downloading NoteWaraq {version}: {done} of {total} MB…
+@id	ui.update_downloading	Downloading NoteWaraq {version}: {done} MB…
+@id	ui.update_verifying	Checking the download of NoteWaraq {version} against its published checksum…
+@id	ui.update_restarting	NoteWaraq {version} is ready. NoteWaraq closes now to put it in place, then starts again.
+@id	ui.update_handed	NoteWaraq {version} was downloaded and opened in your system's software installer.
+@id	ui.update_manual	NoteWaraq {version} is out, but it cannot be installed from here on this computer. Download it from the releases page.
 @id	ui.update_manual_this_build	This build cannot install updates itself. The releases page has the newest version.
 @id	ui.update_failed	The update did not work: {reason}
 @id	ui.panning_hand_2	Panning\nHand
@@ -1179,7 +1164,7 @@
 @id	ui.portable_share_fallback	System sharing is not integrated yet. Save the export, then share the whole folder with your chosen app. A local path does not grant remote access. No account is required.
 @id	ui.portable_open_page	Open a page to choose its page, section or notebook.
 @id	ui.portable_original_formats	Format: original HTML / CMGFM files, with no conversion. This is an export snapshot, not Save a Copy or Print. OneNote and PDF export are not offered here.
-@id	ui.portable_download_destination	Destination: your browser download folder. The reviewed files will be packaged as ZIP. Unzip the whole folder before opening it in NoteCraft.
+@id	ui.portable_download_destination	Destination: your browser download folder. The reviewed files will be packaged as ZIP. Unzip the whole folder before opening it in NoteWaraq.
 @id	ui.portable_destination	Export destination folder
 @id	ui.portable_no_overwrite	A new export folder is created. Existing files are never overwritten. Saved versions, recycle bins and templates are excluded.
 @id	ui.portable_review	Review export
@@ -1228,7 +1213,7 @@
 @id	ui.reader_line_focus	Line focus
 @id	ui.reader_close	Close
 @id	ui.reader_close_tip	Back to the page (Escape)
-@id	ui.reader_read_aloud_not_available	Up and Down move the line focus. Read aloud is not built yet: NoteCraft has no speech service on any platform.
+@id	ui.reader_read_aloud_not_available	Up and Down move the line focus. Read aloud is not built yet: NoteWaraq has no speech service on any platform.
 @id	ui.immersive_reader_tip	Read the page in large, plain type with a line focus. The page is not changed.
 @id	ui.reader_open_a_page	Open a page to read it in the Immersive Reader.
 @id	ui.automatic_shapes_2	Automatic\nShapes
@@ -1264,7 +1249,7 @@
 @id	ui.replay_speed_tip	Change the speed: 0.5x, 1x, 2x, 4x
 @id	ui.replay_count	{shown} of {total} strokes
 @id	ui.replay_close_tip	Stop the replay and go back to the page (Escape)
-@id	ui.replay_order_note	Strokes come back in the order they were drawn, each at an even speed: NoteCraft keeps the order, not the times.
+@id	ui.replay_order_note	Strokes come back in the order they were drawn, each at an even speed: NoteWaraq keeps the order, not the times.
 @id	ui.replay_nothing_to_replay	This page has no ink to replay.
 @id	ui.tabs_layout_tip	Show this notebook's sections as coloured tabs across the top of the page. The tree stays in the side panel.
 @id	ui.tabs_layout_on	Sections are shown as tabs over the page.
@@ -1297,13 +1282,13 @@
 @id	ui.use_the_default_notebooks_folder	Use the default folder
 @id	ui.choose_the_notebooks_folder	Choose the notebooks folder
 @id	ui.could_not_save_the_notebooks_folder_error	Could not save the notebooks folder: {error}
-@id	ui.notebooks_folder_current	NoteCraft keeps new notebooks in {folder}.
+@id	ui.notebooks_folder_current	NoteWaraq keeps new notebooks in {folder}.
 @id	ui.window_native_only	Additional note windows are available in the desktop app. In this browser or mobile app, open another tab or page instead.
 @id	ui.window_conflict_title	This page changed elsewhere
 @id	ui.window_conflict_detail	Your unsaved changes are still here. Keep them as a new page, or discard them and reload the newer page. Resolve this before closing the window.
 @id	ui.window_keep_copy	Keep my edits as a new page
 @id	ui.window_reload	Discard my edits and reload
-@id	ui.window_quick_title	Quick Notes - NoteCraft
+@id	ui.window_quick_title	Quick Notes - NoteWaraq
 @id	ui.window_new_tip	Open the current page in another window (Ctrl+M)
 @id	ui.window_quick_tip	Create a persistent Quick Note (Ctrl+Shift+M)
 @id	ui.window_owner_unavailable	This note window is unavailable on the rendering thread.
@@ -1339,7 +1324,7 @@
 @id	voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2	Dictation currently supports paragraphs, headings, quotes, and list text.
 @id	voice.dictation_discarded_2159761f	Dictation discarded.
 @id	voice.dictation_inserted_ctrl_z_takes_it_back_a6eb393d	Dictation inserted. Ctrl+Z takes it back.
-@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dictation runs on this computer with whisper.cpp. Choose its whisper-cli program and a speech model you have downloaded. NoteCraft never downloads them and never sends audio anywhere.
+@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dictation runs on this computer with whisper.cpp. Choose its whisper-cli program and a speech model you have downloaded. NoteWaraq never downloads them and never sends audio anywhere.
 @id	voice.dictation_setup_6be1e51d	Dictation setup…
 @id	voice.dictation_setup_b70a0aa8	Dictation setup
 @id	voice.discard_36fff63c	Discard
@@ -1374,8 +1359,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	No sound from the microphone yet. Check that the right microphone is selected and not muted.
 @id	voice.no_speech_was_recognized_7ff9a913	No speech was recognized.
 @id	voice.not_found_475c8486	Not found
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteCraft can't hear your microphone. Check that it is connected and not muted, that the right one is chosen in Dictation setup, and that {system} lets desktop apps use it.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteCraft couldn't save the page, so it won't add dictated words to it yet.
+@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq can't hear your microphone. Check that it is connected and not muted, that the right one is chosen in Dictation setup, and that {system} lets desktop apps use it.
+@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq couldn't save the page, so it won't add dictated words to it yet.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	Open a page to dictate into.
 @id	voice.open_system_microphone_settings_11e3ebb5	Open {system} microphone settings
 @id	voice.page_view_6a49efac	Page view
@@ -1435,7 +1420,7 @@
 @id	ui.the_merged_cell_is_split	The merged cell is split.
 @id	ui.account	Account
 @id	ui.account_signed_out	You are not signed in, and you do not need to be.
-@id	ui.account_no_account_needed	NoteCraft needs no account. Your notebooks are folders on this computer, and everything works without signing in.
+@id	ui.account_no_account_needed	NoteWaraq needs no account. Your notebooks are folders on this computer, and everything works without signing in.
 @id	ui.account_no_online_services	This build connects to no online service: there are no accounts to add, connect or sign out of. Online notebooks are not built yet.
 @id	ui.your_name_on_your_changes	Your name on your changes
 @id	ui.your_name_on_your_changes_hint	With a name kept here, every page you change from now on notes it, so History > Find by Author can find your pages. The name is kept in this computer's settings and written into the pages you change, so a copy of a page carries it. Pages changed before keep what they had.
@@ -1481,7 +1466,7 @@
 @id	ui.meeting_details_tip	Put the details of a meeting from a calendar file on the page
 @id	ui.meeting_details_title	Meeting Details
 @id	ui.meetings_from_file	Meetings from the calendar file {file}
-@id	ui.meeting_details_privacy	NoteCraft only reads this file. It connects to no calendar service and sends nothing anywhere.
+@id	ui.meeting_details_privacy	NoteWaraq only reads this file. It connects to no calendar service and sends nothing anywhere.
 @id	ui.previous_day	Previous day
 @id	ui.next_day	Next day
 @id	ui.no_meetings_on_this_day	No meetings on this day.
@@ -1492,7 +1477,7 @@
 @id	ui.calendar_files	Calendar files
 @id	ui.meeting_details_added	The meeting's details are on the page.
 @id	ui.meeting_file_too_large	This calendar file is too large to read.
-@id	ui.meeting_file_has_no_events	This file holds no events NoteCraft can read. Is it an iCalendar (.ics) file?
+@id	ui.meeting_file_has_no_events	This file holds no events NoteWaraq can read. Is it an iCalendar (.ics) file?
 @id	ui.meeting_file_unreadable_error	Cannot read the calendar file: {error}
 @id	ui.meeting_to	to
 @id	ui.meeting_with_no_title	Meeting with no title
@@ -1503,7 +1488,7 @@
 @id	ui.meeting_participants	Participants
 @id	ui.meeting_recurrence	Repeats
 @id	ui.meeting_repeats	Yes, this is one of its meetings
-@id	ui.meeting_repeats_not_followed	Yes, in a way NoteCraft does not lay out; this is its first meeting
+@id	ui.meeting_repeats_not_followed	Yes, in a way NoteWaraq does not lay out; this is its first meeting
 @id	ui.meeting_agenda	Agenda
 @id	ui.dock_to_desktop_tip	Make the window a narrow column at the side of the screen, kept above other windows, to take notes beside them. Again puts it back.
 @id	ui.the_window_is_docked	Docked at the right of the screen. Other windows are not moved aside; Dock to desktop again puts the window back.
@@ -1518,8 +1503,8 @@
 @id	ui.search_scope_all_notebooks	Searching all notebooks. Enter opens the chosen page; Up and Down choose.
 @id	ui.all_sections	All sections
 @id	ui.reset_zoom	Reset zoom
-@id	ui.new_version_title	NoteCraft {version} is available
-@id	ui.new_version_body	You are running NoteCraft {current}. The newest release is on the releases page.
+@id	ui.new_version_title	NoteWaraq {version} is available
+@id	ui.new_version_body	You are running NoteWaraq {current}. The newest release is on the releases page.
 @id	ui.new_version_open_releases	Open the releases page
 @id	ui.new_version_later	Later
 @id	ui.update_prompt.available	{app} {version} is available with the latest features and bug fixes.
@@ -1907,13 +1892,13 @@
 @id	ui.template_arabesque_edge_rtl_page	Arabesque Edge (RTL)
 @id	ui.proofing	Proofing
 @id	ui.proofing_add_dictionaries	Add Dictionaries…
-@id	ui.proofing_add_dictionaries_tip	Open the folder NoteCraft also looks in for Hunspell dictionaries (.aff and .dic) and MyThes thesauri (th_*.dat)
+@id	ui.proofing_add_dictionaries_tip	Open the folder NoteWaraq also looks in for Hunspell dictionaries (.aff and .dic) and MyThes thesauri (th_*.dat)
 @id	ui.proofing_automatic	Automatic
 @id	ui.proofing_automatic_is	Automatic: {language}
 @id	ui.proofing_dictionaries_folder	Put dictionaries in {folder}
 @id	ui.proofing_dictionaries_opened	Opened {folder}. Dictionaries put there are found the next time the languages are listed.
 @id	ui.proofing_language	Language
-@id	ui.proofing_language_tip	Choose the language spelling is checked in, apart from the language NoteCraft itself is in
+@id	ui.proofing_language_tip	Choose the language spelling is checked in, apart from the language NoteWaraq itself is in
 @id	ui.proofing_language_chosen	Spelling is checked in {language}
 @id	ui.proofing_languages_looking	Looking for dictionaries…
 @id	ui.proofing_no_dictionaries	No dictionaries were found on this computer.
@@ -1938,7 +1923,7 @@
 @id	ui.spelling_go_to_word	Go to {word}
 @id	ui.spelling_how_to_add	Add the language in your system's settings, or put a Hunspell dictionary for it in your dictionaries folder.
 @id	ui.spelling_ignore	Ignore
-@id	ui.spelling_ignore_tip	Leave this word alone everywhere until NoteCraft is closed
+@id	ui.spelling_ignore_tip	Leave this word alone everywhere until NoteWaraq is closed
 @id	ui.spelling_ignored	Ignoring {word}
 @id	ui.spelling_no_dictionary	There is no {language} dictionary on this computer, so spelling is not checked.
 @id	ui.spelling_no_suggestions	No suggestions
@@ -1965,8 +1950,8 @@
 @id	ui.thesaurus_word	Word
 @id	transcribe.title	Transcribe
 @id	transcribe.tip	Review a transcript from local audio and insert it on the page
-@id	transcribe.local_requirements	NoteCraft includes Whisper and its speech model. WAV, FLAC, MP3 and Ogg files up to 64 MiB stay on this device.
-@id	transcribe.bundle_missing	This copy of NoteCraft is missing its offline transcription files. Use the complete desktop package.
+@id	transcribe.local_requirements	Transcription runs on this device with Whisper. The speech model (57 MB) is downloaded once. WAV, FLAC, MP3 and Ogg files up to 64 MiB stay on this device.
+@id	transcribe.bundle_missing	The speech model is not on this computer yet. Download it first.
 @id	transcribe.page_audio	Audio attached to this page
 @id	transcribe.no_audio	This page has no supported audio attachments.
 @id	transcribe.browse_audio	Choose an audio file
@@ -1990,16 +1975,16 @@
 @id	ui.notes_group	Notes
 @id	ui.linked_notes	Linked Notes
 @id	ui.linked_notes_tip	Write notes tied to a web page, a file or a page you are reading, and open the source again later
-@id	ui.linked_notes_no_source	Type or paste a web address, a file or a NoteCraft link first.
+@id	ui.linked_notes_no_source	Type or paste a web address, a file or a NoteWaraq link first.
 @id	ui.linked_notes_no_such_file	That file is not on this computer.
-@id	ui.linked_notes_no_such_page	That NoteCraft link does not lead to a page in an open notebook.
+@id	ui.linked_notes_no_such_page	That NoteWaraq link does not lead to a page in an open notebook.
 @id	ui.linked_notes_started	Linked Notes started: what you write is linked to {source}
 @id	ui.linked_notes_stopped	Linked Notes stopped
 @id	ui.linked_notes_choose_file	Choose the file your notes are about
 @id	ui.linked_notes_linking_to	Linking notes to {source}
 @id	ui.linked_notes_stop	Stop Taking Linked Notes
 @id	ui.linked_notes_about	Choose what you are reading. While Linked Notes runs, each paragraph you write is linked to it, so you can open it again from here.
-@id	ui.linked_notes_source_hint	A web address, a file, or a NoteCraft link
+@id	ui.linked_notes_source_hint	A web address, a file, or a NoteWaraq link
 @id	ui.linked_notes_source	Source
 @id	ui.linked_notes_browse	Browse for a file…
 @id	ui.linked_notes_start	Start Taking Linked Notes
@@ -2024,7 +2009,7 @@
 @id	ui.remove_section_password	Remove Password
 @id	ui.remove_section_password_about	The section is unlocked and kept as an ordinary section, readable without a password.
 @id	ui.lock_section_left_open	Lock Protected Section
-@id	ui.lock_section_left_open_about	This section was left unlocked when NoteCraft last closed. Enter its password to lock it again.
+@id	ui.lock_section_left_open_about	This section was left unlocked when NoteWaraq last closed. Enter its password to lock it again.
 @id	ui.section_password	Password
 @id	ui.confirm_section_password	Confirm password
 @id	ui.old_section_password	Current password
@@ -2098,7 +2083,7 @@
 @id	ui.save_custom_groups	Save
 @id	ui.live_captions_tip	Show captions of what your microphone hears, recognised on this computer. Nothing is kept unless you insert it.
 @id	ui.captions_desktop_required	Live captions need the desktop app: the browser and Android versions cannot open the microphone.
-@id	ui.captions_no_recogniser	No speech recogniser is set up. Captions use the Whisper program that comes with NoteCraft, or the one chosen in dictation's settings.
+@id	ui.captions_no_recogniser	No speech recogniser is set up. Captions use the Whisper program that comes with NoteWaraq, or the one chosen in dictation's settings.
 @id	ui.captions_nothing_to_insert	There are no captions to insert yet.
 @id	ui.captions_finishing	Microphone closed. Finishing the last words…
 @id	ui.captions_microphone_closed	Microphone closed
@@ -2115,7 +2100,7 @@
 @id	ui.captions_copy	Copy
 @id	ui.captions_insert	Insert into Page
 @id	ui.captions_insert_tip	Put the captions in the page at the caret, as plain text
-@id	ui.captions_scope	Captions come from the microphone only: sound that NoteCraft or other apps play is not captioned. Words are recognised on this computer, not by a service, and are not kept unless you insert them.
+@id	ui.captions_scope	Captions come from the microphone only: sound that NoteWaraq or other apps play is not captioned. Words are recognised on this computer, not by a service, and are not kept unless you insert them.
 @id	ui.captions_problem	Captions stopped: {problem}
 @id	ui.captions_set_up_recognition	Set Up Speech Recognition…
 @id	ui.captions_microphone_privacy	Microphone Privacy Settings…
@@ -2145,9 +2130,9 @@
 @id	ui.screen_clipping_tip	Pick an area of the screen and put a picture of it in the page
 @id	ui.screen_clip_an_area	Clip an area of the screen
 @id	ui.screen_clip_capture_command	Capture command...
-@id	ui.screen_clip_desktop_required	Screen Clipping needs the NoteCraft desktop app. Here, take a screenshot with your system's own tool, then paste it into the page with Ctrl+V.
+@id	ui.screen_clip_desktop_required	Screen Clipping needs the NoteWaraq desktop app. Here, take a screenshot with your system's own tool, then paste it into the page with Ctrl+V.
 @id	ui.screen_clip_bad_command	This command has a quote that is not closed.
-@id	ui.screen_clip_no_tool	NoteCraft found no screen capture tool on this computer. Install GNOME Screenshot, Spectacle, grim with slurp, Flameshot, maim or scrot, or type a capture command below.
+@id	ui.screen_clip_no_tool	NoteWaraq found no screen capture tool on this computer. Install GNOME Screenshot, Spectacle, grim with slurp, Flameshot, maim or scrot, or type a capture command below.
 @id	ui.screen_clip_stopped	The screen capture stopped before it was done.
 @id	ui.screen_clip_cannot_run	Cannot run {program}: {error}
 @id	ui.screen_clip_too_large	The clipping is too large to put in the page.
@@ -2162,8 +2147,8 @@
 @id	ui.screen_clip_waiting_for_clipboard	Waiting for the clipping. Pick an area of the screen, or press Cancel.
 @id	ui.screen_clip_command_label	Capture command
 @id	ui.screen_clip_system_tool	Leave it empty to use this computer's own tool: {command}
-@id	ui.screen_clip_no_system_tool	This computer has no capture tool NoteCraft knows, so a command is needed.
-@id	ui.screen_clip_command_explain	Put {file} where the command saves its picture; NoteCraft reads it when the command ends. Without {file}, NoteCraft waits for the command to put a picture on the clipboard.
+@id	ui.screen_clip_no_system_tool	This computer has no capture tool NoteWaraq knows, so a command is needed.
+@id	ui.screen_clip_command_explain	Put {file} where the command saves its picture; NoteWaraq reads it when the command ends. Without {file}, NoteWaraq waits for the command to put a picture on the clipboard.
 @id	ui.screen_clip_save	Save
 @id	ui.screen_clip_save_and_clip	Save and Clip
 @id	ui.screen_clip_command_saved	Capture command saved.
@@ -2180,7 +2165,7 @@
 @id	ui.recording_audio_started	Recording audio. Notes you write now are linked to this moment in the recording.
 @id	ui.recording_cannot_play	This recording cannot be played here: {error}
 @id	ui.recording_cannot_start	Recording could not start: {error}
-@id	ui.recording_desktop_required	Recording needs the NoteCraft desktop app. Here, record with your device's own app, then attach the file to the page.
+@id	ui.recording_desktop_required	Recording needs the NoteWaraq desktop app. Here, record with your device's own app, then attach the file to the page.
 @id	ui.recording_missing	The recording this note was written during is no longer beside the page.
 @id	ui.recording_needs_an_editable_page	Open a page you can edit to record into it.
 @id	ui.recording_nothing	nothing was recorded
@@ -2201,7 +2186,7 @@
 @id	ui.recording_video_started	Recording video. Notes you write now are linked to this moment in the recording.
 @id	ui.video_bad_command	This command has a quote that is not closed.
 @id	ui.video_cannot_run	Cannot run {program}: {error}
-@id	ui.video_command_explain	Leave it empty to use FFmpeg with this computer's camera and microphone. Put {file} where the command saves the video; NoteCraft stops the command at Stop.
+@id	ui.video_command_explain	Leave it empty to use FFmpeg with this computer's camera and microphone. Put {file} where the command saves the video; NoteWaraq stops the command at Stop.
 @id	ui.video_command_label	Recording command
 @id	ui.video_command_needs_file	The command must have {file} where it saves the video.
 @id	ui.video_command_save	Save
@@ -2209,7 +2194,7 @@
 @id	ui.video_command_saved	Recording command saved.
 @id	ui.video_join_failed	FFmpeg could not join the recorded parts.
 @id	ui.video_no_camera	No camera was found.
-@id	ui.video_no_recorder	NoteCraft records video with FFmpeg, which is not installed. Install FFmpeg, or type a recording command below.
+@id	ui.video_no_recorder	NoteWaraq records video with FFmpeg, which is not installed. Install FFmpeg, or type a recording command below.
 @id	ui.video_recorder_stopped	The video recorder stopped by itself.
 @id	ui.video_recording_command	Recording command...
 @id	ui.ink_to_text	Ink to Text
@@ -2234,3 +2219,7 @@
 @id	ui.ink_to_math_language	Reads handwritten letters, digits and signs on this computer. Write fractions, roots and other layouts in TeX. Nothing is uploaded.
 @id	ui.attach_page_changed	Another page was opened before the file was added. Open the page and add the file again.
 @id	ui.search_in_handwriting	In handwriting: {words}
+@id	transcribe.model_download	Download the speech model (57 MB)
+@id	transcribe.model_downloading	Downloading the speech model: {percent}%
+@id	transcribe.model_failed	The speech model could not be downloaded: {error}
+@id	ui.waraq_software	Waraq Software

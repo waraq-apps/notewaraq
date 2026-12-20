@@ -19,4 +19,3 @@ Una tabla se lee como líneas de texto. Sus celdas se encuentran con la búsqued
 
 ![Una tabla de datos de pedidos con número de pedido, fechas, cliente, tienda, producto, cantidad y precio unitario](assets/ocr-data-grid.png)
 
-Crédito: capturas de pantalla del proyecto DashCraft, con su licencia MIT o Apache-2.0. Los datos son ficticios.

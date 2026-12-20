@@ -1,4 +1,4 @@
-//! Playing a recording back in NoteCraft (issue #261): play, pause, and go to a time, such as
+//! Playing a recording back in NoteWaraq (issue #261): play, pause, and go to a time, such as
 //! the moment a note was written during the recording.
 //!
 //! The sound is read whole from a WAV file and played on the system's default output.
@@ -107,7 +107,7 @@ fn output(shared: Arc<Shared>) -> Result<cpal::Stream, String> {
         cpal::SampleFormat::U16 => stream!(u16),
         cpal::SampleFormat::U8 => stream!(u8),
         cpal::SampleFormat::I8 => stream!(i8),
-        _ => return Err("the sound output uses a sample format NoteCraft cannot play".into()),
+        _ => return Err("the sound output uses a sample format NoteWaraq cannot play".into()),
     }
     .map_err(|e| format!("cannot open the sound output: {e}"))?;
     stream.play().map_err(|e| format!("cannot start the sound output: {e}"))?;

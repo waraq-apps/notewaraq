@@ -102,6 +102,7 @@ impl Review {
                 confirm = Some((crate::tl_id!("ui.insert"), Action::Insert));
             } else {
                 ui.label(crate::tl_id!("transcribe.local_requirements"));
+                super::speech_model::offer(ui, ctx);
                 ui.label(crate::tl_id!("transcribe.page_audio"));
                 if self.assets.is_empty() {
                     ui.label(crate::tl_id!("transcribe.no_audio"));

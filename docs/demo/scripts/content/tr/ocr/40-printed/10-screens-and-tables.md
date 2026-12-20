@@ -12,4 +12,3 @@ Bir tablo, satır satır metin olarak okunur. Hücreleri aramayla bulunur, ama t
 
 ![Sipariş numarası, tarihler, müşteri, mağaza, ürün, adet ve birim fiyat sütunlu bir sipariş veri tablosu](assets/ocr-data-grid.png)
 
-Katkı: DashCraft projesinden ekran görüntüleri, MIT veya Apache-2.0 lisansı altında. Veriler kurgusaldır.

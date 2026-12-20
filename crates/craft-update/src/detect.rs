@@ -91,7 +91,7 @@ pub(crate) fn appimage_version(name: &str, stems: &[&str]) -> Option<Option<Stri
 /// Who our Windows Installer packages name as their publisher.
 #[cfg_attr(not(windows), allow(dead_code))]
 // NoteCraft publishes as itself. The shared code used the ArtCraft publisher here.
-const PUBLISHER: &str = "AlienTech Software";
+const PUBLISHER: &str = "Waraq";
 
 /// Whether an uninstall entry's `DisplayName` and `Publisher` are `app`'s, under any name its
 /// installers have registered.

@@ -457,7 +457,7 @@ pub fn run(notebooks: &[PathBuf], folder: &Path, keep: usize, every_hours: u32, 
 /// The backup in the folder `snapshot`, checked to be a whole one.
 pub fn open(snapshot: &Path) -> Result<Snapshot> {
     let snapshot = canonical(snapshot)?;
-    read_snapshot(&snapshot).ok_or_else(|| StoreError::invalid("that folder is not a NoteCraft backup"))
+    read_snapshot(&snapshot).ok_or_else(|| StoreError::invalid("that folder is not a NoteWaraq backup"))
 }
 
 /// " (backup Monday, 30 November 2026)", for the title of what comes back.

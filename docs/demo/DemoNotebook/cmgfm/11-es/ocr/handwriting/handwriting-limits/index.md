@@ -21,4 +21,4 @@ Una página escrita a mano en árabe de un conjunto de datos de dominio público
 
 ![Una hoja de papel rayado con una carta corta escrita a mano en inglés: una palabra tachada y sustituida, otra subrayada y otra garabateada](assets/ocr-letter-en.png)
 
-Una carta escrita a mano en inglés con correcciones, como funciona la tinta en el modo de escritura de NoteCraft. La escritura a mano todavía no se lee.
+Una carta escrita a mano en inglés con correcciones, como funciona la tinta en el modo de escritura de NoteWaraq. La escritura a mano todavía no se lee.

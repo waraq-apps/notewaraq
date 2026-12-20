@@ -6,8 +6,8 @@
 //! formats are read into the same blocks, so the same words are found in either.
 //!
 //! [`Proofing`] holds what the window knows: the dictionaries found, the proofing language chosen
-//! (kept in the settings, apart from the language NoteCraft's own words are in), the checker for
-//! it, the words ignored until NoteCraft is closed, and the thesauri read so far.
+//! (kept in the settings, apart from the language NoteWaraq's own words are in), the checker for
+//! it, the words ignored until NoteWaraq is closed, and the thesauri read so far.
 
 use crate::pageedit;
 use notecraft_formats::Block;
@@ -242,7 +242,7 @@ impl Proofing {
         (status, self.problem.clone())
     }
 
-    /// Passes over a word everywhere until NoteCraft is closed.
+    /// Passes over a word everywhere until NoteWaraq is closed.
     pub fn ignore(&mut self, word: &str) {
         self.ignored.push(word.to_string());
         self.proofer().ignore(word);

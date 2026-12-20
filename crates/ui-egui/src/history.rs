@@ -2,7 +2,7 @@
 //!
 //! Every editor has an undo, and a note taker without one is not safe to write in: one
 //! Delete on a picked block of cells, one Backspace at the top of a line, one box dragged
-//! away, and the words are gone with nothing to ask for them back. NoteCraft had undo for
+//! away, and the words are gone with nothing to ask for them back. NoteWaraq had undo for
 //! ink strokes only; this is undo for the page.
 //!
 //! **Whole states, not edits.** A step here is the page as it stood: its text, its blocks,

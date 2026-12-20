@@ -917,7 +917,7 @@ fn loading_picture(ui: &mut Ui, size: egui::Vec2) {
 fn draw_inline_images(ui: &mut Ui, spans: &[Span], page_dir: &Path, zoom: f32, block: usize, object_rect: &mut Option<egui::Rect>) {
     for s in spans {
         if let Some(src) = &s.image {
-            // A linked image is the attachment-card form used by NoteCraft. Keep its generated
+            // A linked image is the attachment-card form used by NoteWaraq. Keep its generated
             // shell icon compact; standalone images still use the picture box.
             let size = if s.link.is_some() { egui::vec2(48.0 * zoom, 56.0 * zoom) } else { picture_box(ui, src, zoom) };
             match picture(ui.ctx(), page_dir, src) {

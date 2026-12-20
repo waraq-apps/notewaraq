@@ -1,4 +1,4 @@
-//! Command lines the person types for a tool NoteCraft runs, such as the video recorder of
+//! Command lines the person types for a tool NoteWaraq runs, such as the video recorder of
 //! Insert > Record Video (issue #261): a program and its arguments, `{file}` standing for the
 //! file the tool is to write.
 

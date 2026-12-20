@@ -12,7 +12,7 @@ include!(concat!(env!("OUT_DIR"), "/i18n_source_ids.rs"));
 /// Follow the platform's preferred language until the user chooses one explicitly.
 pub const AUTO: &str = "auto";
 
-/// Languages shown by NoteCraft. XA/XB are ordinary catalog-backed locales whose translations
+/// Languages shown by NoteWaraq. XA/XB are ordinary catalog-backed locales whose translations
 /// mark the English source; a missing row deliberately falls back to unmarked English.
 static EMBEDDED: &craft_i18n::Embedded = &[
     ("en-XA", "", include_str!("../../../i18n/en-XA.tsv")),
@@ -52,7 +52,7 @@ pub struct LanguageChoice {
     pub name: String,
 }
 
-/// Languages NoteCraft can actually display, with their names in their own language.
+/// Languages NoteWaraq can actually display, with their names in their own language.
 pub fn available_languages() -> Vec<LanguageChoice> {
     let mut languages: Vec<LanguageChoice> = I18N
         .languages()

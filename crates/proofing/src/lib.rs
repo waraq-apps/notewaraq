@@ -481,7 +481,7 @@ impl Personal {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir)?;
         }
-        let mut text = String::from("# Words added to NoteCraft's dictionary, one per line.\n");
+        let mut text = String::from("# Words added to NoteWaraq's dictionary, one per line.\n");
         for w in &self.words {
             text.push_str(w);
             text.push('\n');

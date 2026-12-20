@@ -10,7 +10,7 @@ use crate::icons::{self, Icon};
 use crate::ribbon_custom::{self, Command, Group, MOST_COMMANDS, MOST_GROUPS, TABS};
 use egui::Context;
 
-/// A small button drawn with one of NoteCraft's own icons (no font glyph needed), named for
+/// A small button drawn with one of NoteWaraq's own icons (no font glyph needed), named for
 /// screen readers and in its hover text by `name`.
 fn icon_button(ui: &mut egui::Ui, icon: Icon, name: &str) -> egui::Response {
     let response = ui.add_sized([22.0, 18.0], egui::Button::new(""));

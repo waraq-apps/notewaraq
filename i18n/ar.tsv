@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} دفتر|{n} دفتر|{n} دفتران|{n} دفاتر|{n} دفترًا|{n} دفترًا
 @plural	{n} stroke|{n} strokes	{n} ضربة|{n} ضربة|{n} ضربتان|{n} ضربات|{n} ضربةً|{n} ضربةً
 @id	language.name	العربية
-@id	product.about	NoteCraft هو مشروع مكتوب بالكامل بلغة Rust، مطوَّر في العلن من كود أصلي وتوثيق عام. هدفه الجمع بين التنظيم المألوف لـ OneNote وملفات محلية قابلة للنقل يمكنك تفحصها وإنشاء نسخ احتياطية منها ومزامنتها مع الخدمات والأدوات التي تختارها.
-@id	product.long_description	NoteCraft هو إعادة بناء مستقلة ومفتوحة المصدر لتجربة دفاتر OneNote. يحفظ الدفاتر والأقسام والصفحات والصور والمرفقات كمجلدات وملفات عادية على جهازك. يمكنك اختيار كيفية مزامنتها وإنشاء نسخ احتياطية منها باستخدام الأدوات التي تثق بها، دون خادم NoteCraft أو حساب.
-@id	product.short_description	NoteCraft هو إعادة بناء مستقلة ومفتوحة المصدر لتجربة دفاتر OneNote، مبنية حول الملفات المحلية. احتفظ بملاحظاتك على جهازك، واختر الأدوات التي تريد استخدامها لمزامنتها أو إنشاء نسخ احتياطية منها.
+@id	product.about	NoteWaraq هو مشروع مكتوب بالكامل بلغة Rust، مطوَّر في العلن من كود أصلي وتوثيق عام. هدفه الجمع بين التنظيم المألوف لـ OneNote وملفات محلية قابلة للنقل يمكنك تفحصها وإنشاء نسخ احتياطية منها ومزامنتها مع الخدمات والأدوات التي تختارها.
+@id	product.long_description	NoteWaraq هو إعادة بناء مستقلة ومفتوحة المصدر لتجربة دفاتر OneNote. يحفظ الدفاتر والأقسام والصفحات والصور والمرفقات كمجلدات وملفات عادية على جهازك. يمكنك اختيار كيفية مزامنتها وإنشاء نسخ احتياطية منها باستخدام الأدوات التي تثق بها، دون خادم NoteWaraq أو حساب.
+@id	product.short_description	NoteWaraq هو إعادة بناء مستقلة ومفتوحة المصدر لتجربة دفاتر OneNote، مبنية حول الملفات المحلية. احتفظ بملاحظاتك على جهازك، واختر الأدوات التي تريد استخدامها لمزامنتها أو إنشاء نسخ احتياطية منها.
 @id	product.tagline	إعادة بناء مستقلة لتجربة OneNote، بملفات محلية ومزامنة وفق اختيارك.
 @id	ui.a_bullet_list	قائمة نقطية
 @id	ui.a_column_left_of_the_caret_s	عمود يسار المؤشر
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	جدول: اختر حجمه
 @id	ui.a_tag_goes_on_a_line_of_text	وسم ينطبق على سطر نصي
 @id	ui.a_to_do_box_on_this_line_ctrl_1	صندوق مهام في هذا السطر (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	جولة في NoteCraft، تُعرض في صفحاتها الخاصة. تُضاف إلى مجلد دفاتر فارغ عند أول تشغيل؛ هذا يضيفها مرة أخرى أو يفتحها إذا كانت لا تزال هنا.
-@id	ui.about_notecraft	حول NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	جولة في NoteWaraq، تُعرض في صفحاتها الخاصة. تُضاف إلى مجلد دفاتر فارغ عند أول تشغيل؛ هذا يضيفها مرة أخرى أو يفتحها إذا كانت لا تزال هنا.
+@id	ui.about_notecraft	حول NoteWaraq
 @id	ui.accent_accent	اللون المميز: {accent}
 @id	ui.accept	قبول
 @id	ui.add	إضافة
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	جميعها تعيش في {folder}
 @id	ui.always_on_top	دائماً في المقدمة
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	معادلة مكتوبة بـ TeX: اختر واحدة للبدء منها
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	تم إعادة تعيين تفضيلات التطبيق. أعد تشغيل NoteCraft لتطبيق الإعدادات الافتراضية.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	تم إعادة تعيين تفضيلات التطبيق. أعد تشغيل NoteWaraq لتطبيق الإعدادات الافتراضية.
 @id	ui.appearance	المظهر
 @id	ui.append_link	إلحاق رابط
 @id	ui.application_preferences	تفضيلات التطبيق
@@ -85,7 +85,6 @@
 @id	ui.browse_for_a_notebook	استعراض دفتر...
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	استعراض الدفاتر في {folder} أو اختر مجلداً آخر.
 @id	ui.brush_pen	قلم فرشاة
-@id	ui.built_with	مبني باستخدام
 @id	ui.bullets	نقاط
 @id	ui.cancel	إلغاء
 @id	ui.cancel_import	إلغاء الاستيراد
@@ -107,7 +106,7 @@
 @id	ui.choose_a_section_to_see_its_pages	اختر قسماً لرؤية صفحاته.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	اختر رمزاً للإدراج عند المؤشر
 @id	ui.choose_how_to_insert_a_picture	اختر كيفية إدراج صورة
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	اختر ما تسجله NoteCraft محلياً. لا يتم رفع أي شيء تلقائياً.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	اختر ما تسجله NoteWaraq محلياً. لا يتم رفع أي شيء تلقائياً.
 @id	ui.chosen_for_this_page	مختار لهذه الصفحة
 @id	ui.circle	دائرة
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	مسح جميع جلسات التليمتري المحلية وملفات ZIP للتليمتري المصدرة؟
@@ -142,7 +141,6 @@
 @id	ui.contact	اتصل
 @id	ui.convert	تحويل
 @id	ui.convert_to_gridcraft_2	التحويل إلى GridCraft\n
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	التحويل إلى GridCraft: GridCraft غير مثبت
 @id	ui.copied	تم النسخ
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	ينسخ الملف ويضع صورة واحدة لكل صفحة مطبوعة.
 @id	ui.copy	نسخ
@@ -221,7 +219,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	أسقط ملفًا على الصفحة لإضافته
 @id	ui.edit	تحرير
 @id	ui.editing	جارٍ التحرير...
-@id	ui.egui_and_eframe	egui و eframe
 @id	ui.ellipse	قطع ناقص
 @id	ui.email	البريد الإلكتروني
 @id	ui.english	الإنجليزية
@@ -260,8 +257,6 @@
 @id	ui.forward	إلى الأمام
 @id	ui.forward_to_the_page_after_alt_right	الانتقال إلى الصفحة التالية (Alt+Right)
 @id	ui.fountain_pen	قلم حبري
-@id	ui.from_camera	من الكاميرا
-@id	ui.from_online	من الإنترنت
 @id	ui.full_page	صفحة كاملة
 @id	ui.full_page_view_2	عرض\nالصفحة الكاملة
 @id	ui.full_path_copied	تم نسخ المسار الكامل
@@ -317,14 +312,13 @@
 @id	ui.interface_size	حجم الواجهة
 @id	ui.interface_size_hint	يكبّر الشريط والقوائم والصفحة أو يصغّرها على هذه الشاشة.
 @id	ui.interface_size_percent	{percent}٪
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	المشاكل، خارطة الطريق والتوثيق كلها موجودة. لا تتحدث NoteCraft معها أو مع أي خدمة أخرى بشكل مستقل.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	إنه مدرج لذا فإن مجلد الصفحة ليس سريًا.
 @id	ui.italic	مائل
 @id	ui.italic_ctrl_i	مائل (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	التبرير ينطبق على فقرة نصية
 @id	ui.keep_this_window_above_the_others	إبقاء هذه النافذة فوق النوافذ الأخرى
-@id	ui.kept_the_original_drawing_file_path	احتوى ملف الرسم في هذه الصفحة على خطوط لا يستطيع NoteCraft تحريرها. تم الاحتفاظ بالملف الأصلي باسم {path}.
+@id	ui.kept_the_original_drawing_file_path	احتوى ملف الرسم في هذه الصفحة على خطوط لا يستطيع NoteWaraq تحريرها. تم الاحتفاظ بالملف الأصلي باسم {path}.
 @id	ui.label	تسمية
 @id	ui.label_not_built_yet	{label}: لم يُبنَ بعد
 @id	ui.label_nothing_to_action	{label}: لا شيء لـ {action}
@@ -352,12 +346,11 @@
 @id	ui.local_diagnostics	تشخيصات محلية
 @id	ui.local_diagnostics_and_usage	التشخيصات المحلية والاستخدام
 @id	ui.logging_folder_folder	مجلد التسجيل: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	تبقى السجلات وبيانات التليميتري على هذا الجهاز. لا ترسل NoteCraftها تلقائيًا.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	تبقى السجلات وبيانات التليميتري على هذا الجهاز. لا ترسل NoteWaraqها تلقائيًا.
 @id	ui.magenta	أرجواني محمر
 @id	ui.make_subpage	اجعلها صفحة فرعية
 @id	ui.make_the_page_larger	تكبير الصفحة
 @id	ui.make_the_page_smaller	تصغير الصفحة
-@id	ui.many_thanks_to_its_authors_and_contributors	— شكرًا جزيلاً لمؤلفيه ومساهמיه.
 @id	ui.markdown	Markdown
 @id	ui.match_case	مطابقة حالة الأحرف
 @id	ui.math	رياضيات
@@ -372,8 +365,7 @@
 @id	ui.merge	دمج
 @id	ui.mermaid	Mermaid
 @id	ui.mint	نعناع
-@id	ui.mit_license	ترخيص MIT
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT أو Apache-2.0، حسب اختيارك. لا يغطي هذا عمل الكوالا الفني؛ انظر ATTRIBUTION.md.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	برخصة MIT أو Apache-2.0 حسب اختيارك.
 @id	ui.mode	الوضع
 @id	ui.modify_tool	أداة التعديل
 @id	ui.more	المزيد...
@@ -423,7 +415,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	لا توجد دفترة بعد. استخدم "دفتر جديد".
 @id	ui.no_pages_in_this_section_yet	لا توجد صفحات في هذا القسم بعد.
 @id	ui.no_pages_match	لا تطابق أي صفحة.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	لا توجد نسخ محفوظة بعد. يحتفظ NoteCraft بنسخة عند تغيير الصفحة.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	لا توجد نسخ محفوظة بعد. يحتفظ NoteWaraq بنسخة عند تغيير الصفحة.
 @id	ui.none	لا شيء
 @id	ui.normal_view	عرض عادي\n
 @id	ui.not_built	غير مبنٍ
@@ -431,7 +423,7 @@
 @id	ui.not_built_yet	لم يتم بناؤه بعد
 @id	ui.not_drawn_why	لم يُرسم: {why}
 @id	ui.not_used_by_the_page	غير مستخدم من قبل الصفحة
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	تدوين الملاحظات والتنظيم بـ Rust النقي. ملاحظاتك هي مجلدات وملفات عادية.
+@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	ملاحظاتك ملفات عادية على جهازك.
 @id	ui.notebook	دفتر
 @id	ui.notebook_closed_its_files_are_still_on_disk	تم إغلاق الدفتر؛ لا تزال ملفاته على القرص
 @id	ui.notebook_created	تم إنشاء الدفتر
@@ -451,11 +443,11 @@
 @id	ui.notebooks_folder_folder	مجلد الدفترة: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	ستظهر الدفترة التي تفتحها هنا.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	وجد NoteCraft مرفقاً غير مرجع من قبل هذه الصفحة:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	وجد NoteCraft مرفقاً بدون أيقونته المولدة:
-@id	ui.notecraft_ruled	خطوط NoteCraft
-@id	ui.notecraft_squares	مربعات NoteCraft
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	وجد NoteWaraq مرفقاً غير مرجع من قبل هذه الصفحة:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	وجد NoteWaraq مرفقاً بدون أيقونته المولدة:
+@id	ui.notecraft_ruled	خطوط NoteWaraq
+@id	ui.notecraft_squares	مربعات NoteWaraq
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	الملاحظات كمجلدات عادية. افتح صفحة، أو أنشئ دفتراً للبدء.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	لا يوجد شيء في {path}: الرابط يشير إلى صفحة أو ملف غير موجود
 @id	ui.nothing_here_can_show_this_kind_of_file	لا يمكن لأي شيء هنا عرض هذا النوع من الملفات.
@@ -467,11 +459,9 @@
 @id	ui.off_2	إيقاف
 @id	ui.office_document	مستند Office
 @id	ui.office_text_inspection	فحص نص Office
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	موافق
 @id	ui.one_tree_of_notebooks	شجرة واحدة من الدفترة
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive و SharePoint: غير مبنين. وجه NoteCraft إلى مجلد يراقه أداة المزامنة الخاصة بك بالفعل، وسيكون الأمر نفسه.
-@id	ui.onenote_import	استيراد OneNote
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive و SharePoint: غير مبنين. وجه NoteWaraq إلى مجلد يراقه أداة المزامنة الخاصة بك بالفعل، وسيكون الأمر نفسه.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	الدفترة عبر الإنترنت (OneDrive، SharePoint) غير مبنية. الدفتر في مجلد تراقه أداة المزامنة الخاصة بك يتم مزامنته بواسطةها.
 @id	ui.only_a_list_item_can_be_indented	يمكن فقط لعنصر قائمة أن يكون مسنداً
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	افتحه فقط إذا كنت تثق في الملف والشخص الذي أنشأه.
@@ -486,7 +476,6 @@
 @id	ui.open_in_folder	فتح في المجلد
 @id	ui.open_name	فتح {name}
 @id	ui.open_telemetry_folder	فتح مجلد التتبع
-@id	ui.open_the_artcraft_discord	فتح Discord الخاص بـ ArtCraft
 @id	ui.open_this_notebook	فتح هذا الدفتر
 @id	ui.open_using_shell	فتح باستخدام الواجهة السطرية
 @id	ui.open_with_associated_app	فتح بالتطبيق المرتبط
@@ -540,14 +529,13 @@
 @id	ui.pictures	الصور
 @id	ui.plain	عادي
 @id	ui.plain_text	نص عادي
-@id	ui.powered_by	مدعوم بواسطة
 @id	ui.pressure_sensitivity_now_of_100	حساسية الضغط {now} تساوي 100
 @id	ui.pressure_sensitivity_unavailable	حساسية الضغط غير متاحة
 @id	ui.previous	السابق
 @id	ui.previous_match_shift_enter	المطابقة السابقة (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	الطباعة متاحة لمستندات PDF وOffice.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	الخصوصية هي أولويتنا القصوى. تبقى جميع السجلات والبيانات التشخيصية على هذا الجهاز. لا ترسل NoteCraftها تلقائياً.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	الخصوصية هي أولويتنا القصوى. تبقى السجلات والبيانات التشخيصية على هذا الجهاز. لا ترسل NoteCraftها إلينا.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	الخصوصية هي أولويتنا القصوى. تبقى جميع السجلات والبيانات التشخيصية على هذا الجهاز. لا ترسل NoteWaraqها تلقائياً.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	الخصوصية هي أولويتنا القصوى. تبقى السجلات والبيانات التشخيصية على هذا الجهاز. لا ترسل NoteWaraqها إلينا.
 @id	ui.promote_subpage	رقِّ الصفحة الفرعية
 @id	ui.purple	بنفسجي
 @id	ui.put_a_sheet_to_draw_on_into_the_page	أضف ورقة للرسم داخل الصفحة
@@ -581,9 +569,9 @@
 @id	ui.replay	إعادة تشغيل
 @id	ui.reset_app_preferences	إعادة تعيين تفضيلات التطبيق
 @id	ui.reset_app_preferences_2	إعادة تعيين تفضيلات التطبيق…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	هل تريد إعادة تعيين تفضيلات NoteCraft المحفوظة إلى إعداداتها الافتراضية المدمجة؟
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	هل تريد إعادة تعيين تفضيلات NoteWaraq المحفوظة إلى إعداداتها الافتراضية المدمجة؟
 @id	ui.reset_preferences	إعادة تعيين التفضيلات
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	إعادة تعيين السمات، التخطيط، خيارات الشريط، وتفضيلات NoteCraft المحفوظة الأخرى إلى إعداداتها الافتراضية.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	إعادة تعيين السمات، التخطيط، خيارات الشريط، وتفضيلات NoteWaraq المحفوظة الأخرى إلى إعداداتها الافتراضية.
 @id	ui.restore	استعادة
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	استعادة الصفحات والأقسام والمجموعات التي تمت إزالتها من هذا دفتر الملاحظات
 @id	ui.restored_the_saved_page_version	تم استعادة نسخة الصفحة المحفوظة
@@ -662,7 +650,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	اتجاه سريان النص
-@id	ui.thank_you_for_trying_notecraft	شكراً لمحاولة NoteCraft!
+@id	ui.thank_you_for_trying_notecraft	شكراً لمحاولة NoteWaraq!
 @id	ui.that_file_has_nothing_in_it_to_put_back	هذا الملف لا يحتوي على شيء يمكن إعادته
 @id	ui.that_file_is_not_in_this_page_s_folder	هذا الملف ليس في مجلد هذه الصفحة
 @id	ui.that_is_not_something_a_page_can_hold	هذه ليست شيئاً يمكن للصفحة احتواؤه
@@ -670,12 +658,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	هذه الصفحة ليست في دفتر مفتوح
 @id	ui.the_attachment_returned_an_invalid_page_link	أرجعت المرفق رابط صفحة غير صالح
 @id	ui.the_built_in_default	الافتراضي المدمج
-@id	ui.the_code	الكود
 @id	ui.the_diagnostics_folder_could_not_be_created_error	تعذر إنشاء مجلد التشخيص: {{error}}
 @id	ui.the_file_could_not_be_opened_error	تعذر فتح الملف: {{error}}
 @id	ui.the_file_is_gone	الملف مفقود
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	تم إزالة الملف من القرص. التراجع لا يعيد الملف.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	الملف آمن. يمكن لـ NoteCraft إضافة رابط إليه في نهاية الصفحة.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	الملف آمن. يمكن لـ NoteWaraq إضافة رابط إليه في نهاية الصفحة.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	لم يتم إرفاق الملف: أرجعت أمر الإرفاق نتيجة غير متوقعة.
 @id	ui.the_folder_could_not_be_opened_error	تعذر فتح المجلد: {{error}}
 @id	ui.the_format_is_set_when_the_page_is_created	يتم تحديد التنسيق عند إنشاء الصفحة
@@ -683,7 +670,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	يبقى آخر أداة على الحامل
 @id	ui.the_notebook_could_not_be_deleted_error	تعذر حذف الدفتر: {{error}}
 @id	ui.the_notebook_or_section_setting	إعداد الدفتر أو القسم
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	الملف الأصلي لا يزال آمناً. يمكن لـ NoteCraft إعادة توليد الأيقونة بجانبه.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	الملف الأصلي لا يزال آمناً. يمكن لـ NoteWaraq إعادة توليد الأيقونة بجانبه.
 @id	ui.the_page_beside_the_notebooks	الصفحة بجوار الدفاتر
 @id	ui.the_page_is_colour	لون الصفحة هو {{colour}}
 @id	ui.the_page_is_the_theme_s_own_colour	الصفحة بلون السمة الخاص بها
@@ -694,7 +681,6 @@
 @id	ui.the_welcome_notebook	دفتر الترحيب
 @id	ui.the_whole_page_reads_left_to_right	تقرأ الصفحة بأكملها من اليسار إلى اليمين
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	تقرأ الصفحة بأكملها من اليمين إلى اليسار (العربية، العبرية)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	النافذة مرسومة على وحدة معالجة الرسومات. الأيقونات مرسومة بالكود. الشعار هو الصورة الوحيدة.
 @id	ui.theme	السمة
 @id	ui.theme_theme	سمة {{theme}}
 @id	ui.theme_theme_2	السمة: {{theme}}
@@ -713,7 +699,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	سيتم فتح هذا الملف بواسطة التطبيق المرتبط به.
 @id	ui.this_notebook_s_recycle_bin_is_empty	سلة المحذوفات لهذا الدفتر فارغة.
 @id	ui.this_page	هذه الصفحة
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	تحتوي هذه الصفحة على ترميز لا تحرره NoteCraft بعد، لذا تُعرض كما تقرأ.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	تحتوي هذه الصفحة على ترميز لا تحرره NoteWaraq بعد، لذا تُعرض كما تقرأ.
 @id	ui.this_page_reads_left_to_right	تقرأ هذه الصفحة من اليسار إلى اليمين
 @id	ui.this_page_reads_right_to_left	تقرأ هذه الصفحة من اليمين إلى اليسار
 @id	ui.this_paragraph_decides_from_its_own_first_letter	يقرر هذا الفقرة من حرفها الأول الخاص بها
@@ -748,13 +734,12 @@
 @id	ui.top	أعلى
 @id	ui.triangle	مثلث
 @id	ui.type	النوع
-@id	ui.under_the	تحت الـ
 @id	ui.undo	تراجع
 @id	ui.undo_ctrl_z	تراجع (Ctrl+Z)
 @id	ui.undo_stroke	تراجع \nstroke
 @id	ui.unread	غير مقروء
 @id	ui.updated_the_welcome_notebook	تم تحديث دفتر الترحيب
-@id	ui.use_notecraft_s_own_title_bar	استخدم شريط العنوان الخاص بـ NoteCraft
+@id	ui.use_notecraft_s_own_title_bar	استخدم شريط العنوان الخاص بـ NoteWaraq
 @id	ui.use_the_system_title_bar	استخدم شريط عنوان النظام
 @id	ui.version_version_alpha	الإصدار {version} (ألفا)
 @id	ui.very_large	كبير جداً
@@ -763,7 +748,7 @@
 @id	ui.views	العرض
 @id	ui.warn	تحذير
 @id	ui.web_site_to_visit	الموقع الإلكتروني لزيارته
-@id	ui.welcome_to_notecraft	مرحباً بك في NoteCraft
+@id	ui.welcome_to_notecraft	مرحباً بك في NoteWaraq
 @id	ui.what_should_happen_to_this_file	ماذا يجب أن يحدث لهذا الملف؟
 @id	ui.what_to_add	ما الذي يجب إضافته
 @id	ui.wide	واسع
@@ -783,7 +768,7 @@
 @id	ui.zoom_out	تصغير
 @id	ui.zoom_to_100	تكبير إلى 100%
 @id	ui.welcome_format_title	اختر تنسيق الصفحة
-@id	ui.welcome_format_body	يحفظ NoteCraft كل صفحة بصيغة HTML (موصى بها) أو Markdown من نوع CommonMark + GFM. تستخدم الصفحات الجديدة التنسيق الذي تختاره هنا. يمكنك تغييره لاحقا.
+@id	ui.welcome_format_body	يحفظ NoteWaraq كل صفحة بصيغة HTML (موصى بها) أو Markdown من نوع CommonMark + GFM. تستخدم الصفحات الجديدة التنسيق الذي تختاره هنا. يمكنك تغييره لاحقا.
 @id	ui.welcome_format_next	التالي
 @id	ui.welcome_notebook_prompt_format	التنسيق: {format}.
 @id	ui.welcome_notebook_prompt_title	هل تريد إضافة دفتر الترحيب؟
@@ -795,9 +780,9 @@
 @id	ui.welcome_wizard_back	رجوع
 @id	ui.welcome_wizard_finish	إنهاء
 @id	ui.welcome_wizard_done_title	شكرا لك
-@id	ui.welcome_wizard_done_body	أصبح NoteCraft جاهزا للاستخدام. تم حفظ اختياراتك. لن يظهر هذا الإعداد مرة أخرى إلا بعد إعادة ضبط التفضيلات.
+@id	ui.welcome_wizard_done_body	أصبح NoteWaraq جاهزا للاستخدام. تم حفظ اختياراتك. لن يظهر هذا الإعداد مرة أخرى إلا بعد إعادة ضبط التفضيلات.
 @id	ui.update_prompt.available	{app} {version} متاح مع أحدث الميزات وإصلاحات الأخطاء.
-@id	ui.check_for_updates_hint	يتحقق من GitHub بحثًا عن إصدار أحدث في كل مرة يبدأ فيها NoteCraft، وعند الضغط على التحقق من التحديثات. لا يُنزَّل التحديث ولا يُثبَّت إلا عند الضغط على تحديث وإعادة التشغيل.
+@id	ui.check_for_updates_hint	يتحقق من GitHub بحثًا عن إصدار أحدث في كل مرة يبدأ فيها NoteWaraq، وعند الضغط على التحقق من التحديثات. لا يُنزَّل التحديث ولا يُثبَّت إلا عند الضغط على تحديث وإعادة التشغيل.
 @id	ui.update_check_off_at_start	عدم التحقق من التحديثات عند بدء التشغيل
 @id	ui.update_check_not_saved	تعذّر حفظ إعداد التحديثات: {error}
 @id	ui.update_prompt.newest_available	{app} {version} هو أحدث إصدار متاح.
@@ -815,7 +800,7 @@
 @id	ui.update_prompt.close	إغلاق
 @id	ui.notebooks_folder	مجلد الدفاتر
 @id	ui.notebooks_folder_hint	الدفاتر الموجودة في المجلد الذي تختاره تفتح الآن. الدفاتر الجديدة تُحفظ هناك. لا يُنقل أي شيء.
-@id	ui.notebooks_folder_current	يحفظ NoteCraft الدفاتر الجديدة في {folder}.
+@id	ui.notebooks_folder_current	يحفظ NoteWaraq الدفاتر الجديدة في {folder}.
 @id	ui.change_notebooks_folder	تغيير مجلد الدفاتر...
 @id	ui.use_the_default_notebooks_folder	استخدام المجلد الافتراضي
 @id	ui.choose_the_notebooks_folder	اختر مجلد الدفاتر
@@ -853,3 +838,9 @@
 @id	ui.template_arabesque_page	أرابيسك
 @id	ui.template_arabesque_edge_ltr_page	أرابيسك (edge)
 @id	ui.template_arabesque_edge_rtl_page	أرابيسك (edge, RTL)
+@id	transcribe.local_requirements	يجري التفريغ الصوتي على هذا الجهاز بمحرك Whisper. يُنزَّل نموذج الكلام (57 ميغابايت) مرة واحدة. ملفات WAV وFLAC وMP3 وOgg حتى 64 ميغابايت تبقى على هذا الجهاز.
+@id	transcribe.bundle_missing	نموذج الكلام غير موجود على هذا الجهاز بعد. نزّله أولاً.
+@id	transcribe.model_download	تنزيل نموذج الكلام (57 ميغابايت)
+@id	transcribe.model_downloading	جارٍ تنزيل نموذج الكلام: {percent}%
+@id	transcribe.model_failed	تعذّر تنزيل نموذج الكلام: {error}
+@id	ui.waraq_software	ورق للبرمجيات

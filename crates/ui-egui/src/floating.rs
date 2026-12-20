@@ -368,7 +368,7 @@ fn button(glyph: Glyph, label: &'static str, tip: &'static str, act: Act) -> Bar
     BarButton { glyph, label, tip, act }
 }
 
-/// The toolbar OneNote shows over a right click on text, with what NoteCraft can do. The
+/// The toolbar OneNote shows over a right click on text, with what NoteWaraq can do. The
 /// editor has no fonts, sizes, colours or highlighter to offer, so they are left off rather
 /// than drawn and ignored.
 pub fn text_bar() -> Bar {

@@ -25,7 +25,7 @@ fn a_hunspell_dictionary_checks_words_with_their_endings_and_suggests() {
     let (proofer, problem) = Proofer::open(&catalog, "en-US", Personal::default());
     assert!(problem.is_none(), "{problem:?}");
     assert_eq!(proofer.status(), Status::Checking { native: false });
-    for right in ["the", "The", "cats", "jumped", "notes", "NoteCraft", "Happy"] {
+    for right in ["the", "The", "cats", "jumped", "notes", "NoteWaraq", "Happy"] {
         assert!(proofer.is_correct(right), "{right}");
     }
     for wrong in ["teh", "catts", "jumpped", "speling"] {

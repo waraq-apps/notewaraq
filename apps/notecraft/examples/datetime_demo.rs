@@ -45,7 +45,7 @@ impl eframe::App for Demo {
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([520.0, 420.0]).with_title("NoteCraft date and time"),
+        viewport: egui::ViewportBuilder::default().with_inner_size([520.0, 420.0]).with_title("NoteWaraq date and time"),
         ..Default::default()
     };
     eframe::run_native("notecraft-datetime-demo", options, Box::new(|_cc| Ok(Box::<Demo>::default())))

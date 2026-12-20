@@ -30,7 +30,7 @@ Bir yapılacak satırı, her Markdown okuyucusunun anladığı bir görev listes
 
 #hatırla Rezervasyon numarası ekli dosyada.
 
-NoteCraft işaretin yerine simgeyi çizer, ama dosyada yazan sözcüktür; böylece notlarınız her düzenleyicide
+NoteWaraq işaretin yerine simgeyi çizer, ama dosyada yazan sözcüktür; böylece notlarınız her düzenleyicide
 okunabilir kalır ve bir terminalden aranabilir. Sadece etiket gibi görünen bir sözcük, örneğin boşluksuz
 #fikirler, olduğu gibi bırakılır.
 

@@ -66,7 +66,7 @@ pub fn paragraph_of(href: &str) -> Option<String> {
 pub enum Link {
     /// A web address or another scheme the operating system handles (`https:`, `mailto:`).
     Web(String),
-    /// A NoteCraft node: a notebook, section group, section or page folder.
+    /// A NoteWaraq node: a notebook, section group, section or page folder.
     Node(PathBuf),
     /// A file, or a folder that is not a node (such as `assets/`).
     File(PathBuf),
@@ -394,7 +394,7 @@ mod tests {
         assert_eq!(resolve_in(&roots, &b, &uri), Link::Node(b.clone()), "and from the page itself");
 
         // Upper case scheme, and a fragment on the end, are the same link.
-        let shouted = uri.replacen("notecraft:", "NoteCraft:", 1);
+        let shouted = uri.replacen("notecraft:", "NoteWaraq:", 1);
         assert_eq!(resolve_in(&roots, &a, &shouted), Link::Node(b.clone()));
         assert_eq!(resolve_in(&roots, &a, &format!("{uri}#heading")), Link::Node(b.clone()));
 

@@ -463,7 +463,7 @@ fn task_file_name(title: &str) -> String {
 
 /// Home > Follow-up Task (issue #551): a task from a note, written as a calendar task file
 /// (`.ics`, a `VTODO`) in `folder`, with a link back to the page. Any task list that reads
-/// calendar files takes it; NoteCraft signs in to nothing and sends nothing. The page itself is
+/// calendar files takes it; NoteWaraq signs in to nothing and sends nothing. The page itself is
 /// not changed, so its To Do tags stay as they are.
 fn task_create(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let page = s.resolve(req(p, "path")?)?;
@@ -489,8 +489,8 @@ fn task_create(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let page_title = tree::read_node(&page).map(|n| n.title).filter(|t| !t.trim().is_empty()).unwrap_or_else(|| tree::UNTITLED_PAGE.to_string());
     let description = match (notes.is_empty(), url.is_empty()) {
         (_, true) => notes.to_string(),
-        (true, false) => format!("From the NoteCraft page {page_title}: {url}"),
-        (false, false) => format!("{notes}\n\nFrom the NoteCraft page {page_title}: {url}"),
+        (true, false) => format!("From the NoteWaraq page {page_title}: {url}"),
+        (false, false) => format!("{notes}\n\nFrom the NoteWaraq page {page_title}: {url}"),
     };
     let todo = notecraft_formats::ics::Todo {
         uid: format!("{}@notecraft", notecraft_model::id::new_id()),
@@ -1560,7 +1560,7 @@ pub fn registry() -> &'static [CommandSpec] {
 fn commands_markdown() -> String {
     let mut out = String::from(
         "# Commands\n\nGenerated from the command registry. Do not edit by hand: run\n`UPDATE_DOCS=1 cargo test -p notecraft-engine commands_doc` to refresh it.\n\
-         Every front end (window, `notecraft-cli run`, the control channel) uses these ids.\n\n",
+         Every front end (window, `notewaraq-cli run`, the control channel) uses these ids.\n\n",
     );
     for c in REGISTRY {
         out.push_str(&format!("## `{}`\n\n{}{}.\n\n", c.id, c.label, if c.changes_tree { " (changes the tree)" } else { "" }));
@@ -1847,7 +1847,7 @@ mod tests {
         assert!(!registry().iter().any(|command| command.id == "notebook.welcome"));
     }
 
-    /// OneNote gives a new notebook one section and one empty page. NoteCraft does the same,
+    /// OneNote gives a new notebook one section and one empty page. NoteWaraq does the same,
     /// so the user can start typing instead of building a structure first.
     #[test]
     fn a_new_notebook_starts_with_one_section_and_one_page() {

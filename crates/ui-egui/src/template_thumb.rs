@@ -1,5 +1,5 @@
 //! Thumbnails for the Templates pane: a small page drawn from a template's own words and paper,
-//! in NoteCraft's colours, so the pane shows what a new page will look like without any image
+//! in NoteWaraq's colours, so the pane shows what a new page will look like without any image
 //! files. The layout comes from the template's Markdown body, so a thumbnail always matches the
 //! page the template makes.
 

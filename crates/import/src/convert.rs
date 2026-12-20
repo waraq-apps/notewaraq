@@ -1,4 +1,4 @@
-//! One OneNote page into NoteCraft blocks.
+//! One OneNote page into NoteWaraq blocks.
 //!
 //! The reader gives a page as lines of runs, pictures, files and tables. This turns them into
 //! the block model both page formats are written from, and hands every picture and file to

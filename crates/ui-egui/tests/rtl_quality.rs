@@ -1,4 +1,4 @@
-//! What writing Arabic in NoteCraft actually does, measured.
+//! What writing Arabic in NoteWaraq actually does, measured.
 //!
 //! The owner's bar is that the caret and the right-to-left experience are the best of any
 //! note taking application (`work/rtl-and-caret-bar.md` in the planning repo). A claim
@@ -131,7 +131,7 @@ fn a_triple_click_does_not_take_the_line_yet() {
 /// glyph is drawn. The page `النص (مثال` was rendered, then the same with a closing
 /// bracket, and the two pictures differ in exactly one 9 by 28 patch: the bracket. In the
 /// first, the glyph drawn is `)`, to the right of `مثال` and left of `النص`, which is
-/// where and how it belongs. egui mirrors it; nothing in NoteCraft has to.
+/// where and how it belongs. egui mirrors it; nothing in NoteWaraq has to.
 ///
 /// What is asserted here is the part a test can hold: the characters reach egui as they
 /// were typed, so the mirroring is egui's and would be lost if a run were ever handed over
@@ -459,7 +459,7 @@ fn a_page_set_right_to_left_lays_out_english_that_way() {
 }
 
 /// 1.8 of the bar again, at Word's three strengths. Justify Low, Justify Medium and
-/// Justify High decide how many kashidas a line may take, and NoteCraft has all three under
+/// Justify High decide how many kashidas a line may take, and NoteWaraq has all three under
 /// those names (`docs/rtl-in-word-and-onenote.md`).
 ///
 /// Measured: **the bar**, drawn through the page painter. Each strength is a ceiling rather

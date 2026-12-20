@@ -7,7 +7,7 @@ updated: 2026-10-18T00:00:00Z
 tags: []
 ---
 
-Dosya yöneticinizden bir dosyayı bu sayfaya sürükleyin. NoteCraft ne yapılacağını sorar:
+Dosya yöneticinizden bir dosyayı bu sayfaya sürükleyin. NoteWaraq ne yapılacağını sorar:
 
 - **Resmi ekle**: bir kopya bu sayfanın `assets` klasörüne konur ve sayfa onu gösterir.
 - **Dosyayı ekle**: aynı kopya, bir bağlantı olarak gösterilir.
@@ -31,12 +31,12 @@ güvenli hale getirilir, iki dosya aynı adı paylaşmaz ve 512 MB'tan büyük b
 ## Yapıştırma
 
 Başka bir not uygulamasından ya da bir elektronik tablodan kopyalanan bir tablo, tablo olarak yapıştırılır.
-Bir resmi yapıştırmak için sayfada bir yere tıklayıp **Ctrl+V**'ye basın. NoteCraft sayfanın `assets`
+Bir resmi yapıştırmak için sayfada bir yere tıklayıp **Ctrl+V**'ye basın. NoteWaraq sayfanın `assets`
 klasörüne bir kopya kaydeder ve notun içine ekler.
 
 ## Çıktılar
 
-Bazı uygulamalar bir PDF ya da belgeyi sayfanızda resim olarak gösterebilir. NoteCraft bunu henüz yapamaz;
+Bazı uygulamalar bir PDF ya da belgeyi sayfanızda resim olarak gösterebilir. NoteWaraq bunu henüz yapamaz;
 eklediğiniz bir PDF dosya olarak tutulur ve iletişim kutusu bunu söyler.
 
 Sonraki: [İki sayfa biçimi](../page-formats/).

@@ -248,7 +248,7 @@ impl NoteCraftApp {
         self.refresh_spelling();
     }
 
-    /// Passes over a word everywhere until NoteCraft is closed.
+    /// Passes over a word everywhere until NoteWaraq is closed.
     pub(super) fn spelling_ignore(&mut self, word: &str) {
         self.proofing.ignore(word);
         self.say(crate::i18n::format_message_id("ui.spelling_ignored", &[("word", word)]));

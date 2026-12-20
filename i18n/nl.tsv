@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} notitieblok|{n} notitieblokken
 @plural	{n} stroke|{n} strokes	{n} penstreek|{n} penstreken
 @id	language.name	Nederlands
-@id	product.about	NoteCraft is een project dat volledig in Rust is geschreven. Het wordt open ontwikkeld op basis van originele, onafhankelijk geschreven code en openbare documentatie. Het doel is de vertrouwde indeling van OneNote te combineren met lokale, overdraagbare bestanden die je kunt bekijken, back-uppen en synchroniseren met de diensten en hulpmiddelen van jouw keuze.
-@id	product.long_description	NoteCraft is een opensource-reconstructie van de OneNote-notitieblokervaring, onafhankelijk ontwikkeld op basis van openbare informatie. Notitieblokken, secties, pagina’s, afbeeldingen en bijlagen worden gewoon bewaard als mappen en bestanden op je apparaat. Je kiest zelf hoe je ze synchroniseert en er back-ups van maakt, met hulpmiddelen die je al vertrouwt. Daarvoor heb je geen NoteCraft-server of -account nodig.
-@id	product.short_description	NoteCraft is een opensource-reconstructie van de OneNote-notitieblokervaring, gebouwd rond lokale bestanden. Bewaar je notities op je apparaat en synchroniseer ze of maak er back-ups van met de hulpmiddelen van jouw keuze.
+@id	product.about	NoteWaraq is een project dat volledig in Rust is geschreven. Het wordt open ontwikkeld op basis van originele, onafhankelijk geschreven code en openbare documentatie. Het doel is de vertrouwde indeling van OneNote te combineren met lokale, overdraagbare bestanden die je kunt bekijken, back-uppen en synchroniseren met de diensten en hulpmiddelen van jouw keuze.
+@id	product.long_description	NoteWaraq is een opensource-reconstructie van de OneNote-notitieblokervaring, onafhankelijk ontwikkeld op basis van openbare informatie. Notitieblokken, secties, pagina’s, afbeeldingen en bijlagen worden gewoon bewaard als mappen en bestanden op je apparaat. Je kiest zelf hoe je ze synchroniseert en er back-ups van maakt, met hulpmiddelen die je al vertrouwt. Daarvoor heb je geen NoteWaraq-server of -account nodig.
+@id	product.short_description	NoteWaraq is een opensource-reconstructie van de OneNote-notitieblokervaring, gebouwd rond lokale bestanden. Bewaar je notities op je apparaat en synchroniseer ze of maak er back-ups van met de hulpmiddelen van jouw keuze.
 @id	product.tagline	Een onafhankelijke reconstructie van OneNote, met lokale bestanden en synchronisatie zoals jij dat wilt.
 @id	ui.a_bullet_list	Een lijst met opsommingstekens
 @id	ui.a_column_left_of_the_caret_s	Een kolom links van de cursor
@@ -30,8 +30,8 @@
 @id	ui.a_table_pick_its_size	Een tabel: kies de grootte
 @id	ui.a_tag_goes_on_a_line_of_text	Een tag op een tekstregel
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Een selectievakje voor een taak op deze regel (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Een rondleiding door NoteCraft op eigen pagina’s. Deze wordt bij de eerste start toegevoegd aan een lege map met notitieblokken. Hiermee voeg je de rondleiding opnieuw toe of open je deze als die er nog staat.
-@id	ui.about_notecraft	Over NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Een rondleiding door NoteWaraq op eigen pagina’s. Deze wordt bij de eerste start toegevoegd aan een lege map met notitieblokken. Hiermee voeg je de rondleiding opnieuw toe of open je deze als die er nog staat.
+@id	ui.about_notecraft	Over NoteWaraq
 @id	ui.accent_accent	Accent: {accent}
 @id	ui.accept	Accepteren
 @id	ui.add	Toevoegen
@@ -51,8 +51,8 @@
 @id	ui.added_a_tool	Een {tool} toegevoegd
 @id	ui.address	Adres
 @id	ui.all_backups	Alle back-ups
-@id	ui.android_no_file_picker	Android kan dit bestandsvenster nog niet weergeven. De notitieblokken staan in Android/data/com.alientechsoftware.notecraft/files/NoteCraft.
-@id	ui.browse_access_note	Android heeft NoteCraft nog geen toegang gegeven tot de gedeelde opslag op de telefoon. Daarom kunnen alleen de eigen mappen van NoteCraft worden gelezen. Geef toegang tot alle bestanden om notitieblokken overal te openen, bijvoorbeeld in een gesynchroniseerde map.
+@id	ui.android_no_file_picker	Android kan dit bestandsvenster nog niet weergeven. De notitieblokken staan in Android/data/com.alientechsoftware.notecraft/files/NoteWaraq.
+@id	ui.browse_access_note	Android heeft NoteWaraq nog geen toegang gegeven tot de gedeelde opslag op de telefoon. Daarom kunnen alleen de eigen mappen van NoteWaraq worden gelezen. Geef toegang tot alle bestanden om notitieblokken overal te openen, bijvoorbeeld in een gesynchroniseerde map.
 @id	ui.browse_allow_access	Toegang verlenen…
 @id	ui.browse_empty	Deze map is leeg.
 @id	ui.browse_place_notebooks	Notitieblokken
@@ -93,7 +93,7 @@
 @id	ui.choose_the_folder_for_the_task	Kies de map voor het taakbestand
 @id	ui.follow_up_task	Vervolgtaak
 @id	ui.follow_up_task_due	Vervaldatum
-@id	ui.follow_up_task_explainer	De taak wordt als agendataakbestand (.ics) aan je takenlijst toegevoegd, met een koppeling naar deze pagina. NoteCraft meldt zich nergens aan en verstuurt niets. Controleer het bestand eerst. De pagina en de taaklabels worden niet gewijzigd.
+@id	ui.follow_up_task_explainer	De taak wordt als agendataakbestand (.ics) aan je takenlijst toegevoegd, met een koppeling naar deze pagina. NoteWaraq meldt zich nergens aan en verstuurt niets. Controleer het bestand eerst. De pagina en de taaklabels worden niet gewijzigd.
 @id	ui.follow_up_task_tip	Maak een taak van de geselecteerde woorden, met een vervaldatum en een koppeling naar deze pagina. Je kunt de taak bekijken voordat die ergens wordt toegevoegd.
 @id	ui.follow_up_task_title	Vervolgtaak
 @id	ui.task_due	Vervaldatum
@@ -123,7 +123,7 @@
 @id	ui.all_of_them_live_in_folder	Ze staan allemaal in {folder}
 @id	ui.always_on_top	Altijd op voorgrond
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	Een vergelijking in TeX-notatie: kies een voorbeeld om mee te beginnen
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Appvoorkeuren zijn teruggezet. Start NoteCraft opnieuw om alle standaardinstellingen toe te passen.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Appvoorkeuren zijn teruggezet. Start NoteWaraq opnieuw om alle standaardinstellingen toe te passen.
 @id	ui.appearance	Weergave
 @id	ui.append_link	Koppeling toevoegen
 @id	ui.application_preferences	Applicatievoorkeuren
@@ -209,7 +209,6 @@
 @id	ui.browse_for_a_notebook	Bladeren naar een notitieblok…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	Blader door de notitieblokken in {folder} of kies een andere map.
 @id	ui.brush_pen	Brushpen
-@id	ui.built_with	Gemaakt met
 @id	ui.bullets	Opsommingstekens
 @id	ui.cancel	Annuleren
 @id	ui.cancel_import	Importeren annuleren
@@ -232,7 +231,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Kies een sectie om de pagina’s ervan te bekijken.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Kies een symbool om op de plek van de cursor in te voegen
 @id	ui.choose_how_to_insert_a_picture	Kies hoe je een afbeelding wilt invoegen
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Kies wat NoteCraft lokaal registreert. Er wordt niets automatisch geüpload.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Kies wat NoteWaraq lokaal registreert. Er wordt niets automatisch geüpload.
 @id	ui.chosen_for_this_page	gekozen voor deze pagina
 @id	ui.circle	Cirkel
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Alle lokale telemetriesessies en geëxporteerde telemetrie-zipbestanden wissen?
@@ -268,7 +267,6 @@
 @id	ui.contact	Contact
 @id	ui.convert	Converteren
 @id	ui.convert_to_gridcraft_2	Converteren naar\nGridCraft
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	Converteren naar GridCraft: GridCraft is niet geïnstalleerd
 @id	ui.copied	Gekopieerd
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Kopieert het bestand en voegt één afbeelding in voor elke afgedrukte pagina.
 @id	ui.copy	Kopiëren
@@ -346,7 +344,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	Sleep een bestand naar de pagina om het toe te voegen
 @id	ui.edit	Bewerken
 @id	ui.editing	Bezig met bewerken…
-@id	ui.egui_and_eframe	egui en eframe
 @id	ui.ellipse	Ellips
 @id	ui.email	E-mail
 @id	ui.english	Engels
@@ -390,8 +387,6 @@
 @id	ui.forward	Vooruit
 @id	ui.forward_to_the_page_after_alt_right	Vooruit naar de volgende pagina (Alt+Rechts)
 @id	ui.fountain_pen	Vulpen
-@id	ui.from_camera	Van camera
-@id	ui.from_online	Online
 @id	ui.full_page	Volledige pagina
 @id	ui.full_page_view_2	Volledige paginaweergave
 @id	ui.full_path_copied	Volledig pad gekopieerd
@@ -454,14 +449,13 @@
 @id	ui.interface_size	Interfacegrootte
 @id	ui.interface_size_hint	Hiermee maak je het lint, de menu’s en de pagina op dit scherm groter of kleiner.
 @id	ui.interface_size_percent	{percent}%
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	Meldingen, de roadmap en de documentatie zijn daar te vinden. NoteCraft maakt zelf geen verbinding met die of andere diensten.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	De map van deze pagina wordt vermeld zodat de locatie niet verborgen is.
 @id	ui.italic	Cursief
 @id	ui.italic_ctrl_i	Cursief (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	Uitvullen geldt voor een alinea tekst
 @id	ui.keep_this_window_above_the_others	Dit venster boven de andere vensters houden
-@id	ui.kept_the_original_drawing_file_path	Dit tekenbestand van deze pagina bevatte lijnen die NoteCraft niet kan bewerken. Het oorspronkelijke bestand is bewaard als {path}.
+@id	ui.kept_the_original_drawing_file_path	Dit tekenbestand van deze pagina bevatte lijnen die NoteWaraq niet kan bewerken. Het oorspronkelijke bestand is bewaard als {path}.
 @id	ui.label	label
 @id	ui.label_not_built_yet	{label}: nog niet beschikbaar
 @id	ui.label_nothing_to_action	{label}: niets om te {action}
@@ -489,14 +483,13 @@
 @id	ui.local_diagnostics	Lokale diagnostiek
 @id	ui.local_diagnostics_and_usage	Lokale diagnostiek en gebruik
 @id	ui.logging_folder_folder	Logmap: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logboeken en telemetrie blijven op dit apparaat. NoteCraft verstuurt ze niet automatisch.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logboeken en telemetrie blijven op dit apparaat. NoteWaraq verstuurt ze niet automatisch.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Subpagina maken
 @id	ui.make_the_page_larger	Pagina vergroten
 @id	ui.make_the_page_smaller	Pagina verkleinen
 @id	ui.making_a_printout_of_name	Afdruk maken van {name}…
 @id	ui.making_a_printout_of_name_page_done_of_total	Afdruk maken van {name}: pagina {done} van {total}
-@id	ui.many_thanks_to_its_authors_and_contributors	Met dank aan de auteurs en bijdragers.
 @id	ui.markdown	Markdown
 @id	ui.match_case	Hoofdletters en kleine letters onderscheiden
 @id	ui.math	Wiskunde
@@ -511,8 +504,7 @@
 @id	ui.merge	Samenvoegen
 @id	ui.mermaid	Mermaid
 @id	ui.mint	mint
-@id	ui.mit_license	MIT-licentie
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT- of Apache-2.0-licentie, naar keuze. De koala-afbeelding valt hier niet onder. Zie ATTRIBUTION.md.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	Modus
 @id	ui.modify_tool	Hulpmiddel aanpassen
 @id	ui.more	Meer…
@@ -563,7 +555,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Nog geen notitieblokken. Kies Nieuw notitieblok.
 @id	ui.no_pages_in_this_section_yet	Er staan nog geen pagina’s in deze sectie.
 @id	ui.no_pages_match	Geen overeenkomende pagina’s.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Er zijn nog geen opgeslagen versies. NoteCraft bewaart een kopie wanneer de pagina verandert.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Er zijn nog geen opgeslagen versies. NoteWaraq bewaart een kopie wanneer de pagina verandert.
 @id	ui.none	Geen
 @id	ui.normal_view	Normale\nweergave
 @id	ui.not_built	Niet beschikbaar
@@ -571,7 +563,6 @@
 @id	ui.not_built_yet	Nog niet beschikbaar
 @id	ui.not_drawn_why	Niet getekend: {why}
 @id	ui.not_used_by_the_page	niet gebruikt door de pagina
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	Notities maken en ordenen in Rust. Je notities zijn gewone mappen en bestanden.
 @id	ui.notebook	Notitieblok
 @id	ui.notebook_closed_its_files_are_still_on_disk	Notitieblok gesloten. De bestanden staan nog op schijf.
 @id	ui.notebook_created	Notitieblok gemaakt
@@ -592,11 +583,11 @@
 @id	ui.notebooks_folder_folder	Map met notitieblokken: {folder}
 @id	ui.notebooks_items_folder	{notebooks} notitieblokken · {items} items | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Notitieblokken die je opent, verschijnen hier.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft heeft een bijlage gevonden waarnaar deze pagina niet verwijst:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft heeft een bijlage zonder gegenereerd pictogram gevonden:
-@id	ui.notecraft_ruled	Gelijnd papier van NoteCraft
-@id	ui.notecraft_squares	NoteCraft-vierkanten
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq heeft een bijlage gevonden waarnaar deze pagina niet verwijst:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq heeft een bijlage zonder gegenereerd pictogram gevonden:
+@id	ui.notecraft_ruled	Gelijnd papier van NoteWaraq
+@id	ui.notecraft_squares	NoteWaraq-vierkanten
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notities als gewone mappen. Open een pagina of maak een notitieblok om te beginnen.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Niets op {path}: de koppeling verwijst naar een pagina of bestand dat niet bestaat
 @id	ui.nothing_here_can_show_this_kind_of_file	Er is hier niets waarmee dit bestandstype kan worden weergegeven.
@@ -608,11 +599,9 @@
 @id	ui.off_2	uit
 @id	ui.office_document	Office-document
 @id	ui.office_text_inspection	Office-tekstinspectie
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	Eén structuur met alle notitieblokken
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive en SharePoint zijn nog niet beschikbaar. Wijs NoteCraft naar een map die je synchronisatietool al bewaakt; dat werkt op dezelfde manier.
-@id	ui.onenote_import	OneNote importeren
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive en SharePoint zijn nog niet beschikbaar. Wijs NoteWaraq naar een map die je synchronisatietool al bewaakt; dat werkt op dezelfde manier.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Online notitieblokken (OneDrive, SharePoint) zijn nog niet beschikbaar. Een notitieblok in een map die je synchronisatietool bewaakt, wordt daarmee gesynchroniseerd.
 @id	ui.only_a_list_item_can_be_indented	Alleen een lijstitem kan worden ingesprongen
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Open het alleen als je het bestand en de maker ervan vertrouwt.
@@ -627,7 +616,6 @@
 @id	ui.open_in_folder	Openen in map
 @id	ui.open_name	{name} openen
 @id	ui.open_telemetry_folder	Telemetriemap openen
-@id	ui.open_the_artcraft_discord	ArtCraft Discord openen
 @id	ui.open_this_notebook	Dit notitieblok openen
 @id	ui.open_using_shell	Openen via shell
 @id	ui.open_with_associated_app	Openen met de bijbehorende app
@@ -681,7 +669,6 @@
 @id	ui.pictures	Afbeeldingen
 @id	ui.plain	Eenvoudig
 @id	ui.plain_text	Platte tekst
-@id	ui.powered_by	Mogelijk gemaakt door
 @id	ui.pressure_sensitivity_now_of_100	Drukgevoeligheid: {now} van 100
 @id	ui.pressure_sensitivity_tip	Bepaalt hoe sterk de pen op druk reageert. Bij een hogere instelling geeft lichte druk meer inkt.
 @id	ui.pressure_sensitivity_unavailable	Drukgevoeligheid niet beschikbaar
@@ -691,8 +678,8 @@
 @id	ui.previous	Vorige
 @id	ui.previous_match_shift_enter	Vorig resultaat (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	Afdrukken is beschikbaar voor PDF- en Office-documenten.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Privacy staat voorop. Alle logboeken en telemetrie blijven op dit apparaat. NoteCraft verstuurt ze nooit automatisch.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Privacy staat voorop. Logboeken en telemetrie blijven op dit apparaat. NoteCraft verstuurt ze niet naar ons.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	Privacy staat voorop. Alle logboeken en telemetrie blijven op dit apparaat. NoteWaraq verstuurt ze nooit automatisch.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	Privacy staat voorop. Logboeken en telemetrie blijven op dit apparaat. NoteWaraq verstuurt ze niet naar ons.
 @id	ui.promote_subpage	Subpagina promoveren
 @id	ui.purple	Paars
 @id	ui.put_a_sheet_to_draw_on_into_the_page	Een tekenvel op de pagina plaatsen
@@ -732,9 +719,9 @@
 @id	ui.replay	Opnieuw afspelen
 @id	ui.reset_app_preferences	Appvoorkeuren terugzetten
 @id	ui.reset_app_preferences_2	Appvoorkeuren terugzetten…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	De opgeslagen voorkeuren van NoteCraft terugzetten naar de ingebouwde standaardwaarden?
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	De opgeslagen voorkeuren van NoteWaraq terugzetten naar de ingebouwde standaardwaarden?
 @id	ui.reset_preferences	Voorkeuren terugzetten
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Thema’s, indeling, lintkeuzes en andere opgeslagen voorkeuren van NoteCraft terugzetten naar de standaardwaarden.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Thema’s, indeling, lintkeuzes en andere opgeslagen voorkeuren van NoteWaraq terugzetten naar de standaardwaarden.
 @id	ui.restore	Herstellen
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	Pagina’s, secties en groepen herstellen die uit dit notitieblok zijn verwijderd
 @id	ui.restored_the_saved_page_version	Opgeslagen paginaversie hersteld
@@ -818,7 +805,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Tekstrichting
-@id	ui.thank_you_for_trying_notecraft	Bedankt dat je NoteCraft probeerd!
+@id	ui.thank_you_for_trying_notecraft	Bedankt dat je NoteWaraq probeerd!
 @id	ui.that_file_has_nothing_in_it_to_put_back	Dit bestand bevat niets om terug te zetten
 @id	ui.that_file_is_not_in_this_page_s_folder	Dit bestand staat niet in de map van deze pagina
 @id	ui.that_is_not_something_a_page_can_hold	Dit kan niet op een pagina worden opgeslagen
@@ -826,12 +813,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	Deze pagina staat niet in een geopend notitieblok
 @id	ui.the_attachment_returned_an_invalid_page_link	De bijlage heeft een ongeldige paginakoppeling teruggegeven
 @id	ui.the_built_in_default	de ingebouwde standaardinstelling
-@id	ui.the_code	De code
 @id	ui.the_diagnostics_folder_could_not_be_created_error	De map voor diagnostiek kon niet worden gemaakt: {error}
 @id	ui.the_file_could_not_be_opened_error	Het bestand kon niet worden geopend: {error}
 @id	ui.the_file_is_gone	Het bestand bestaat niet meer
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Het bestand is van de schijf verwijderd. Ongedaan maken zet het bestand niet terug.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Het bestand is veilig. NoteCraft kan aan het einde van de pagina een koppeling ernaartoe toevoegen.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Het bestand is veilig. NoteWaraq kan aan het einde van de pagina een koppeling ernaartoe toevoegen.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Het bestand is niet bijgevoegd: de opdracht om het bij te voegen gaf een onverwacht resultaat.
 @id	ui.the_folder_could_not_be_opened_error	De map kon niet worden geopend: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	De indeling wordt ingesteld wanneer de pagina wordt gemaakt
@@ -839,7 +825,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Het laatste hulpmiddel blijft op de werkbalk staan
 @id	ui.the_notebook_could_not_be_deleted_error	Het notitieblok kon niet worden verwijderd: {error}
 @id	ui.the_notebook_or_section_setting	de instelling van het notitieblok of de sectie
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Het oorspronkelijke bestand is veilig. NoteCraft kan het pictogram opnieuw genereren naast het bestand.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Het oorspronkelijke bestand is veilig. NoteWaraq kan het pictogram opnieuw genereren naast het bestand.
 @id	ui.the_page_beside_the_notebooks	De pagina naast de notitieblokken
 @id	ui.the_page_is_colour	De paginakleur is {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	De pagina gebruikt de eigen kleur van het thema
@@ -850,7 +836,6 @@
 @id	ui.the_welcome_notebook	Het welkomstnotitieblok
 @id	ui.the_whole_page_reads_left_to_right	De hele pagina loopt van links naar rechts
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	De hele pagina loopt van rechts naar links (Arabisch, Hebreeuws)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	Het venster wordt door de GPU getekend. De pictogrammen worden in code getekend. Alleen het logo is een afbeelding.
 @id	ui.theme	Thema
 @id	ui.theme_theme	Thema {theme}
 @id	ui.theme_theme_2	Thema: {theme}
@@ -871,7 +856,7 @@
 @id	ui.this_is_the_last_page	Dit is de laatste pagina
 @id	ui.this_notebook_s_recycle_bin_is_empty	De prullenbak van dit notitieblok is leeg.
 @id	ui.this_page	Deze pagina
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Deze pagina bevat opmaak die NoteCraft nog niet kan bewerken en wordt daarom weergegeven zoals die is.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Deze pagina bevat opmaak die NoteWaraq nog niet kan bewerken en wordt daarom weergegeven zoals die is.
 @id	ui.this_page_reads_left_to_right	Deze pagina loopt van links naar rechts
 @id	ui.this_page_reads_right_to_left	Deze pagina loopt van rechts naar links
 @id	ui.this_paragraph_decides_from_its_own_first_letter	De richting van deze alinea wordt bepaald door de eerste letter
@@ -906,13 +891,12 @@
 @id	ui.top	Boven
 @id	ui.triangle	Driehoek
 @id	ui.type	Type
-@id	ui.under_the	onder de
 @id	ui.undo	Ongedaan maken
 @id	ui.undo_ctrl_z	Ongedaan maken (Ctrl+Z)
 @id	ui.undo_stroke	Penstreek\nongedaan maken
 @id	ui.unread	Ongelezen
 @id	ui.updated_the_welcome_notebook	Welkomstnotitieblok bijgewerkt
-@id	ui.use_notecraft_s_own_title_bar	De eigen titelbalk van NoteCraft gebruiken
+@id	ui.use_notecraft_s_own_title_bar	De eigen titelbalk van NoteWaraq gebruiken
 @id	ui.use_the_system_title_bar	De systeemtitelbalk gebruiken
 @id	ui.version_version_alpha	Versie {version} (alfaversie)
 @id	ui.very_large	Zeer groot
@@ -921,7 +905,7 @@
 @id	ui.views	Weergaven
 @id	ui.warn	waarschuwen
 @id	ui.web_site_to_visit	Website om te bezoeken
-@id	ui.welcome_to_notecraft	Welkom bij NoteCraft
+@id	ui.welcome_to_notecraft	Welkom bij NoteWaraq
 @id	ui.what_should_happen_to_this_file	Wat moet er met dit bestand gebeuren?
 @id	ui.what_to_add	Wat toevoegen
 @id	ui.wide	Breed
@@ -941,7 +925,7 @@
 @id	ui.zoom_out	Uitzoomen
 @id	ui.zoom_to_100	Zoomen naar 100%
 @id	ui.welcome_format_title	Kies een pagina-indeling
-@id	ui.welcome_format_body	NoteCraft slaat elke pagina op als HTML (aanbevolen) of als CommonMark + GFM Markdown. Nieuwe pagina’s gebruiken de indeling die je hier kiest. Je kunt dit later wijzigen.
+@id	ui.welcome_format_body	NoteWaraq slaat elke pagina op als HTML (aanbevolen) of als CommonMark + GFM Markdown. Nieuwe pagina’s gebruiken de indeling die je hier kiest. Je kunt dit later wijzigen.
 @id	ui.welcome_format_next	Volgende
 @id	ui.welcome_notebook_prompt_format	Indeling: {format}.
 @id	ui.welcome_notebook_prompt_title	Het welkomstnotitieblok toevoegen?
@@ -953,7 +937,7 @@
 @id	ui.welcome_wizard_back	Terug
 @id	ui.welcome_wizard_finish	Voltooien
 @id	ui.welcome_wizard_done_title	Bedankt
-@id	ui.welcome_wizard_done_body	NoteCraft is klaar voor gebruik. Je keuzes zijn opgeslagen. Deze instelling verschijnt pas opnieuw nadat je de voorkeuren terugzet.
+@id	ui.welcome_wizard_done_body	NoteWaraq is klaar voor gebruik. Je keuzes zijn opgeslagen. Deze instelling verschijnt pas opnieuw nadat je de voorkeuren terugzet.
 @id	ui.kept_in_this_tab	Bewaard in dit tabblad
 @id	ui.session_only_storage_notice	Notities zijn alleen tijdens deze sessie beschikbaar. Wijzigingen verdwijnen wanneer je dit tabblad vernieuwt of sluit.
 @id	ui.session_storage_guard_failed	Waarschuwing bij sluiten van het tabblad kon niet worden ingeschakeld. Kopieer je notities voordat je het tabblad vernieuwt of sluit.
@@ -1015,20 +999,20 @@
 @id	ui.redo_stroke	Penstreek\nopnieuw uitvoeren
 @id	ui.put_back_the_stroke_undo_stroke_took_back	De penstreek terugzetten die met Penstreek ongedaan maken is verwijderd
 @id	ui.version_and_updates	Versie en updates
-@id	ui.you_are_running_version	Je gebruikt NoteCraft {version}.
+@id	ui.you_are_running_version	Je gebruikt NoteWaraq {version}.
 @id	ui.check_for_updates	Controleren op updates
-@id	ui.check_for_updates_hint	Controleert bij het starten van NoteCraft en wanneer je op Controleren op updates drukt of er op GitHub een nieuwere versie is. De update wordt alleen gedownload en geïnstalleerd wanneer je op Bijwerken en opnieuw starten drukt.
+@id	ui.check_for_updates_hint	Controleert bij het starten van NoteWaraq en wanneer je op Controleren op updates drukt of er op GitHub een nieuwere versie is. De update wordt alleen gedownload en geïnstalleerd wanneer je op Bijwerken en opnieuw starten drukt.
 @id	ui.update_check_off_at_start	Bij het opstarten niet op updates controleren
 @id	ui.update_check_not_saved	De update-instelling kon niet worden opgeslagen: {error}
 @id	ui.open_the_releases_page	Releasepagina openen
 @id	ui.update_checking	Zoeken naar een nieuwere versie…
-@id	ui.update_up_to_date	NoteCraft is bijgewerkt. De nieuwste versie is {version}.
-@id	ui.update_downloading_of	NoteCraft {version} downloaden: {done} van {total} MB…
-@id	ui.update_downloading	NoteCraft {version} downloaden: {done} MB…
-@id	ui.update_verifying	De download van NoteCraft {version} controleren aan de hand van de gepubliceerde controlesom…
-@id	ui.update_restarting	NoteCraft {version} is klaar. NoteCraft sluit nu om de update te installeren en start daarna opnieuw.
-@id	ui.update_handed	NoteCraft {version} is gedownload en geopend in het software-installatieprogramma van je systeem.
-@id	ui.update_manual	NoteCraft {version} is beschikbaar, maar kan vanaf deze computer niet hier worden geïnstalleerd. Download de versie vanaf de releasepagina.
+@id	ui.update_up_to_date	NoteWaraq is bijgewerkt. De nieuwste versie is {version}.
+@id	ui.update_downloading_of	NoteWaraq {version} downloaden: {done} van {total} MB…
+@id	ui.update_downloading	NoteWaraq {version} downloaden: {done} MB…
+@id	ui.update_verifying	De download van NoteWaraq {version} controleren aan de hand van de gepubliceerde controlesom…
+@id	ui.update_restarting	NoteWaraq {version} is klaar. NoteWaraq sluit nu om de update te installeren en start daarna opnieuw.
+@id	ui.update_handed	NoteWaraq {version} is gedownload en geopend in het software-installatieprogramma van je systeem.
+@id	ui.update_manual	NoteWaraq {version} is beschikbaar, maar kan vanaf deze computer niet hier worden geïnstalleerd. Download de versie vanaf de releasepagina.
 @id	ui.update_manual_this_build	Deze versie kan zichzelf niet bijwerken. De nieuwste versie staat op de releasepagina.
 @id	ui.update_failed	De update is mislukt: {reason}
 @id	ui.panning_hand_2	Handje om te\nverschuiven
@@ -1179,7 +1163,7 @@
 @id	ui.portable_share_fallback	Delen via het systeem is nog niet geïntegreerd. Sla de export op en deel daarna de hele map via de app van je keuze. Een lokaal pad geeft geen toegang op afstand. Je hebt geen account nodig.
 @id	ui.portable_open_page	Open een pagina om te kiezen of je de pagina, sectie of het notitieblok wilt exporteren.
 @id	ui.portable_original_formats	Indeling: oorspronkelijke HTML- en CMGFM-bestanden, zonder conversie. Dit is een momentopname voor export, geen kopie opslaan of afdruk. Exporteren naar OneNote of PDF is hier niet mogelijk.
-@id	ui.portable_download_destination	Bestemming: de downloadmap van je browser. De gecontroleerde bestanden worden verpakt als ZIP. Pak de hele map uit voordat je deze opent in NoteCraft.
+@id	ui.portable_download_destination	Bestemming: de downloadmap van je browser. De gecontroleerde bestanden worden verpakt als ZIP. Pak de hele map uit voordat je deze opent in NoteWaraq.
 @id	ui.portable_destination	Doelmap voor export
 @id	ui.portable_no_overwrite	Er wordt een nieuwe exportmap gemaakt. Bestaande bestanden worden nooit overschreven. Opgeslagen versies, prullenbakken en sjablonen worden niet meegenomen.
 @id	ui.portable_review	Export controleren
@@ -1228,7 +1212,7 @@
 @id	ui.reader_line_focus	Regelfocus
 @id	ui.reader_close	Sluiten
 @id	ui.reader_close_tip	Terug naar de pagina (Escape)
-@id	ui.reader_read_aloud_not_available	Met Omhoog en Omlaag verplaats je de regelfocus. Voorlezen is nog niet beschikbaar: NoteCraft heeft op geen enkel platform een spraakdienst.
+@id	ui.reader_read_aloud_not_available	Met Omhoog en Omlaag verplaats je de regelfocus. Voorlezen is nog niet beschikbaar: NoteWaraq heeft op geen enkel platform een spraakdienst.
 @id	ui.immersive_reader_tip	Lees de pagina in grote, eenvoudige tekst met regelfocus. De pagina wordt niet gewijzigd.
 @id	ui.reader_open_a_page	Open een pagina om deze te lezen in de insluitende lezer.
 @id	ui.automatic_shapes_2	Automatische\nvormen
@@ -1264,7 +1248,7 @@
 @id	ui.replay_speed_tip	Snelheid wijzigen: 0,5x, 1x, 2x of 4x
 @id	ui.replay_count	{shown} van {total} penstreken
 @id	ui.replay_close_tip	Herhalen stoppen en teruggaan naar de pagina (Escape)
-@id	ui.replay_order_note	Penstreken worden opnieuw getekend in de oorspronkelijke volgorde en met een gelijkmatige snelheid. NoteCraft bewaart de volgorde, niet de tijdstippen.
+@id	ui.replay_order_note	Penstreken worden opnieuw getekend in de oorspronkelijke volgorde en met een gelijkmatige snelheid. NoteWaraq bewaart de volgorde, niet de tijdstippen.
 @id	ui.replay_nothing_to_replay	Er staat geen inkt op deze pagina om opnieuw af te spelen.
 @id	ui.tabs_layout_tip	De secties van dit notitieblok als gekleurde tabbladen bovenaan de pagina weergeven. De boomstructuur blijft in het zijpaneel staan.
 @id	ui.tabs_layout_on	Secties worden als tabbladen boven de pagina weergegeven.
@@ -1297,13 +1281,13 @@
 @id	ui.use_the_default_notebooks_folder	Standaardmap gebruiken
 @id	ui.choose_the_notebooks_folder	Map met notitieblokken kiezen
 @id	ui.could_not_save_the_notebooks_folder_error	Map met notitieblokken kon niet worden opgeslagen: {error}
-@id	ui.notebooks_folder_current	NoteCraft slaat nieuwe notitieblokken op in {folder}.
+@id	ui.notebooks_folder_current	NoteWaraq slaat nieuwe notitieblokken op in {folder}.
 @id	ui.window_native_only	Extra notitievensters zijn beschikbaar in de desktop-app. Open in deze browser of mobiele app een ander tabblad of een andere pagina.
 @id	ui.window_conflict_title	Deze pagina is elders gewijzigd
 @id	ui.window_conflict_detail	Je niet-opgeslagen wijzigingen zijn nog beschikbaar. Bewaar ze als een nieuwe pagina of verwijder ze en laad de nieuwere pagina opnieuw. Los dit op voordat je het venster sluit.
 @id	ui.window_keep_copy	Mijn wijzigingen bewaren als nieuwe pagina
 @id	ui.window_reload	Mijn wijzigingen verwijderen en opnieuw laden
-@id	ui.window_quick_title	Snelle notities - NoteCraft
+@id	ui.window_quick_title	Snelle notities - NoteWaraq
 @id	ui.window_new_tip	Huidige pagina in een ander venster openen (Ctrl+M)
 @id	ui.window_quick_tip	Een blijvende snelle notitie maken (Ctrl+Shift+M)
 @id	ui.window_owner_unavailable	Dit notitievenster is niet beschikbaar in de renderthread.
@@ -1339,7 +1323,7 @@
 @id	voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2	Dicteren ondersteunt momenteel alinea’s, koppen, citaten en tekst in lijsten.
 @id	voice.dictation_discarded_2159761f	Dicteren geannuleerd.
 @id	voice.dictation_inserted_ctrl_z_takes_it_back_a6eb393d	Dicteertekst ingevoegd. Druk op Ctrl+Z om dit ongedaan te maken.
-@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dicteren werkt op deze computer met whisper.cpp. Kies het programma whisper-cli en een spraakmodel dat je hebt gedownload. NoteCraft downloadt deze niet en verstuurt nooit audio.
+@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dicteren werkt op deze computer met whisper.cpp. Kies het programma whisper-cli en een spraakmodel dat je hebt gedownload. NoteWaraq downloadt deze niet en verstuurt nooit audio.
 @id	voice.dictation_setup_6be1e51d	Dicteerinstellingen…
 @id	voice.dictation_setup_b70a0aa8	Dicteerinstellingen
 @id	voice.discard_36fff63c	Verwerpen
@@ -1374,8 +1358,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	Er komt nog geen geluid van de microfoon. Controleer of de juiste microfoon is geselecteerd en niet is gedempt.
 @id	voice.no_speech_was_recognized_7ff9a913	Er is geen spraak herkend.
 @id	voice.not_found_475c8486	Niet gevonden
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteCraft kan je microfoon niet horen. Controleer of die is aangesloten en niet is gedempt, of de juiste microfoon is gekozen in de dicteerinstellingen en of {system} desktopapps toegang geeft.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteCraft kon de pagina niet opslaan en kan de gedicteerde woorden er daarom nog niet aan toevoegen.
+@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq kan je microfoon niet horen. Controleer of die is aangesloten en niet is gedempt, of de juiste microfoon is gekozen in de dicteerinstellingen en of {system} desktopapps toegang geeft.
+@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq kon de pagina niet opslaan en kan de gedicteerde woorden er daarom nog niet aan toevoegen.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	Open een pagina om in te dicteren.
 @id	voice.open_system_microphone_settings_11e3ebb5	Microfooninstellingen van {system} openen
 @id	voice.page_view_6a49efac	Paginaview
@@ -1435,7 +1419,7 @@
 @id	ui.the_merged_cell_is_split	De samengevoegde cel is gesplitst.
 @id	ui.account	Account
 @id	ui.account_signed_out	Je bent niet aangemeld en dat is ook niet nodig.
-@id	ui.account_no_account_needed	NoteCraft heeft geen account nodig. Je notitieblokken zijn mappen op deze computer en alles werkt zonder aanmelden.
+@id	ui.account_no_account_needed	NoteWaraq heeft geen account nodig. Je notitieblokken zijn mappen op deze computer en alles werkt zonder aanmelden.
 @id	ui.account_no_online_services	Deze versie maakt geen verbinding met online diensten. Er zijn geen accounts om toe te voegen, te koppelen of af te melden. Online notitieblokken zijn nog niet beschikbaar.
 @id	ui.your_name_on_your_changes	Je naam bij je wijzigingen
 @id	ui.your_name_on_your_changes_hint	Als je hier een naam opgeeft, wordt die voortaan vermeld op elke pagina die je wijzigt. Zo kun je je pagina’s vinden via Geschiedenis > Zoeken op auteur. De naam wordt opgeslagen in de instellingen van deze computer en opgenomen in de pagina’s die je wijzigt, zodat die ook in kopieën blijft staan. Op eerder gewijzigde pagina’s blijft de bestaande naam staan.
@@ -1481,7 +1465,7 @@
 @id	ui.meeting_details_tip	De gegevens van een vergadering uit een agenda-bestand op de pagina plaatsen
 @id	ui.meeting_details_title	Vergadergegevens
 @id	ui.meetings_from_file	Vergaderingen uit agendabestand {file}
-@id	ui.meeting_details_privacy	NoteCraft leest alleen dit bestand. Het maakt geen verbinding met een agendaservice en verstuurt niets.
+@id	ui.meeting_details_privacy	NoteWaraq leest alleen dit bestand. Het maakt geen verbinding met een agendaservice en verstuurt niets.
 @id	ui.previous_day	Vorige dag
 @id	ui.next_day	Volgende dag
 @id	ui.no_meetings_on_this_day	Geen vergaderingen op deze dag.
@@ -1492,7 +1476,7 @@
 @id	ui.calendar_files	Agendabestanden
 @id	ui.meeting_details_added	De vergadergegevens staan op de pagina.
 @id	ui.meeting_file_too_large	Dit agendabestand is te groot om te lezen.
-@id	ui.meeting_file_has_no_events	Dit bestand bevat geen gebeurtenissen die NoteCraft kan lezen. Is het een iCalendar-bestand (.ics)?
+@id	ui.meeting_file_has_no_events	Dit bestand bevat geen gebeurtenissen die NoteWaraq kan lezen. Is het een iCalendar-bestand (.ics)?
 @id	ui.meeting_file_unreadable_error	Agendabestand kan niet worden gelezen: {error}
 @id	ui.meeting_to	tot
 @id	ui.meeting_with_no_title	Vergadering zonder titel
@@ -1503,7 +1487,7 @@
 @id	ui.meeting_participants	Deelnemers
 @id	ui.meeting_recurrence	Herhaling
 @id	ui.meeting_repeats	Ja, dit is een van de vergaderingen
-@id	ui.meeting_repeats_not_followed	Ja, maar NoteCraft kan de herhaling niet weergeven. Dit is de eerste vergadering.
+@id	ui.meeting_repeats_not_followed	Ja, maar NoteWaraq kan de herhaling niet weergeven. Dit is de eerste vergadering.
 @id	ui.meeting_agenda	Agenda
 @id	ui.dock_to_desktop_tip	Maak het venster een smalle kolom aan de zijkant van het scherm, boven andere vensters, zodat je ernaast notities kunt maken. Kies opnieuw om het venster terug te zetten.
 @id	ui.the_window_is_docked	Aan de rechterkant van het scherm vastgezet. Andere vensters worden niet opzijgeschoven. Kies opnieuw voor Vastzetten op bureaublad om het venster terug te zetten.
@@ -1518,8 +1502,8 @@
 @id	ui.search_scope_all_notebooks	Zoeken in alle notitieblokken. Druk op Enter om de geselecteerde pagina te openen. Gebruik Omhoog en Omlaag om te kiezen.
 @id	ui.all_sections	Alle secties
 @id	ui.reset_zoom	Zoom herstellen
-@id	ui.new_version_title	NoteCraft {version} is beschikbaar
-@id	ui.new_version_body	Je gebruikt NoteCraft {current}. De nieuwste versie staat op de releasepagina.
+@id	ui.new_version_title	NoteWaraq {version} is beschikbaar
+@id	ui.new_version_body	Je gebruikt NoteWaraq {current}. De nieuwste versie staat op de releasepagina.
 @id	ui.new_version_open_releases	Releasepagina openen
 @id	ui.new_version_later	Later
 @id	ui.update_prompt.available	{app} {version} is beschikbaar, met de nieuwste functies en foutoplossingen.
@@ -1907,13 +1891,13 @@
 @id	ui.template_arabesque_edge_rtl_page	Arabeskrand (van rechts naar links)
 @id	ui.proofing	Taalcontrole
 @id	ui.proofing_add_dictionaries	Woordenboeken toevoegen…
-@id	ui.proofing_add_dictionaries_tip	Open de map waarin NoteCraft ook zoekt naar Hunspell-woordenboeken (.aff en .dic) en MyThes-woordenboeken (th_*.dat)
+@id	ui.proofing_add_dictionaries_tip	Open de map waarin NoteWaraq ook zoekt naar Hunspell-woordenboeken (.aff en .dic) en MyThes-woordenboeken (th_*.dat)
 @id	ui.proofing_automatic	Automatisch
 @id	ui.proofing_automatic_is	Automatisch: {language}
 @id	ui.proofing_dictionaries_folder	Plaats woordenboeken in {folder}
 @id	ui.proofing_dictionaries_opened	{folder} geopend. Woordenboeken in deze map worden gevonden wanneer de talenlijst de volgende keer wordt weergegeven.
 @id	ui.proofing_language	Taal
-@id	ui.proofing_language_tip	Kies de taal waarin de spelling wordt gecontroleerd. Dit staat los van de interfacetaal van NoteCraft.
+@id	ui.proofing_language_tip	Kies de taal waarin de spelling wordt gecontroleerd. Dit staat los van de interfacetaal van NoteWaraq.
 @id	ui.proofing_language_chosen	Spelling wordt gecontroleerd in {language}
 @id	ui.proofing_languages_looking	Zoeken naar woordenboeken…
 @id	ui.proofing_no_dictionaries	Er zijn geen woordenboeken gevonden op deze computer.
@@ -1938,7 +1922,7 @@
 @id	ui.spelling_go_to_word	Ga naar {word}
 @id	ui.spelling_how_to_add	Voeg de taal toe in de systeeminstellingen of plaats een Hunspell-woordenboek ervoor in de woordenboekmap.
 @id	ui.spelling_ignore	Negeren
-@id	ui.spelling_ignore_tip	Dit woord negeren totdat NoteCraft wordt afgesloten
+@id	ui.spelling_ignore_tip	Dit woord negeren totdat NoteWaraq wordt afgesloten
 @id	ui.spelling_ignored	{word} wordt genegeerd
 @id	ui.spelling_no_dictionary	Er staat geen woordenboek voor {language} op deze computer. De spelling wordt daarom niet gecontroleerd.
 @id	ui.spelling_no_suggestions	Geen suggesties
@@ -1965,8 +1949,6 @@
 @id	ui.thesaurus_word	Woord
 @id	transcribe.title	Transcriberen
 @id	transcribe.tip	Een transcript van lokale audio controleren en op de pagina invoegen
-@id	transcribe.local_requirements	NoteCraft bevat Whisper en het spraakmodel. WAV-, FLAC-, MP3- en Ogg-bestanden tot 64 MiB blijven op dit apparaat.
-@id	transcribe.bundle_missing	In deze versie van NoteCraft ontbreken de offline transcriptiebestanden. Gebruik het volledige desktop-pakket.
 @id	transcribe.page_audio	Audio bijgevoegd aan deze pagina
 @id	transcribe.no_audio	Deze pagina bevat geen ondersteunde audio-bijlagen.
 @id	transcribe.browse_audio	Een audiobestand kiezen
@@ -1990,16 +1972,16 @@
 @id	ui.notes_group	Notities
 @id	ui.linked_notes	Gekoppelde notities
 @id	ui.linked_notes_tip	Notities koppelen aan een webpagina, bestand of pagina die je leest, zodat je de bron later opnieuw kunt openen
-@id	ui.linked_notes_no_source	Typ of plak eerst een webadres, bestand of NoteCraft-koppeling.
+@id	ui.linked_notes_no_source	Typ of plak eerst een webadres, bestand of NoteWaraq-koppeling.
 @id	ui.linked_notes_no_such_file	Dit bestand staat niet op deze computer.
-@id	ui.linked_notes_no_such_page	Deze NoteCraft-koppeling verwijst niet naar een pagina in een geopend notitieblok.
+@id	ui.linked_notes_no_such_page	Deze NoteWaraq-koppeling verwijst niet naar een pagina in een geopend notitieblok.
 @id	ui.linked_notes_started	Gekoppelde notities gestart: wat je schrijft, wordt gekoppeld aan {source}
 @id	ui.linked_notes_stopped	Gekoppelde notities gestopt
 @id	ui.linked_notes_choose_file	Kies het bestand waarop je notities betrekking hebben
 @id	ui.linked_notes_linking_to	Notities koppelen aan {source}
 @id	ui.linked_notes_stop	Stoppen met gekoppelde notities
 @id	ui.linked_notes_about	Kies wat je leest. Terwijl Gekoppelde notities actief is, wordt elke alinea die je schrijft eraan gekoppeld. Zo kun je de bron hier later opnieuw openen.
-@id	ui.linked_notes_source_hint	Een webadres, bestand of NoteCraft-koppeling
+@id	ui.linked_notes_source_hint	Een webadres, bestand of NoteWaraq-koppeling
 @id	ui.linked_notes_source	Bron
 @id	ui.linked_notes_browse	Bladeren naar een bestand…
 @id	ui.linked_notes_start	Gekoppelde notities starten
@@ -2024,7 +2006,7 @@
 @id	ui.remove_section_password	Wachtwoord verwijderen
 @id	ui.remove_section_password_about	De sectie wordt ontgrendeld en blijft een gewone sectie die zonder wachtwoord kan worden gelezen.
 @id	ui.lock_section_left_open	Beveiligde sectie vergrendelen
-@id	ui.lock_section_left_open_about	Deze sectie was nog ontgrendeld toen NoteCraft de vorige keer werd afgesloten. Voer het wachtwoord in om de sectie opnieuw te vergrendelen.
+@id	ui.lock_section_left_open_about	Deze sectie was nog ontgrendeld toen NoteWaraq de vorige keer werd afgesloten. Voer het wachtwoord in om de sectie opnieuw te vergrendelen.
 @id	ui.section_password	Wachtwoord
 @id	ui.confirm_section_password	Wachtwoord bevestigen
 @id	ui.old_section_password	Huidig wachtwoord
@@ -2098,7 +2080,7 @@
 @id	ui.save_custom_groups	Opslaan
 @id	ui.live_captions_tip	Bijschriften tonen van wat de microfoon hoort. De spraak wordt op deze computer herkend. Er wordt niets bewaard tenzij je de tekst invoegt.
 @id	ui.captions_desktop_required	Livebijschriften vereisen de desktop-app. De browser- en Android-versies kunnen de microfoon niet openen.
-@id	ui.captions_no_recogniser	Er is geen spraakherkenner ingesteld. Bijschriften gebruiken het Whisper-programma dat bij NoteCraft hoort of het programma dat is gekozen in de dicteerinstellingen.
+@id	ui.captions_no_recogniser	Er is geen spraakherkenner ingesteld. Bijschriften gebruiken het Whisper-programma dat bij NoteWaraq hoort of het programma dat is gekozen in de dicteerinstellingen.
 @id	ui.captions_nothing_to_insert	Er zijn nog geen bijschriften om in te voegen.
 @id	ui.captions_finishing	Microfoon gesloten. Laatste woorden verwerken…
 @id	ui.captions_microphone_closed	Microfoon gesloten
@@ -2115,7 +2097,7 @@
 @id	ui.captions_copy	Kopiëren
 @id	ui.captions_insert	Invoegen op pagina
 @id	ui.captions_insert_tip	De bijschriften als platte tekst op de pagina invoegen bij de cursor
-@id	ui.captions_scope	Bijschriften komen alleen van de microfoon. Geluid dat NoteCraft of andere apps afspelen, wordt niet omgezet. De woorden worden op deze computer herkend, niet door een dienst, en worden niet bewaard tenzij je ze invoegt.
+@id	ui.captions_scope	Bijschriften komen alleen van de microfoon. Geluid dat NoteWaraq of andere apps afspelen, wordt niet omgezet. De woorden worden op deze computer herkend, niet door een dienst, en worden niet bewaard tenzij je ze invoegt.
 @id	ui.captions_problem	Bijschriften gestopt: {problem}
 @id	ui.captions_set_up_recognition	Spraakherkenning instellen…
 @id	ui.captions_microphone_privacy	Privacyinstellingen voor de microfoon…
@@ -2145,9 +2127,9 @@
 @id	ui.screen_clipping_tip	Selecteer een deel van het scherm en plaats er een afbeelding van op de pagina
 @id	ui.screen_clip_an_area	Een deel van het scherm vastleggen
 @id	ui.screen_clip_capture_command	Opdracht voor schermopname…
-@id	ui.screen_clip_desktop_required	Een schermfragment maken kan alleen in de NoteCraft-desktopapp. Maak hier een schermafbeelding met het hulpmiddel van je systeem en plak die daarna met Ctrl+V op de pagina.
+@id	ui.screen_clip_desktop_required	Een schermfragment maken kan alleen in de NoteWaraq-desktopapp. Maak hier een schermafbeelding met het hulpmiddel van je systeem en plak die daarna met Ctrl+V op de pagina.
 @id	ui.screen_clip_bad_command	In deze opdracht ontbreekt een afsluitend aanhalingsteken.
-@id	ui.screen_clip_no_tool	NoteCraft heeft op deze computer geen hulpmiddel voor schermopnamen gevonden. Installeer GNOME Screenshot, Spectacle, grim met slurp, Flameshot, maim of scrot, of typ hieronder een opdracht voor schermopnamen.
+@id	ui.screen_clip_no_tool	NoteWaraq heeft op deze computer geen hulpmiddel voor schermopnamen gevonden. Installeer GNOME Screenshot, Spectacle, grim met slurp, Flameshot, maim of scrot, of typ hieronder een opdracht voor schermopnamen.
 @id	ui.screen_clip_stopped	De schermopname is voortijdig gestopt.
 @id	ui.screen_clip_cannot_run	Kan {program} niet uitvoeren: {error}
 @id	ui.screen_clip_too_large	Het schermfragment is te groot om op de pagina te plaatsen.
@@ -2162,8 +2144,8 @@
 @id	ui.screen_clip_waiting_for_clipboard	Wachten op het schermfragment. Selecteer een deel van het scherm of druk op Annuleren.
 @id	ui.screen_clip_command_label	Opdracht voor schermopname
 @id	ui.screen_clip_system_tool	Laat dit leeg om het eigen hulpmiddel van deze computer te gebruiken: {command}
-@id	ui.screen_clip_no_system_tool	NoteCraft kent geen hulpmiddel voor schermopnamen op deze computer. Daarom is een opdracht nodig.
-@id	ui.screen_clip_command_explain	Geef {file} op als locatie waar de opdracht de afbeelding opslaat. NoteCraft leest de afbeelding wanneer de opdracht klaar is. Zonder {file} wacht NoteCraft tot de opdracht een afbeelding op het klembord plaatst.
+@id	ui.screen_clip_no_system_tool	NoteWaraq kent geen hulpmiddel voor schermopnamen op deze computer. Daarom is een opdracht nodig.
+@id	ui.screen_clip_command_explain	Geef {file} op als locatie waar de opdracht de afbeelding opslaat. NoteWaraq leest de afbeelding wanneer de opdracht klaar is. Zonder {file} wacht NoteWaraq tot de opdracht een afbeelding op het klembord plaatst.
 @id	ui.screen_clip_save	Opslaan
 @id	ui.screen_clip_save_and_clip	Opslaan en vastleggen
 @id	ui.screen_clip_command_saved	Opdracht voor schermopname opgeslagen.
@@ -2180,7 +2162,7 @@
 @id	ui.recording_audio_started	Audio-opname gestart. Notities die je nu schrijft, worden gekoppeld aan dit moment in de opname.
 @id	ui.recording_cannot_play	Deze opname kan hier niet worden afgespeeld: {error}
 @id	ui.recording_cannot_start	Opname kon niet starten: {error}
-@id	ui.recording_desktop_required	Opnemen vereist de NoteCraft-desktopapp. Neem hier op met de eigen app van je apparaat en voeg het bestand daarna toe aan de pagina.
+@id	ui.recording_desktop_required	Opnemen vereist de NoteWaraq-desktopapp. Neem hier op met de eigen app van je apparaat en voeg het bestand daarna toe aan de pagina.
 @id	ui.recording_missing	De opname die werd gemaakt terwijl je deze notitie schreef, staat niet meer naast de pagina.
 @id	ui.recording_needs_an_editable_page	Open een pagina die je kunt bewerken om daarin op te nemen.
 @id	ui.recording_nothing	er is niets opgenomen
@@ -2201,7 +2183,7 @@
 @id	ui.recording_video_started	Video-opname gestart. Notities die je nu schrijft, worden gekoppeld aan dit moment in de opname.
 @id	ui.video_bad_command	In deze opdracht ontbreekt een afsluitend aanhalingsteken.
 @id	ui.video_cannot_run	Kan {program} niet uitvoeren: {error}
-@id	ui.video_command_explain	Laat dit leeg om FFmpeg met de camera en microfoon van deze computer te gebruiken. Geef {file} op als locatie waar de opdracht de video opslaat. NoteCraft stopt de opdracht wanneer je op Stoppen drukt.
+@id	ui.video_command_explain	Laat dit leeg om FFmpeg met de camera en microfoon van deze computer te gebruiken. Geef {file} op als locatie waar de opdracht de video opslaat. NoteWaraq stopt de opdracht wanneer je op Stoppen drukt.
 @id	ui.video_command_label	Opdracht voor video-opname
 @id	ui.video_command_needs_file	De opdracht moet {file} bevatten als locatie waar de video wordt opgeslagen.
 @id	ui.video_command_save	Opslaan
@@ -2209,7 +2191,7 @@
 @id	ui.video_command_saved	Opdracht voor video-opname opgeslagen.
 @id	ui.video_join_failed	FFmpeg kon de opgenomen videodelen niet samenvoegen.
 @id	ui.video_no_camera	Er is geen camera gevonden.
-@id	ui.video_no_recorder	NoteCraft neemt video op met FFmpeg, maar dat is niet geïnstalleerd. Installeer FFmpeg of typ hieronder een opdracht voor video-opname.
+@id	ui.video_no_recorder	NoteWaraq neemt video op met FFmpeg, maar dat is niet geïnstalleerd. Installeer FFmpeg of typ hieronder een opdracht voor video-opname.
 @id	ui.video_recorder_stopped	De video-opname is vanzelf gestopt.
 @id	ui.video_recording_command	Opdracht voor video-opname…
 @id	ui.ink_to_text	Handschrift naar tekst

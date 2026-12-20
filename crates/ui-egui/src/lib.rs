@@ -1,7 +1,7 @@
 #![recursion_limit = "256"]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![allow(deprecated)]
-//! NoteCraft egui front end (layer L6).
+//! NoteWaraq egui front end (layer L6).
 //!
 //! A thin, swappable layer over the engine: nothing below it depends on egui. It
 //! draws the notebook tree with code-drawn icons, edits pages in either format with

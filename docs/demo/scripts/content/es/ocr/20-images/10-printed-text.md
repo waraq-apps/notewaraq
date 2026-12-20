@@ -6,7 +6,7 @@ title: Texto impreso
 
 Esta página es parte de la demostración de OCR. Estado: **MVP**.
 
-Aquí hay una foto de un recibo. NoteCraft lee cada línea y guarda el texto junto a la imagen. Busca un precio o un artículo y se encuentra la página con este recibo.
+Aquí hay una foto de un recibo. NoteWaraq lee cada línea y guarda el texto junto a la imagen. Busca un precio o un artículo y se encuentra la página con este recibo.
 
 ![Un recibo de papel de una cafetería, con café con leche, masa madre, zumo de naranja y un total de 13,75](assets/ocr-receipt.png)
 

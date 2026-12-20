@@ -179,10 +179,10 @@ pub fn strip_tags(html: &str) -> String {
 /// Converts an HTML fragment to Markdown-like text, so previews of both formats can
 /// share one renderer. Handles headings, paragraphs, line breaks, lists (nested by
 /// indentation), emphasis, code, preformatted blocks, links, images, block quotes,
-/// rules, tables, and the NoteCraft markers for equations (`span.math`) and diagrams
+/// rules, tables, and the NoteWaraq markers for equations (`span.math`) and diagrams
 /// (`pre.diagram`). Unknown tags are skipped and their text kept. Scripts and styles
 /// are dropped.
-/// Tags the block model can hold. Everything NoteCraft writes uses only these.
+/// Tags the block model can hold. Everything NoteWaraq writes uses only these.
 const KNOWN_TAGS: &[&str] = &[
     "html",
     "head",
@@ -358,7 +358,7 @@ fn font_size(attrs: &str) -> Option<u8> {
     })
 }
 
-/// The text colour or highlight of an HTML span, when it is a colour NoteCraft writes (#260).
+/// The text colour or highlight of an HTML span, when it is a colour NoteWaraq writes (#260).
 fn span_colour(attrs: &str, wanted: &str) -> Option<String> {
     let style = attr(attrs, "style")?;
     crate::markdown::style_declarations(&style).into_iter().find_map(|declaration| {
@@ -643,7 +643,7 @@ impl Writer {
             }
             ("pre", false) => {
                 self.block_break();
-                // `diagram` is how NoteCraft has always written one; `mermaid` is how Mermaid's own
+                // `diagram` is how NoteWaraq has always written one; `mermaid` is how Mermaid's own
                 // pages and most other tools do, so a page from elsewhere is read the same.
                 let class = attr(attrs, "class").unwrap_or_default();
                 self.pre_diagram = class.eq_ignore_ascii_case("diagram") || class.eq_ignore_ascii_case("mermaid");
@@ -789,7 +789,7 @@ impl Writer {
                 }
                 // A ballot box starts a to-do, whether it is a paragraph of its own or a
                 // list item: "&#9744; buy milk" and "<li>&#9744; buy milk</li>" both mean
-                // the same thing, and NoteCraft writes the second one.
+                // the same thing, and NoteWaraq writes the second one.
                 let (prefix, rest) = match l.find(['\u{2610}', '\u{2611}', '\u{2612}']) {
                     // A library style comment may sit between the marker and the box (#543).
                     Some(at)

@@ -14,4 +14,4 @@ A handwritten Arabic page from a public domain dataset. The words can be seen, b
 
 ![A sheet of ruled paper with a short handwritten English letter: one word crossed out with a new one above it, one underlined, one scribbled out](assets/ocr-letter-en.png)
 
-A handwritten English letter with corrections, the way ink works in NoteCraft writing mode. Handwriting is not read yet.
+A handwritten English letter with corrections, the way ink works in NoteWaraq writing mode. Handwriting is not read yet.

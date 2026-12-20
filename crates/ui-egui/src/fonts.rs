@@ -2,7 +2,7 @@
 //!
 //! egui bundles faces that cover Latin, Greek and Cyrillic and nothing else, so Arabic,
 //! Hebrew, Devanagari, Chinese, Japanese and Korean letters come out as empty boxes.
-//! NoteCraft adds four Noto faces (SIL Open Font License 1.1, texts in
+//! NoteWaraq adds four Noto faces (SIL Open Font License 1.1, texts in
 //! `assets/fonts/OFL-*.txt`) as fallbacks behind the bundled ones: Latin text is unchanged,
 //! and anything the first face has no glyph for falls through to the first of ours that has
 //! it. The CJK face is 16 MB, most of the app's size; the owner chose to bundle it so a
@@ -21,7 +21,7 @@ pub mod system;
 /// The name the Arabic face goes by inside egui; the others are in [`BUNDLED`].
 pub const ARABIC_NAME: &str = "noto-naskh-arabic";
 
-/// The faces NoteCraft bundles, in fallback order, with their bytes. The bytes live in the
+/// The faces NoteWaraq bundles, in fallback order, with their bytes. The bytes live in the
 /// text crate so the window and the text layer share one copy.
 pub const BUNDLED: [(&str, &[u8]); 4] = notecraft_text::fonts::ALL;
 
@@ -283,7 +283,7 @@ fn system_emoji_face() -> Option<Vec<u8>> {
     None
 }
 
-/// egui's own definitions plus the faces NoteCraft adds.
+/// egui's own definitions plus the faces NoteWaraq adds.
 pub fn definitions() -> egui::FontDefinitions {
     let mut fonts = egui::FontDefinitions::default();
     // Emoji come from the operating system's own emoji face, read at run time and never
@@ -296,7 +296,7 @@ pub fn definitions() -> egui::FontDefinitions {
             fonts.families.entry(family).or_default().push(name.clone());
         }
     }
-    // Where there is no system emoji face, NoteCraft's own Twemoji colour font is the last resort. It goes
+    // Where there is no system emoji face, NoteWaraq's own Twemoji colour font is the last resort. It goes
     // before our other faces, which stay last in order.
     fonts.font_data.insert("twemoji-mozilla".to_owned(), Arc::new(egui::FontData::from_static(notecraft_text::fonts::EMOJI)));
     // Noto Emoji, the monochrome face, comes after the colour one for the symbols that have no colour face.
@@ -312,6 +312,9 @@ pub fn definitions() -> egui::FontDefinitions {
             fonts.families.entry(family).or_default().push(name.to_owned());
         }
     }
+    // Waraq Font Rule: Inter draws the interface's Latin text, so it goes first.
+    fonts.font_data.insert("inter".to_owned(), Arc::new(egui::FontData::from_static(include_bytes!("../../../assets/fonts/Inter-Regular.ttf"))));
+    fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "inter".to_owned());
     // The KaTeX maths faces, each in a family of its own, `katex-<face>`: an equation names the
     // face a glyph comes from, and nothing falls back to them or from them.
     for (face, bytes) in notecraft_text::katex::FACES {
@@ -353,8 +356,8 @@ mod tests {
         use notecraft_formats::markdown::{Block, Span};
         let named = |text: &str, name: &str| Span { text: text.into(), font_family: Some(name.into()), ..Span::default() };
         let blocks = vec![
-            Block::Paragraph(vec![named("text", "No such NoteCraft family 928474")], Vec::new()),
-            Block::Table { head: vec![vec![named("head", "No such NoteCraft family 928474")]], rows: vec![], emoji: Vec::new() },
+            Block::Paragraph(vec![named("text", "No such NoteWaraq family 928474")], Vec::new()),
+            Block::Table { head: vec![vec![named("head", "No such NoteWaraq family 928474")]], rows: vec![], emoji: Vec::new() },
         ];
         let families = page_families(&blocks);
         assert_eq!(families.len(), 1);
@@ -375,7 +378,7 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert_eq!(failures.len(), 1);
-        assert!(failures[0].contains("No such NoteCraft family 928474"));
+        assert!(failures[0].contains("No such NoteWaraq family 928474"));
     }
 
     #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]

@@ -814,7 +814,7 @@ mod tests {
         assert!(ranked(&root, &[], "marmalade", 10).is_empty(), "a reading left behind by ink that was removed is not found");
         // Nor is a file named like a reading of a drawing that is not ink.
         std::fs::write(page.join("ink.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\"/>").expect("a plain drawing");
-        assert!(ranked(&root, &[], "marmalade", 10).is_empty(), "only a NoteCraft ink file has handwriting");
+        assert!(ranked(&root, &[], "marmalade", 10).is_empty(), "only a NoteWaraq ink file has handwriting");
     }
 
     #[test]

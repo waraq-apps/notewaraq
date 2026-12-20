@@ -3,8 +3,8 @@
 //! that lists the page's linked paragraphs and opens their sources again.
 //!
 //! OneNote's Linked Notes docks the window beside the browser or document being read, and notes
-//! the page or file each paragraph was written against. NoteCraft does not look at other programs:
-//! the source is what the person typed, pasted or picked (a web address, a file, a NoteCraft page),
+//! the page or file each paragraph was written against. NoteWaraq does not look at other programs:
+//! the source is what the person typed, pasted or picked (a web address, a file, a NoteWaraq page),
 //! so nothing is recorded that they did not choose. Starting docks the window as View > Dock to
 //! Desktop does. The session is off until it is started, and nothing is kept outside the page.
 

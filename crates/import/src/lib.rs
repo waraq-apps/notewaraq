@@ -1,5 +1,5 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
-//! NoteCraft importer (layer L3): a folder of OneNote section files into a NoteCraft notebook tree.
+//! NoteWaraq importer (layer L3): a folder of OneNote section files into a NoteWaraq notebook tree.
 //!
 //! ```text
 //! discover  ->  plan  ->  read  ->  convert  ->  write  ->  report
@@ -554,9 +554,9 @@ fn toc_filename_matches(toc_name: &str, file_name: &str) -> bool {
     normalized.eq_ignore_ascii_case(file_name)
 }
 
-/// Maps OneNote's free-form ARGB values to NoteCraft's named container palette by hue.
+/// Maps OneNote's free-form ARGB values to NoteWaraq's named container palette by hue.
 /// This is intentionally lossy; alpha is ignored because OneNote section colors commonly
-/// store it as zero, and near-neutral colors use NoteCraft's Gray option.
+/// store it as zero, and near-neutral colors use NoteWaraq's Gray option.
 fn node_color(argb: u32) -> Option<notecraft_model::NodeColor> {
     use notecraft_model::NodeColor;
 
@@ -724,7 +724,7 @@ fn write_page(format: PageFormat, file_data: &FileData<'_>, p: &Page, dir: &Path
     Ok(())
 }
 
-/// The name NoteCraft gives a page's ink.
+/// The name NoteWaraq gives a page's ink.
 const INK_FILE: &str = "ink.svg";
 /// The page's strokes as OneNote read them (RFC 0003).
 const ORIGINAL_FILE: &str = "ink-original.json";

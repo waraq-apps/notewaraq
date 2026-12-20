@@ -9,7 +9,7 @@ tags: []
 
 Bu sayfa OCR demosunun bir parçasıdır. Durum: grafik için **MVP**; eskizler sonraki bir aşamadır.
 
-Bir çubuk grafik sayılarını resmin içinde tutar. NoteCraft okuyabildiği kelimeleri okur; örneğin başlığı ve etiketleri. Çubuklar henüz sayı olarak okunmaz.
+Bir çubuk grafik sayılarını resmin içinde tutar. NoteWaraq okuyabildiği kelimeleri okur; örneğin başlığı ve etiketleri. Çubuklar henüz sayı olarak okunmaz.
 
 ![Notes created per month başlıklı bir çubuk grafik; Eylül (12), Ekim (25) ve Kasım (31) için çubuklar var](assets/ocr-chart.png)
 

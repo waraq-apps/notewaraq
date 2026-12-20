@@ -9,7 +9,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path $OutputRoot).Path
-$name = if ($env:OS -eq 'Windows_NT') { 'officeimo-notecraft.exe' } else { 'officeimo-notecraft' }
+$name = if ($env:OS -eq 'Windows_NT') { 'officeimo-notewaraq.exe' } else { 'officeimo-notewaraq' }
 $target = Join-Path $root 'importers\officeimo'
 $publish = Join-Path $target $Rid
 New-Item -ItemType Directory -Force -Path $publish | Out-Null

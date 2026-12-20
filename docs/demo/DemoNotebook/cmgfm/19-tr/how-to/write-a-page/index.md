@@ -41,7 +41,7 @@ $$
 \int_0^1 x^2 \, dx = \tfrac{1}{3}
 $$
 
-NoteCraft kesirleri, kökleri, toplamları, integralleri, parantezleri ve Yunan harflerini kendisi çizer.
+NoteWaraq kesirleri, kökleri, toplamları, integralleri, parantezleri ve Yunan harflerini kendisi çizer.
 Bilmediği her şey kaybolmak yerine metin olarak görünür kalır.
 
 ## Şerit

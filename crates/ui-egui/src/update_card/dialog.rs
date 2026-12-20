@@ -1005,7 +1005,7 @@ mod tests {
         let mut prompt = prompt_for(false);
         frame(&ctx, &mut prompt, Vec::new());
         let (_, output) = frame(&ctx, &mut prompt, Vec::new());
-        assert!(painted_text(&output).lines().any(|l| l == "by ArtCraft"), "every suite app is ArtCraft's by default");
+        assert!(painted_text(&output).lines().any(|l| l == "by Waraq"), "every suite app is ArtCraft's by default");
 
         // An app can name its own developer.
         static OTHER: std::sync::OnceLock<App> = std::sync::OnceLock::new();
@@ -1015,7 +1015,7 @@ mod tests {
         frame(&ctx, &mut prompt, Vec::new());
         let (_, output) = frame(&ctx, &mut prompt, Vec::new());
         let painted = painted_text(&output);
-        assert!(painted.lines().any(|l| l == "by Someone Else") && !painted.contains("by ArtCraft"), "{painted}");
+        assert!(painted.lines().any(|l| l == "by Someone Else") && !painted.contains("by Waraq"), "{painted}");
     }
 
     /// An error written straight to `status_message` shows even when a note was set before.

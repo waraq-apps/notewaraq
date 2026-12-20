@@ -1,4 +1,4 @@
-//! Does a pen's pressure reach a NoteCraft window? Scribble here and see.
+//! Does a pen's pressure reach a NoteWaraq window? Scribble here and see.
 //!
 //! `cargo run -p notecraft-ui-egui --example pen_check`
 //!
@@ -105,7 +105,7 @@ impl eframe::App for PenCheck {
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([900.0, 700.0]).with_title("NoteCraft pen check"),
+        viewport: egui::ViewportBuilder::default().with_inner_size([900.0, 700.0]).with_title("NoteWaraq pen check"),
         ..Default::default()
     };
     eframe::run_native("notecraft-pen-check", options, Box::new(|_cc| Ok(Box::<PenCheck>::default())))

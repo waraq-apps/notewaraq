@@ -6,7 +6,7 @@ title: Gráficos y bocetos
 
 Esta página es parte de la demostración de OCR. Estado: **MVP** para el gráfico; los bocetos son una etapa posterior.
 
-Un gráfico de barras guarda sus números en la imagen. NoteCraft lee las palabras que puede leer, como el título y las etiquetas. Las barras todavía no se leen como números.
+Un gráfico de barras guarda sus números en la imagen. NoteWaraq lee las palabras que puede leer, como el título y las etiquetas. Las barras todavía no se leen como números.
 
 ![Un gráfico de barras titulado Notas creadas por mes, con barras para septiembre (12), octubre (25) y noviembre (31)](assets/ocr-chart.png)
 

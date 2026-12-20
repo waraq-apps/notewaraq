@@ -576,7 +576,7 @@ pub fn copy_node(path: &Path, dest: &Path) -> Result<PathBuf> {
 
 /// File > Save a Copy (issue #301): copies a page (with its subpages, files and ink), a section,
 /// a section group or a whole notebook into `folder`, anywhere on disk, as content of its own.
-/// The copy leaves out NoteCraft's own records kept beside the content (a page's saved
+/// The copy leaves out NoteWaraq's own records kept beside the content (a page's saved
 /// versions, a notebook's recycle bin and templates: everything under `.notecraft`), and every
 /// node in it gets an id of its own, so opening the copy beside the original confuses neither.
 /// The original is not touched. Returns where the copy is.
@@ -619,7 +619,7 @@ fn drop_records(dir: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-/// Copies a folder and everything in it except NoteCraft's `.notecraft` records.
+/// Copies a folder and everything in it except NoteWaraq's `.notecraft` records.
 fn copy_content(from: &Path, to: &Path) -> std::io::Result<()> {
     fs::create_dir(to)?;
     for entry in fs::read_dir(from)? {
@@ -815,14 +815,14 @@ fn create_node_inner(
 }
 
 /// Deletes a node and everything inside it. `path` must be inside `root` and be a
-/// NoteCraft node. Returns the number of nodes removed.
+/// NoteWaraq node. Returns the number of nodes removed.
 pub fn delete_node(root: &Path, path: &Path) -> Result<usize> {
     let root = fs::canonicalize(root).map_err(|e| StoreError::io("open", root, e))?;
     let path = fs::canonicalize(path).map_err(|e| StoreError::io("open", path, e))?;
     if path == root || !path.starts_with(&root) {
         return Err(StoreError::invalid("only a notebook, section, group or page inside the notebooks folder can be deleted"));
     }
-    let node = tree::load_tree(&path).ok_or_else(|| StoreError::invalid(format!("{} is not a NoteCraft node", path.display())))?;
+    let node = tree::load_tree(&path).ok_or_else(|| StoreError::invalid(format!("{} is not a NoteWaraq node", path.display())))?;
     let count = node.count();
     remove_tree(&path).map_err(|e| StoreError::io("delete", &path, e))?;
     Ok(count)
@@ -863,7 +863,7 @@ pub fn set_color(dir: &Path, color: Option<NodeColor>) -> Result<()> {
         return Err(StoreError::invalid("a page has no colour of its own; colour its section instead"));
     }
     let file = dir.join("_node.toml");
-    let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteCraft folder", dir.display())))?;
+    let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteWaraq folder", dir.display())))?;
     let out = match color {
         Some(c) => {
             let line = format!("color = {}", kv::quote(c.id()));
@@ -898,7 +898,7 @@ pub fn set_default_template(section: &Path, template: Option<&str>) -> Result<()
         return Err(StoreError::invalid("only a section has a template for its new pages"));
     }
     let file = section.join("_node.toml");
-    let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteCraft folder", section.display())))?;
+    let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteWaraq folder", section.display())))?;
     // Every line the reader takes for the key, however it is spaced, so clearing clears it.
     let kept: String = text.lines().filter(|l| l.split_once('=').is_none_or(|(key, _)| key.trim() != "template")).map(|l| format!("{l}\n")).collect();
     let out = match template.map(str::trim).filter(|t| !t.is_empty()) {
@@ -933,7 +933,7 @@ pub fn set_title(dir: &Path, title: &str) -> Result<()> {
     } else {
         let title = clean_title(title)?;
         let file = dir.join("_node.toml");
-        let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteCraft folder", dir.display())))?;
+        let text = fs::read_to_string(&file).map_err(|_| StoreError::NotFound(format!("{} is not a NoteWaraq folder", dir.display())))?;
         write_atomic(&file, &kv::replace_line(&text, "title =", &format!("title = {}", kv::quote(&title))))
     }
 }

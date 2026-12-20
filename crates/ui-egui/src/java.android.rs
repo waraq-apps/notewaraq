@@ -160,7 +160,7 @@ fn wait_for_keyboard(class: &Global<JClass<'static>>, ctx: &egui::Context) {
 
 // ---- Shared storage ----
 
-/// Whether NoteCraft may read and write folders anywhere in shared storage.
+/// Whether NoteWaraq may read and write folders anywhere in shared storage.
 pub fn has_all_files_access() -> bool {
     call("hasAllFilesAccess", |env, class| env.call_static_method(class, jni_str!("hasAllFilesAccess"), jni_sig!("()Z"), &[])?.z()).unwrap_or(false)
 }

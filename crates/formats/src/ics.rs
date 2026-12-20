@@ -1,13 +1,13 @@
 //! iCalendar (RFC 5545) files, read for Home > Meeting Details (issue #283).
 //!
 //! A meeting comes from a calendar file the person chose: one exported from their calendar, or
-//! saved from an invitation. NoteCraft reads it and nothing else; it signs in to no calendar
+//! saved from an invitation. NoteWaraq reads it and nothing else; it signs in to no calendar
 //! service and sends nothing anywhere. This reader takes what a meeting note needs from each
 //! `VEVENT`: its title, when it is, where, its link, who organised it, who was asked, what it is
 //! about, and whether it repeats. Anything else in the file is passed over.
 //!
 //! Times are kept the way the file says them. A UTC time (`...Z`) is a moment, shown on the
-//! person's clock. A time with a `TZID` is a time on that zone's clock: NoteCraft has no zone
+//! person's clock. A time with a `TZID` is a time on that zone's clock: NoteWaraq has no zone
 //! database, so it is shown as written with the zone's name beside it, never moved to a clock
 //! it is not on. A time with neither is the same on every clock. A whole-day event has a date.
 
@@ -443,7 +443,7 @@ pub fn between(events: &[Event], from: i64, to: i64, offset: i32) -> Vec<Occurre
 
 /// A task, written as a calendar task (`VTODO`) for Home > Follow-up Task (issue #551). Every
 /// task list that reads calendar files (Outlook, Thunderbird, Evolution and others) takes one:
-/// NoteCraft signs in to none of them.
+/// NoteWaraq signs in to none of them.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Todo {
     pub uid: String,
@@ -520,7 +520,7 @@ pub fn write_todo(todo: &Todo) -> String {
     let mut lines = vec![
         "BEGIN:VCALENDAR".to_string(),
         "VERSION:2.0".to_string(),
-        "PRODID:-//NoteCraft//Follow-up Task//EN".to_string(),
+        "PRODID:-//NoteWaraq//Follow-up Task//EN".to_string(),
         "BEGIN:VTODO".to_string(),
         format!("UID:{}", escape(&todo.uid)),
         format!("DTSTAMP:{stamp}"),

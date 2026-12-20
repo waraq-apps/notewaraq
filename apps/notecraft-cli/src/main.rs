@@ -1,5 +1,5 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
-//! NoteCraft command line. Every command is an engine command, the same ones the window runs.
+//! NoteWaraq command line. Every command is an engine command, the same ones the window runs.
 //!
 //! ```text
 //! notecraft-cli commands                      list every command and its parameters
@@ -9,11 +9,11 @@
 //! notecraft-cli search TEXT                   search all pages
 //! notecraft-cli sample                        create the sample notebooks (for trying the app)
 //! notecraft-cli open PATH [--connect PORT]    show a notebook, section or page in the window
-//! notecraft-cli import onenote [SOURCE]       import OneNote section files (see `import onenote --help`)
-//! notecraft-cli import officeimo SOURCE       import through the optional OfficeIMO bridge
+//! notewaraq-cli import onenote [SOURCE]       import OneNote section files (see `import onenote --help`)
+//! notewaraq-cli import officeimo SOURCE       import through the optional OfficeIMO bridge
 //! ```
 //! Add `--notebooks FOLDER` to use another notebooks folder (default: `NOTECRAFT_NOTEBOOKS`,
-//! then `Documents/NoteCraft`). Exit status: 0 on success, 1 on an error or a failed check.
+//! then `Documents/NoteWaraq`). Exit status: 0 on success, 1 on an error or a failed check.
 
 use notecraft_engine::{Output, Params, Session, registry};
 use notecraft_import::{Event, Existing, Options};
@@ -73,7 +73,7 @@ fn page_for(root: &Path, settings: Settings, path: &str) -> Result<PathBuf, Stri
     }
 }
 
-/// `open PATH`: shows a notebook, section group, section or page in NoteCraft. With
+/// `open PATH`: shows a notebook, section group, section or page in NoteWaraq. With
 /// `--connect PORT` the running window opens it; otherwise a new window starts on it. The path
 /// is checked here first, so a typo is reported in the terminal instead of in a window.
 fn open_in_window(root: &Path, explicit_root: bool, connect: Option<String>, rest: &[String]) -> Result<(String, bool), String> {
@@ -85,9 +85,9 @@ fn open_in_window(root: &Path, explicit_root: bool, connect: Option<String>, res
         return Ok((format!("opened {path} in the window on port {port}"), true));
     }
     let page = page_for(root, Settings::default_location(), path)?;
-    let exe = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name(format!("notecraft{}", std::env::consts::EXE_SUFFIX));
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?.with_file_name(format!("NoteWaraq{}", std::env::consts::EXE_SUFFIX));
     if !exe.is_file() {
-        return Err(format!("the NoteCraft app was not found next to notecraft-cli, at {}", display_path(&exe)));
+        return Err(format!("the NoteWaraq app was not found next to notewaraq-cli, at {}", display_path(&exe)));
     }
     let mut window = std::process::Command::new(&exe);
     // The window keeps a notebooks folder given on its command line for next time, so it is
@@ -99,7 +99,7 @@ fn open_in_window(root: &Path, explicit_root: bool, connect: Option<String>, res
     Ok((format!("opening {} in a new window", display_path(&page)), true))
 }
 
-const IMPORT_HELP: &str = r"notecraft-cli import onenote [SOURCE] [options]
+const IMPORT_HELP: &str = r"notewaraq-cli import onenote [SOURCE] [options]
 
 SOURCE is a folder of OneNote section files (.one), searched all the way down, or one .one file,
 or a OneNote package (.onepkg). A package, given alone or found in the folder, is unpacked and
@@ -116,7 +116,7 @@ page's assets folder. SOURCE is only read.
   --only WORD        only notebooks, groups or sections whose name contains WORD (repeatable)
   --dry-run          show what would be imported and write nothing";
 
-const OFFICEIMO_HELP: &str = r"notecraft-cli import officeimo SOURCE [options]
+const OFFICEIMO_HELP: &str = r"notewaraq-cli import officeimo SOURCE [options]
 
 SOURCE is one .one file, a OneNote package (.onepkg) or a folder tree. A folder, or a package's
 contents, becomes a notebook, nested folders become section groups, and .one files become
@@ -149,7 +149,7 @@ fn import_onenote(root: &Path, mut args: Vec<String>) -> Result<(String, bool), 
     let mut take_switch = |name: &str| args.iter().position(|a| a == name).map(|i| args.remove(i)).is_some();
     let (all_versions, dry_run) = (take_switch("--all-versions"), take_switch("--dry-run"));
     if let Some(flag) = args.iter().find(|a| a.starts_with("--")) {
-        return Err(format!("unknown option {flag}. Try: notecraft-cli import onenote --help"));
+        return Err(format!("unknown option {flag}. Try: notewaraq-cli import onenote --help"));
     }
     let source = match args.first() {
         Some(s) => PathBuf::from(s),
@@ -307,15 +307,15 @@ fn run(mut args: Vec<String>) -> Result<(String, bool), String> {
             let o = session.run("search.query", &parse_params(&[format!("q={q}")])?).map_err(|e| e.to_string())?;
             Ok((describe(&o), true))
         }
-        other => Err(format!("unknown command '{other}'. Try: notecraft-cli commands")),
+        other => Err(format!("unknown command '{other}'. Try: notewaraq-cli commands")),
     }
 }
 
-const HELP: &str = "notecraft-cli commands | run ID key=value ... | tree | check NOTEBOOK | search TEXT | sample | open PATH [--connect PORT] | import onenote [SOURCE] | import officeimo SOURCE | mcp [--connect PORT]   (add --notebooks FOLDER)";
+const HELP: &str = "notewaraq-cli commands | run ID key=value ... | tree | check NOTEBOOK | search TEXT | sample | open PATH [--connect PORT] | import onenote [SOURCE] | import officeimo SOURCE | mcp [--connect PORT]   (add --notebooks FOLDER)";
 
 fn main() -> ExitCode {
     if std::env::args().nth(1).as_deref() == Some("--version") {
-        println!("notecraft-cli {}", env!("CARGO_PKG_VERSION"));
+        println!("notewaraq-cli {}", env!("CARGO_PKG_VERSION"));
         return ExitCode::SUCCESS;
     }
     match run(std::env::args().skip(1).collect()) {

@@ -1,7 +1,7 @@
 //! Linked Notes (issue #522): which paragraphs of a page were written with which source open.
 //!
 //! OneNote's Linked Notes notes, beside each paragraph written during a session, the web page or
-//! document the person was reading. NoteCraft keeps the same in the page's own metadata, as two
+//! document the person was reading. NoteWaraq keeps the same in the page's own metadata, as two
 //! lines beside the paragraph ids of [`crate::anchors`]: the sources, numbered, and which
 //! paragraph id was written with which source.
 //!
@@ -10,7 +10,7 @@
 //! linked: a1b2c3d4=1, 77e0ab12=2
 //! ```
 //!
-//! A source is only ever one the person chose: a web address, a file, another NoteCraft page, or a
+//! A source is only ever one the person chose: a web address, a file, another NoteWaraq page, or a
 //! moment in a recording they made of the page (issue #261).
 //! Nothing is recorded unless a session was started, and nothing leaves the page.
 
@@ -21,10 +21,10 @@ pub enum Kind {
     Web,
     /// A file on this computer, opened in the program the system has for it.
     File,
-    /// A NoteCraft page, by its `notecraft:` link.
+    /// A NoteWaraq page, by its `notecraft:` link.
     Page,
     /// A moment in a recording beside the page (issue #261): `assets/<name>#t=<seconds>`, the
-    /// time the paragraph was written while it was being recorded. Played in NoteCraft.
+    /// time the paragraph was written while it was being recorded. Played in NoteWaraq.
     Recording,
 }
 
@@ -60,7 +60,7 @@ pub struct Source {
 }
 
 impl Source {
-    /// A source for what the person typed or pasted: a web address, a NoteCraft link, or else a
+    /// A source for what the person typed or pasted: a web address, a NoteWaraq link, or else a
     /// path to a file. `None` for nothing at all.
     pub fn from_text(text: &str) -> Option<Source> {
         let target = text.trim().trim_matches('"').trim();

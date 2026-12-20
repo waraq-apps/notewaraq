@@ -7,7 +7,7 @@ updated: 2026-10-18T00:00:00Z
 tags: []
 ---
 
-Bir diyagramı, çitli bir blok içinde Mermaid metni olarak yazın. NoteCraft bloğu geçerli temada sayfada
+Bir diyagramı, çitli bir blok içinde Mermaid metni olarak yazın. NoteWaraq bloğu geçerli temada sayfada
 çizer; metni düzenlemek için **< >** ile sayfa kaynağını açın.
 
 ## Akış şeması

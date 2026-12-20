@@ -7,7 +7,7 @@ title: Size göre yapın
 ## Temalar
 
 Sağ üstteki güneş ya da ay, tema seçiciyi açar: açık ve koyu, her biri yedi vurgu renginde, toplam 14.
-Bir renk örneği o kipi seçer. Örneklerin altındaki anahtar, NoteCraft'ın sisteminizin açık ya da koyu ayarını
+Bir renk örneği o kipi seçer. Örneklerin altındaki anahtar, NoteWaraq'ın sisteminizin açık ya da koyu ayarını
 yeniden izlemesini sağlar.
 
 Her temadaki her renk, arka planıyla bir testle karşılaştırılır; bu yüzden hiçbir tema okunamayan bir metin
@@ -31,7 +31,7 @@ dokuz renk vardır. Bu defterdeki grupların her biri bir renge sahiptir.
 
 ## Kaldığınız yerden devam etme
 
-NoteCraft, kapattığınız sayfayı, üstündeki bölümler açık olarak yeniden açar.
+NoteWaraq, kapattığınız sayfayı, üstündeki bölümler açık olarak yeniden açar.
 
 ## Diskteki ayarlar
 

@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} नोटबुक|{n} नोटबुक
 @plural	{n} stroke|{n} strokes	{n} स्ट्रोक|{n} स्ट्रोक
 @id	language.name	हिन्दी
-@id	product.about	NoteCraft एक शुद्ध Rust प्रोजेक्ट है, जिसे सार्वजनिक दस्तावेज़ों और स्वतंत्र रूप से लिखे गए मूल कोड के आधार पर खुले तौर पर विकसित किया जाता है। इसका उद्देश्य OneNote की परिचित व्यवस्था को स्थानीय, पोर्टेबल फ़ाइलों के साथ जोड़ना है, जिन्हें आप देख सकते हैं, बैकअप ले सकते हैं और अपनी पसंद की सेवाओं व टूल से सिंक कर सकते हैं।
-@id	product.long_description	NoteCraft OneNote नोटबुक अनुभव का एक ओपन-सोर्स, स्वतंत्र क्लीन-रूम पुनर्निर्माण है। नोटबुक, सेक्शन, पेज, तस्वीरें और अटैचमेंट आपके डिवाइस पर सामान्य फ़ोल्डरों और फ़ाइलों के रूप में रहते हैं। आप अपने भरोसेमंद टूल से सिंक और बैकअप का तरीका चुन सकते हैं; NoteCraft सर्वर या अकाउंट की ज़रूरत नहीं है।
-@id	product.short_description	NoteCraft OneNote नोटबुक अनुभव का एक ओपन-सोर्स, स्वतंत्र क्लीन-रूम पुनर्निर्माण है, जो स्थानीय फ़ाइलों पर आधारित है। अपने नोट्स अपने डिवाइस पर रखें और अपनी पसंद के टूल से उन्हें सिंक या बैकअप करें।
+@id	product.about	NoteWaraq एक शुद्ध Rust प्रोजेक्ट है, जिसे सार्वजनिक दस्तावेज़ों और स्वतंत्र रूप से लिखे गए मूल कोड के आधार पर खुले तौर पर विकसित किया जाता है। इसका उद्देश्य OneNote की परिचित व्यवस्था को स्थानीय, पोर्टेबल फ़ाइलों के साथ जोड़ना है, जिन्हें आप देख सकते हैं, बैकअप ले सकते हैं और अपनी पसंद की सेवाओं व टूल से सिंक कर सकते हैं।
+@id	product.long_description	NoteWaraq OneNote नोटबुक अनुभव का एक ओपन-सोर्स, स्वतंत्र क्लीन-रूम पुनर्निर्माण है। नोटबुक, सेक्शन, पेज, तस्वीरें और अटैचमेंट आपके डिवाइस पर सामान्य फ़ोल्डरों और फ़ाइलों के रूप में रहते हैं। आप अपने भरोसेमंद टूल से सिंक और बैकअप का तरीका चुन सकते हैं; NoteWaraq सर्वर या अकाउंट की ज़रूरत नहीं है।
+@id	product.short_description	NoteWaraq OneNote नोटबुक अनुभव का एक ओपन-सोर्स, स्वतंत्र क्लीन-रूम पुनर्निर्माण है, जो स्थानीय फ़ाइलों पर आधारित है। अपने नोट्स अपने डिवाइस पर रखें और अपनी पसंद के टूल से उन्हें सिंक या बैकअप करें।
 @id	product.tagline	OneNote के अनुभव का स्वतंत्र क्लीन-रूम पुनर्निर्माण: स्थानीय फ़ाइलें और आपकी पसंद का सिंक।
 @id	ui.a_bullet_list	एक बुलेट सूची
 @id	ui.a_column_left_of_the_caret_s	केरेट के बाईं ओर एक कॉलम
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	एक तालिका: इसका आकार चुनें
 @id	ui.a_tag_goes_on_a_line_of_text	एक टैग पाठ की पंक्ति पर लगाया जाता है
 @id	ui.a_to_do_box_on_this_line_ctrl_1	इस पंक्ति पर एक टू-डू बॉक्स (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteCraft का एक दौर, इसे अपने स्वयं के पृष्ठों पर दिखाया गया है। यह पहले स्टार्टअप पर खाली नोटबुक फ़ोल्डर में जोड़ा जाता है; यह इसे फिर से जोड़ता है, या यदि यह अभी भी यहाँ है तो इसे खोलता है।
-@id	ui.about_notecraft	NoteCraft के बारे में
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq का एक दौर, इसे अपने स्वयं के पृष्ठों पर दिखाया गया है। यह पहले स्टार्टअप पर खाली नोटबुक फ़ोल्डर में जोड़ा जाता है; यह इसे फिर से जोड़ता है, या यदि यह अभी भी यहाँ है तो इसे खोलता है।
+@id	ui.about_notecraft	NoteWaraq के बारे में
 @id	ui.accent_accent	एक्सेंट: {accent}
 @id	ui.accept	स्वीकार करें
 @id	ui.add	जोड़ें
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	वे सभी {folder} में रहते हैं
 @id	ui.always_on_top	हमेशा शीर्ष पर
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	एक समीकरण, TeX में लिखा: शुरू करने के लिए एक चुनें
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	ऐप प्राथमिकताएं रीसेट हो गईं। प्रत्येक डिफ़ॉल्ट लागू करने के लिए NoteCraft को पुनः आरंभ करें।
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	ऐप प्राथमिकताएं रीसेट हो गईं। प्रत्येक डिफ़ॉल्ट लागू करने के लिए NoteWaraq को पुनः आरंभ करें।
 @id	ui.appearance	दिखावट
 @id	ui.append_link	लिंक संलग्न करें
 @id	ui.application_preferences	ऐप प्राथमिकताएं
@@ -82,7 +82,6 @@
 @id	ui.browse_for_a_notebook	एक नोटबुक ब्राउज़ करें…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	{folder} में नोटबुक्स ब्राउज़ करें या कोई अन्य फ़ोल्डर चुनें।
 @id	ui.brush_pen	ब्रश पेन
-@id	ui.built_with	निर्मित
 @id	ui.bullets	बुलेट्स
 @id	ui.cancel	रद्द करें
 @id	ui.cancel_import	आयात रद्द करें
@@ -104,7 +103,7 @@
 @id	ui.choose_a_section_to_see_its_pages	इसके पृष्ठ देखने के लिए एक खंड चुनें।
 @id	ui.choose_a_symbol_to_insert_at_the_caret	केरेट पर डालने के लिए एक प्रतीक चुनें
 @id	ui.choose_how_to_insert_a_picture	एक छवि डालने का तरीका चुनें
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	चुनें कि NoteCraft स्थानीय रूप से क्या रिकॉर्ड करता है। कुछ भी स्वचालित रूप से अपलोड नहीं किया जाता है।
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	चुनें कि NoteWaraq स्थानीय रूप से क्या रिकॉर्ड करता है। कुछ भी स्वचालित रूप से अपलोड नहीं किया जाता है।
 @id	ui.chosen_for_this_page	इस पृष्ठ के लिए चुना गया
 @id	ui.circle	वृत्त
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	सभी स्थानीय टेलीमेट्री सत्र और निर्यात किए गए टेलीमेट्री ZIP फ़ाइलें साफ़ करें?
@@ -139,7 +138,6 @@
 @id	ui.contact	संपर्क करें
 @id	ui.convert	रूपांतरित करें
 @id	ui.convert_to_gridcraft_2	\nGridCraft में रूपांतरित करें
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	GridCraft में रूपांतरित करें: GridCraft स्थापित नहीं है
 @id	ui.copied	कॉपी किया गया
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	फ़ाइल की प्रतिलिपि बनाता है और प्रत्येक मुद्रित पृष्ठ के लिए एक चित्र सम्मिलित करता है।
 @id	ui.copy	प्रतिलिपि बनाएं
@@ -218,7 +216,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	इसे जोड़ने के लिए पृष्ठ पर एक फ़ाइल ड्रॉप करें
 @id	ui.edit	संपादन
 @id	ui.editing	संपादित हो रहा है...
-@id	ui.egui_and_eframe	egui और eframe
 @id	ui.ellipse	अंडाकार
 @id	ui.email	ईमेल
 @id	ui.english	अंग्रेज़ी
@@ -257,8 +254,6 @@
 @id	ui.forward	आगे बढ़ें
 @id	ui.forward_to_the_page_after_alt_right	अगले पृष्ठ पर जाएं (Alt+Right)
 @id	ui.fountain_pen	फाउंटेन पेन
-@id	ui.from_camera	कैमरे से
-@id	ui.from_online	ऑनलाइन से
 @id	ui.full_page	पूर्ण पृष्ठ
 @id	ui.full_page_view_2	\n दृश्य: पूर्ण पृष्ठ
 @id	ui.full_path_copied	पूर्ण पथ कॉपी किया गया
@@ -314,14 +309,13 @@
 @id	ui.interface_size	इंटरफ़ेस का आकार
 @id	ui.interface_size_hint	इस स्क्रीन पर रिबन, मेनू और पेज को बड़ा या छोटा करता है।
 @id	ui.interface_size_percent	{percent}%
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	समस्याएं, रोडमैप और दस्तावेज़ीकरण सब उपलब्ध हैं। NoteCraft स्वतः किसी भी सेवा से बात नहीं करता है।
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	इसे सूचीबद्ध किया गया है ताकि पृष्ठ का फ़ोल्डर गुप्त न रहे।
 @id	ui.italic	तिरछा
 @id	ui.italic_ctrl_i	तिरछा (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	पंक्तिबद्धता पाठ के पैराग्राफ पर लागू होती है
 @id	ui.keep_this_window_above_the_others	इस विंडो को अन्य विंडोओं से ऊपर रखें
-@id	ui.kept_the_original_drawing_file_path	इस पेज की ड्रॉइंग फ़ाइल में ऐसी रेखाएँ थीं जिन्हें NoteCraft संपादित नहीं कर सकता। मूल फ़ाइल {path} के रूप में रखी गई है।
+@id	ui.kept_the_original_drawing_file_path	इस पेज की ड्रॉइंग फ़ाइल में ऐसी रेखाएँ थीं जिन्हें NoteWaraq संपादित नहीं कर सकता। मूल फ़ाइल {path} के रूप में रखी गई है।
 @id	ui.label	लेबल
 @id	ui.label_not_built_yet	{label}: अभी तक बिल्ड नहीं हुआ
 @id	ui.label_nothing_to_action	{label}: {action} के लिए कुछ नहीं
@@ -349,12 +343,11 @@
 @id	ui.local_diagnostics	स्थानीय निदान
 @id	ui.local_diagnostics_and_usage	स्थानीय निदान और उपयोग
 @id	ui.logging_folder_folder	लॉगिंग फ़ोल्डर: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	लॉग और टेलीमेट्री इस डिवाइस पर ही रहेंगे। NoteCraft उन्हें स्वतः नहीं भेजता है।
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	लॉग और टेलीमेट्री इस डिवाइस पर ही रहेंगे। NoteWaraq उन्हें स्वतः नहीं भेजता है।
 @id	ui.magenta	मैजेंटा
 @id	ui.make_subpage	उपपृष्ठ बनाएँ
 @id	ui.make_the_page_larger	पृष्ठ को बड़ा करें
 @id	ui.make_the_page_smaller	पृष्ठ को छोटा करें
-@id	ui.many_thanks_to_its_authors_and_contributors	— इसके लेखकों और योगदानकर्ताओं को अनेक-अनेक धन्यवाद।
 @id	ui.markdown	मार्कडाउन
 @id	ui.match_case	केस मिलाएं
 @id	ui.math	गणित
@@ -369,8 +362,7 @@
 @id	ui.merge	मर्ज करें
 @id	ui.mermaid	Mermaid
 @id	ui.mint	mint
-@id	ui.mit_license	MIT लाइसेंस
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT या Apache-2.0, आपकी पसंद के अनुसार। कोआला कलाकृति इसके अंतर्गत नहीं है; ATTRIBUTION.md देखें।
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	मोड
 @id	ui.modify_tool	टूल संशोधित करें
 @id	ui.more	अधिक...
@@ -420,7 +412,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	अभी तक कोई नोटबुक नहीं। "नई नोटबुक" का उपयोग करें।
 @id	ui.no_pages_in_this_section_yet	इस खंड में अभी तक कोई पृष्ठ नहीं है।
 @id	ui.no_pages_match	कोई पृष्ठ मिलान नहीं करते।
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	अभी तक कोई सहेजे गए संस्करण नहीं। नोटबुक बदलने पर NoteCraft एक प्रतिलिपि रखता है।
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	अभी तक कोई सहेजे गए संस्करण नहीं। नोटबुक बदलने पर NoteWaraq एक प्रतिलिपि रखता है।
 @id	ui.none	कोई नहीं
 @id	ui.normal_view	सामान्य\nदृश्य
 @id	ui.not_built	बनाया नहीं गया
@@ -428,7 +420,6 @@
 @id	ui.not_built_yet	अभी तक बनाया नहीं गया
 @id	ui.not_drawn_why	नहीं खींचा गया: {why}
 @id	ui.not_used_by_the_page	पृष्ठ द्वारा उपयोग नहीं किया गया
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	शुद्ध Rust में नोट लेना और संगठन। आपकी नोट्स सादे फ़ोल्डर और फ़ाइलें हैं।
 @id	ui.notebook	नोटबुक
 @id	ui.notebook_closed_its_files_are_still_on_disk	नोटबुक बंद; इसके फ़ाइल अभी भी डिस्क पर हैं
 @id	ui.notebook_created	नोटबुक बनाई गई
@@ -448,11 +439,11 @@
 @id	ui.notebooks_folder_folder	नोटबुक्स फ़ोल्डर: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	आप जो नोटबुक्स खोलेंगे, वे यहाँ दिखाई देंगी।
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft ने एक ऐसा संलग्नक पाया है जिसका इस पृष्ठ द्वारा उल्लेख नहीं किया गया:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft ने एक ऐसे संलग्नक को पाया जिसका उत्पन्न प्रतीक नहीं है:
-@id	ui.notecraft_ruled	NoteCraft रेखांकित
-@id	ui.notecraft_squares	NoteCraft वर्ग
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq ने एक ऐसा संलग्नक पाया है जिसका इस पृष्ठ द्वारा उल्लेख नहीं किया गया:
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq ने एक ऐसे संलग्नक को पाया जिसका उत्पन्न प्रतीक नहीं है:
+@id	ui.notecraft_ruled	NoteWaraq रेखांकित
+@id	ui.notecraft_squares	NoteWaraq वर्ग
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	सादे फ़ोल्डर के रूप में नोट्स। शुरू करने के लिए एक पृष्ठ खोलें या नोटबुक बनाएं।
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path} पर कुछ नहीं: लिंक किसी ऐसे पृष्ठ या फ़ाइल की ओर इशारा करता है जो मौजूद नहीं है
 @id	ui.nothing_here_can_show_this_kind_of_file	यहाँ यह प्रकार की फ़ाइल दिखाई नहीं दे सकती।
@@ -464,11 +455,9 @@
 @id	ui.off_2	बंद
 @id	ui.office_document	ऑफिस दस्तावेज़
 @id	ui.office_text_inspection	ऑफिस पाठ निरीक्षण
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	ठीक है
 @id	ui.one_tree_of_notebooks	नोटबुक्स का एक वृक्ष
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive और SharePoint: बनाया नहीं गया। NoteCraft को उस फ़ोल्डर की ओर इशारा करें जो आपका सिंक टूल पहले से देख रहा है, तो यह वही है।
-@id	ui.onenote_import	OneNote आयात
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive और SharePoint: बनाया नहीं गया। NoteWaraq को उस फ़ोल्डर की ओर इशारा करें जो आपका सिंक टूल पहले से देख रहा है, तो यह वही है।
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	ऑनलाइन नोटबुक्स (OneDrive, SharePoint) बनाए नहीं गए हैं। आपके सिंक टूल द्वारा देखे जाने वाले फ़ोल्डर में एक नोटबुक उसी द्वारा सिंक होती है।
 @id	ui.only_a_list_item_can_be_indented	केवल सूची आइटम को इंडेंट किया जा सकता है
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	इसे केवल तभी खोलें यदि आप फ़ाइल और इसे बनाने वाले व्यक्ति पर भरोसा करते हैं।
@@ -483,7 +472,6 @@
 @id	ui.open_in_folder	फ़ोल्डर में खोलें
 @id	ui.open_name	{name} खोलें
 @id	ui.open_telemetry_folder	टेलीमेट्री फ़ोल्डर खोलें
-@id	ui.open_the_artcraft_discord	ArtCraft Discord खोलें
 @id	ui.open_this_notebook	इस नोटबुक को खोलें
 @id	ui.open_using_shell	शेल का उपयोग करके खोलें
 @id	ui.open_with_associated_app	संबंधित ऐप के साथ खोलें
@@ -537,14 +525,13 @@
 @id	ui.pictures	तस्वीरें
 @id	ui.plain	सादा
 @id	ui.plain_text	सादा पाठ
-@id	ui.powered_by	द्वारा संचालित
 @id	ui.pressure_sensitivity_now_of_100	100 की {now} दबाव संवेदनशीलता
 @id	ui.pressure_sensitivity_unavailable	दबाव संवेदनशीलता अनुपलब्ध
 @id	ui.previous	पिछला
 @id	ui.previous_match_shift_enter	पिछला मिलान (Shift+Enter)
 @id	ui.printout_is_available_for_pdf_and_office_documents	PDF और Office दस्तावेज़ों के लिए प्रिंटआउट उपलब्ध है।
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	गोपनीयता हमारी सर्वोच्च प्राथमिकता है। सभी लॉग और टेलीमेट्री इस डिवाइस पर ही रहते हैं। NoteCraft कभी भी उन्हें स्वचालित रूप से नहीं भेजता।
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	गोपनीयता हमारी सर्वोच्च प्राथमिकता है। लॉग और टेलीमेट्री इस डिवाइस पर ही रहते हैं। NoteCraft उन्हें हमें नहीं भेजता।
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	गोपनीयता हमारी सर्वोच्च प्राथमिकता है। सभी लॉग और टेलीमेट्री इस डिवाइस पर ही रहते हैं। NoteWaraq कभी भी उन्हें स्वचालित रूप से नहीं भेजता।
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	गोपनीयता हमारी सर्वोच्च प्राथमिकता है। लॉग और टेलीमेट्री इस डिवाइस पर ही रहते हैं। NoteWaraq उन्हें हमें नहीं भेजता।
 @id	ui.promote_subpage	उपपृष्ठ को ऊपर ले जाएँ
 @id	ui.purple	बैंगनी
 @id	ui.put_a_sheet_to_draw_on_into_the_page	पृष्ठ में खींचने के लिए एक शीट रखें
@@ -578,9 +565,9 @@
 @id	ui.replay	रीप्ले
 @id	ui.reset_app_preferences	ऐप प्राथमिकताओं को रीसेट करें
 @id	ui.reset_app_preferences_2	ऐप प्राथमिकताओं को रीसेट करें...
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteCraft की सहेजी गई प्राथमिकताओं को उनके इनबिल्ट डिफ़ॉल्ट पर रीसेट करें?
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteWaraq की सहेजी गई प्राथमिकताओं को उनके इनबिल्ट डिफ़ॉल्ट पर रीसेट करें?
 @id	ui.reset_preferences	प्राथमिकताएं रीसेट करें
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	थीम्स, लेआउट, रिबन चयनों और अन्य सहेजी गई NoteCraft प्राथमिकताओं को उनके डिफ़ॉल्ट पर रीसेट करें।
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	थीम्स, लेआउट, रिबन चयनों और अन्य सहेजी गई NoteWaraq प्राथमिकताओं को उनके डिफ़ॉल्ट पर रीसेट करें।
 @id	ui.restore	पुनर्स्थापित करें
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	इस नोटबुक से हटाए गए पृष्ठ, खंड और समूहों को पुनर्स्थापित करें
 @id	ui.restored_the_saved_page_version	सहेजे गए पृष्ठ संस्करण की पुनर्स्थापना की गई
@@ -659,7 +646,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	पाठ चला की दिशा
-@id	ui.thank_you_for_trying_notecraft	NoteCraft का उपयोग करने के लिए धन्यवाद!
+@id	ui.thank_you_for_trying_notecraft	NoteWaraq का उपयोग करने के लिए धन्यवाद!
 @id	ui.that_file_has_nothing_in_it_to_put_back	इस फ़ाइल में वापस रखने के लिए कुछ नहीं है
 @id	ui.that_file_is_not_in_this_page_s_folder	यह फ़ाइल इस पृष्ठ के फ़ोल्डर में नहीं है
 @id	ui.that_is_not_something_a_page_can_hold	यह वह चीज़ नहीं है जो एक पृष्ठ रख सकता है
@@ -667,12 +654,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	यह पृष्ठ किसी खुली नोटबुक में नहीं है
 @id	ui.the_attachment_returned_an_invalid_page_link	संलग्नक ने एक अमान्य पृष्ठ लिंक लौटाया
 @id	ui.the_built_in_default	इनबिल्ट डिफ़ॉल्ट
-@id	ui.the_code	कोड
 @id	ui.the_diagnostics_folder_could_not_be_created_error	निदान फ़ोल्डर नहीं बनाया जा सका: {error}
 @id	ui.the_file_could_not_be_opened_error	फ़ाइल नहीं खोली जा सकी: {error}
 @id	ui.the_file_is_gone	फ़ाइल गायब है
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	फ़ाइल डिस्क से हटा दी गई है। पूर्ववत करने से फ़ाइल वापस नहीं आएगी।
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	फ़ाइल सुरक्षित है। NoteCraft पृष्ठ के अंत में इसमें एक लिंक जोड़ सकता है।
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	फ़ाइल सुरक्षित है। NoteWaraq पृष्ठ के अंत में इसमें एक लिंक जोड़ सकता है।
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	फ़ाइल संलग्न नहीं की गई: संलग्न कमांड ने अप्रत्याशित परिणाम दिया।
 @id	ui.the_folder_could_not_be_opened_error	फ़ोल्डर नहीं खोला जा सका: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	पृष्ठ बनाए जाने पर प्रारूप सेट होता है
@@ -680,7 +666,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	अंतिम उपकरण रैक पर बना रहता है
 @id	ui.the_notebook_could_not_be_deleted_error	नोटबुक हटाया नहीं जा सका: {error}
 @id	ui.the_notebook_or_section_setting	नोटबुक या खंड सेटिंग
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	मूल फ़ाइल अभी भी सुरक्षित है। NoteCraft इसके बगल में प्रतीक पुनः उत्पन्न कर सकता है।
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	मूल फ़ाइल अभी भी सुरक्षित है। NoteWaraq इसके बगल में प्रतीक पुनः उत्पन्न कर सकता है।
 @id	ui.the_page_beside_the_notebooks	नोटबुक्स के बगल वाला पृष्ठ
 @id	ui.the_page_is_colour	पृष्ठ {colour} है
 @id	ui.the_page_is_the_theme_s_own_colour	पृष्ठ थीम का अपना रंग है
@@ -691,7 +677,6 @@
 @id	ui.the_welcome_notebook	स्वागत नोटबुक
 @id	ui.the_whole_page_reads_left_to_right	संपूर्ण पृष्ठ बाएं से दाएं पढ़ा जाता है
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	संपूर्ण पृष्ठ दाएं से बाएं पढ़ा जाता है (अरबी, हिब्रू)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	विंडो GPU पर खींची गई है। आइकन कोड में खींचे गए हैं। लोगो एकमात्र छवि है।
 @id	ui.theme	थीम
 @id	ui.theme_theme	थीम {theme}
 @id	ui.theme_theme_2	थीम: {theme}
@@ -710,7 +695,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	यह फ़ाइल इसके संबंधित अनुप्रयोग द्वारा खोली जाएगी।
 @id	ui.this_notebook_s_recycle_bin_is_empty	इस नोटबुक का रिसाइकिल बिन खाली है।
 @id	ui.this_page	यह पृष्ठ
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	यह पृष्ठ ऐसा मार्कअप धारण करता है जिसे NoteCraft अभी संपादित नहीं करता, इसलिए इसे जैसे पढ़ा जाता है वैसा ही दिखाया गया है।
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	यह पृष्ठ ऐसा मार्कअप धारण करता है जिसे NoteWaraq अभी संपादित नहीं करता, इसलिए इसे जैसे पढ़ा जाता है वैसा ही दिखाया गया है।
 @id	ui.this_page_reads_left_to_right	यह पृष्ठ बाएं से दाएं पढ़ा जाता है
 @id	ui.this_page_reads_right_to_left	यह पृष्ठ दाएं से बाएं पढ़ा जाता है
 @id	ui.this_paragraph_decides_from_its_own_first_letter	यह पैराग्राफ अपने पहले अक्षर से निर्धारित करता है
@@ -745,13 +730,12 @@
 @id	ui.top	शीर्ष
 @id	ui.triangle	त्रिभुज
 @id	ui.type	प्रकार
-@id	ui.under_the	के नीचे
 @id	ui.undo	पूर्ववत करें
 @id	ui.undo_ctrl_z	पूर्ववत करें (Ctrl+Z)
 @id	ui.undo_stroke	Stroke पूर्ववत \n
 @id	ui.unread	अपठित
 @id	ui.updated_the_welcome_notebook	स्वागत नोटबुक को अपडेट किया गया
-@id	ui.use_notecraft_s_own_title_bar	NoteCraft का अपना शीर्ष पट्टी उपयोग करें
+@id	ui.use_notecraft_s_own_title_bar	NoteWaraq का अपना शीर्ष पट्टी उपयोग करें
 @id	ui.use_the_system_title_bar	सिस्टम की शीर्ष पट्टी उपयोग करें
 @id	ui.version_version_alpha	संस्करण {version} (एल्फा)
 @id	ui.very_large	बहुत बड़ा
@@ -760,7 +744,7 @@
 @id	ui.views	दृश्य
 @id	ui.warn	चेतावनी
 @id	ui.web_site_to_visit	वेबसाइट जो देखनी है
-@id	ui.welcome_to_notecraft	NoteCraft में आपका स्वागत है
+@id	ui.welcome_to_notecraft	NoteWaraq में आपका स्वागत है
 @id	ui.what_should_happen_to_this_file	इस फ़ाइल के साथ क्या होना चाहिए?
 @id	ui.what_to_add	क्या जोड़ना है
 @id	ui.wide	चौड़ा
@@ -780,7 +764,7 @@
 @id	ui.zoom_out	ज़ूम आउट
 @id	ui.zoom_to_100	100% पर ज़ूम करें
 @id	ui.welcome_format_title	पेज का फ़ॉर्मेट चुनें
-@id	ui.welcome_format_body	NoteCraft हर पेज को HTML (अनुशंसित) या CommonMark + GFM Markdown में सहेजता है। नए पेज यहाँ चुने गए फ़ॉर्मेट में बनेंगे। इसे बाद में बदला जा सकता है।
+@id	ui.welcome_format_body	NoteWaraq हर पेज को HTML (अनुशंसित) या CommonMark + GFM Markdown में सहेजता है। नए पेज यहाँ चुने गए फ़ॉर्मेट में बनेंगे। इसे बाद में बदला जा सकता है।
 @id	ui.welcome_format_next	आगे
 @id	ui.welcome_notebook_prompt_format	फ़ॉर्मेट: {format}।
 @id	ui.welcome_notebook_prompt_title	स्वागत नोटबुक जोड़ें?
@@ -792,9 +776,9 @@
 @id	ui.welcome_wizard_back	पीछे
 @id	ui.welcome_wizard_finish	समाप्त
 @id	ui.welcome_wizard_done_title	धन्यवाद
-@id	ui.welcome_wizard_done_body	NoteCraft उपयोग के लिए तैयार है। आपकी पसंद सहेज ली गई है। यह सेटअप केवल प्राथमिकताएँ रीसेट करने के बाद फिर दिखेगा।
+@id	ui.welcome_wizard_done_body	NoteWaraq उपयोग के लिए तैयार है। आपकी पसंद सहेज ली गई है। यह सेटअप केवल प्राथमिकताएँ रीसेट करने के बाद फिर दिखेगा।
 @id	ui.update_prompt.available	{app} {version} नए फ़ीचर और बग सुधारों के साथ उपलब्ध है।
-@id	ui.check_for_updates_hint	NoteCraft शुरू होने पर और जब आप अपडेट जांचें दबाते हैं, GitHub पर नई रिलीज़ की जांच होती है। डाउनलोड और इंस्टॉल तभी होता है जब आप अपडेट करें और पुनः आरंभ करें दबाते हैं।
+@id	ui.check_for_updates_hint	NoteWaraq शुरू होने पर और जब आप अपडेट जांचें दबाते हैं, GitHub पर नई रिलीज़ की जांच होती है। डाउनलोड और इंस्टॉल तभी होता है जब आप अपडेट करें और पुनः आरंभ करें दबाते हैं।
 @id	ui.update_check_off_at_start	शुरू होने पर अपडेट न जांचें
 @id	ui.update_check_not_saved	अपडेट सेटिंग सहेजी नहीं जा सकी: {error}
 @id	ui.update_prompt.newest_available	{app} {version} उपलब्ध सबसे नया संस्करण है।
@@ -812,7 +796,7 @@
 @id	ui.update_prompt.close	बंद करें
 @id	ui.notebooks_folder	नोटबुक फ़ोल्डर
 @id	ui.notebooks_folder_hint	आप जिस फ़ोल्डर को चुनते हैं, उसकी नोटबुक अभी खुल जाती हैं। नई नोटबुक अगली बार शुरू होने पर वहीं बनेंगी। कुछ भी स्थानांतरित नहीं होता।
-@id	ui.notebooks_folder_current	NoteCraft नई नोटबुक {folder} में रखता है।
+@id	ui.notebooks_folder_current	NoteWaraq नई नोटबुक {folder} में रखता है।
 @id	ui.change_notebooks_folder	नोटबुक फ़ोल्डर बदलें...
 @id	ui.use_the_default_notebooks_folder	डिफ़ॉल्ट फ़ोल्डर का उपयोग करें
 @id	ui.choose_the_notebooks_folder	नोटबुक फ़ोल्डर चुनें

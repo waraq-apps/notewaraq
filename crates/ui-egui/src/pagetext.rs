@@ -270,7 +270,7 @@ fn tag_font_family(tag: &str) -> Option<String> {
     (spans.len() == 1 && span.text == "x").then(|| span.font_family.clone()).flatten()
 }
 
-/// The text colour and highlight a NoteCraft `<span style>` sets, when it sets either (#260).
+/// The text colour and highlight a NoteWaraq `<span style>` sets, when it sets either (#260).
 fn tag_colours(tag: &str) -> Option<(Option<String>, Option<String>)> {
     let source = format!("{tag}x</span>");
     let spans = notecraft_formats::markdown::parse_inline(&source);

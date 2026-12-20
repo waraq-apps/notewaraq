@@ -469,7 +469,7 @@ mod crypto {
     }
 
     fn damaged() -> StoreError {
-        StoreError::invalid("the sealed section is damaged or was not made by NoteCraft")
+        StoreError::invalid("the sealed section is damaged or was not made by NoteWaraq")
     }
 
     impl Key {

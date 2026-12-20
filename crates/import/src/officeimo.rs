@@ -1,6 +1,6 @@
 //! Optional OfficeIMO bridge discovery and invocation.
 //!
-//! The bridge is deliberately an external process. This keeps the NoteCraft core Rust-only,
+//! The bridge is deliberately an external process. This keeps the NoteWaraq core Rust-only,
 //! lets releases carry a platform-specific OfficeIMO build, and gives us a stable replacement
 //! point if the importer implementation changes later.
 
@@ -307,7 +307,7 @@ fn run_folder(
     })
 }
 
-/// Converts one section file with the bridge, for a section NoteCraft's own reader could not
+/// Converts one section file with the bridge, for a section NoteWaraq's own reader could not
 /// read (issue #19). The converted section is in the returned scratch folder, which is removed
 /// when it is dropped; `true` means the bridge gave one combined page for the whole section.
 pub(crate) fn convert_section(
@@ -594,12 +594,12 @@ fn executable_or_error(path: PathBuf, source: &str) -> Result<PathBuf, String> {
 
 fn data_dir() -> Option<PathBuf> {
     if cfg!(windows) {
-        std::env::var_os("LOCALAPPDATA").map(PathBuf::from).map(|p| p.join("NoteCraft"))
+        std::env::var_os("LOCALAPPDATA").map(PathBuf::from).map(|p| p.join("NoteWaraq"))
     } else {
         std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|p| PathBuf::from(p).join(".local").join("share")))
-            .map(|p| p.join("NoteCraft"))
+            .map(|p| p.join("NoteWaraq"))
     }
 }
 
@@ -618,7 +618,7 @@ fn target_name() -> &'static str {
 }
 
 fn executable_name() -> OsString {
-    if cfg!(windows) { OsString::from("officeimo-notecraft.exe") } else { OsString::from("officeimo-notecraft") }
+    if cfg!(windows) { OsString::from("officeimo-notewaraq.exe") } else { OsString::from("officeimo-notewaraq") }
 }
 
 #[cfg(test)]

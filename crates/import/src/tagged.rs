@@ -1,10 +1,10 @@
 //! Sections that carry OneNote tags, read with `onenote_parser` (MPL-2.0, see ATTRIBUTION.md).
 //!
-//! NoteCraft's own reader and the OfficeIMO bridge both lose a tag: the To Do box and the
+//! NoteWaraq's own reader and the OfficeIMO bridge both lose a tag: the To Do box and the
 //! star or question mark beside a line come out as plain words. So a section with a tag in it
-//! is read here instead, and a tag becomes what a person writes in NoteCraft: a To Do is a task
-//! item, and every other tag that NoteCraft knows is its marker word at the start of the line
-//! (see `notecraft_model::tag`). A tag NoteCraft does not know keeps its name as words in front
+//! is read here instead, and a tag becomes what a person writes in NoteWaraq: a To Do is a task
+//! item, and every other tag that NoteWaraq knows is its marker word at the start of the line
+//! (see `notecraft_model::tag`). A tag NoteWaraq does not know keeps its name as words in front
 //! of the line, so nothing is lost.
 //!
 //! Text and tables are read. Pictures and embedded files are not yet, so the caller keeps the
@@ -84,7 +84,7 @@ fn outline_blocks(items: &[OutlineItem], depth: usize, out: &mut Vec<Block>, fir
     }
 }
 
-/// A table. A NoteCraft table cell holds one run of words, so a table with a cell that holds
+/// A table. A NoteWaraq table cell holds one run of words, so a table with a cell that holds
 /// several lines is written as those lines instead, one after another, and every tag in them
 /// keeps its line. Any other table keeps its grid.
 fn table_blocks(table: &Table, depth: usize, first_row_header: bool, out: &mut Vec<Block>, tags: &mut usize) {
@@ -153,7 +153,7 @@ fn push_line(text: &str, todo: Option<bool>, depth: usize, out: &mut Vec<Block>)
 }
 
 /// The words of a line with its tags written in. The second value is `Some(done)` when the line
-/// is a To Do. The first NoteCraft marker is written at the start; the names of tags NoteCraft
+/// is a To Do. The first NoteWaraq marker is written at the start; the names of tags NoteWaraq
 /// does not know are kept as words in front.
 fn line_text(rich: &RichText, tags: &mut usize) -> (String, Option<bool>) {
     let mut todo: Option<bool> = None;

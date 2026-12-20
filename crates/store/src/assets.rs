@@ -42,7 +42,7 @@ fn assets_dir(page_dir: &Path) -> Result<std::path::PathBuf> {
     Ok(dir)
 }
 
-/// Where a page records which files in its `assets` folder are icons NoteCraft made for an
+/// Where a page records which files in its `assets` folder are icons NoteWaraq made for an
 /// attachment, one name to a line. A file is only ever treated as a generated icon, hidden
 /// from the attachment list and removed with its attachment, when it is recorded here or the
 /// page shows it as an attachment's icon: a name alone, such as `report.pdf.png`, may just as
@@ -72,7 +72,7 @@ fn set_recorded(page_dir: &Path, icon: &str, recorded: bool) -> Result<()> {
 }
 
 /// Whether a file of this name in the page's `assets` folder may be written as an icon: there
-/// is none yet, or the one there is an icon NoteCraft made. A user's own file is never replaced.
+/// is none yet, or the one there is an icon NoteWaraq made. A user's own file is never replaced.
 fn icon_slot_free(page_dir: &Path, icon: &str) -> bool {
     !page_dir.join("assets").join(icon).exists() || is_generated_icon(page_dir, icon)
 }
@@ -523,7 +523,7 @@ pub fn list(page_dir: &Path) -> Vec<(String, u64)> {
     out
 }
 
-/// Whether `name` in the page's `assets` folder is an icon NoteCraft made for the attachment
+/// Whether `name` in the page's `assets` folder is an icon NoteWaraq made for the attachment
 /// whose name it extends: recorded when it was made, or, for one made before icons were
 /// recorded, drawn on the page as an attachment card's icon. A user's picture is never written
 /// that way: it has its own name as its alt text.
@@ -793,7 +793,7 @@ mod tests {
         fs::write(&src, b"document").expect("source");
         attach_file(&p, &src).expect("attach");
         let icon = ["brief.docx.png", "brief.docx.svg"].into_iter().find(|i| p.join("assets").join(i).is_file()).expect("an icon was made");
-        assert!(recorded_icons(&p).contains(icon), "and recorded as NoteCraft's");
+        assert!(recorded_icons(&p).contains(icon), "and recorded as NoteWaraq's");
         assert_eq!(list(&p), vec![("brief.docx".to_string(), 8)], "the icon is not one of the user's files");
 
         remove(&p, "brief.docx").expect("remove");

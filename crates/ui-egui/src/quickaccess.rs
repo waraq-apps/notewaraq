@@ -3,7 +3,7 @@
 //! strip under the ribbon, or to hide it. Print and Print Preview can be added from the menu
 //! (issue #538); like OneNote's, they are not shown until chosen.
 //!
-//! Only what NoteCraft can do is offered. OneNote's menu also lists Touch/Mouse Mode and More
+//! Only what NoteWaraq can do is offered. OneNote's menu also lists Touch/Mouse Mode and More
 //! Commands; neither exists here, so they are not listed.
 //!
 //! This module draws the strip and says which command was pressed; the window carries it out.

@@ -1,6 +1,6 @@
 //! The page as a sheet of containers, the level between the page and its paragraphs.
 //!
-//! OneNote puts boxes on a page and the writer puts them where they like. NoteCraft keeps
+//! OneNote puts boxes on a page and the writer puts them where they like. NoteWaraq keeps
 //! the blocks themselves in reading order in the page's own file, and the boxes are a layer
 //! over them: a place, a width, and how many blocks each one holds
 //! ([`notecraft_model::container`]). So a page is still the same document anywhere else,

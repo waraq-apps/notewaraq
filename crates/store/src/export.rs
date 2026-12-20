@@ -42,7 +42,7 @@ pub struct Prepared {
 pub fn prepare(node: &Path, snapshot: Option<Snapshot<'_>>) -> Result<Prepared> {
     let node = canonical(node)?;
     if tree::read_node(&node).is_none() {
-        return Err(StoreError::invalid("select a NoteCraft page, section or notebook"));
+        return Err(StoreError::invalid("select a NoteWaraq page, section or notebook"));
     }
     let notebook = node
         .ancestors()

@@ -4,9 +4,9 @@ title: Eşitleme ve yedekleme
 
 # Eşitleme ve yedekleme
 
-NoteCraft'ın kendi eşitlemesi ve hesabı yoktur. Bir defter, küçük dosyalardan oluşan bir klasördür; bu
+NoteWaraq'ın kendi eşitlemesi ve hesabı yoktur. Bir defter, küçük dosyalardan oluşan bir klasördür; bu
 yüzden defter klasörünüzü eşitleme aracınızın zaten baktığı yere koyun: OneDrive, Dropbox, Google Drive,
-iCloud Drive, Syncthing, bir ağ paylaşımı ya da bir git deposu. Hiçbirinin NoteCraft'ı anlaması gerekmez.
+iCloud Drive, Syncthing, bir ağ paylaşımı ya da bir git deposu. Hiçbirinin NoteWaraq'ı anlaması gerekmez.
 Dosyaları kopyalarlar.
 
 ## Neden çalışır
@@ -18,7 +18,7 @@ Dosyaları kopyalarlar.
 - **Kısa ve güvenli adlar.** Klasör adları en çok 64, yollar en çok 255 karakter olur ve Windows'un
   kabul etmediği hiçbir şey yazılmaz.
 - **Çakışma kopyaları fark edilir.** Bir eşitleme aracı bir sayfanın yanında çakışmalı bir kopya bırakırsa,
-  denetleyici bunu bildirir: **Dosya**, sonra **Denetle**, ya da bir terminalden `notecraft-cli check`.
+  denetleyici bunu bildirir: **Dosya**, sonra **Denetle**, ya da bir terminalden `notewaraq-cli check`.
 
 ## Yedekleme
 
@@ -33,7 +33,7 @@ tutmaz.
 
 ## Ele alınmayan şeyler
 
-NoteCraft bir sayfanın iki sürümünü birleştirmez. Eşitleme aracınız bir çakışma kopyası oluşturursa, hangi
+NoteWaraq bir sayfanın iki sürümünü birleştirmez. Eşitleme aracınız bir çakışma kopyası oluşturursa, hangi
 sürümü tutacağınıza siz karar verirsiniz.
 
 Sonraki: [Size göre yapın](../make-it-yours/).

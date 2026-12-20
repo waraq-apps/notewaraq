@@ -4,7 +4,7 @@
 //! (nested by indentation), block quotes, fenced code (a `mermaid` fence is kept as
 //! code with its language), math blocks (`$$ ... $$`), tables, rules and standalone
 //! images. Supported inline: bold, italic, strikethrough, code, links, images and
-//! `$math$`, and NoteCraft font-size spans. Other HTML is not supported. Also not
+//! `$math$`, and NoteWaraq font-size spans. Other HTML is not supported. Also not
 //! supported: reference links, nested block quotes and lists inside quotes, setext
 //! headings, footnotes.
 
@@ -18,10 +18,10 @@ pub struct Span {
     pub script: Option<Script>,
     pub code: bool,
     pub math: bool,
-    /// Font size in points, carried by a NoteCraft inline `<span>`.
+    /// Font size in points, carried by a NoteWaraq inline `<span>`.
     pub font_size: Option<u8>,
     pub font_family: Option<String>,
-    /// Text colour, as `#rrggbb`, from a NoteCraft inline `<span style="color: ...">` (#260).
+    /// Text colour, as `#rrggbb`, from a NoteWaraq inline `<span style="color: ...">` (#260).
     pub colour: Option<String>,
     /// Highlight behind the text, as `#rrggbb`, from `background-color` (#260).
     pub highlight: Option<String>,
@@ -284,7 +284,7 @@ pub(crate) fn style_declarations(style: &str) -> Vec<&str> {
     result
 }
 
-/// What a NoteCraft inline `<span style="...">` sets. Every declaration must be one NoteCraft
+/// What a NoteWaraq inline `<span style="...">` sets. Every declaration must be one NoteWaraq
 /// writes, or the span is not one of ours and is left as text.
 struct SpanStyle {
     size: Option<u8>,
@@ -293,7 +293,7 @@ struct SpanStyle {
     highlight: Option<String>,
 }
 
-/// A colour as NoteCraft writes it, `#rrggbb` in lower case; `#rgb` is widened (#260).
+/// A colour as NoteWaraq writes it, `#rrggbb` in lower case; `#rgb` is widened (#260).
 pub fn css_colour(value: &str) -> Option<String> {
     let hex = value.trim().strip_prefix('#')?;
     if !hex.chars().all(|c| c.is_ascii_hexdigit()) {

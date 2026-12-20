@@ -1,17 +1,17 @@
 //! Insert > Screen Clipping (issue #172): the person picks an area of the screen and the picture
 //! goes in the page at the caret.
 //!
-//! NoteCraft does not draw its own selection over the screen. It runs the capture tool the
+//! NoteWaraq does not draw its own selection over the screen. It runs the capture tool the
 //! computer already has, which asks the system for permission where the system wants it:
 //!
 //! - Windows: the system's screen clipper (`ms-screenclip:`), which puts the picture on the
-//!   clipboard. NoteCraft waits for a new picture there.
+//!   clipboard. NoteWaraq waits for a new picture there.
 //! - macOS: `screencapture -i`, which saves the area to a file.
 //! - Linux: the first of GNOME Screenshot, Spectacle, grim with slurp, Flameshot, the Xfce
 //!   screenshooter, maim or scrot that is installed.
 //!
 //! A capture command can also be chosen (the `screen_clip_tool` setting, set from the Screen
-//! Clipping menu). With `{file}` in it, NoteCraft reads the picture from that file once the
+//! Clipping menu). With `{file}` in it, NoteWaraq reads the picture from that file once the
 //! command ends; without, it waits for the command to put a picture on the clipboard.
 //!
 //! Nothing is clipped until the person picks an area. A tool that ends without a picture, Cancel,
@@ -150,7 +150,7 @@ fn private_capture_dir(folder: &Path) -> std::io::Result<tempfile::TempDir> {
     builder.tempdir_in(folder)
 }
 
-/// This computer's own capture tool, or `None` when it has none NoteCraft knows.
+/// This computer's own capture tool, or `None` when it has none NoteWaraq knows.
 pub fn system_tool() -> Option<Tool> {
     if cfg!(target_os = "windows") {
         Some(Tool::new("explorer.exe", &["ms-screenclip:"]))

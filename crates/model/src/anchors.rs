@@ -17,7 +17,7 @@
 //!
 //! Two things keep an id on its paragraph:
 //!
-//! - **NoteCraft's own saves** ([`Anchors::follow`]): the blocks before and after the save are
+//! - **NoteWaraq's own saves** ([`Anchors::follow`]): the blocks before and after the save are
 //!   compared, paragraph by paragraph, so a paragraph that kept its words is found wherever it
 //!   went, and one that was edited is the one that took its place among the others.
 //! - **Changes made elsewhere** ([`Anchors::find`]): a page rearranged by another program is
@@ -146,7 +146,7 @@ impl Anchors {
         let mut kept = Vec::with_capacity(self.list.len());
         for mut anchor in std::mem::take(&mut self.list) {
             // Where the paragraph was before this save: its place, unless something outside
-            // NoteCraft moved it since the id was written.
+            // NoteWaraq moved it since the id was written.
             let was = match self.list_find(&anchor, old) {
                 Some(at) => at,
                 None => {

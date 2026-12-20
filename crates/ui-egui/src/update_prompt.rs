@@ -1,4 +1,4 @@
-//! The update prompt, from the shared `craft-update` crate, in NoteCraft's own look: our icon,
+//! The update prompt, from the shared `craft-update` crate, in NoteWaraq's own look: our icon,
 //! our accent colour and our words. Only the prompt is shared; installing still follows our own
 //! update code.
 
@@ -8,17 +8,17 @@ use crate::update_card::updater::{CheckSource, Updater};
 use craft_update::App;
 use craft_update::release::Release;
 
-/// NoteCraft as the shared prompt names it. Its bundle identifier is the one the macOS package uses.
+/// NoteWaraq as the shared prompt names it. Its bundle identifier is the one the macOS package uses.
 pub static NOTECRAFT: App = App {
     id: "notecraft",
-    name: "NoteCraft",
-    tagline: "A clean-room OneNote recreation for local files.",
-    repo: "AlienTechSoftware/notecraft",
+    name: "NoteWaraq",
+    tagline: "Notes as plain files on your computer.",
+    repo: "waraq-apps/notewaraq",
     former_ids: &[],
     former_names: &[],
     icon_png: Some(include_bytes!("../../../assets/brand/notecraft-128.png")),
     accent: Some([0x7a, 0x45, 0xb8]),
-    developer: "NoteCraft",
+    developer: "Waraq",
 };
 
 /// The prompt's words, in the interface language. The crate looks each English text up here.
@@ -43,8 +43,8 @@ pub fn translate(text: &str, args: &[(&str, &str)]) -> String {
     crate::i18n::format_message_id(id, args)
 }
 
-/// The repository the prompt and its downloads come from. NoteCraft's own releases only.
-pub const REPO: &str = "AlienTechSoftware/notecraft";
+/// The repository the prompt and its downloads come from. NoteWaraq's own releases only.
+pub const REPO: &str = "waraq-apps/notewaraq";
 
 /// The real check: asks GitHub for the latest release, and offers it when it is newer than
 /// `running`. `--set-version` runs it as an older copy, for one run; nothing is saved.
@@ -58,7 +58,7 @@ pub fn check_latest(running: &str) -> Updater {
         let is_self_updating = craft_update::self_update::is_self_updating(&NOTECRAFT);
         log::info!("update: installable, decided on the check thread: {is_self_updating}");
         let _ = decided.set(is_self_updating);
-        let http = craft_update::Http::new(&format!("NoteCraft/{running_owned}"))?;
+        let http = craft_update::Http::new(&format!("NoteWaraq/{running_owned}"))?;
         let answer = craft_update::check_for_update(&NOTECRAFT, &http, &running_owned);
         log::info!("update: latest release check finished: {:?}", answer.as_ref().map(|r| r.as_ref().map(|x| x.tag.clone())));
         answer
@@ -66,7 +66,7 @@ pub fn check_latest(running: &str) -> Updater {
     Updater::new(&NOTECRAFT, running).with_translator(translate).with_installable_cell(installable).with_source(source)
 }
 
-/// A prompt offering release `version` of NoteCraft, read from its GitHub release. The first
+/// A prompt offering release `version` of NoteWaraq, read from its GitHub release. The first
 /// frame that calls `check_at_start` asks GitHub for that tag; the prompt's download and install
 /// are then the shared flow. `--new-version 0.0.14` uses it.
 pub fn offer_named(version: &str) -> Updater {
@@ -74,7 +74,7 @@ pub fn offer_named(version: &str) -> Updater {
     let named = version.to_string();
     log::info!("update: install for this copy: {:?}", craft_update::self_update::current(&NOTECRAFT));
     let source: CheckSource = Arc::new(move || {
-        let http = craft_update::Http::new(&format!("NoteCraft/{}", crate::backstage::VERSION))?;
+        let http = craft_update::Http::new(&format!("NoteWaraq/{}", crate::backstage::VERSION))?;
         let url = format!("https://api.github.com/repos/{REPO}/releases/tags/{tag}");
         log::info!("update: asking GitHub for release {tag}");
         match http.get_api(&url, None)? {
@@ -84,7 +84,7 @@ pub fn offer_named(version: &str) -> Updater {
             }
             craft_update::http::Fetched::NotFound => {
                 log::warn!("update: GitHub has no release {tag}");
-                Err(format!("NoteCraft {named} has no release on GitHub"))
+                Err(format!("NoteWaraq {named} has no release on GitHub"))
             }
             _ => Err("GitHub did not answer the release request".to_string()),
         }
@@ -114,7 +114,7 @@ pub fn check_from_folder(running: &str, folder: &std::path::Path) -> Updater {
         Ok(Some(Release {
             tag: format!("v{version_text}"),
             version,
-            name: format!("NoteCraft {version_text}"),
+            name: format!("NoteWaraq {version_text}"),
             html_url: crate::backstage::LATEST_RELEASE.to_string(),
             assets: vec![
                 craft_update::release::Asset { name: msi_name.clone(), size, url: url(&msi_name), sha256: Some(msi_hash) },
@@ -145,7 +145,7 @@ mod tests {
             Ok(Some(Release {
                 tag: "v0.0.14".to_string(),
                 version: craft_update::version::parse("0.0.14"),
-                name: "NoteCraft 0.0.14".to_string(),
+                name: "NoteWaraq 0.0.14".to_string(),
                 html_url: crate::backstage::LATEST_RELEASE.to_string(),
                 ..Release::default()
             }))

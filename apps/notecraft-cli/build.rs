@@ -1,5 +1,5 @@
 //! Windows only: gives the .exe its file icon and its version information, so Explorer, the task
-//! bar entry and the Properties dialog show NoteCraft. The version is the workspace version.
+//! bar entry and the Properties dialog show NoteWaraq. The version is the workspace version.
 //! On any other system this does nothing, and the `winresource` crate is not even built.
 
 #[cfg(windows)]
@@ -8,8 +8,8 @@ fn main() {
     println!("cargo:rerun-if-changed=../../assets/app-icon/notecraft.ico");
     let mut res = winresource::WindowsResource::new();
     res.set_icon("../../assets/app-icon/notecraft.ico");
-    res.set("ProductName", "NoteCraft");
-    res.set("FileDescription", "NoteCraft command line (alpha)");
+    res.set("ProductName", "NoteWaraq");
+    res.set("FileDescription", "NoteWaraq command line");
     res.set("LegalCopyright", "MIT OR Apache-2.0");
     if let Err(e) = res.compile() {
         // Without the resource the program still works, only with the default file icon.

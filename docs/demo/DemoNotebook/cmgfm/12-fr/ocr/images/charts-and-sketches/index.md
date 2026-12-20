@@ -11,7 +11,7 @@ tags: []
 
 Cette page fait partie de la démonstration OCR. Statut : **MVP** pour le graphique ; les croquis sont une étape ultérieure.
 
-Un graphique à barres garde ses nombres dans l'image. NoteCraft lit les mots qu'il peut lire, comme le titre et les étiquettes. Les barres ne sont pas encore lues comme des nombres.
+Un graphique à barres garde ses nombres dans l'image. NoteWaraq lit les mots qu'il peut lire, comme le titre et les étiquettes. Les barres ne sont pas encore lues comme des nombres.
 
 ![Un graphique à barres intitulé Notes créées par mois, avec des barres pour septembre (12), octobre (25) et novembre (31)](assets/ocr-chart.png)
 

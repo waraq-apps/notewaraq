@@ -1,7 +1,7 @@
 //! Home > Follow-up Task (issue #551): a task made from what is selected on the page, with the
 //! day it is due and a link back to the page, as OneNote's Outlook Tasks makes one.
 //!
-//! NoteCraft signs in to no task service. The task is shown for review first, then written as
+//! NoteWaraq signs in to no task service. The task is shown for review first, then written as
 //! a calendar task file (`.ics`, a `VTODO`, by the `task.create` command) and handed to the
 //! task list the system opens such files with, or saved where the person chooses. The page is
 //! not changed: its To Do tags work as they always have, with no account.

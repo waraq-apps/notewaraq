@@ -29,7 +29,7 @@ impl FormatSource {
     }
 }
 
-/// The default notebooks folder: `NOTECRAFT_NOTEBOOKS`, else `Documents/NoteCraft` in the home folder.
+/// The default notebooks folder: `NOTECRAFT_NOTEBOOKS`, else `Documents/NoteWaraq` in the home folder.
 pub fn default_notebooks_dir() -> PathBuf {
     if let Some(p) = std::env::var_os("NOTECRAFT_NOTEBOOKS") {
         return PathBuf::from(p);
@@ -46,7 +46,7 @@ pub fn build_default_notebooks_dir() -> PathBuf {
 
 /// The per-user notebook folder, kept separate so every platform can test the same contract.
 pub fn default_notebooks_dir_for_home(home: impl AsRef<Path>) -> PathBuf {
-    home.as_ref().join("Documents").join("NoteCraft")
+    home.as_ref().join("Documents").join("NoteWaraq")
 }
 
 /// The notebook root the app should use when no explicit command-line root is supplied.
@@ -77,7 +77,7 @@ impl Settings {
         Settings { path: path.into() }
     }
 
-    /// The usual place: `NOTECRAFT_SETTINGS`, else `%APPDATA%\NoteCraft\settings.toml`,
+    /// The usual place: `NOTECRAFT_SETTINGS`, else `%APPDATA%\NoteWaraq\settings.toml`,
     /// else `$XDG_CONFIG_HOME/notecraft/settings.toml`, else `$HOME/.config/notecraft/settings.toml`.
     pub fn default_location() -> Settings {
         if let Some(p) = std::env::var_os("NOTECRAFT_SETTINGS") {
@@ -96,7 +96,7 @@ impl Settings {
         }
         // Production: use platform-specific locations
         let path = if let Some(appdata) = std::env::var_os("APPDATA") {
-            PathBuf::from(appdata).join("NoteCraft").join("settings.toml")
+            PathBuf::from(appdata).join("NoteWaraq").join("settings.toml")
         } else if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME") {
             PathBuf::from(xdg).join("notecraft").join("settings.toml")
         } else if let Some(home) = std::env::var_os("HOME") {
@@ -190,8 +190,8 @@ mod tests {
 
     #[test]
     fn notebooks_default_is_under_the_current_users_documents_folder() {
-        assert_eq!(default_notebooks_dir_for_home(r"C:\Users\Ada"), PathBuf::from(r"C:\Users\Ada").join("Documents").join("NoteCraft"));
-        assert_eq!(default_notebooks_dir_for_home("/home/ada"), PathBuf::from("/home/ada/Documents/NoteCraft"));
+        assert_eq!(default_notebooks_dir_for_home(r"C:\Users\Ada"), PathBuf::from(r"C:\Users\Ada").join("Documents").join("NoteWaraq"));
+        assert_eq!(default_notebooks_dir_for_home("/home/ada"), PathBuf::from("/home/ada/Documents/NoteWaraq"));
     }
 
     #[test]

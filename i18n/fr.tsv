@@ -4,9 +4,9 @@
 @plural	{n} notebook|{n} notebooks	{n} bloc-notes|{n} blocs-notes
 @plural	{n} stroke|{n} strokes	{n} trait|{n} traits
 @id	language.name	Français
-@id	product.about	NoteCraft est un projet entièrement écrit en Rust et développé au grand jour à partir de code écrit de manière indépendante et de documentation publique. Son objectif est d’associer l’organisation familière de OneNote à des fichiers locaux et portables que vous pouvez consulter, sauvegarder et synchroniser avec les services et outils de votre choix.
-@id	product.long_description	NoteCraft est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche. Les carnets, sections, pages, images et pièces jointes sont conservés sous forme de dossiers et de fichiers ordinaires sur votre appareil. Vous choisissez comment les synchroniser et les sauvegarder avec les outils auxquels vous faites déjà confiance, sans serveur ni compte NoteCraft.
-@id	product.short_description	NoteCraft est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche et fondée sur des fichiers locaux. Gardez vos notes sur votre appareil, puis synchronisez-les ou sauvegardez-les avec les outils de votre choix.
+@id	product.about	NoteWaraq est un projet entièrement écrit en Rust et développé au grand jour à partir de code écrit de manière indépendante et de documentation publique. Son objectif est d’associer l’organisation familière de OneNote à des fichiers locaux et portables que vous pouvez consulter, sauvegarder et synchroniser avec les services et outils de votre choix.
+@id	product.long_description	NoteWaraq est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche. Les carnets, sections, pages, images et pièces jointes sont conservés sous forme de dossiers et de fichiers ordinaires sur votre appareil. Vous choisissez comment les synchroniser et les sauvegarder avec les outils auxquels vous faites déjà confiance, sans serveur ni compte NoteWaraq.
+@id	product.short_description	NoteWaraq est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche et fondée sur des fichiers locaux. Gardez vos notes sur votre appareil, puis synchronisez-les ou sauvegardez-les avec les outils de votre choix.
 @id	product.tagline	Une recréation indépendante de OneNote : des fichiers locaux et la synchronisation de votre choix.
 @id	ui.a_bullet_list	Une liste à puces
 @id	ui.a_column_left_of_the_caret_s	Une colonne à gauche du curseur
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	Un tableau : choisissez ses dimensions
 @id	ui.a_tag_goes_on_a_line_of_text	Un tag s'applique à une ligne de texte
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Une case à cocher sur cette ligne (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Une visite guidée de NoteCraft, présentée sur ses propres pages. Elle est ajoutée au premier démarrage si le dossier des blocs-notes est vide. Cette action l’ajoute de nouveau ou l’ouvre si elle s’y trouve encore.
-@id	ui.about_notecraft	À propos de NoteCraft
+@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Une visite guidée de NoteWaraq, présentée sur ses propres pages. Elle est ajoutée au premier démarrage si le dossier des blocs-notes est vide. Cette action l’ajoute de nouveau ou l’ouvre si elle s’y trouve encore.
+@id	ui.about_notecraft	À propos de NoteWaraq
 @id	ui.accent_accent	Accentuation : {accent}
 @id	ui.accept	Accepter
 @id	ui.add	Ajouter
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	Ils se trouvent tous dans {folder}
 @id	ui.always_on_top	Toujours au premier plan
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	Une équation écrite en TeX : choisissez-en une pour commencer
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Préférences de l'application réinitialisées. Redémarrez NoteCraft pour appliquer toutes les valeurs par défaut.
+@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Préférences de l'application réinitialisées. Redémarrez NoteWaraq pour appliquer toutes les valeurs par défaut.
 @id	ui.appearance	Apparence
 @id	ui.append_link	Ajouter un lien
 @id	ui.application_preferences	Préférences de l’application
@@ -82,7 +82,6 @@
 @id	ui.browse_for_a_notebook	Rechercher un bloc-notes…
 @id	ui.browse_notebooks_in_folder_or_choose_another_folder	Parcourez les blocs-notes dans {folder} ou choisissez un autre dossier.
 @id	ui.brush_pen	Brush Pen
-@id	ui.built_with	Réalisé avec
 @id	ui.bullets	Puces
 @id	ui.cancel	Annuler
 @id	ui.cancel_import	Annuler l'importation
@@ -104,7 +103,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Choisissez une section pour afficher ses pages.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Choisissez un symbole à insérer au niveau du curseur
 @id	ui.choose_how_to_insert_a_picture	Choisissez comment insérer une image
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Choisissez ce que NoteCraft enregistre localement. Aucune donnée n’est envoyée automatiquement.
+@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Choisissez ce que NoteWaraq enregistre localement. Aucune donnée n’est envoyée automatiquement.
 @id	ui.chosen_for_this_page	chosen for this page
 @id	ui.circle	Circle
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Effacer toutes les sessions de télémétrie locale et les fichiers ZIP de télémétrie exportés ?
@@ -139,7 +138,6 @@
 @id	ui.contact	Contact
 @id	ui.convert	Convertir
 @id	ui.convert_to_gridcraft_2	Convertir en GridCraft\n
-@id	ui.convert_to_gridcraft_gridcraft_is_not_installed	Conversion vers GridCraft : GridCraft n'est pas installé
 @id	ui.copied	Copié
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Copie le fichier et insère une image pour chaque page imprimée.
 @id	ui.copy	Copier
@@ -218,7 +216,6 @@
 @id	ui.drop_a_file_onto_the_page_to_add_it	Déposez un fichier sur la page pour l’ajouter
 @id	ui.edit	Modifier
 @id	ui.editing	Modification...
-@id	ui.egui_and_eframe	egui et eframe
 @id	ui.ellipse	Ellipse
 @id	ui.email	E-mail
 @id	ui.english	Anglais
@@ -257,8 +254,6 @@
 @id	ui.forward	Forward
 @id	ui.forward_to_the_page_after_alt_right	Forward to the page after (Alt+Right)
 @id	ui.fountain_pen	Fountain Pen
-@id	ui.from_camera	Depuis la caméra
-@id	ui.from_online	En ligne
 @id	ui.full_page	Page entière
 @id	ui.full_page_view_2	Vue\nPage entière
 @id	ui.full_path_copied	Chemin complet copié
@@ -314,14 +309,13 @@
 @id	ui.interface_size	Taille de l’interface
 @id	ui.interface_size_hint	Agrandit ou réduit le ruban, les menus et la page sur cet écran.
 @id	ui.interface_size_percent	{percent} %
-@id	ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f	Les tickets, la feuille de route et la documentation s’y trouvent. NoteCraft ne communique de lui-même ni avec ce dépôt ni avec aucun autre service.
 @id	ui.it_is_listed_so_the_page_s_folder_is_not_a_secret	Il est répertorié afin que le dossier de la page ne soit pas un secret.
 @id	ui.italic	Italique
 @id	ui.italic_ctrl_i	Italique (Ctrl+I)
 @id	ui.json	JSON
 @id	ui.justification_goes_on_a_paragraph_of_text	La justification s'applique à un paragraphe de texte
 @id	ui.keep_this_window_above_the_others	Garder cette fenêtre au-dessus des autres
-@id	ui.kept_the_original_drawing_file_path	Le fichier de dessin de cette page contenait des traits que NoteCraft ne peut pas modifier. Le fichier d’origine est conservé sous {path}.
+@id	ui.kept_the_original_drawing_file_path	Le fichier de dessin de cette page contenait des traits que NoteWaraq ne peut pas modifier. Le fichier d’origine est conservé sous {path}.
 @id	ui.label	label
 @id	ui.label_not_built_yet	{label} : pas encore implémenté
 @id	ui.label_nothing_to_action	{label} : rien à {action}
@@ -349,12 +343,11 @@
 @id	ui.local_diagnostics	Diagnostics locaux
 @id	ui.local_diagnostics_and_usage	Diagnostic et utilisation locaux
 @id	ui.logging_folder_folder	Dossier des journaux : {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Les journaux et données de télémétrie restent sur cet appareil. NoteCraft ne les envoie pas automatiquement.
+@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Les journaux et données de télémétrie restent sur cet appareil. NoteWaraq ne les envoie pas automatiquement.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Créer une sous-page
 @id	ui.make_the_page_larger	Agrandir la page
 @id	ui.make_the_page_smaller	Réduire la page
-@id	ui.many_thanks_to_its_authors_and_contributors	— avec tous nos remerciements à ses auteurs et contributeurs.
 @id	ui.markdown	Markdown
 @id	ui.match_case	Respecter la casse
 @id	ui.math	Maths
@@ -369,8 +362,7 @@
 @id	ui.merge	Fusionner
 @id	ui.mermaid	Mermaid
 @id	ui.mint	mint
-@id	ui.mit_license	Licence MIT
-@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	Licence MIT ou Apache-2.0, au choix. L’illustration du koala n’est pas couverte par ces licences ; consultez ATTRIBUTION.md.
+@id	ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0	MIT or Apache-2.0, at your option.
 @id	ui.mode	Mode
 @id	ui.modify_tool	Modifier l'outil
 @id	ui.more	More...
@@ -420,7 +412,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Aucun carnet pour le moment. Utilisez « Nouveau carnet ».
 @id	ui.no_pages_in_this_section_yet	Aucune page dans cette section pour le moment.
 @id	ui.no_pages_match	Aucune page ne correspond.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Aucune version enregistrée pour le moment. NoteCraft conserve une copie lorsque la page change.
+@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Aucune version enregistrée pour le moment. NoteWaraq conserve une copie lorsque la page change.
 @id	ui.none	Aucun
 @id	ui.normal_view	Vue\nNormale
 @id	ui.not_built	Non disponible
@@ -428,7 +420,6 @@
 @id	ui.not_built_yet	Pas encore disponible
 @id	ui.not_drawn_why	Non dessiné : {why}
 @id	ui.not_used_by_the_page	non utilisé par la page
-@id	ui.note_taking_and_organization_in_pure_rust_your_notes_49e8095e25	Prise de notes et organisation en Rust pur. Vos notes sont de simples dossiers et fichiers.
 @id	ui.notebook	Notebook
 @id	ui.notebook_closed_its_files_are_still_on_disk	Carnet fermé ; ses fichiers sont toujours sur le disque
 @id	ui.notebook_created	Cahier créé
@@ -448,11 +439,11 @@
 @id	ui.notebooks_folder_folder	Dossier du cahier : {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Les blocs-notes que vous ouvrez apparaîtront ici.
-@id	ui.notecraft	NoteCraft
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteCraft a trouvé une pièce jointe non référencée par cette page :
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteCraft a trouvé une pièce jointe sans son icône générée :
-@id	ui.notecraft_ruled	Règlement de NoteCraft
-@id	ui.notecraft_squares	Carrés NoteCraft
+@id	ui.notecraft	NoteWaraq
+@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq a trouvé une pièce jointe non référencée par cette page :
+@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq a trouvé une pièce jointe sans son icône générée :
+@id	ui.notecraft_ruled	Règlement de NoteWaraq
+@id	ui.notecraft_squares	Carrés NoteWaraq
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notes sous forme de dossiers simples. Ouvrez une page ou créez un cahier pour commencer.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Rien à {path} : le lien pointe vers une page ou un fichier inexistant
 @id	ui.nothing_here_can_show_this_kind_of_file	Aucun élément ici ne peut afficher ce type de fichier.
@@ -464,11 +455,9 @@
 @id	ui.off_2	off
 @id	ui.office_document	Document de bureau
 @id	ui.office_text_inspection	Inspection du texte de bureau
-@id	ui.officeimo	OfficeIMO
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	Un seul arbre de cahiers
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive et SharePoint ne sont pas encore pris en charge. Indiquez à NoteCraft un dossier déjà surveillé par votre outil de synchronisation : le résultat est le même.
-@id	ui.onenote_import	Importation depuis OneNote
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive et SharePoint ne sont pas encore pris en charge. Indiquez à NoteWaraq un dossier déjà surveillé par votre outil de synchronisation : le résultat est le même.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Les blocs-notes en ligne (OneDrive, SharePoint) ne sont pas encore pris en charge. Un bloc-notes placé dans un dossier surveillé par votre outil de synchronisation sera synchronisé par celui-ci.
 @id	ui.only_a_list_item_can_be_indented	Seul un élément de liste peut être indenté
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Ouvrez-le uniquement si vous faites confiance au fichier et à son créateur.
@@ -483,7 +472,6 @@
 @id	ui.open_in_folder	Ouvrir dans le dossier
 @id	ui.open_name	Ouvrir {name}
 @id	ui.open_telemetry_folder	Ouvrir le dossier de télémétrie
-@id	ui.open_the_artcraft_discord	Ouvrir le Discord ArtCraft
 @id	ui.open_this_notebook	Ouvrir ce bloc-notes
 @id	ui.open_using_shell	Ouvrir dans le terminal
 @id	ui.open_with_associated_app	Ouvrir avec l'application associée
@@ -537,14 +525,13 @@
 @id	ui.pictures	Images
 @id	ui.plain	Simple
 @id	ui.plain_text	Plain text
-@id	ui.powered_by	Propulsé par
 @id	ui.pressure_sensitivity_now_of_100	Sensibilité à la pression {now} de 100
 @id	ui.pressure_sensitivity_unavailable	Sensibilité à la pression non disponible
 @id	ui.previous	Précédent
 @id	ui.previous_match_shift_enter	Correspondance précédente (Shift+Entrée)
 @id	ui.printout_is_available_for_pdf_and_office_documents	L'impression est disponible pour les documents PDF et Office.
-@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	La confidentialité est notre priorité absolue. Tous les journaux et données de télémétrie restent sur cet appareil. NoteCraft ne les envoie jamais automatiquement.
-@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	La protection de votre vie privée est notre priorité. Les journaux et données de télémétrie restent sur cet appareil. NoteCraft ne nous les envoie pas.
+@id	ui.privacy_is_our_top_priority_all_logs_and_telemetry_s_d87cae4eac	La confidentialité est notre priorité absolue. Tous les journaux et données de télémétrie restent sur cet appareil. NoteWaraq ne les envoie jamais automatiquement.
+@id	ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0	La protection de votre vie privée est notre priorité. Les journaux et données de télémétrie restent sur cet appareil. NoteWaraq ne nous les envoie pas.
 @id	ui.promote_subpage	Promouvoir la sous-page
 @id	ui.purple	Purple
 @id	ui.put_a_sheet_to_draw_on_into_the_page	Ajouter une feuille à dessiner dans la page
@@ -578,9 +565,9 @@
 @id	ui.replay	Relecture
 @id	ui.reset_app_preferences	Réinitialiser les préférences de l'application
 @id	ui.reset_app_preferences_2	Réinitialiser les préférences…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Réinitialiser les préférences enregistrées de NoteCraft par défaut ?
+@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Réinitialiser les préférences enregistrées de NoteWaraq par défaut ?
 @id	ui.reset_preferences	Réinitialiser les préférences
-@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Rétablir les thèmes, la disposition, les choix du ruban et les autres préférences enregistrées de NoteCraft à leurs valeurs par défaut.
+@id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Rétablir les thèmes, la disposition, les choix du ruban et les autres préférences enregistrées de NoteWaraq à leurs valeurs par défaut.
 @id	ui.restore	Restaurer
 @id	ui.restore_pages_sections_and_groups_removed_from_this_notebook	Restaurer les pages, sections et groupes supprimés de ce carnet
 @id	ui.restored_the_saved_page_version	Version enregistrée de la page restaurée
@@ -659,7 +646,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Direction du texte sélectionné
-@id	ui.thank_you_for_trying_notecraft	Merci d'avoir essayé NoteCraft !
+@id	ui.thank_you_for_trying_notecraft	Merci d'avoir essayé NoteWaraq !
 @id	ui.that_file_has_nothing_in_it_to_put_back	Ce fichier est vide et ne peut être restauré
 @id	ui.that_file_is_not_in_this_page_s_folder	Ce fichier ne se trouve pas dans le dossier de cette page
 @id	ui.that_is_not_something_a_page_can_hold	Ceci n'est pas un élément qu'une page peut contenir
@@ -667,12 +654,11 @@
 @id	ui.that_page_is_not_in_a_notebook_that_is_open	Cette page ne fait pas partie d'un carnet ouvert
 @id	ui.the_attachment_returned_an_invalid_page_link	La pièce jointe a renvoyé un lien de page invalide
 @id	ui.the_built_in_default	the built-in default
-@id	ui.the_code	Le code
 @id	ui.the_diagnostics_folder_could_not_be_created_error	Le dossier de diagnostic n'a pas pu être créé : {error}
 @id	ui.the_file_could_not_be_opened_error	Impossible d'ouvrir le fichier : {error}
 @id	ui.the_file_is_gone	Le fichier a disparu
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Le fichier a été supprimé du disque. L'annulation ne restaure pas un fichier.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Le fichier est en sécurité. NoteCraft peut ajouter un lien vers celui-ci à la fin de la page.
+@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Le fichier est en sécurité. NoteWaraq peut ajouter un lien vers celui-ci à la fin de la page.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Le fichier n'a pas été joint : la commande de jointure a renvoyé un résultat inattendu.
 @id	ui.the_folder_could_not_be_opened_error	Impossible d'ouvrir le dossier : {error}
 @id	ui.the_format_is_set_when_the_page_is_created	Le format est défini lors de la création de la page
@@ -680,7 +666,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Le dernier outil reste sur le porte-outils
 @id	ui.the_notebook_could_not_be_deleted_error	Le carnet n'a pas pu être supprimé : {error}
 @id	ui.the_notebook_or_section_setting	the notebook or section setting
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Le fichier d'origine est toujours en sécurité. NoteCraft peut régénérer l'icône à côté.
+@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Le fichier d'origine est toujours en sécurité. NoteWaraq peut régénérer l'icône à côté.
 @id	ui.the_page_beside_the_notebooks	La page à côté des carnets
 @id	ui.the_page_is_colour	La page est {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	La page est de la couleur propre du thème
@@ -691,7 +677,6 @@
 @id	ui.the_welcome_notebook	Le bloc-notes de bienvenue
 @id	ui.the_whole_page_reads_left_to_right	La page entière se lit de gauche à droite
 @id	ui.the_whole_page_reads_right_to_left_arabic_hebrew	La page entière se lit de droite à gauche (arabe, hébreu)
-@id	ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f	La fenêtre est dessinée par le GPU. Les icônes sont dessinées par le code. Le logo est la seule image.
 @id	ui.theme	Thème
 @id	ui.theme_theme	Thème {theme}
 @id	ui.theme_theme_2	Thème : {theme}
@@ -710,7 +695,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	Ce fichier sera ouvert par son application associée.
 @id	ui.this_notebook_s_recycle_bin_is_empty	La corbeille de ce carnet est vide.
 @id	ui.this_page	Cette page
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Cette page contient des balises que NoteCraft ne modifie pas encore ; elle est donc affichée telle quelle.
+@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Cette page contient des balises que NoteWaraq ne modifie pas encore ; elle est donc affichée telle quelle.
 @id	ui.this_page_reads_left_to_right	Cette page se lit de gauche à droite
 @id	ui.this_page_reads_right_to_left	Cette page se lit de droite à gauche
 @id	ui.this_paragraph_decides_from_its_own_first_letter	Ce paragraphe décide selon sa première lettre
@@ -745,13 +730,12 @@
 @id	ui.top	Top
 @id	ui.triangle	Triangle
 @id	ui.type	Type
-@id	ui.under_the	sous licence
 @id	ui.undo	Annuler
 @id	ui.undo_ctrl_z	Undo (Ctrl+Z)
 @id	ui.undo_stroke	Annuler\ntrait
 @id	ui.unread	Non lus
 @id	ui.updated_the_welcome_notebook	Carnet de bienvenue mis à jour
-@id	ui.use_notecraft_s_own_title_bar	Utiliser la barre de titre de NoteCraft
+@id	ui.use_notecraft_s_own_title_bar	Utiliser la barre de titre de NoteWaraq
 @id	ui.use_the_system_title_bar	Utiliser la barre de titre du système
 @id	ui.version_version_alpha	Version {version} (alpha)
 @id	ui.very_large	Très grand
@@ -760,7 +744,7 @@
 @id	ui.views	Affichage
 @id	ui.warn	warn
 @id	ui.web_site_to_visit	Web site to visit
-@id	ui.welcome_to_notecraft	Bienvenue dans NoteCraft
+@id	ui.welcome_to_notecraft	Bienvenue dans NoteWaraq
 @id	ui.what_should_happen_to_this_file	Que faire de ce fichier ?
 @id	ui.what_to_add	Élément à ajouter
 @id	ui.wide	Large
@@ -780,7 +764,7 @@
 @id	ui.zoom_out	Zoom arrière
 @id	ui.zoom_to_100	Zoom à 100 %
 @id	ui.welcome_format_title	Choisissez un format de page
-@id	ui.welcome_format_body	NoteCraft enregistre chaque page en HTML (recommandé) ou en Markdown CommonMark + GFM. Les nouvelles pages utilisent le format choisi ici. Vous pourrez le modifier plus tard.
+@id	ui.welcome_format_body	NoteWaraq enregistre chaque page en HTML (recommandé) ou en Markdown CommonMark + GFM. Les nouvelles pages utilisent le format choisi ici. Vous pourrez le modifier plus tard.
 @id	ui.welcome_format_next	Suivant
 @id	ui.welcome_notebook_prompt_format	Format : {format}.
 @id	ui.welcome_notebook_prompt_title	Ajouter le carnet de bienvenue ?
@@ -792,9 +776,9 @@
 @id	ui.welcome_wizard_back	Retour
 @id	ui.welcome_wizard_finish	Terminer
 @id	ui.welcome_wizard_done_title	Merci
-@id	ui.welcome_wizard_done_body	NoteCraft est prêt à l'emploi. Vos choix sont enregistrés. Cette configuration ne réapparaîtra qu'après une réinitialisation des préférences.
+@id	ui.welcome_wizard_done_body	NoteWaraq est prêt à l'emploi. Vos choix sont enregistrés. Cette configuration ne réapparaîtra qu'après une réinitialisation des préférences.
 @id	ui.update_prompt.available	{app} {version} est disponible avec les dernières nouveautés et corrections.
-@id	ui.check_for_updates_hint	Vérifie GitHub pour une version plus récente à chaque démarrage de NoteCraft, et lorsque vous appuyez sur Rechercher des mises à jour. Elle ne se télécharge et ne s'installe qu'après que vous appuyez sur Mettre à jour et redémarrer.
+@id	ui.check_for_updates_hint	Vérifie GitHub pour une version plus récente à chaque démarrage de NoteWaraq, et lorsque vous appuyez sur Rechercher des mises à jour. Elle ne se télécharge et ne s'installe qu'après que vous appuyez sur Mettre à jour et redémarrer.
 @id	ui.update_check_off_at_start	Ne pas rechercher les mises à jour au démarrage
 @id	ui.update_check_not_saved	Le réglage de mise à jour n'a pas pu être enregistré : {error}
 @id	ui.update_prompt.newest_available	{app} {version} est la version la plus récente disponible.
@@ -812,7 +796,7 @@
 @id	ui.update_prompt.close	Fermer
 @id	ui.notebooks_folder	Dossier des carnets
 @id	ui.notebooks_folder_hint	Les carnets déjà présents dans le dossier choisi s’ouvrent maintenant. Les nouveaux carnets y seront créés dès le prochain démarrage. Rien n’est déplacé.
-@id	ui.notebooks_folder_current	NoteCraft crée les nouveaux carnets dans {folder}.
+@id	ui.notebooks_folder_current	NoteWaraq crée les nouveaux carnets dans {folder}.
 @id	ui.change_notebooks_folder	Changer le dossier des carnets...
 @id	ui.use_the_default_notebooks_folder	Utiliser le dossier par défaut
 @id	ui.choose_the_notebooks_folder	Choisir le dossier des carnets

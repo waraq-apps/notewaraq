@@ -5,7 +5,7 @@
 //! them, so leaving it puts the user back exactly where they were. Boxes placed about the page
 //! are read in the order the page keeps them, which is the order they were written. What has
 //! no words to show (handwriting, a drawing) is named rather than skipped, so the reader knows
-//! it is there. Reading aloud needs a speech service NoteCraft does not have yet, and the
+//! it is there. Reading aloud needs a speech service NoteWaraq does not have yet, and the
 //! reader says so.
 
 use crate::theme::Tokens;

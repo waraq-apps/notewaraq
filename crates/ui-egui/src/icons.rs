@@ -84,7 +84,7 @@ pub enum Icon {
     DirRtl,
     /// A pilcrow with an arrow beside it pointing right: this paragraph reads left to
     /// right. Word, LibreOffice and the Office web apps all mark paragraph direction with
-    /// a pilcrow and an arrow, and a writer of Arabic looks for that shape, so NoteCraft
+    /// a pilcrow and an arrow, and a writer of Arabic looks for that shape, so NoteWaraq
     /// draws one too. The lines-and-arrow pair above is the whole page; this pair is one
     /// paragraph.
     ParaLtr,
@@ -648,7 +648,7 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
 }
 
 /// Paint the vendored Fluent UI version of a ribbon icon without creating a
-/// widget or changing layout. Icons not yet migrated fall back to NoteCraft's
+/// widget or changing layout. Icons not yet migrated fall back to NoteWaraq's
 /// native drawing, so the migration can happen incrementally.
 pub fn paint_ribbon(ui: &Ui, rect: Rect, icon: Icon, color: Color32) {
     if let Some((name, bytes)) = fluent_color_asset(icon) {

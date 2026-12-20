@@ -1,4 +1,4 @@
-//! What egui 0.36 does with Arabic, measured rather than assumed, and what NoteCraft has to
+//! What egui 0.36 does with Arabic, measured rather than assumed, and what NoteWaraq has to
 //! undo because of it. If one of these tests starts failing, egui has changed underneath us
 //! and `char_at` (and `docs/gaps.md`) should be revisited.
 
@@ -6,7 +6,7 @@ use egui_kittest::Harness;
 use notecraft_model::Dir;
 use notecraft_ui_egui::{fonts, pageedit, pagetext, theme::Theme};
 
-/// A harness with NoteCraft's fonts in it, which is what puts Arabic glyphs there at all.
+/// A harness with NoteWaraq's fonts in it, which is what puts Arabic glyphs there at all.
 fn harness() -> Harness<'static> {
     let mut h = Harness::builder().with_size(egui::vec2(600.0, 200.0)).build_ui(|ui| fonts::install_once(ui.ctx()));
     h.run();
@@ -92,7 +92,7 @@ fn latin_hit_testing_is_unchanged() {
 
 /// The spike's deciding measurement: does what parley computes line up with what egui draws?
 ///
-/// If the two agree on the width of a run, NoteCraft can let parley say where each run goes
+/// If the two agree on the width of a run, NoteWaraq can let parley say where each run goes
 /// and which character a click is on (both of which egui gets wrong for Arabic), while egui
 /// keeps drawing the glyphs, which it does correctly inside one run. That is a much smaller
 /// piece of work than drawing glyphs ourselves.
@@ -152,7 +152,7 @@ fn a_number_inside_an_arabic_line_is_drawn_in_order() {
     assert!(differs > 50, "the page does not draw this the way egui would: {differs} pixels differ");
 }
 
-/// Runs `f` inside a context that has NoteCraft's fonts, and hands back what it returned.
+/// Runs `f` inside a context that has NoteWaraq's fonts, and hands back what it returned.
 fn run_in_ui<T>(f: impl FnMut(&egui::Ui) -> T) -> T {
     let ctx = egui::Context::default();
     let mut out = None;

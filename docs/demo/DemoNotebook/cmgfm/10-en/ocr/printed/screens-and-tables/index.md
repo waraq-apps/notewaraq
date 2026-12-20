@@ -17,4 +17,3 @@ A table is read as lines of text. Its cells are found by search, but the table s
 
 ![A data table of orders with order number, dates, customer, store, product, quantity and unit price](assets/ocr-data-grid.png)
 
-Credit: screenshots from the DashCraft project, under its MIT or Apache-2.0 licence. The data is fictional.

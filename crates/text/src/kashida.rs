@@ -41,7 +41,7 @@ pub const TATWEEL: char = '\u{0640}';
 /// will stretch at all.
 ///
 /// Word's Justify Low, Medium and High change how many kashidas a line is given
-/// (`docs/rtl-in-word-and-onenote.md`), and these are NoteCraft's reading of that. Each
+/// (`docs/rtl-in-word-and-onenote.md`), and these are NoteWaraq's reading of that. Each
 /// setting is a **ceiling**, not a target: how long one join may grow, and how far down the
 /// ranking the line may reach for another join. A line that the weakest setting can already
 /// fill looks the same at all three, which is right - there is no reason to stretch a join

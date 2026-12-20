@@ -24,7 +24,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const NOTEBOOK_TITLE: &str = "Welcome to NoteCraft";
+const NOTEBOOK_TITLE: &str = "Welcome to NoteWaraq";
 const VERSION_MARK: &str = "{{version}}";
 /// Every node carries this date, so a rebuild changes nothing but what the content changed.
 const DATE: &str = "2026-10-18T00:00:00Z";
@@ -509,7 +509,7 @@ fn copy_assets(dir: &Path, body: &str, art: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// A drawing for a page: a few strokes written as NoteCraft's own ink file.
+/// A drawing for a page: a few strokes written as NoteWaraq's own ink file.
 ///
 /// The demo should show what the pen leaves behind, and a page with ink in the folder is
 /// the only honest way to show it. The strokes are drawn here with the same crate the pen
@@ -1028,8 +1028,8 @@ mod tests {
 
     #[test]
     fn a_leading_banner_stays_first_without_repeating_the_page_title() {
-        let body = "![Banner](assets/banner-start.png)\n\n# Welcome to NoteCraft\n\nWords on the page.\n";
-        assert_eq!(without_title_heading(body, "Welcome to NoteCraft"), "![Banner](assets/banner-start.png)\n\nWords on the page.\n");
+        let body = "![Banner](assets/banner-start.png)\n\n# Welcome to NoteWaraq\n\nWords on the page.\n";
+        assert_eq!(without_title_heading(body, "Welcome to NoteWaraq"), "![Banner](assets/banner-start.png)\n\nWords on the page.\n");
     }
 
     #[test]

@@ -65,7 +65,7 @@ pub fn delete(notebook: &Path, path: &Path) -> Result<usize> {
     if path == notebook || !path.starts_with(&notebook) {
         return Err(StoreError::invalid("only a page, section or group inside this notebook can be recycled"));
     }
-    let node = tree::load_tree(&path).ok_or_else(|| StoreError::invalid(format!("{} is not a NoteCraft node", path.display())))?;
+    let node = tree::load_tree(&path).ok_or_else(|| StoreError::invalid(format!("{} is not a NoteWaraq node", path.display())))?;
     let count = node.count();
     // A password-protected section keeps no plain copy of what is in it outside its own folder
     // (issue #523): a page deleted from it while it is unlocked is deleted, not kept in the bin,

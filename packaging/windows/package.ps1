@@ -144,7 +144,7 @@ New-Item -ItemType Directory -Force -Path $BridgeStage | Out-Null
 $LASTEXITCODE = 0
 & (Join-Path $Root 'tools\officeimo\package.ps1') -BridgeProject $BridgeProject -BridgeBinary $BridgeBinary -Rid 'win-x64' -Version $Version -OutputRoot $BridgeStage
 if ($LASTEXITCODE -ne 0) { throw "OfficeIMO bridge packaging failed with exit code $LASTEXITCODE" }
-$BridgeExe = Join-Path $BridgeStage 'importers\officeimo\win-x64\officeimo-notecraft.exe'
+$BridgeExe = Join-Path $BridgeStage 'importers\officeimo\win-x64\officeimo-notewaraq.exe'
 if (-not (Test-Path $BridgeExe)) { throw "OfficeIMO bridge was not produced: $BridgeExe" }
 Copy-Item (Join-Path $BridgeStage 'importers') $Stage -Recurse
 

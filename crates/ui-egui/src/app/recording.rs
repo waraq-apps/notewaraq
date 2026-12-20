@@ -9,7 +9,7 @@
 //!
 //! Paragraphs written on the page while it is being recorded are tied to the moment they were
 //! written, with the page's Linked Notes (issue #522). The Linked Notes pane lists them, and opening
-//! one plays the recording from that moment. Clicking a WAV recording's link plays it in NoteCraft;
+//! one plays the recording from that moment. Clicking a WAV recording's link plays it in NoteWaraq;
 //! a video opens in the system's player.
 
 use super::NoteCraftApp;

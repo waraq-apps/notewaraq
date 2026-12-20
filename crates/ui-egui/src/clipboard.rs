@@ -202,7 +202,7 @@ pub fn html_link(title: &str, uri: &str) -> String {
 }
 
 // X11 and Wayland applications serve clipboard data on request. Keep the writer alive
-// while NoteCraft runs so the copied HTML and its fallback remain available to other apps.
+// while NoteWaraq runs so the copied HTML and its fallback remain available to other apps.
 thread_local! {
     static WRITER: std::cell::RefCell<Option<arboard::Clipboard>> = const { std::cell::RefCell::new(None) };
 }

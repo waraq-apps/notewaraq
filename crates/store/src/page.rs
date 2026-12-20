@@ -714,7 +714,7 @@ pub fn head_text(dir: &Path) -> Result<String> {
 
 /// The ink files in a page's folder, in name order.
 ///
-/// A file is ink because its SVG carries NoteCraft's ink namespace, not because of what
+/// A file is ink because its SVG carries NoteWaraq's ink namespace, not because of what
 /// it is called: an ordinary picture dropped in the folder is never mistaken for one, and
 /// neither is the plain copy that Save Picture writes. Only the first few kilobytes of
 /// each file are read.

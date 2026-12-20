@@ -18,7 +18,7 @@ pub struct App {
     /// Its 128 px PNG icon, for the menu entry written beside an AppImage. `None`: no icon.
     pub icon_png: Option<&'static [u8]>,
     /// Its accent colour (sRGB), for the update prompt's buttons and highlights: the app's brand
-    /// colour, as ArtCraft Launcher shows it. `None`: the default blue.
+    /// colour, as Waraq Hub shows it. `None`: the default blue.
     pub accent: Option<[u8; 3]>,
     /// Who makes it, shown as "by <developer>" in the update prompt. [`DEVELOPER`] unless the app
     /// says otherwise.
@@ -26,7 +26,7 @@ pub struct App {
 }
 
 /// The developer of every app in the storytold organisation.
-pub const DEVELOPER: &str = "ArtCraft";
+pub const DEVELOPER: &str = "Waraq";
 
 impl App {
     /// An app with no former names and no icon.
@@ -47,9 +47,9 @@ impl App {
         format!("https://github.com/{}", self.repo)
     }
 
-    /// The app's page on getartcraft.com.
+    /// The app's page on waraqapps.com.
     pub fn website(&self) -> String {
-        format!("https://getartcraft.com/apps/{}", self.id)
+        "https://waraqapps.com".to_owned()
     }
 
     /// Asset stems this app's releases may use, current first.

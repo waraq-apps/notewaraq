@@ -1,12 +1,12 @@
 Third-party notices for the PDF printout renderer
 
-NoteCraft renders PDF printouts with the hayro crates. The standard PDF fonts are drawn with
+NoteWaraq renders PDF printouts with the hayro crates. The standard PDF fonts are drawn with
 substitute fonts compiled into the program. The notices below must travel with every copy of
-NoteCraft that is distributed.
+NoteWaraq that is distributed.
 
 1. hayro, hayro-ccitt, hayro-font, hayro-interpret, hayro-jbig2, hayro-jpeg2000 and hayro-syntax,
    by Laurenz Stampfl (https://github.com/LaurenzV/hayro), as locked in Cargo.lock.
-   NoteCraft uses them under the MIT License, one of the two licenses they offer.
+   NoteWaraq uses them under the MIT License, one of the two licenses they offer.
 
 Copyright (c) Laurenz Stampfl
 

@@ -267,7 +267,7 @@ impl Spooler {
             collate: true,
             duplex: if two_sided { self.sides.duplex() } else { None },
             scaling: if self.fit_printer_paper { Scaling::ShrinkToFit } else { Scaling::Exact },
-            title: if title.trim().is_empty() { "NoteCraft".to_string() } else { title.to_string() },
+            title: if title.trim().is_empty() { "NoteWaraq".to_string() } else { title.to_string() },
             ..Default::default()
         }
     }
@@ -345,7 +345,7 @@ mod tests {
         spooler.sides = Sides::LongEdge;
         let job = spooler.job("  ");
         assert_eq!((job.copies, job.collate, job.duplex, job.scaling), (3, true, Some(Duplex::LongEdge), Scaling::Exact));
-        assert_eq!(job.title, "NoteCraft", "an untitled page prints under the app's name");
+        assert_eq!(job.title, "NoteWaraq", "an untitled page prints under the app's name");
         spooler.fit_printer_paper = true;
         spooler.printer = Some("Simplex".into());
         let job = spooler.job("Plans");

@@ -11,7 +11,7 @@ tags: []
 
 Diese Seite gehört zur OCR-Demo. Status: **MVP** für das Diagramm; Skizzen sind eine spätere Stufe.
 
-Ein Balkendiagramm behält seine Zahlen im Bild. NoteCraft liest die Wörter, die es lesen kann, etwa den Titel und die Beschriftungen. Die Balken werden noch nicht als Zahlen gelesen.
+Ein Balkendiagramm behält seine Zahlen im Bild. NoteWaraq liest die Wörter, die es lesen kann, etwa den Titel und die Beschriftungen. Die Balken werden noch nicht als Zahlen gelesen.
 
 ![Ein Balkendiagramm mit dem Titel Erstellte Notizen pro Monat, mit Balken für September (12), Oktober (25) und November (31)](assets/ocr-chart.png)
 

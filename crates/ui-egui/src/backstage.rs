@@ -1,6 +1,6 @@
 //! The File screen: what Office calls the backstage. It takes over the window and shows the
 //! notebooks with where they live, and the things done to a whole notebook rather than to a
-//! page. Anything that needs a service NoteCraft does not have is listed and marked as not
+//! page. Anything that needs a service NoteWaraq does not have is listed and marked as not
 //! built, rather than hidden, so nobody goes looking for it.
 
 use crate::icons::{self, Icon};
@@ -97,11 +97,11 @@ pub enum Act {
     /// The page layout preferences, as they are now.
     SetPagePrefs(PagePrefs),
     /// Options > Quick Notes (issue #567): new Quick Notes go into this section, or with `None`
-    /// into the Quick Notes notebook NoteCraft keeps for them.
+    /// into the Quick Notes notebook NoteWaraq keeps for them.
     SetQuickNotesSection(Option<std::path::PathBuf>),
     /// Don't check for updates at start up: the setting is saved, and on by default is off.
     SetUpdateCheckOff(bool),
-    /// Pick the folder NoteCraft keeps new notebooks in, from the next start.
+    /// Pick the folder NoteWaraq keeps new notebooks in, from the next start.
     ChooseNotebooksFolder,
     /// Go back to the default notebooks folder, from the next start.
     UseDefaultNotebooksFolder,
@@ -191,14 +191,14 @@ pub const SIDE: [(&str, bool); 10] = [
     ("About", true),
 ];
 
-/// Where NoteCraft comes from. Named once, here, so there is one place to change it.
-pub const REPOSITORY: &str = "https://github.com/AlienTechSoftware/notecraft";
+/// Where NoteWaraq comes from. Named once, here, so there is one place to change it.
+pub const REPOSITORY: &str = "https://github.com/waraq-apps/notewaraq";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// The newest published release. Every nightly build has a version number of its own, so the
 /// version on this page tells whether a build is behind.
-pub const LATEST_RELEASE: &str = "https://github.com/AlienTechSoftware/notecraft/releases/latest";
+pub const LATEST_RELEASE: &str = "https://github.com/waraq-apps/notewaraq/releases/latest";
 
-/// The running version, and the button that updates NoteCraft (issue #253). Nothing is sent
+/// The running version, and the button that updates NoteWaraq (issue #253). Nothing is sent
 /// until it is pressed; see `crate::update` for what it does.
 fn version_and_updates(ui: &mut Ui, update: &crate::update::Status, t: &Tokens, acts: &mut Vec<Act>) {
     use crate::update::Status;
@@ -665,7 +665,7 @@ fn open_action(ui: &mut Ui, label: &str, width: f32, height: f32, t: &Tokens, pr
 }
 
 /// About: what this is, which version, and where the code lives.
-/// File > Account (issue #304). NoteCraft has no online accounts: there is nothing to sign in
+/// File > Account (issue #304). NoteWaraq has no online accounts: there is nothing to sign in
 /// to, and nothing a local notebook needs one for. The page says so plainly, and keeps the one
 /// thing about the person that is useful here: the name their changes are marked with, for
 /// History > Find by Author (issue #292).
@@ -728,26 +728,11 @@ fn about_page(
     ui.add_space(14.0);
     version_and_updates(ui, update, t, acts);
     ui.add_space(14.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.the_code")).size(14.0).color(t.strong));
-    ui.hyperlink_to(REPOSITORY, REPOSITORY);
-    ui.add_space(4.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.issues_the_roadmap_and_the_documentation_are_all_the_2beb6e100f")).size(11.5).color(t.muted));
+    ui.label(egui::RichText::new(crate::tl_id!("ui.waraq_software")).size(14.0).color(t.strong));
+    ui.hyperlink_to("waraqapps.com", "https://waraqapps.com");
     ui.add_space(14.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.licence")).size(14.0).color(t.strong));
     ui.label(egui::RichText::new(crate::tl_id!("ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0")).size(11.5).color(t.muted));
-    ui.add_space(14.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.built_with")).size(14.0).color(t.strong));
-    ui.hyperlink_to(crate::tl_id!("ui.egui_and_eframe"), "https://github.com/emilk/egui");
-    ui.label(egui::RichText::new(crate::tl_id!("ui.the_window_drawn_on_the_gpu_the_icons_are_drawn_in_c_27f197a70f")).size(11.5).color(t.muted));
-    ui.add_space(14.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.onenote_import")).size(14.0).color(t.strong));
-    ui.horizontal_wrapped(|ui| {
-        ui.label(egui::RichText::new(crate::tl_id!("ui.powered_by")).size(11.5).color(t.muted));
-        ui.hyperlink_to(crate::tl_id!("ui.officeimo"), "https://github.com/EvotecIT/OfficeIMO");
-        ui.label(egui::RichText::new(crate::tl_id!("ui.under_the")).size(11.5).color(t.muted));
-        ui.hyperlink_to(crate::tl_id!("ui.mit_license"), "https://github.com/EvotecIT/OfficeIMO/blob/master/LICENSE");
-        ui.label(egui::RichText::new(crate::tl_id!("ui.many_thanks_to_its_authors_and_contributors")).size(11.5).color(t.muted));
-    });
     ui.add_space(14.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.local_diagnostics")).strong().size(14.0).color(t.strong));
     ui.label(egui::RichText::new(crate::tl_id!("ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee")).size(11.5).color(t.muted));

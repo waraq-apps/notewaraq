@@ -1,6 +1,6 @@
 //! Live file watcher for external folder sync (e.g. Syncthing, OneDrive, Dropbox).
 //!
-//! NoteCraft writes pages atomically through temporary files and renames. External sync
+//! NoteWaraq writes pages atomically through temporary files and renames. External sync
 //! tools also create temporary staging files (`.syncthing.*.tmp`, `.stfolder`, `*.tmp`) and
 //! update page directories outside the window's own thread. This watcher filters out sync
 //! artifacts and the view's own known page revisions, debounces bursts over [`DEBOUNCE`],

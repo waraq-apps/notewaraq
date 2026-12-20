@@ -87,7 +87,7 @@ impl Session {
         if self.invocation_origin == InvocationOrigin::LocalUi {
             Ok(())
         } else {
-            Err(EngineError::BadParam("voice recording and insertion require the local NoteCraft controls".into()))
+            Err(EngineError::BadParam("voice recording and insertion require the local NoteWaraq controls".into()))
         }
     }
 }

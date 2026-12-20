@@ -1,4 +1,4 @@
-//! The NoteCraft window: top bar, notebook tree, page editor with live preview.
+//! The NoteWaraq window: top bar, notebook tree, page editor with live preview.
 //!
 //! Every action goes through `Session::run`, so the window, the command line and any
 //! later control channel share one code path.
@@ -117,6 +117,8 @@ mod section_locks;
 pub use recording::Media;
 #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
 mod transcribe;
+#[path = "app/speech_model.rs"]
+mod speech_model;
 #[cfg(feature = "voice")]
 mod voice;
 #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
@@ -160,7 +162,6 @@ type InkSaving = (PathBuf, u64, bool, std::sync::mpsc::Receiver<std::io::Result<
 /// The three-bar button: what OneNote puts at the top left of the navigation pane.
 const BARS: &str = "\u{2630}";
 /// The ArtCraft community chat. Opened in the browser, never fetched by the app.
-const DISCORD_URL: &str = "https://discord.gg/artcraft";
 
 /// Where the pen rack and the tool in hand are remembered between runs.
 const RACK_KEY: &str = "pen_rack";
@@ -839,7 +840,7 @@ impl TagGroup {
 }
 
 /// The settings key for the section Quick Notes go into (issues #566, #567). Empty or unset is
-/// the Quick Notes notebook NoteCraft keeps for them.
+/// the Quick Notes notebook NoteWaraq keeps for them.
 const QUICK_NOTES_KEY: &str = "quick_notes_section";
 
 /// The settings key for the page list on the right in the tabs layout (issue #534).
@@ -1626,7 +1627,7 @@ enum Picked {
     OpenNotebooks,
     /// Import a OneNote notebook folder or file.
     Import,
-    /// The notebooks folder NoteCraft uses.
+    /// The notebooks folder NoteWaraq uses.
     NotebooksRoot,
     /// Attach a file or picture to the page in `dir`.
     Attach { dir: PathBuf },
@@ -1837,8 +1838,8 @@ enum Dialog {
         title: String,
         message: String,
     },
-    /// Folders and files browsed in the window, where the system has no dialog NoteCraft can wait
-    /// on (Android, issues #636 and #657). `access` is whether NoteCraft could read shared
+    /// Folders and files browsed in the window, where the system has no dialog NoteWaraq can wait
+    /// on (Android, issues #636 and #657). `access` is whether NoteWaraq could read shared
     /// storage last frame, so the folder is listed again once Android allows it.
     Browse {
         browser: Box<crate::browse::Browser>,
@@ -2566,7 +2567,7 @@ impl NoteCraftApp {
             pad: None,
             file_downloads: None,
             rules: session_rules,
-            gridcraft: crate::gridcraft::installed(),
+            gridcraft: None,
             hide_title: session_hide_title,
             snap_to_grid: session_snap,
             painter: None,
@@ -2935,7 +2936,7 @@ impl NoteCraftApp {
         self.update_prompt = Some(crate::update_prompt::offer_named(version));
     }
 
-    /// Saves the notebooks folder NoteCraft uses from the next start. `None` goes back to the
+    /// Saves the notebooks folder NoteWaraq uses from the next start. `None` goes back to the
     /// default folder. The current session keeps its folder until then.
     pub fn save_notebooks_root(&mut self, folder: Option<&std::path::Path>) -> Result<(), String> {
         let value = folder.map(|path| path.to_string_lossy().into_owned()).unwrap_or_default();
@@ -2955,7 +2956,7 @@ impl NoteCraftApp {
         self.apply_notebooks_root_choice(Some(&picked));
     }
 
-    /// Moves NoteCraft to the chosen notebooks folder now, or to the default folder for this build
+    /// Moves NoteWaraq to the chosen notebooks folder now, or to the default folder for this build
     /// when `folder` is None, and remembers the choice for the next start.
     fn apply_notebooks_root_choice(&mut self, folder: Option<&std::path::Path>) {
         let target = folder.map_or_else(notecraft_store::settings::build_default_notebooks_dir, std::path::Path::to_path_buf);
@@ -3840,7 +3841,7 @@ impl NoteCraftApp {
             Some(quickaccess::Command::Forward) => self.go_forward(),
             Some(quickaccess::Command::Undo) => self.undo(),
             Some(quickaccess::Command::Redo) => self.redo(),
-            // The Print dialog is NoteCraft's print preview too: it shows each sheet as it
+            // The Print dialog is NoteWaraq's print preview too: it shows each sheet as it
             // will come out, beside the printer's settings (issue #538).
             Some(quickaccess::Command::Print | quickaccess::Command::PrintPreview) => self.open_print(),
             None => {}
@@ -6891,7 +6892,7 @@ impl NoteCraftApp {
                 ui.close();
             }
         });
-        let text = title.map_or_else(|| "NoteCraft".to_owned(), |t| format!("{t} - NoteCraft"));
+        let text = title.map_or_else(|| "NoteWaraq".to_owned(), |t| format!("{t} - NoteWaraq"));
         let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
         left.add_space(8.0);
         left.add(egui::Image::from_bytes("bytes://notecraft-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(18.0, 18.0)));
@@ -6909,7 +6910,6 @@ impl NoteCraftApp {
         self.language_menu(&mut right, on);
         right.add_space(10.0);
         if !self.compact {
-            self.discord_link(&mut right, on);
             right.add_space(10.0);
         }
         // The search box takes what the controls on both sides leave, up to its usual width, so
@@ -6988,33 +6988,6 @@ impl NoteCraftApp {
             handle.clone().on_hover_text(text.as_str());
         }
         ui.advance_cursor_after_rect(row);
-    }
-
-    /// The header's link to the ArtCraft Discord. It opens in the browser, as the other ArtCraft
-    /// applications do.
-    fn discord_link(&self, ui: &mut Ui, on: Tokens) {
-        // Painted by hand: a button draws its image in the SVG's own black and ignores the
-        // theme, so the icon takes the header's text colour through a tint, as the window buttons do.
-        let (rect, resp) = ui.allocate_exact_size(vec2(96.0, 26.0), Sense::click());
-        if resp.hovered() {
-            ui.painter().rect_filled(rect, 4.0, on.row_hover);
-        }
-        let icon = egui::Rect::from_center_size(egui::pos2(rect.min.x + 14.0, rect.center().y), vec2(16.0, 16.0));
-        icons::coloured_svg("chat-multiple", include_bytes!("../assets/fluent/chat-multiple.svg"), on.text)
-            .fit_to_exact_size(vec2(16.0, 16.0))
-            .paint_at(ui, icon);
-        ui.painter().text(
-            egui::pos2(rect.min.x + 30.0, rect.center().y),
-            egui::Align2::LEFT_CENTER,
-            "Discord",
-            egui::FontId::proportional(13.0),
-            on.text,
-        );
-        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "Discord"));
-        let resp = resp.on_hover_text(crate::tl_id!("ui.open_the_artcraft_discord"));
-        if resp.clicked() {
-            ui.ctx().open_url(egui::OpenUrl::new_tab(DISCORD_URL));
-        }
     }
 
     /// Minimise, maximise or restore, and close: the buttons the system would have drawn.
@@ -7641,7 +7614,7 @@ impl NoteCraftApp {
     }
 
     /// Imports a OneNote notebook folder, section, table of contents or package as a new
-    /// notebook (issue #19). NoteCraft's own reader brings the pages over, and a section it
+    /// notebook (issue #19). NoteWaraq's own reader brings the pages over, and a section it
     /// cannot read goes to the OfficeIMO bridge when one is installed; any other file goes to
     /// the bridge as before. Runs on a thread, so the window stays usable.
     fn import_onenote_source(&mut self, source: PathBuf) {
@@ -7774,7 +7747,7 @@ impl NoteCraftApp {
     }
 
     fn reveal(&mut self, path: &Path) {
-        // Android has no file manager NoteCraft can open on a folder: the window shows it.
+        // Android has no file manager NoteWaraq can open on a folder: the window shows it.
         if cfg!(target_os = "android") {
             let title = self.shown(path);
             self.browse(&title, crate::browse::Want::Show, Some(path), Picked::Look);
@@ -7904,7 +7877,7 @@ impl NoteCraftApp {
                 }
             }
             Link::File(file) => {
-                // A WAV recording beside the page plays in NoteCraft (issue #261); anything it
+                // A WAV recording beside the page plays in NoteWaraq (issue #261); anything it
                 // cannot play opens as any other file does.
                 #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
                 if file.extension().is_some_and(|e| e.eq_ignore_ascii_case("wav"))
@@ -8790,7 +8763,7 @@ impl NoteCraftApp {
             ribbon::Act::ScreenClip => self.start_screen_clip(),
             #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
             ribbon::Act::ScreenClipTool => self.open_screen_clip_tool(None),
-            // A browser or a phone has no capture tool NoteCraft can run (issue #172).
+            // A browser or a phone has no capture tool NoteWaraq can run (issue #172).
             #[cfg(any(target_arch = "wasm32", target_os = "android"))]
             ribbon::Act::ScreenClip | ribbon::Act::ScreenClipTool => {
                 self.alert("screen-clip-desktop", crate::tl_id!("ui.screen_clipping"), crate::tl_id!("ui.screen_clip_desktop_required"))
@@ -9058,7 +9031,7 @@ impl NoteCraftApp {
         }
         // Browsers, Word and other editors offer a formatted clipboard flavour as well
         // as plain text. Parse it through the same HTML-to-block path as an HTML page, so
-        // links, emphasis, lists and tables survive a paste into NoteCraft.
+        // links, emphasis, lists and tables survive a paste into NoteWaraq.
         if let Some(html) = self.clipboard.html() {
             let new = pageedit::pasted_blocks(pageedit::pasted(&html));
             if self.paste_blocks(new) {
@@ -9333,7 +9306,7 @@ impl NoteCraftApp {
         }
     }
 
-    /// Where Open in Task List writes its task file before the system opens it: NoteCraft's own
+    /// Where Open in Task List writes its task file before the system opens it: NoteWaraq's own
     /// folder beside the settings, never a notebook.
     pub fn follow_up_folder(&self) -> PathBuf {
         self.session.settings.path().parent().unwrap_or(Path::new(".")).join("tasks")
@@ -11979,7 +11952,7 @@ impl NoteCraftApp {
     ///
     /// egui's own text box answers these for a paragraph it is drawing, and it is left to
     /// do so. Nothing answered them anywhere else, and that is a lot of places: not in a
-    /// right-to-left paragraph, which NoteCraft draws itself; not for a selection that
+    /// right-to-left paragraph, which NoteWaraq draws itself; not for a selection that
     /// spans paragraphs, which no text box owns; and not when a box is picked or nothing
     /// has the keyboard at all. So Ctrl+C did nothing in Arabic, Ctrl+A selected nothing,
     /// and a box that had been copied could not be pasted into an empty one. The owner
@@ -12124,7 +12097,7 @@ impl NoteCraftApp {
         }
     }
 
-    /// True when the words the caret is in are drawn by NoteCraft rather than by an egui
+    /// True when the words the caret is in are drawn by NoteWaraq rather than by an egui
     /// text box, so the keys above are ours to answer.
     fn words_are_ours(&self) -> bool {
         let Some(ed) = self.editor.as_ref() else { return false };
@@ -15575,7 +15548,7 @@ impl NoteCraftApp {
                     })
                     .inner;
                 if open_whole && self.dialog.is_none() {
-                    self.dialog = Some(Dialog::Message { title: "NoteCraft".to_string(), message: whole });
+                    self.dialog = Some(Dialog::Message { title: "NoteWaraq".to_string(), message: whole });
                 }
                 if let Some(ed) = self.editor.as_ref() {
                     let state = self.page_save_state(ed);
@@ -18096,7 +18069,7 @@ impl NoteCraftApp {
     }
 
     /// Opens the window's own folder and file browser ([`Dialog::Browse`]); `then` says what the
-    /// choice is for. Android starts in shared storage when NoteCraft may read it, and in the
+    /// choice is for. Android starts in shared storage when NoteWaraq may read it, and in the
     /// notebooks folder otherwise.
     fn browse(&mut self, title: &str, want: crate::browse::Want, start: Option<&Path>, then: Picked) {
         let places = self.browse_places();
@@ -18899,7 +18872,7 @@ impl NoteCraftApp {
         if let Some(notice) = crate::filepicker::take_notice() {
             self.say(notice.clone());
             if self.dialog.is_none() {
-                self.dialog = Some(Dialog::Message { title: "NoteCraft".to_string(), message: notice });
+                self.dialog = Some(Dialog::Message { title: "NoteWaraq".to_string(), message: notice });
             }
         }
         if !emoji_picker_open && !modal && !search_focused {
@@ -19155,7 +19128,7 @@ fn color_swatch(ui: &mut Ui, color: NodeColor, dark: bool, selected: bool) -> eg
     resp.on_hover_text(label)
 }
 
-/// Whether NoteCraft may read folders anywhere in shared storage. Only Android asks: elsewhere
+/// Whether NoteWaraq may read folders anywhere in shared storage. Only Android asks: elsewhere
 /// the system's own permissions decide, and the browser just says when a folder cannot be read.
 fn shared_storage_access() -> bool {
     #[cfg(target_os = "android")]
@@ -19164,7 +19137,7 @@ fn shared_storage_access() -> bool {
     return true;
 }
 
-/// Asks Android to let NoteCraft into shared storage ("All files access").
+/// Asks Android to let NoteWaraq into shared storage ("All files access").
 fn ask_shared_storage_access() {
     #[cfg(target_os = "android")]
     crate::java::ask_all_files_access();
@@ -19746,19 +19719,19 @@ mod alert_tests {
         let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let upgraded = Session::new(&t.path().join("notebooks"), settings.clone()).expect("upgraded session");
-        let upgraded = NoteCraftApp::new(upgraded).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+        let upgraded = NoteCraftApp::new(upgraded).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(upgraded.dialog.is_none(), "an existing user is not shown the wizard again for a later version");
 
         // A fresh install opens the wizard at the welcome page; finishing it saves every answer.
         let fresh = notecraft_store::Settings::at(t.path().join("fresh.toml"));
         let session = Session::new(&t.path().join("fresh-notebooks"), fresh.clone()).expect("fresh session");
-        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(matches!(app.dialog, Some(Dialog::FirstUseWizard { step: 0, .. })), "a fresh install starts at the welcome page");
         assert!(app.finish_first_use_wizard("none", PageFormat::Html, false).is_ok());
         assert_eq!(fresh.get("privacy_welcome_seen").as_deref(), Some("true"));
 
         let again = Session::new(&t.path().join("fresh-notebooks"), fresh).expect("reopened session");
-        let again = NoteCraftApp::new(again).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+        let again = NoteCraftApp::new(again).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(again.dialog.is_none(), "a finished wizard does not open again");
     }
 
@@ -19767,7 +19740,7 @@ mod alert_tests {
         let t = notecraft_store::testing::TempDir::new("welcome-prompt-after-privacy");
         let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notecraft")));
+        let app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
 
         assert!(matches!(app.dialog, Some(Dialog::FirstUseWizard { step: 0, .. })), "the wizard opens at the logging step");
         assert!(app.queued_alerts.is_empty(), "the wizard is one window, so nothing waits behind it");
@@ -19808,7 +19781,7 @@ mod alert_tests {
         let recorder = installed_format.clone();
         let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(move |root, format| {
             *recorder.borrow_mut() = format.to_string();
-            let installed = root.join("welcome-to-notecraft");
+            let installed = root.join("welcome-to-notewaraq");
             std::fs::create_dir_all(installed.join("00-start/welcome")).map_err(|error| error.to_string())?;
             Ok(installed)
         });
@@ -20596,7 +20569,7 @@ mod keep_boxes_tests {
     }
 
     /// Issue #577: a secondary note window follows the window's frame preference, so it does not
-    /// add a second title bar above the one NoteCraft draws.
+    /// add a second title bar above the one NoteWaraq draws.
     #[test]
     fn a_secondary_window_follows_the_window_frame_preference() {
         let (_t, page, mut h) = two_boxes(false, "secondary-frame");
