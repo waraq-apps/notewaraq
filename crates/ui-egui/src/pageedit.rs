@@ -294,22 +294,10 @@ fn char_at_spans(
 fn char_at_laid(ui: &Ui, job: LayoutJob, text: &str, offset: egui::Vec2) -> usize {
     let galley = ui.fonts_mut(|f| f.layout_job(job));
     let chars = text.chars().count();
-    // Two things have to be undone for a right-to-left line, both measured in
-    // `tests/arabic_layout.rs`:
-    //
-    // 1. egui lays such a row out to the LEFT of the origin, so its x runs from minus the
-    //    row width up to zero, while the pointer offset given here starts at zero.
-    // 2. The index egui answers with counts glyphs, not characters, and a shaped Arabic
-    //    word has more glyphs than characters (a mark above a letter is its own glyph with
-    //    no width). Counting only the glyphs that advance gives the character back.
-    //
-    // What is left is the visual position: in a line that reads right to left, the leftmost
-    // character is the last one, so the count is taken from the other end.
-    let rtl = galley.rect.max.x <= 0.0 && galley.rect.width() > 0.0;
-    let probe = if rtl { egui::vec2(offset.x - galley.rect.width(), offset.y) } else { offset };
-    let hit = galley.cursor_from_pos(probe).index.0;
-    let visual = galley.rows.iter().flat_map(|r| r.glyphs.iter()).take(hit).filter(|g| g.advance_width > 0.0).count();
-    if rtl { chars.saturating_sub(visual) } else { visual.min(chars) }
+    // egui lays a right-to-left row out to the left of its origin, while the offset given here
+    // starts at the left edge of the words. Its cursor index counts characters in either direction.
+    let probe = egui::vec2(offset.x + galley.rect.min.x, offset.y);
+    galley.cursor_from_pos(probe).index.0.min(chars)
 }
 
 /// Puts `marks` around the selection, or takes them away again when they are already there.

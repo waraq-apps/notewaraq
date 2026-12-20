@@ -1225,7 +1225,7 @@ mod tests {
             let painted = painted_text(&output);
             assert_all_translated(&painted, &["P", "PhotoCraft"]);
             // Values reach the translation; buttons are looked up in title case and drawn in capitals.
-            assert!(painted.contains("[0.1.0, 0.2.0 | v]") && painted.contains("[ArtCraft | by ]"), "{painted}");
+            assert!(painted.contains("[0.1.0, 0.2.0 | v]") && painted.contains("[Waraq | by ]"), "{painted}");
             let button = match (self_updating, installing, ready) {
                 (_, true, _) => "[ | DISMISS]",
                 (_, false, true) => "[ | RESTART TO UPDATE]",
@@ -1261,7 +1261,7 @@ mod tests {
             let painted = output.map(|o| painted_text(&o)).unwrap_or_default();
             // The version line is a number, and a failure's reason comes from the network as it is.
             assert_all_translated(&painted, &["P", "PhotoCraft", "v0.1.0", "no network"]);
-            assert!(painted.contains("[ArtCraft | by ]"), "{painted}");
+            assert!(painted.contains("[Waraq | by ]"), "{painted}");
         }
     }
 }

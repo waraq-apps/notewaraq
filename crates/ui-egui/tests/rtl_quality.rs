@@ -337,12 +337,7 @@ fn picture(plain: &str, justified: &str, column: f32) {
 /// around the page - a row of the notebook tree, the title band above it - puts the words
 /// of an Arabic name in the order they are read.
 ///
-/// Measured: **the bar**, from 2026-10-19. Before that day it was a gap, and the most
-/// visible one left in the app: `Painter::text` shapes the letters of each word correctly
-/// and then puts the next word to the right of the one before it, so the demo notebook's
-/// Arabic section listed `الصور والملفات` as `والملفات الصور` in a tree that is on screen
-/// all the time. `bidi::line_at` is what the window now draws a label with, and the second
-/// half of this test is the fault it was built for, still there in egui underneath.
+/// `bidi::line_at` is what the window draws a label with.
 #[test]
 fn the_words_of_an_arabic_name_are_drawn_in_reading_order_in_the_window() {
     let first = 'ص'; // in الصور, the word that is read first
@@ -350,7 +345,7 @@ fn the_words_of_an_arabic_name_are_drawn_in_reading_order_in_the_window() {
     assert_eq!(NAME.matches(first).count(), 1, "the letter is in one word only");
     assert_eq!(NAME.matches(second).count(), 1);
 
-    // What the window now draws: one galley per word, each placed where it belongs.
+    // What the window draws.
     let h = harness();
     let mut frame = h.ctx.run_ui(egui::RawInput::default(), |ui| {
         fonts::install_once(ui.ctx());
@@ -367,40 +362,16 @@ fn the_words_of_an_arabic_name_are_drawn_in_reading_order_in_the_window() {
             None,
         );
     });
-    let words: Vec<(f32, String)> = frame
-        .shapes
-        .iter()
-        .filter_map(|c| match &c.shape {
-            egui::Shape::Text(t) => Some((t.pos.x, t.galley.text().to_string())),
+    let found = |needle: char| {
+        frame.shapes.iter().find_map(|c| match &c.shape {
+            egui::Shape::Text(t) => t.galley.rows.first().and_then(|r| r.glyphs.iter().find(|g| g.chr == needle)).map(|g| t.pos.x + g.pos.x),
             _ => None,
         })
-        .collect();
+    };
+    let (a, b) = (found(first), found(second));
     frame.textures_delta.clear();
-    assert_eq!(words.len(), 2, "a word to a galley, placed one by one: {words:?}");
-    let x_of = |needle: char| words.iter().find(|(_, t)| t.contains(needle)).map(|(x, _)| *x);
-    let (a, b) = (x_of(first).unwrap_or(0.0), x_of(second).unwrap_or(0.0));
-    assert!(a > b, "the word that is read first is drawn to the right of the second: {a} then {b} in {words:?}");
-
-    // And the fault underneath, so this test says why the helper exists: handed the whole
-    // string, egui draws the first word to the left of the second, which is backwards.
-    let mut frame = h.ctx.run_ui(egui::RawInput::default(), |ui| {
-        fonts::install_once(ui.ctx());
-        ui.painter().text(egui::pos2(40.0, 40.0), egui::Align2::LEFT_CENTER, NAME, egui::FontId::proportional(14.0), egui::Color32::BLACK);
-    });
-    let plain: Vec<(f32, f32)> = frame
-        .shapes
-        .iter()
-        .filter_map(|c| match &c.shape {
-            egui::Shape::Text(t) => {
-                let at = |needle: char| t.galley.rows.first().and_then(|r| r.glyphs.iter().find(|g| g.chr == needle)).map(|g| g.pos.x);
-                Some((at(first)?, at(second)?))
-            }
-            _ => None,
-        })
-        .collect();
-    frame.textures_delta.clear();
-    let (a, b) = plain.first().copied().unwrap_or_default();
-    assert!(a < b, "egui on its own still draws the words the other way round: {a} then {b}");
+    let (a, b) = (a.expect("the first word is drawn"), b.expect("the second word is drawn"));
+    assert!(a > b, "the word that is read first is drawn to the right of the second: {a} then {b}");
 }
 
 /// 1.1 of the bar: a page the writer has set to right to left is laid out that way, words

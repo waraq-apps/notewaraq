@@ -52,7 +52,7 @@ mod tests {
         let layout = layout(Some(internal), Some(external)).expect("layout");
         assert_eq!(layout.notebooks, external.join("NoteCraft"));
         assert_eq!(layout.settings, internal.join("settings.toml"));
-        assert_eq!(layout.payload, internal.join("demo").join("welcome-to-notecraft"));
+        assert_eq!(layout.payload, internal.join("demo").join("welcome-to-notewaraq"));
         assert!(layout.app_data.starts_with(internal));
     }
 

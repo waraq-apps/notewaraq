@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 /// The asset the APK carries the payload in.
 pub const ASSET: &str = "welcome-to-notecraft.zip";
 /// The notebook's folder name, the same on every platform.
-pub const NOTEBOOK_NAME: &str = "welcome-to-notecraft";
+pub const NOTEBOOK_NAME: &str = "welcome-to-notewaraq";
 /// The file in the unpacked payload that names the app version it came from.
 pub const STAMP: &str = ".payload-version";
 /// The two editions; both must be in the payload.

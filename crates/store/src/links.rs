@@ -394,7 +394,7 @@ mod tests {
         assert_eq!(resolve_in(&roots, &b, &uri), Link::Node(b.clone()), "and from the page itself");
 
         // Upper case scheme, and a fragment on the end, are the same link.
-        let shouted = uri.replacen("notecraft:", "NoteWaraq:", 1);
+        let shouted = uri.replacen("notecraft:", "NoteCraft:", 1);
         assert_eq!(resolve_in(&roots, &a, &shouted), Link::Node(b.clone()));
         assert_eq!(resolve_in(&roots, &a, &format!("{uri}#heading")), Link::Node(b.clone()));
 
