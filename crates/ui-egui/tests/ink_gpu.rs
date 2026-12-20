@@ -39,10 +39,8 @@ fn picture(on_card: bool, scrolled: f32, zoom: f32) -> image::RgbaImage {
     // The page's own folder, which the pad would save into; gone when the picture is taken.
     let dir = tempfile::tempdir().expect("a temporary folder");
     let base = shared();
-    let state = RenderState {
-        renderer: std::sync::Arc::new(egui::mutex::RwLock::new(Renderer::new(&base.device, base.target_format, RendererOptions::PREDICTABLE))),
-        ..base.clone()
-    };
+    let mut state = base.clone();
+    state.renderer = std::sync::Arc::new(egui::mutex::RwLock::new(Renderer::new(&base.device, base.target_format, RendererOptions::PREDICTABLE)));
     let installed = state.clone();
     let tokens = notecraft_ui_egui::theme::Tokens::for_theme(notecraft_ui_egui::theme::Theme {
         mode: notecraft_ui_egui::theme::Mode::Light,

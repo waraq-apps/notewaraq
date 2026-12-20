@@ -617,7 +617,9 @@ fn shared() -> &'static RenderState {
 fn fresh_renderer() -> WgpuTestRenderer {
     let base = shared();
     let renderer = Renderer::new(&base.device, base.target_format, RendererOptions::PREDICTABLE);
-    WgpuTestRenderer::from_render_state(RenderState { renderer: std::sync::Arc::new(egui::mutex::RwLock::new(renderer)), ..base.clone() })
+    let mut state = base.clone();
+    state.renderer = std::sync::Arc::new(egui::mutex::RwLock::new(renderer));
+    WgpuTestRenderer::from_render_state(state)
 }
 
 fn render(scale: f32, bg: Color32, draw: impl Fn(&Painter) + 'static) -> RgbaImage {
