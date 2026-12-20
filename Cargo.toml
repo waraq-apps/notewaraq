@@ -90,14 +90,23 @@ time = { version = "0.3", default-features = false, features = ["std", "local-of
 # Keep the upstream crate local until its WASM-safe timer fix is released.
 [patch.crates-io]
 mermaid-rs-renderer = { path = "vendor/mermaid-rs-renderer" }
-# winit 0.30.13 does not report touchpad pinch (#64) or pen tablets (#8) on Wayland, and no 0.30.x
-# release will. Keep the patched copy until egui uses a winit release that does; see its NOTECRAFT.md.
-winit = { path = "vendor/winit" }
+# The egui fork every Waraq app builds with (same rev as waraq-libs): it orders Arabic text and
+# carries the text direction the licence screens need.
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 # accesskit_winit 0.34.2 finds TalkBack's view only under GameActivity; NoteCraft's NativeActivity
 # names its own (#673). See its NOTECRAFT.md.
 accesskit_winit = { path = "vendor/accesskit_winit" }
-# eframe 0.37.0 refuses accesskit with NativeActivity for the same reason; the patch drops that check.
-eframe = { path = "vendor/eframe" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
