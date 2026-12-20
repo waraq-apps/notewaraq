@@ -56,7 +56,9 @@ fn shared() -> &'static RenderState {
 pub fn renderer() -> WgpuTestRenderer {
     let base = shared();
     let renderer = Renderer::new(&base.device, base.target_format, RendererOptions::PREDICTABLE);
-    WgpuTestRenderer::from_render_state(RenderState { renderer: Arc::new(egui::mutex::RwLock::new(renderer)), ..base.clone() })
+    let mut state = base.clone();
+    state.renderer = Arc::new(egui::mutex::RwLock::new(renderer));
+    WgpuTestRenderer::from_render_state(state)
 }
 
 /// The window's picture, read back while no other test is reading one from the shared device.
