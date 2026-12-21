@@ -4,6 +4,8 @@ name: Relock
 
 on:
   workflow_dispatch:
+  push:
+    branches: [rc2]
 
 permissions:
   contents: read
