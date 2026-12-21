@@ -98,7 +98,7 @@ impl Host {
             self.primary.save();
             if self.primary.is_dirty() || self.primary.has_page_conflict() {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
-                self.primary.retry_close_when_saved(ctx);
+                self.primary.retry_close_when_saved(&ctx);
             } else if !self.windows.is_empty() {
                 self.primary_closed = true;
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
