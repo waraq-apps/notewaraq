@@ -19034,6 +19034,7 @@ impl NoteCraftApp {
             self.before_close();
             if self.is_dirty() || self.page_conflict {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                self.retry_close_when_saved(ctx);
             }
         }
         self.poll_printouts(ctx);

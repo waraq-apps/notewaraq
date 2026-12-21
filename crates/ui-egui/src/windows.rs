@@ -98,6 +98,7 @@ impl Host {
             self.primary.save();
             if self.primary.is_dirty() || self.primary.has_page_conflict() {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                self.primary.retry_close_when_saved(ctx);
             } else if !self.windows.is_empty() {
                 self.primary_closed = true;
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
@@ -321,6 +322,41 @@ mod tests {
         assert!(commands.iter().any(|c| matches!(c, egui::ViewportCommand::Close)), "one request closes the window: {commands:?}");
         assert!(!commands.iter().any(|c| matches!(c, egui::ViewportCommand::CancelClose)), "and is never cancelled: {commands:?}");
         assert!(notecraft_store::page::load_page(&sample.html_page).expect("saved page").body.contains("typed just before closing"));
+    }
+
+    /// A close that has to wait for a save is not lost: the window asks again by itself, and
+    /// closes on the pass after the save is done, with no second click.
+    #[test]
+    fn a_close_put_off_by_a_save_closes_by_itself_when_the_save_ends() {
+        let t = notecraft_store::testing::TempDir::new("close-after-save");
+        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        settings.set("privacy_welcome_seen", "true").expect("settings");
+        let mut session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteCraftApp::new(session);
+        app.open_path(&sample.html_page.to_string_lossy());
+        // A title typed but not yet written keeps the window dirty through the first pass.
+        app.set_body("<p>written while closing</p>");
+        let mut host = Host::new(app);
+        let ctx = egui::Context::default();
+        let mut input = egui::RawInput::default();
+        input.viewports.entry(egui::ViewportId::ROOT).or_default().events.push(egui::ViewportEvent::Close);
+        let mut first = ctx.run_ui(input, |ui| host.show(ui));
+        first.textures_delta.clear();
+        let commands: Vec<_> = first.viewport_output.values().flat_map(|v| v.commands.iter()).collect();
+        let waiting = commands.iter().any(|c| matches!(c, egui::ViewportCommand::CancelClose));
+        // Whether or not the first pass had to wait, the window must be closed after the next
+        // passes without another request from the user.
+        let mut closed = !waiting && commands.iter().any(|c| matches!(c, egui::ViewportCommand::Close));
+        for _ in 0..40 {
+            if closed {
+                break;
+            }
+            let mut pass = ctx.run_ui(egui::RawInput::default(), |ui| host.show(ui));
+            pass.textures_delta.clear();
+            closed = pass.viewport_output.values().flat_map(|v| v.commands.iter()).any(|c| matches!(c, egui::ViewportCommand::Close));
+        }
+        assert!(closed, "the window closed itself once nothing was left to save");
     }
 
     #[test]

@@ -13,6 +13,16 @@ impl NoteCraftApp {
         self.native_close.replace(false)
     }
 
+    /// A close that was put off because a save is still running is asked again soon, by the
+    /// window itself, so the second click is never needed: the window closes when the save ends.
+    pub(crate) fn retry_close_when_saved(&self, ctx: &Context) {
+        if self.page_conflict {
+            return;
+        }
+        self.native_close.set(true);
+        ctx.request_repaint_after(std::time::Duration::from_millis(50));
+    }
+
     pub(crate) fn request_window_close(&self, ctx: &Context) {
         if self.native_hosted {
             self.native_close.set(true);
