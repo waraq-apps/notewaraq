@@ -1001,8 +1001,15 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
                 });
             }
         });
-    if mirrored && !started && natural.is_some_and(|w| out.content_size.x + 1.0 >= w) {
-        ui.data_mut(|d| d.insert_temp(start_id, true));
+    // Done once the groups stopped changing width (they settle over a few frames) and the area has
+    // grown to them: from then on the person's own scrolling is left alone.
+    let prev_id = key.with("natural-prev");
+    let prev: Option<f32> = ui.data(|d| d.get_temp(prev_id));
+    if let Some(w) = natural {
+        ui.data_mut(|d| d.insert_temp(prev_id, w));
+        if mirrored && !started && prev.is_some_and(|p| (p - w).abs() < 0.5) && out.content_size.x + 1.0 >= w {
+            ui.data_mut(|d| d.insert_temp(start_id, true));
+        }
     }
     if mirrored && !started {
         ui.ctx().request_repaint();
