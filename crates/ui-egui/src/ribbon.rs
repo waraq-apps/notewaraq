@@ -1290,7 +1290,8 @@ pub fn tab_strip(ui: &mut Ui, tab: &str, source: bool, in_table: bool, display: 
     // Folded, no tab is the raised one: there is no ribbon under it to run into.
     let current = resolve_tab(tab, source, in_table);
     let chosen = if collapsed { "" } else { current };
-    ui.horizontal(|ui| {
+    let mirrored = crate::i18n::is_rtl();
+    let strip = |ui: &mut Ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
         ui.add_space(4.0);
         let names: Vec<&str> = std::iter::once(FILE_TAB).chain(tabs(source, in_table)).collect();
@@ -1421,7 +1422,7 @@ pub fn tab_strip(ui: &mut Ui, tab: &str, source: bool, in_table: bool, display: 
         }
         // At the far end, the control that folds the ribbon away and puts it back, as Office
         // has one; Ctrl+F1 does the same (issue #136).
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.with_layout(if mirrored { egui::Layout::left_to_right(egui::Align::Center) } else { egui::Layout::right_to_left(egui::Align::Center) }, |ui| {
             ui.add_space(6.0);
             if ribbon_fold(ui, collapsed, t).clicked() {
                 acts.push(Act::ToggleRibbon);
@@ -1433,7 +1434,13 @@ pub fn tab_strip(ui: &mut Ui, tab: &str, source: bool, in_table: bool, display: 
                 display_options(ui, at, display, t, acts);
             }
         });
-    });
+    };
+    // Arabic: the tabs run from the right, «ملف» on the far right, the fold control on the far left.
+    if mirrored {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), strip);
+    } else {
+        ui.horizontal(strip);
+    }
 }
 
 /// The layout and visibility choices are available from both the expanded and folded ribbon.
@@ -1908,6 +1915,22 @@ fn big_on(ui: &mut Ui, icon: Icon, label: &str, tip: &str, on: bool, t: &Tokens)
     big_inner(ui, icon, label, tip, false, on, t)
 }
 
+/// A small button drawn with a shared icon (waraq-icons), as the mark buttons are.
+// i18n-ui-text: label
+fn small_shared(ui: &mut Ui, id: &'static str, label: &str, on: bool, t: &Tokens) -> egui::Response {
+    let label = crate::tl!(label);
+    let (rect, resp) = ui.allocate_exact_size(vec2(SMALL_W, SMALL_H), Sense::click());
+    let painter = ui.painter_at(rect);
+    small_back(&painter, rect, &resp, on, t);
+    let live = ui.is_enabled();
+    if !crate::waraq_icon::paint_id(&painter, Rect::from_center_size(rect.center(), vec2(16.0, 16.0)), id, live) {
+        painter.text(rect.center(), Align2::CENTER_CENTER, id, egui::FontId::proportional(11.0), t.muted);
+    }
+    let name = label.to_string();
+    resp.widget_info(move || egui::WidgetInfo::selected(egui::WidgetType::Button, live, on, name.clone()));
+    resp.on_hover_text(label)
+}
+
 // i18n-ui-text: letter,label,tip
 fn small(ui: &mut Ui, icon: Option<Icon>, letter: &str, label: &str, tip: &str, on: bool, t: &Tokens) -> egui::Response {
     let label = crate::tl!(label);
@@ -2301,12 +2324,10 @@ fn home_basic_text(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
             if mark_button(ui, Mark::Strike, crate::tl_id!("ui.strikethrough"), crate::tl_id!("ui.strike_through"), view.marks.strike, t).clicked() {
                 acts.push(Act::Mark("strike"));
             }
-            // i18n-exempt: x2 is the compact mathematical symbol for subscript.
-            if small(ui, None, "x2", crate::tl_id!("ui.subscript"), crate::tl_id!("ui.subscript"), view.marks.subscript, t).clicked() {
+            if small_shared(ui, "subscript", crate::tl_id!("ui.subscript"), view.marks.subscript, t).clicked() {
                 acts.push(Act::Mark("subscript"));
             }
-            // i18n-exempt: x^2 is the compact mathematical symbol for superscript.
-            if small(ui, None, "x^2", crate::tl_id!("ui.superscript"), crate::tl_id!("ui.superscript"), view.marks.superscript, t).clicked() {
+            if small_shared(ui, "superscript", crate::tl_id!("ui.superscript"), view.marks.superscript, t).clicked() {
                 acts.push(Act::Mark("superscript"));
             }
             colour_palette(ui, true, view.text_highlight, view.text_highlight_mixed, t, acts);

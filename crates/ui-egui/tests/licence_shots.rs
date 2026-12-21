@@ -23,7 +23,7 @@ fn shot(lang: Lang, dark: bool) {
     let lic = Licence::with_transport(cfg, Arc::new(NoNetwork));
     let mut gate = Gate::with_licence(Arc::new(lic), AppName::new("NoteWaraq", "ملاحظات ورق"));
     let mut h = Harness::builder()
-        .with_size(egui::vec2(900.0, 560.0))
+        .with_size(egui::vec2(1440.0, 900.0))
         .with_pixels_per_point(1.0)
         .with_theme(if dark { egui::Theme::Dark } else { egui::Theme::Light })
         .with_context_setup(move |ctx| {

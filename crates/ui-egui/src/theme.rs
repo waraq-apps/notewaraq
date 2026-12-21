@@ -353,15 +353,16 @@ impl Tokens {
         let editor = mix(editor0, acc, tint * 0.5);
         let faint = mix(faint0, acc, tint);
         let container_border = faint_line(editor, text, 2.5);
-        let muted = ensure_contrast(if dark { rgb((165, 157, 187)) } else { rgb((95, 88, 117)) }, panel, 4.5, dark);
+        // Dim text must read on every surface it is drawn on (the panels, the status bar's faint strip, the page).
+        let muted = ensure_contrast(ensure_contrast(if dark { rgb((165, 157, 187)) } else { rgb((95, 88, 117)) }, panel, 5.0, dark), faint, 5.0, dark);
         let accent = ensure_contrast(acc, panel, 3.0, dark);
         // The band: the accent, taken darker until white writing reads on it (7, so it still reads under the hover tint), and in the
         // dark modes kept low, so the band is a deep colour and not a bright one.
         let band_base = if dark { mix(panel0, acc, 0.45) } else { acc };
         let band = ensure_contrast(band_base, Color32::WHITE, 7.0, false);
         let link = ensure_contrast(acc, editor, 4.5, dark);
-        let group = ensure_contrast(if dark { rgb((0xe0, 0xa2, 0x3c)) } else { rgb((0xb8, 0x76, 0x0f)) }, panel, 3.0, dark);
-        let section = ensure_contrast(if dark { rgb((0x3f, 0xb8, 0xa8)) } else { rgb((0x1f, 0x8f, 0x80)) }, panel, 3.0, dark);
+        let group = ensure_contrast(ensure_contrast(if dark { rgb((0xe0, 0xa2, 0x3c)) } else { rgb((0xb8, 0x76, 0x0f)) }, panel, 4.5, dark), faint, 4.5, dark);
+        let section = ensure_contrast(ensure_contrast(if dark { rgb((0x3f, 0xb8, 0xa8)) } else { rgb((0x1f, 0x8f, 0x80)) }, panel, 4.5, dark), faint, 4.5, dark);
         Tokens {
             panel,
             editor,
@@ -530,6 +531,7 @@ mod tests {
             assert!(contrast(t.container_border, t.editor) >= 2.5, "{name}: container border {:.2}", contrast(t.container_border, t.editor));
             assert!(contrast(t.strong, t.panel) >= 7.0, "{name}: strong text");
             assert!(contrast(t.muted, t.panel) >= 4.5, "{name}: muted text {:.2}", contrast(t.muted, t.panel));
+            assert!(contrast(t.muted, t.faint) >= 4.5, "{name}: muted text on the faint strip {:.2}", contrast(t.muted, t.faint));
             assert!(contrast(t.muted, t.code_bg) >= 3.5, "{name}: muted on code background {:.2}", contrast(t.muted, t.code_bg));
             assert!(contrast(t.link, t.editor) >= 4.5, "{name}: link {:.2}", contrast(t.link, t.editor));
             assert!(contrast(t.accent, t.panel) >= 3.0, "{name}: accent {:.2}", contrast(t.accent, t.panel));

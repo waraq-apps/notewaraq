@@ -936,6 +936,16 @@ fn section_for(path: &Path) -> Option<PathBuf> {
     }
 }
 
+/// A side panel at the start of reading: on the left, and on the right when the interface reads right to left.
+fn start_panel(id: &'static str) -> egui::Panel {
+    if crate::i18n::is_rtl() { egui::Panel::right(egui::Id::new(id)) } else { egui::Panel::left(egui::Id::new(id)) }
+}
+
+/// A side panel at the end of reading: the mirror of [`start_panel`].
+fn end_panel(id: &'static str) -> egui::Panel {
+    if crate::i18n::is_rtl() { egui::Panel::left(egui::Id::new(id)) } else { egui::Panel::right(egui::Id::new(id)) }
+}
+
 /// Where the middle of the band's title goes (issue #371): on the window's `centre` when the
 /// title, `width` wide, fits there between `start` and `end`; otherwise as near to it as the
 /// room allows, never before `start`.
@@ -6914,14 +6924,21 @@ impl NoteWaraqApp {
         });
         let name = crate::i18n::product_name();
         let text = title.map_or_else(|| name.to_owned(), |t| format!("{t} - {name}"));
-        let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
+        // Arabic mirrors the band: the logo and the toolbar on the right, the window and language controls on the left.
+        let mirrored = crate::i18n::is_rtl();
+        let (start_layout, end_layout) = if mirrored {
+            (egui::Layout::right_to_left(egui::Align::Center), egui::Layout::left_to_right(egui::Align::Center))
+        } else {
+            (egui::Layout::left_to_right(egui::Align::Center), egui::Layout::right_to_left(egui::Align::Center))
+        };
+        let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(start_layout));
         left.add_space(8.0);
         left.add(egui::Image::from_bytes("bytes://notewaraq-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(18.0, 18.0)));
         left.add_space(6.0);
         if self.qat.hidden || !self.qat.below {
             self.quick_access(&mut left, on);
         }
-        let mut right = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::right_to_left(egui::Align::Center)));
+        let mut right = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(end_layout));
         if self.frameless {
             self.window_buttons(&mut right, &on);
         }
@@ -6935,7 +6952,7 @@ impl NoteWaraqApp {
         }
         // The search box takes what the controls on both sides leave, up to its usual width, so
         // on a phone it does not run over the Quick Access Toolbar.
-        let left_used = left.min_rect().right() - row.left();
+        let left_used = if mirrored { row.right() - left.min_rect().left() } else { left.min_rect().right() - row.left() };
         let search_width = (right.available_width() - left_used - 8.0).clamp(60.0, 200.0);
         let resp = right.add(
             egui::TextEdit::singleline(&mut self.search)
@@ -6978,8 +6995,11 @@ impl NoteWaraqApp {
         // title is the first thing on it anyway.
         let mut title_shown = false;
         if !self.compact {
-            let start = left.min_rect().right() + 12.0;
-            let end = right.min_rect().left() - 12.0;
+            let (start, end) = if mirrored {
+                (right.min_rect().right() + 12.0, left.min_rect().left() - 12.0)
+            } else {
+                (left.min_rect().right() + 12.0, right.min_rect().left() - 12.0)
+            };
             if end - start > 24.0 {
                 title_shown = true;
                 let size = 12.5;
@@ -12503,7 +12523,8 @@ impl NoteWaraqApp {
         let active_name =
             languages.iter().find(|language| language.code == active_code).map_or_else(|| active_code.clone(), |language| language.name.clone());
         let label = crate::i18n::format_message_id("ui.interface_language_language", &[("language", &active_name)]);
-        let (rect, resp) = ui.allocate_exact_size(vec2(58.0, 24.0), Sense::click());
+        let arabic_name = active_code == "ar";
+        let (rect, resp) = ui.allocate_exact_size(vec2(if arabic_name { 78.0 } else { 58.0 }, 24.0), Sense::click());
         if resp.hovered() {
             ui.painter().rect_filled(rect, 4.0, tokens.row_hover);
         }
@@ -12513,7 +12534,8 @@ impl NoteWaraqApp {
         crate::icons::coloured_svg("globe", include_bytes!("../assets/fluent/globe.svg"), tokens.band_text)
             .fit_to_exact_size(globe.size())
             .paint_at(ui, globe);
-        let short = active_code.split('-').next().unwrap_or(&active_code).to_uppercase();
+        // Arabic is written in Arabic, not as the letters AR.
+        let short = if arabic_name { "العربية".to_owned() } else { active_code.split('-').next().unwrap_or(&active_code).to_uppercase() };
         ui.painter().text(rect.left_center() + vec2(26.0, 0.0), egui::Align2::LEFT_CENTER, short, egui::FontId::proportional(12.5), tokens.band_text);
         let enabled = ui.is_enabled();
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, &label));
@@ -13930,11 +13952,11 @@ impl NoteWaraqApp {
         // Compact: the list fills the window (a panel of its own, so the desktop width the
         // tree was dragged to is kept for a wider window).
         let panel = if compact {
-            egui::Panel::left("tree-compact").resizable(false).exact_size(width)
+            start_panel("tree-compact").resizable(false).exact_size(width)
         } else if let Some(width) = narrow {
-            egui::Panel::left("tree-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.34).min(280.0))
+            start_panel("tree-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.34).min(280.0))
         } else {
-            egui::Panel::left("tree").resizable(true).show_separator_line(true).default_size(300.0).size_range(200.0..=700.0)
+            start_panel("tree").resizable(true).show_separator_line(true).default_size(300.0).size_range(200.0..=700.0)
         };
         panel.show(ui, |ui| {
             ui.add_space(4.0);
@@ -14210,9 +14232,9 @@ impl NoteWaraqApp {
         let mut toggle = false;
         if self.organisers {
             let panel = if let Some(width) = narrow {
-                egui::Panel::left("organisers-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor())
+                start_panel("organisers-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor())
             } else {
-                egui::Panel::left("organisers").resizable(true).show_separator_line(true).default_size(240.0).size_range(160.0..=520.0)
+                start_panel("organisers").resizable(true).show_separator_line(true).default_size(240.0).size_range(160.0..=520.0)
             };
             panel.show(ui, |ui| {
                 ui.add_space(4.0);
@@ -14257,12 +14279,12 @@ impl NoteWaraqApp {
         // In the tabs layout the pages can be on the right of the page instead (issue #534): a
         // panel of its own name, so each side keeps the width it was dragged to.
         let panel = match (self.tabs_layout && self.pages_right, narrow) {
-            (false, Some(width)) => egui::Panel::left("pages-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor()),
-            (false, None) => egui::Panel::left("pages").resizable(true).show_separator_line(true).default_size(230.0).size_range(150.0..=520.0),
+            (false, Some(width)) => start_panel("pages-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor()),
+            (false, None) => start_panel("pages").resizable(true).show_separator_line(true).default_size(230.0).size_range(150.0..=520.0),
             (true, Some(width)) => {
-                egui::Panel::right("pages-right-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor())
+                end_panel("pages-right-narrow").resizable(false).show_separator_line(true).exact_size((width * 0.205).floor())
             }
-            (true, None) => egui::Panel::right("pages-right").resizable(true).show_separator_line(true).default_size(230.0).size_range(150.0..=520.0),
+            (true, None) => end_panel("pages-right").resizable(true).show_separator_line(true).default_size(230.0).size_range(150.0..=520.0),
         };
         panel.show(ui, |ui| {
             ui.add_space(4.0);

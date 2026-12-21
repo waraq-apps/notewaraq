@@ -740,9 +740,8 @@ fn about_page(
         let label = crate::i18n::format_message_id("ui.session_id_id", &[("id", id)]);
         ui.label(egui::RichText::new(label).strong().monospace().size(11.5).color(t.text));
     }
-    let folder = telemetry_root.display().to_string();
-    let label = crate::i18n::format_message_id("ui.logging_folder_folder", &[("folder", &folder)]);
-    ui.label(egui::RichText::new(label).strong().size(11.5).color(t.text));
+    // The logging folder's path is not shown: About names no folders on the person's machine.
+    let _ = telemetry_root;
 }
 
 /// The sizes the whole window can be drawn at, in percent of the system's own scale. 100 leaves

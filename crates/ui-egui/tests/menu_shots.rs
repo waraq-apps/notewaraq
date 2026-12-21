@@ -37,7 +37,7 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
     app.set_theme(Theme { mode: if dark { Mode::Dark } else { Mode::Light }, accent: Accent::Default });
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = Harness::builder()
-        .with_size(egui::vec2(900.0, 560.0))
+        .with_size(egui::vec2(1440.0, 900.0))
         .with_pixels_per_point(1.0)
         .with_accessibility_check(false)
         .renderer(support::gui::renderer())

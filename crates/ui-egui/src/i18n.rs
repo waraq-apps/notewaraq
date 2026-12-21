@@ -186,6 +186,11 @@ fn note_arabic_miss(text: &str) {
 
 /// English texts the Arabic interface drew since the program started (a test reads this after
 /// driving the screens: it must be empty, so no English row shows in Arabic).
+/// Whether the interface reads right to left: the window is then mirrored (panes, tabs, groups).
+pub fn is_rtl() -> bool {
+    matches!(current_code().split('-').next().unwrap_or(""), "ar" | "fa" | "ur" | "he")
+}
+
 pub fn arabic_misses() -> Vec<String> {
     ARABIC_MISSES.lock().unwrap_or_else(std::sync::PoisonError::into_inner).iter().cloned().collect()
 }

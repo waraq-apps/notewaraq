@@ -8,13 +8,17 @@ pub fn code_label(code: &str) -> String {
     match code.to_ascii_lowercase().as_str() {
         "en-xa" => "AX".to_owned(),
         "ar-xb" => "BX".to_owned(),
+        // Arabic is written in Arabic, not as the letters AR.
+        "ar" => "العربية".to_owned(),
         other => other.chars().take(2).collect::<String>().to_ascii_uppercase(),
     }
 }
 
 /// Draws the locale's code badge in a 20 by 14 point slot.
 pub fn paint(ui: &mut Ui, code: &str) {
-    let (rect, _) = ui.allocate_exact_size(vec2(20.0, 14.0), Sense::hover());
+    let label = code_label(code);
+    let wide = ui.painter().layout_no_wrap(label, FontId::new(11.0, egui::FontFamily::Proportional), Color32::WHITE).size().x + 8.0;
+    let (rect, _) = ui.allocate_exact_size(vec2(wide.max(20.0), 14.0), Sense::hover());
     paint_at(ui, rect, code);
 }
 
@@ -32,7 +36,7 @@ mod tests {
     #[test]
     fn every_locale_shows_its_iso_code_and_the_pseudo_locales_show_ax_and_bx() {
         for (code, expected) in [
-            ("ar", "AR"),
+            ("ar", "العربية"),
             ("de", "DE"),
             ("en", "EN"),
             ("es", "ES"),

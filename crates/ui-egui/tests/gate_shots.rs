@@ -40,7 +40,8 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
     app.set_theme(Theme { mode: if dark { Mode::Dark } else { Mode::Light }, accent: Accent::Default });
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = Harness::builder()
-        .with_size(egui::vec2(900.0, 560.0))
+        // 1440 by 900 physical pixels, whatever the scale.
+        .with_size(egui::vec2(1440.0 / scale, 900.0 / scale))
         .with_pixels_per_point(scale)
         .with_accessibility_check(false)
         .renderer(support::gui::renderer())
@@ -61,6 +62,9 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
             .min_by(|a, b| a.rect().min.y.total_cmp(&b.rect().min.y))
             .unwrap_or_else(|| panic!("the {tab} tab is not on screen in {language}"));
         node.click();
+        settle(&mut h);
+        // The pointer leaves the tab, so no hover shows on it.
+        h.event(egui::Event::PointerMoved(egui::pos2(720.0 / scale, 640.0 / scale)));
         settle(&mut h);
         let image = support::gui::render(&mut h).expect("picture");
         save(&image, &format!("gate-{language}-{kind}-{pct}-tab-{}", tab.to_lowercase()));
