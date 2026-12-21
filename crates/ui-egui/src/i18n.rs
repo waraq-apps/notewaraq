@@ -127,6 +127,9 @@ pub fn set_current(preference: &str) {
 /// rows, remain English so the pseudo locale can expose catalog coverage gaps.
 pub fn t(source: &str) -> &str {
     let Some(id) = source_id(source) else {
+        if I18N.code(CURRENT.get()) == "ar" {
+            note_arabic_miss(source);
+        }
         return source;
     };
     t_id(id)
@@ -147,11 +150,32 @@ fn lookup_id(language: Lang, id: &str) -> &'static str {
         return "[missing UI translation]";
     };
     let translated = I18N.tid(language, id, english);
+    if translated == english && I18N.code(language) == "ar" {
+        note_arabic_miss(english);
+    }
     if I18N.code(language) != "ar-xb" || translated == english {
         return translated;
     }
     let mut rendered = AR_XB_RENDERED.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     rendered.entry(translated.to_owned()).or_insert_with(move || Box::leak(pseudo_render(language, translated).into_boxed_str()))
+}
+
+static ARABIC_MISSES: Mutex<std::collections::BTreeSet<String>> = Mutex::new(std::collections::BTreeSet::new());
+
+/// Words that read the same in Arabic: file formats and font names.
+const SAME_IN_ARABIC: &[&str] = &["HTML", "PDF", "Markdown", "CommonMark + GFM", "OCR", "Noto Sans", "OK", "Ctrl", "Alt", "Shift"];
+
+fn note_arabic_miss(text: &str) {
+    let letters = text.as_bytes().windows(3).any(|w| w.iter().all(u8::is_ascii_alphabetic));
+    if letters && !SAME_IN_ARABIC.iter().any(|same| text.trim() == *same) {
+        ARABIC_MISSES.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(text.to_owned());
+    }
+}
+
+/// English texts the Arabic interface drew since the program started (a test reads this after
+/// driving the screens: it must be empty, so no English row shows in Arabic).
+pub fn arabic_misses() -> Vec<String> {
+    ARABIC_MISSES.lock().unwrap_or_else(std::sync::PoisonError::into_inner).iter().cloned().collect()
 }
 
 fn pseudo_render(language: Lang, text: &str) -> String {

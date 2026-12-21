@@ -59,6 +59,10 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
     }
     settle(&mut h);
     let image = support::gui::render(&mut h).expect("picture");
+    if language == "ar" {
+        let misses = notecraft_ui_egui::i18n::arabic_misses();
+        assert!(misses.is_empty(), "English texts drawn in the Arabic interface:\n{}", misses.join("\n"));
+    }
     if let Some(dir) = std::env::var_os("WARAQ_SHOTS") {
         let dir = PathBuf::from(dir);
         std::fs::create_dir_all(&dir).expect("folder");

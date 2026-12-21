@@ -73,6 +73,10 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
         h.state_mut().close_backstage();
         settle(&mut h);
     }
+    if language == "ar" {
+        let misses = notecraft_ui_egui::i18n::arabic_misses();
+        assert!(misses.is_empty(), "English texts drawn in the Arabic interface:\n{}", misses.join("\n"));
+    }
 }
 
 macro_rules! gate {
