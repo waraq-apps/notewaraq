@@ -938,6 +938,11 @@ fn classic_tab(ui: &mut Ui, chosen: &str, source: bool, view: &View<'_>, format:
     }
 }
 
+/// Where the leftmost group of a right-to-left strip ends, noted by [`group`] while the strip is drawn.
+fn leftmost_id() -> egui::Id {
+    egui::Id::new("ribbon-leftmost")
+}
+
 fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut Ui)) {
     // A tab with many groups is wider than a narrow window: the Draw tab alone has eleven,
     // as OneNote's does. Rather than clipping the last of them, the groups scroll sideways.
@@ -976,12 +981,15 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
         .show(ui, |ui| {
             if mirrored {
                 let width = natural.unwrap_or(0.0).max(viewport);
-                let height = ui.available_height();
+                let height = ui.available_height().max(GROUP_H);
+                ui.data_mut(|d| d.insert_temp(leftmost_id(), f32::MAX));
                 let used = ui
                     .allocate_ui_with_layout(vec2(width, height), egui::Layout::right_to_left(egui::Align::TOP), |ui| {
                         ui.add_space(4.0);
                         add(ui);
-                        ui.min_rect().width()
+                        // How far the groups reached to the left of the right edge they started from.
+                        let left = ui.data(|d| d.get_temp::<f32>(leftmost_id())).unwrap_or(f32::MAX);
+                        if left == f32::MAX { 0.0 } else { (ui.max_rect().right() - left).max(0.0) }
                     })
                     .inner;
                 ui.data_mut(|d| d.insert_temp(width_id, used));
@@ -1497,6 +1505,10 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
         })
         .response
         .rect;
+    ui.data_mut(|d| {
+        let left = d.get_temp::<f32>(leftmost_id()).unwrap_or(f32::MAX);
+        d.insert_temp(leftmost_id(), left.min(inner.min.x - 9.0));
+    });
     let painter = ui.painter();
     painter.text(
         egui::pos2(inner.center().x, inner.min.y + GROUP_H - GROUP_NAME_Y),
