@@ -430,7 +430,7 @@
 @id	ui.notebook_information	معلومات الدفتر
 @id	ui.notebook_recycle_bin_2	سلة محذوفات الدفتر
 @id	ui.notebook_recycle_bin_3	سلة محذوفات\nالدفتر
-@id	ui.notebooks_2	الدفترة
+@id	ui.notebooks_2	الدفاتر
 @id	ui.save_the_page_before_locking_it	احفظ الصفحة قبل قفلها
 @id	ui.page_is_read_only	هذه الصفحة مقفلة للقراءة فقط
 @id	ui.lock_read_only	قفل للقراءة فقط
@@ -438,11 +438,11 @@
 @id	ui.page_locked_read_only	تم قفل الصفحة للقراءة فقط
 @id	ui.page_unlocked	تم إلغاء قفل الصفحة
 @id	ui.page_unlocked_reopen_to_edit	تم إلغاء القفل. أعد فتح الصفحة للتحرير.
-@id	ui.notebooks_and_pages_in_their_own_columns	الدفترة والصفحات في أعمتها الخاصة
-@id	ui.notebooks_and_sections_in_one_column_pages_in_the_next	الدفترة والأقسام في عمود واحد، الصفحات في العمود التالي
-@id	ui.notebooks_folder_folder	مجلد الدفترة: {folder}
+@id	ui.notebooks_and_pages_in_their_own_columns	الدفاتر والصفحات في أعمدتها الخاصة
+@id	ui.notebooks_and_sections_in_one_column_pages_in_the_next	الدفاتر والأقسام في عمود واحد، الصفحات في العمود التالي
+@id	ui.notebooks_folder_folder	مجلد الدفاتر: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
-@id	ui.notebooks_you_open_will_appear_here	ستظهر الدفترة التي تفتحها هنا.
+@id	ui.notebooks_you_open_will_appear_here	ستظهر الدفاتر التي تفتحها هنا.
 @id	ui.notecraft	ملاحظات ورق
 @id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	وجد ملاحظات ورق مرفقاً غير مرجع من قبل هذه الصفحة:
 @id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	وجد ملاحظات ورق مرفقاً بدون أيقونته المولدة:
@@ -460,7 +460,7 @@
 @id	ui.office_document	مستند Office
 @id	ui.office_text_inspection	فحص نص Office
 @id	ui.ok	موافق
-@id	ui.one_tree_of_notebooks	شجرة واحدة من الدفترة
+@id	ui.one_tree_of_notebooks	شجرة واحدة من الدفاتر
 @id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	الدفاتر عبر الإنترنت: غير مبنية. وجِّه ملاحظات ورق إلى مجلد تراقبه أداة المزامنة لديك بالفعل، وسيكون الأمر نفسه.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	الدفاتر عبر الإنترنت غير مبنية. الدفتر الموجود في مجلد تراقبه أداة المزامنة لديك تتولى هي مزامنته.
 @id	ui.only_a_list_item_can_be_indented	يمكن فقط لعنصر قائمة أن يكون مسنداً
@@ -496,7 +496,7 @@
 @id	ui.page_right_to_left	الصفحة من اليمين إلى اليسار
 @id	ui.page_setup	إعداد الصفحة
 @id	ui.page_source	مصدر الصفحة
-@id	ui.page_versions_2	نسخ الصفحة
+@id	ui.page_versions_2	إصدارات الصفحة
 @id	ui.page_versions_4	نسخ\nالصفحة
 @id	ui.page_width	عرض الصفحة
 @id	ui.pages	الصفحات

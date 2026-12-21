@@ -949,6 +949,19 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
     let jump_id = key.with("jump");
     let jump = ui.data_mut(|d| d.remove_temp::<f32>(jump_id));
     let mut area = egui::ScrollArea::horizontal();
+    // Arabic: the groups run from the right, Clipboard first on the right edge, and a tab wider
+    // than the window starts scrolled to its right end.
+    let mirrored = crate::i18n::current_code().starts_with("ar");
+    let width_id = key.with("natural-width");
+    let natural: Option<f32> = ui.data(|d| d.get_temp(width_id));
+    let viewport = ui.available_width();
+    let start_id = key.with("started-at-right");
+    let started = ui.data(|d| d.get_temp::<bool>(start_id)).unwrap_or(false);
+    let mut jump = jump;
+    if mirrored && !started && let Some(w) = natural {
+        jump = jump.or(Some((w - viewport).max(0.0)));
+        ui.data_mut(|d| d.insert_temp(start_id, true));
+    }
     if let Some(x) = jump {
         area = area.horizontal_scroll_offset(x);
     }
@@ -961,10 +974,23 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
         .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
         .scroll_source(egui::scroll_area::ScrollSource { drag: finger_drag(ui.ctx()), ..egui::scroll_area::ScrollSource::default() })
         .show(ui, |ui| {
-            ui.horizontal_top(|ui| {
-                ui.add_space(4.0);
-                add(ui);
-            });
+            if mirrored {
+                let width = natural.unwrap_or(0.0).max(viewport);
+                let height = ui.available_height();
+                let used = ui
+                    .allocate_ui_with_layout(vec2(width, height), egui::Layout::right_to_left(egui::Align::TOP), |ui| {
+                        ui.add_space(4.0);
+                        add(ui);
+                        ui.min_rect().width()
+                    })
+                    .inner;
+                ui.data_mut(|d| d.insert_temp(width_id, used));
+            } else {
+                ui.horizontal_top(|ui| {
+                    ui.add_space(4.0);
+                    add(ui);
+                });
+            }
         });
     let last_id = key.with("arrows-last");
     if let Some(x) = overflow_arrows(ui, &out, finger_in_hand(ui.ctx()), t) {
@@ -1009,7 +1035,7 @@ fn simplified_tab(ui: &mut Ui, chosen: &str, source: bool, view: &View<'_>, form
     if opened_by_keys(&styles) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(style_id), true));
     }
-    egui::Popup::menu(&styles).show(|ui| {
+    crate::floating::menu_popup(&styles).show(|ui| {
         ui.set_min_width(190.0);
         if style_choices(ui, style_id, view.style, t, acts) {
             consume_popup_activation(ui);
@@ -1055,7 +1081,7 @@ fn simplified_tab(ui: &mut Ui, chosen: &str, source: bool, view: &View<'_>, form
 fn command_popup(button: &egui::Response, acts: &mut Vec<Act>, add: impl FnOnce(&mut Ui, &mut Vec<Act>)) {
     let id = egui::Popup::default_response_id(button);
     let was_open = egui::Popup::is_id_open(&button.ctx, id);
-    if let Some(panel) = egui::Popup::menu(button).close_behavior(egui::PopupCloseBehavior::IgnoreClicks).show(|ui| {
+    if let Some(panel) = crate::floating::menu_popup(button).close_behavior(egui::PopupCloseBehavior::IgnoreClicks).show(|ui| {
         let before = acts.len();
         add(ui, acts);
         if acts.len() != before {
@@ -1317,7 +1343,7 @@ pub fn tab_strip(ui: &mut Ui, tab: &str, source: bool, in_table: bool, display: 
             let enabled = ui.is_enabled();
             resp.widget_info(move || egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, crate::tl_id!("ui.more_tabs")));
             let resp = resp.on_hover_text(crate::tl_id!("ui.more_tabs"));
-            egui::Popup::menu(&resp).show(|ui| {
+            crate::floating::menu_popup(&resp).show(|ui| {
                 for name in &hidden {
                     if ui.button(crate::tl!(name)).clicked() {
                         acts.push(if *name == FILE_TAB { Act::File } else { Act::Tab(name.to_string()) });
@@ -1405,7 +1431,7 @@ pub fn display_options(ui: &mut Ui, at: egui::Rect, display: Display, t: &Tokens
     let shown = resp.on_hover_text(label);
     // Opens below the button and extends to its left, so the menu stays inside the app at the
     // window's right edge.
-    egui::Popup::menu(&shown).align(egui::RectAlign::BOTTOM_END).show(|ui| {
+    crate::floating::menu_popup(&shown).align(egui::RectAlign::BOTTOM_END).show(|ui| {
         ui.set_min_width(220.0);
         for (choice, name) in [(Layout::Classic, crate::tl_id!("ui.classic_ribbon")), (Layout::Simplified, crate::tl_id!("ui.simplified_ribbon"))] {
             if ui.selectable_label(layout == choice, name).clicked() {
@@ -1630,7 +1656,7 @@ fn screen_clip_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) -> bool {
     if opened_by_keys(&arrow) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(popup_id), true));
     }
-    egui::Popup::menu(&arrow).show(|ui| {
+    crate::floating::menu_popup(&arrow).show(|ui| {
         egui::Frame::popup(ui.style()).corner_radius(8.0).inner_margin(egui::Margin::same(8)).show(ui, |ui| {
             ui.set_min_width(228.0);
             let clip = picture_menu_row(ui, Icon::Clip, crate::tl_id!("ui.screen_clip_an_area"), t, true);
@@ -1660,7 +1686,7 @@ fn record_video_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) -> bool {
     if opened_by_keys(&arrow) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(popup_id), true));
     }
-    egui::Popup::menu(&arrow).show(|ui| {
+    crate::floating::menu_popup(&arrow).show(|ui| {
         egui::Frame::popup(ui.style()).corner_radius(8.0).inner_margin(egui::Margin::same(8)).show(ui, |ui| {
             ui.set_min_width(228.0);
             let record = picture_menu_row(ui, Icon::Video, crate::tl_id!("ui.record_video_now"), t, true);
@@ -1688,7 +1714,7 @@ fn pictures_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) -> bool {
     if opened_by_keys(&arrow) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(popup_id), true));
     }
-    egui::Popup::menu(&arrow).show(|ui| {
+    crate::floating::menu_popup(&arrow).show(|ui| {
         egui::Frame::popup(ui.style()).corner_radius(8.0).inner_margin(egui::Margin::same(8)).show(ui, |ui| {
             ui.set_min_width(228.0);
             picker_title(ui, crate::tl_id!("ui.insert_a_picture_from"), t);
@@ -2032,7 +2058,7 @@ fn follow_up_task(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     if opened_by_keys(&arrow) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(popup_id), true));
     }
-    egui::Popup::menu(&arrow).show(|ui| {
+    crate::floating::menu_popup(&arrow).show(|ui| {
         ui.set_min_width(170.0);
         picker_title(ui, crate::tl_id!("ui.follow_up_task_due"), t);
         for (n, due) in crate::followup::Due::ALL.into_iter().enumerate() {
@@ -2249,7 +2275,7 @@ fn home_basic_text(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
 fn page_setup_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let label = crate::tl_id!("ui.page_setup");
     let response = small_labeled_icon(ui, Icon::DirLtr, label, label, t);
-    egui::Popup::menu(&response).show(|ui| {
+    crate::floating::menu_popup(&response).show(|ui| {
         rows(ui, |ui| {
             ui.horizontal(|ui| {
                 scope_label(ui, crate::tl_id!("ui.page"), t);
@@ -2349,7 +2375,7 @@ fn paste_buttons(ui: &mut Ui, paste: egui::Response, options: egui::Response, t:
     if opened_by_keys(&options) && !was_open {
         ui.data_mut(|d| d.insert_temp(first_choice_id(popup_id), true));
     }
-    egui::Popup::menu(&options).show(|ui| {
+    crate::floating::menu_popup(&options).show(|ui| {
         picker_title(ui, crate::tl_id!("ui.paste_options"), t);
         let (rich, plain) = if cfg!(target_os = "macos") { ("Cmd+V", "Cmd+Shift+V") } else { ("Ctrl+V", "Ctrl+Shift+V") };
         let keep = floating::menu_row_shortcut(
@@ -3088,7 +3114,7 @@ fn list_button(ui: &mut Ui, numbered: bool, t: &Tokens, acts: &mut Vec<Act>) {
         .chain(if numbered { NUMBERINGS.iter().map(|s| Some(*s)).collect::<Vec<_>>() } else { BULLETS.iter().map(|(s, _)| Some(*s)).collect() })
         .collect();
     let heading = if numbered { crate::tl_id!("ui.numbering_library") } else { crate::tl_id!("ui.bullet_library") };
-    egui::Popup::menu(&resp).id(ui.id().with(("list-library", numbered))).show(|ui| {
+    crate::floating::menu_popup(&resp).id(ui.id().with(("list-library", numbered))).show(|ui| {
         ui.label(egui::RichText::new(heading).strong());
         // Bordered tiles in five columns, as the library in Office and OneNote lays them out.
         egui::Grid::new(("list-library-grid", numbered)).spacing(vec2(4.0, 4.0)).show(ui, |ui| {
@@ -3164,7 +3190,7 @@ fn colour_palette(ui: &mut Ui, highlight: bool, current: Option<Option<&str>>, m
     };
     let name_text = label.to_string();
     let resp = popup_button(ui, |ui, rect| draw_glyph(ui.painter(), rect), &name_text, t).on_hover_text(tip);
-    egui::Popup::menu(&resp).id(ui.id().with(("colour-palette", highlight))).show(|ui| {
+    crate::floating::menu_popup(&resp).id(ui.id().with(("colour-palette", highlight))).show(|ui| {
         // Sized to Word's Font Colour menu: a wide popup with 18-point swatches and 3-point gaps.
         // The Font Colour menu is wide; the highlight menu takes the width of its grid, so it sits tight.
         if !highlight {
@@ -3803,7 +3829,7 @@ fn page_colour_row(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
             painter.line_segment([area.left_bottom() + vec2(3.0, -3.0), area.right_top() + vec2(-3.0, 3.0)], egui::Stroke::new(1.0, t.muted));
         }
     });
-    egui::Popup::menu(&resp).id(popup_id).show(|ui| {
+    crate::floating::menu_popup(&resp).id(popup_id).show(|ui| {
         if page_colour_palette(ui, view, t, acts) {
             ui.close();
         }
@@ -3828,7 +3854,7 @@ fn rule_lines_row(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>)
             painter.rect_stroke(area, 1.0, egui::Stroke::new(1.0, t.muted), egui::StrokeKind::Inside);
         },
     );
-    egui::Popup::menu(&resp).id(popup_id).show(|ui| {
+    crate::floating::menu_popup(&resp).id(popup_id).show(|ui| {
         let mut picked = false;
         for papers in [&[RuleLines::None][..], &RuleLines::RULED[..], &RuleLines::GRIDS[..], &RuleLines::CRAFT[..]] {
             ui.horizontal(|ui| {
@@ -3899,7 +3925,7 @@ fn paper_size_row(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>)
         },
     );
     // It stays open while sizes are tried and margins dragged; a click away closes it.
-    egui::Popup::menu(&resp)
+    crate::floating::menu_popup(&resp)
         .id(popup_id)
         .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
         .show(|ui| paper_size_menu(ui, paper, t, acts));
@@ -3984,7 +4010,7 @@ fn sensitivity(ui: &mut Ui, now: u8, pressure_available: bool, t: &Tokens, acts:
             if !pressure_available {
                 let why =
                     ui.add(egui::Button::new(egui::RichText::new(crate::tl_id!("ui.pressure_why")).size(10.5).color(t.accent)).frame(false).small());
-                egui::Popup::menu(&why).id(ui.id().with("pressure-why")).show(|ui| {
+                crate::floating::menu_popup(&why).id(ui.id().with("pressure-why")).show(|ui| {
                     ui.set_max_width(280.0);
                     ui.label(pressure_unavailable_tip());
                 });
@@ -4057,7 +4083,7 @@ fn sensitivity(ui: &mut Ui, now: u8, pressure_available: bool, t: &Tokens, acts:
 fn rotate_ink_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = big_menu(ui, Icon::Redo, crate::tl_id!("ui.rotate_ink"), crate::tl_id!("ui.rotate_ink_tip"), t);
     use notecraft_ink::pick::Turn;
-    egui::Popup::menu(&resp).show(|ui| {
+    crate::floating::menu_popup(&resp).show(|ui| {
         for (label, how, id) in [
             (crate::tl_id!("ui.rotate_right_90"), Turn::Right, "rotate_right"),
             (crate::tl_id!("ui.rotate_left_90"), Turn::Left, "rotate_left"),
@@ -4585,7 +4611,7 @@ fn eraser_on_rack(ui: &mut Ui, chosen: bool, eraser: crate::inkpad::Eraser, t: &
         }
     };
     if let Some(hit) = &menu_from {
-        egui::Popup::menu(hit).show(|ui| pick(ui, acts));
+        crate::floating::menu_popup(hit).show(|ui| pick(ui, acts));
     }
     floating::row_menu(&resp, |ui| pick(ui, acts));
     resp.on_hover_text(crate::tl_id!("ui.rub_out_whatever_the_pointer_passes_over"))
@@ -4861,7 +4887,7 @@ fn review_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 /// only seem to check.
 fn proofing_language_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = big_menu(ui, Icon::Language, crate::tl_id!("ui.proofing_language"), crate::tl_id!("ui.proofing_language_tip"), t);
-    egui::Popup::menu(&resp).show(|ui| {
+    crate::floating::menu_popup(&resp).show(|ui| {
         let Some(languages) = view.proofing_languages else {
             ui.label(crate::tl_id!("ui.proofing_languages_looking"));
             acts.push(Act::LoadProofingLanguages);

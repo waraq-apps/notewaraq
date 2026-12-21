@@ -125,7 +125,7 @@ fn row(ui: &mut Ui, i: usize, count: usize, tag: &mut CustomTag, t: &Tokens) -> 
                 tag.color,
             )
         });
-        egui::Popup::menu(&resp).show(|ui| {
+        crate::floating::menu_popup(&resp).show(|ui| {
             egui::Grid::new(("custom-tag-symbols", i)).spacing(vec2(2.0, 2.0)).show(ui, |ui| {
                 for (n, s) in SYMBOLS.iter().enumerate() {
                     if ui.selectable_label(tag.symbol == *s, egui::RichText::new(*s).size(16.0)).clicked() {
@@ -144,7 +144,7 @@ fn row(ui: &mut Ui, i: usize, count: usize, tag: &mut CustomTag, t: &Tokens) -> 
             painter.rect_filled(swatch, 2.0, colour_of(painter.ctx(), tag.color));
             painter.text(swatch.right_center() + vec2(6.0, 0.0), Align2::LEFT_CENTER, &colour_name, egui::FontId::proportional(12.5), t.text);
         });
-        egui::Popup::menu(&resp).show(|ui| {
+        crate::floating::menu_popup(&resp).show(|ui| {
             for c in NodeColor::ALL {
                 ui.horizontal(|ui| {
                     let (rect, _) = ui.allocate_exact_size(vec2(12.0, 12.0), Sense::hover());

@@ -6382,7 +6382,14 @@ impl NoteCraftApp {
         let shortcut = if cfg!(target_os = "macos") { "Cmd+N" } else { "Ctrl+N" };
         if node.info.kind == NodeKind::Page
             && let Some(parent) = node.path.parent()
-            && floating::menu_row_shortcut(ui, Some(floating::Glyph::Icon(Icon::Page)), crate::tl_id!("ui.new_page"), shortcut, t).clicked()
+            && floating::menu_row_shortcut(
+                ui,
+                Some(floating::Glyph::Shared(crate::waraq_icon::first_known(&["page_add", "add_note"]))),
+                crate::tl_id!("ui.new_page"),
+                shortcut,
+                t,
+            )
+            .clicked()
         {
             acts.push(Act::NewPage(parent.to_path_buf()));
             ui.close();
@@ -6398,13 +6405,16 @@ impl NoteCraftApp {
                 NodeKind::Page => crate::tl_id!("ui.add_page"),
                 NodeKind::Notebook => "New notebook...",
             };
-            let icon = match kind {
-                NodeKind::SectionGroup => Icon::SectionGroup,
-                NodeKind::Section => Icon::Section,
-                NodeKind::Page => Icon::Page,
-                NodeKind::Notebook => Icon::Notebook,
+            let glyph = match kind {
+                NodeKind::SectionGroup => floating::Glyph::Icon(Icon::SectionGroup),
+                NodeKind::Section => floating::Glyph::Icon(Icon::Section),
+                NodeKind::Page if node.info.kind == NodeKind::Page => {
+                    floating::Glyph::Shared(crate::waraq_icon::first_known(&["subpage_add", "add"]))
+                }
+                NodeKind::Page => floating::Glyph::Icon(Icon::Page),
+                NodeKind::Notebook => floating::Glyph::Icon(Icon::Notebook),
             };
-            if floating::menu_row(ui, Some(floating::Glyph::Icon(icon)), label, t).clicked() {
+            if floating::menu_row(ui, Some(glyph), label, t).clicked() {
                 acts.push(Act::AddKind(node.path.clone(), node.info.kind, *kind));
                 ui.close();
             }
@@ -6491,7 +6501,14 @@ impl NoteCraftApp {
                 ui.close();
             }
         }
-        if floating::menu_row_if(ui, !edits_off, Some(floating::Glyph::Icon(Icon::Page)), crate::tl_id!("ui.rename_ellipsis"), t).clicked() {
+        if floating::menu_row_if(
+            ui,
+            !edits_off,
+            Some(floating::Glyph::Shared(crate::waraq_icon::first_known(&["rename", "edit"]))),
+            crate::tl_id!("ui.rename_ellipsis"),
+            t,
+        )
+        .clicked() {
             acts.push(Act::Rename(node.path.clone(), node.info.title.clone()));
             ui.close();
         }
@@ -12447,7 +12464,7 @@ impl NoteCraftApp {
         let theme_label = current.label();
         let tip = crate::i18n::format_message_id("ui.theme_theme_click_to_change_it", &[("theme", &theme_label)]);
         let resp = resp.on_hover_text(tip);
-        egui::Popup::menu(&resp).show(|ui| {
+        crate::floating::menu_popup(&resp).show(|ui| {
             theme_grid(ui, current, &mut pick, &mut follow);
         });
         // The same chooser, as a window, for the ribbon's Theme button.
@@ -12503,7 +12520,7 @@ impl NoteCraftApp {
         let tip = crate::i18n::format_message_id("ui.language_click_to_change_it", &[("language", &active_name)]);
         let resp = resp.on_hover_text(tip);
         let mut picked = None;
-        egui::Popup::menu(&resp).style(crate::theme::picker_popup_style(tokens)).show(|ui| {
+        crate::floating::menu_popup(&resp).style(crate::theme::picker_popup_style(tokens)).show(|ui| {
             // Every entry reads in the same light text, so none looks disabled (review of the menu, issue #603 follow-up).
             ui.visuals_mut().override_text_color = Some(tokens.band_text);
             let automatic = crate::tl_id!("ui.automatic_system_language");
@@ -15578,7 +15595,7 @@ impl NoteCraftApp {
                         );
                         let inherited = format!("({})", crate::tl!(source.label()));
                         let details = ui.button(crate::tl_id!("ui.notebook_details"));
-                        egui::Popup::menu(&details).show(|ui| {
+                        crate::floating::menu_popup(&details).show(|ui| {
                             ui.label(egui::RichText::new(summary).small().color(self.tokens.muted));
                             ui.label(egui::RichText::new(inherited).small().color(self.tokens.muted));
                         });

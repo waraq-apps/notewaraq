@@ -263,7 +263,7 @@ fn overflow(ui: &mut Ui, tabs: &[Tab], here: Option<&Path>, t: &Tokens) -> Optio
     ui.painter().line_segment([c + vec2(-5.0, -2.0), c + vec2(0.0, 3.0)], stroke);
     ui.painter().line_segment([c + vec2(0.0, 3.0), c + vec2(5.0, -2.0)], stroke);
     let resp = resp.on_hover_text(label);
-    egui::Popup::menu(&resp).id(ui.id().with("all-sections")).show(|ui| {
+    crate::floating::menu_popup(&resp).id(ui.id().with("all-sections")).show(|ui| {
         ui.set_min_width(200.0);
         // A notebook with many sections scrolls inside the list rather than running past the
         // bottom of the window.

@@ -19,6 +19,8 @@ mod support;
 enum Menu {
     Context,
     Dropdown,
+    Submenu,
+    Hover,
 }
 
 fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
@@ -52,6 +54,21 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
             let row = h.get_all_by_label(&title).map(|n| n.rect()).max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
             h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
         }
+        Menu::Hover => {
+            let row = h.get_all_by_label(&title).map(|n| n.rect()).max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
+            h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
+            settle(&mut h);
+            h.get_by_label(t_id("ui.copy")).hover();
+        }
+        Menu::Submenu => {
+            // The section's own row (in the tree on the left) opens a menu with a Colour row that opens a further menu.
+            let row = h.get_all_by_label("Ideas").map(|n| n.rect()).min_by(|a, b| a.min.x.total_cmp(&b.min.x)).expect("section row");
+            h.get_all_by_label("Ideas").find(|n| n.rect() == row).expect("row").click_secondary();
+            settle(&mut h);
+            h.get_by_label(t_id("ui.colour")).hover();
+            settle(&mut h);
+            h.get_by_label(t_id("ui.colour")).click();
+        }
         Menu::Dropdown => {
             let label = format_message_id("ui.name_options", &[("name", t_id("ui.paste"))]);
             h.get_by_label(&label).click();
@@ -83,6 +100,12 @@ menu_shot!(context_ar_light, "context", Menu::Context, "ar", "light", false);
 menu_shot!(context_ar_dark, "context", Menu::Context, "ar", "dark", true);
 menu_shot!(context_en_light, "context", Menu::Context, "en", "light", false);
 menu_shot!(context_en_dark, "context", Menu::Context, "en", "dark", true);
+menu_shot!(submenu_ar_light, "submenu", Menu::Submenu, "ar", "light", false);
+menu_shot!(submenu_ar_dark, "submenu", Menu::Submenu, "ar", "dark", true);
+menu_shot!(submenu_en_light, "submenu", Menu::Submenu, "en", "light", false);
+menu_shot!(hover_ar_light, "hover", Menu::Hover, "ar", "light", false);
+menu_shot!(hover_ar_dark, "hover", Menu::Hover, "ar", "dark", true);
+menu_shot!(hover_en_light, "hover", Menu::Hover, "en", "light", false);
 menu_shot!(dropdown_ar_light, "dropdown", Menu::Dropdown, "ar", "light", false);
 menu_shot!(dropdown_ar_dark, "dropdown", Menu::Dropdown, "ar", "dark", true);
 menu_shot!(dropdown_en_light, "dropdown", Menu::Dropdown, "en", "light", false);

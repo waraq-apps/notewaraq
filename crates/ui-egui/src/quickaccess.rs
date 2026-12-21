@@ -184,7 +184,7 @@ pub fn show(ui: &mut Ui, config: &mut Config, enabled: Enabled, t: &Tokens) -> (
     }
     // The arrow stays even when the strip is hidden, so it can be brought back.
     let arrow = customize_button(ui, t);
-    egui::Popup::menu(&arrow).show(|ui| {
+    crate::floating::menu_popup(&arrow).show(|ui| {
         ui.set_width(floating::MENU_W + 20.0);
         ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
         ui.label(egui::RichText::new(crate::tl_id!("ui.customize_quick_access_toolbar")).strong());

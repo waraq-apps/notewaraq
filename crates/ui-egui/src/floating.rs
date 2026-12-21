@@ -98,7 +98,7 @@ pub fn row_menu<R>(resp: &Response, add: impl FnOnce(&mut Ui) -> R) -> Option<eg
     let id = egui::Popup::default_response_id(resp);
     let was_open = egui::Popup::is_id_open(&resp.ctx, id);
     let escaped = was_open && resp.ctx.input(|i| i.key_pressed(egui::Key::Escape));
-    let shown = egui::Popup::menu(resp).open_memory(set).show(add);
+    let shown = crate::floating::menu_popup(resp).open_memory(set).show(add);
     if escaped && !egui::Popup::is_id_open(&resp.ctx, id) {
         resp.request_focus();
     }
@@ -133,13 +133,19 @@ pub fn round_button_shown(ui: &mut Ui, glyph: &str, size: f32, enabled: bool, sh
     response
 }
 
+/// An egui menu under `resp`. In Arabic it opens leftward, its right edge on the button's right edge
+/// (as the shared menus do); elsewhere it opens rightward from the button's left edge.
+pub fn menu_popup<'a>(resp: &Response) -> egui::Popup<'a> {
+    egui::Popup::menu(resp).align(if rtl() { egui::RectAlign::BOTTOM_END } else { egui::RectAlign::BOTTOM_START })
+}
+
 /// A menu opened by a left click on a button (such as the (>) on a picture). A click opens it, and a
 /// second click closes it. The rows are added by the caller, and the result is the caller's to use.
 pub fn button_menu<R>(opener: &Response, add: impl FnOnce(&mut Ui) -> R) -> Option<egui::InnerResponse<R>> {
     let id = egui::Popup::default_response_id(opener);
     let open_now = egui::Popup::is_id_open(&opener.ctx, id);
     let set = opener.clicked().then_some(egui::SetOpenCommand::Bool(!open_now));
-    egui::Popup::menu(opener).open_memory(set).show(add)
+    crate::floating::menu_popup(opener).open_memory(set).show(add)
 }
 
 /// Where a menu that opens at a point goes (issue #380): under and after the point, and, when that
@@ -373,10 +379,18 @@ pub fn menu_check_row(ui: &mut Ui, checked: bool, label: &str, t: &Tokens) -> Re
 
 /// A thin rule between groups of rows, starting where the words do, as Office draws it.
 pub fn menu_separator(ui: &mut Ui, t: &Tokens) {
+    // Two rules never sit side by side: a group that turned out empty leaves one rule, not two.
+    let key = ui.id().with("menu-separator-end");
+    let at = ui.next_widget_position().y;
+    if ui.data(|d| d.get_temp::<f32>(key)).is_some_and(|end| (end - at).abs() < 0.5) {
+        return;
+    }
     let width = ui.available_width().min(MENU_W);
     let (rect, _) = ui.allocate_exact_size(vec2(width, 7.0), Sense::hover());
     let y = rect.center().y.round() + 0.5;
     ui.painter().hline(if rtl() { rect.min.x..=rect.max.x - ICON_COL } else { rect.min.x + ICON_COL..=rect.max.x }, y, egui::Stroke::new(1.0, t.rule_line));
+    let end = ui.next_widget_position().y;
+    ui.data_mut(|d| d.insert_temp(key, end));
 }
 
 /// One button on a mini toolbar.
