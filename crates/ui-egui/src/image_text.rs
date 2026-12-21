@@ -93,11 +93,11 @@ pub fn menu(ui: &mut egui::Ui, picture_rect: Rect, page: &Path, block: usize, pi
         floating::button_menu(&opener, |ui| {
             let boxes = read_boxes(picture);
             if showing(ui.ctx(), page, block) {
-                if floating::menu_row(ui, None, crate::tl_id!("ui.image_text_hide"), t).clicked() {
+                if floating::menu_row(ui, Some(Glyph::Shared("eye_off")), crate::tl_id!("ui.image_text_hide"), t).clicked() {
                     set_showing(ui.ctx(), page, block, false);
                     ui.close();
                 }
-            } else if floating::menu_row(ui, None, crate::tl_id!("ui.image_text_detect"), t).clicked() {
+            } else if floating::menu_row(ui, Some(Glyph::Shared("ink_to_text")), crate::tl_id!("ui.image_text_detect"), t).clicked() {
                 if boxes.is_empty() {
                     // No text read yet: the app reads the page's pictures; the overlay comes once they are read.
                     ui.ctx().data_mut(|d| d.insert_temp(pending_id(page, block), true));

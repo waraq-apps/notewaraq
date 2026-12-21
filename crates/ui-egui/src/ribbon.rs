@@ -2365,11 +2365,11 @@ fn paste_buttons(ui: &mut Ui, paste: egui::Response, options: egui::Response, t:
             ui.close();
         }
         // Issue #564: the source's structure and emphasis, in the page's own fonts and colours.
-        if floating::menu_row(ui, None, crate::tl_id!("ui.merge_formatting"), t).clicked() {
+        if floating::menu_row(ui, Some(Glyph::Shared("painter")), crate::tl_id!("ui.merge_formatting"), t).clicked() {
             acts.push(Act::PasteMerge);
             ui.close();
         }
-        if floating::menu_row_shortcut(ui, None, crate::tl_id!("ui.keep_text_only"), plain, t).clicked() {
+        if floating::menu_row_shortcut(ui, Some(Glyph::Shared("clear_format")), crate::tl_id!("ui.keep_text_only"), plain, t).clicked() {
             acts.push(Act::PastePlain);
             ui.close();
         }
@@ -2542,7 +2542,7 @@ fn gallery(ui: &mut Ui, which: &'static str, current: &str, t: &Tokens, acts: &m
                             }
                         }
                         floating::menu_separator(ui, t);
-                        if floating::menu_row(ui, None, crate::tl_id!("ui.customize_tags"), t)
+                        if floating::menu_row(ui, Some(Glyph::Shared("settings")), crate::tl_id!("ui.customize_tags"), t)
                             .on_hover_text(crate::tl_id!("ui.make_your_own_tags_with_a_name_symbol_and_colour"))
                             .clicked()
                         {
@@ -2777,7 +2777,7 @@ fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                         }
                     }
                     ui.separator();
-                    if floating::menu_row(ui, None, crate::tl_id!("ui.paragraph_spacing_options"), t).clicked() {
+                    if floating::menu_row(ui, Some(Glyph::Shared("para_spacing")), crate::tl_id!("ui.paragraph_spacing_options"), t).clicked() {
                         acts.push(Act::ParagraphSpacing);
                         picked = true;
                     }
@@ -2790,7 +2790,7 @@ fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                         acts.push(Act::Direction(Some(notecraft_model::Dir::Rtl)));
                         picked = true;
                     }
-                    if direction_row(ui, None, crate::tl_id!("ui.direction_from_the_words"), t).clicked() {
+                    if direction_row(ui, Some(Icon::DirAuto), crate::tl_id!("ui.direction_from_the_words"), t).clicked() {
                         acts.push(Act::Direction(None));
                         picked = true;
                     }
@@ -4058,13 +4058,13 @@ fn rotate_ink_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = big_menu(ui, Icon::Redo, crate::tl_id!("ui.rotate_ink"), crate::tl_id!("ui.rotate_ink_tip"), t);
     use notecraft_ink::pick::Turn;
     egui::Popup::menu(&resp).show(|ui| {
-        for (label, how) in [
-            (crate::tl_id!("ui.rotate_right_90"), Turn::Right),
-            (crate::tl_id!("ui.rotate_left_90"), Turn::Left),
-            (crate::tl_id!("ui.flip_horizontal"), Turn::FlipHorizontal),
-            (crate::tl_id!("ui.flip_vertical"), Turn::FlipVertical),
+        for (label, how, id) in [
+            (crate::tl_id!("ui.rotate_right_90"), Turn::Right, "rotate_right"),
+            (crate::tl_id!("ui.rotate_left_90"), Turn::Left, "rotate_left"),
+            (crate::tl_id!("ui.flip_horizontal"), Turn::FlipHorizontal, "flip_h"),
+            (crate::tl_id!("ui.flip_vertical"), Turn::FlipVertical, "flip_v"),
         ] {
-            if ui.button(label).clicked() {
+            if floating::menu_row(ui, Some(Glyph::Shared(id)), label, t).clicked() {
                 acts.push(Act::TurnInk(how));
                 ui.close();
             }

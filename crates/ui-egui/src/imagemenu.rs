@@ -98,7 +98,7 @@ pub fn show(ui: &mut Ui, body: egui::Rect, page: &Path, acts: &mut Vec<Act>, t: 
         // Choosing it again clears the background, and the picture is an ordinary one again.
         if let Some(picture) = picture_block {
             let on = backgrounds.contains(&picture);
-            let row = floating::menu_row(ui, None, crate::tl_id!("ui.set_picture_as_background"), t);
+            let row = floating::menu_row(ui, Some(Glyph::Shared("format_background")), crate::tl_id!("ui.set_picture_as_background"), t);
             if on {
                 let c = row.rect;
                 let (x, y) = (c.left() + 12.0, c.center().y);
@@ -113,15 +113,15 @@ pub fn show(ui: &mut Ui, body: egui::Rect, page: &Path, acts: &mut Vec<Act>, t: 
         }
         // The printed text of the picture, or of a printout's page or every page (issue #274).
         if crate::picture_text::printout_source(&src).is_some() {
-            if floating::menu_row(ui, None, crate::tl_id!("ui.copy_text_from_this_printout_page"), t).clicked() {
+            if floating::menu_row(ui, Some(Glyph::Shared("copy")), crate::tl_id!("ui.copy_text_from_this_printout_page"), t).clicked() {
                 acts.push(Act::CopyTextFromPicture { src: src.clone(), whole_printout: false });
                 picked = true;
             }
-            if floating::menu_row(ui, None, crate::tl_id!("ui.copy_text_from_all_printout_pages"), t).clicked() {
+            if floating::menu_row(ui, Some(Glyph::Shared("copy")), crate::tl_id!("ui.copy_text_from_all_printout_pages"), t).clicked() {
                 acts.push(Act::CopyTextFromPicture { src: src.clone(), whole_printout: true });
                 picked = true;
             }
-        } else if floating::menu_row(ui, None, crate::tl_id!("ui.copy_text_from_picture"), t).clicked() {
+        } else if floating::menu_row(ui, Some(Glyph::Shared("copy")), crate::tl_id!("ui.copy_text_from_picture"), t).clicked() {
             acts.push(Act::CopyTextFromPicture { src: src.clone(), whole_printout: false });
             picked = true;
         }
@@ -129,7 +129,7 @@ pub fn show(ui: &mut Ui, body: egui::Rect, page: &Path, acts: &mut Vec<Act>, t: 
         // where it stands, as dragging it out does, without the drag (issue #481).
         if let Some(block) = ui.data(|d| d.get_temp::<usize>(block_id()))
             && crate::containers::can_unbox(ui.ctx(), block)
-            && floating::menu_row(ui, None, crate::tl_id!("ui.take_out_of_box"), t).clicked()
+            && floating::menu_row(ui, Some(Glyph::Shared("ungroup")), crate::tl_id!("ui.take_out_of_box"), t).clicked()
         {
             ui.data_mut(|d| d.insert_temp(crate::containers::unbox_request_id(), block));
             ui.ctx().request_repaint();

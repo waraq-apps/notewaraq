@@ -25,6 +25,8 @@ pub enum Glyph {
     /// A Fluent colour icon, in its own colours (the file name and its SVG). Drawn only on a menu
     /// row, which has the `Ui` a colour image needs.
     Colour(&'static str, &'static [u8]),
+    /// A drawing of the shared Waraq icon set, by id.
+    Shared(&'static str),
 }
 
 impl Glyph {
@@ -34,6 +36,9 @@ impl Glyph {
             Glyph::Icon(i) => icons::paint(painter, rect, i, t.text),
             // Not drawn here: a painter alone cannot show a colour image. Menu rows draw it.
             Glyph::Colour(..) => {}
+            Glyph::Shared(id) => {
+                crate::waraq_icon::paint_id(painter, rect, id, true);
+            }
         }
     }
 }
@@ -277,6 +282,9 @@ pub fn menu_row_danger(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Token
     match glyph {
         Some(Glyph::Mark(m)) => ribbon_icons::paint(&painter, icon, m, t.warn),
         Some(Glyph::Icon(i)) => icons::paint(&painter, icon, i, t.warn),
+        Some(Glyph::Shared(id)) => {
+            crate::waraq_icon::paint_id(&painter, icon, id, ui.is_enabled());
+        }
         Some(Glyph::Colour(name, bytes)) => icons::paint_colour_svg(ui, icon, name, bytes, ui.is_enabled()),
         None => {}
     }

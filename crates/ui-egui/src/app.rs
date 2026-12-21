@@ -6532,7 +6532,7 @@ impl NoteCraftApp {
         // Pages take the colour of their section, the way OneNote colours tabs.
         // A row that opens a further menu, with its chevron in the shortcut column (issue #380).
         if node.info.kind != NodeKind::Page {
-            floating::menu_submenu_row(ui, None, crate::tl_id!("ui.colour"), t, |ui| {
+            floating::menu_submenu_row(ui, Some(Glyph::Shared("palette")), crate::tl_id!("ui.colour"), t, |ui| {
                 let dark = self.effective_mode.is_dark();
                 egui::Grid::new("node-colours").spacing([4.0, 4.0]).show(ui, |ui| {
                     for (i, c) in NodeColor::ALL.into_iter().enumerate() {
@@ -14024,7 +14024,7 @@ impl NoteCraftApp {
                         choose = true;
                         ui.close();
                     }
-                    if floating::menu_row(ui, None, crate::tl_id!("ui.show_the_notebooks_folder"), t).clicked() {
+                    if floating::menu_row(ui, Some(Glyph::Shared("folder")), crate::tl_id!("ui.show_the_notebooks_folder"), t).clicked() {
                         reveal = true;
                         ui.close();
                     }

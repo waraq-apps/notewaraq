@@ -194,6 +194,13 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_menu_rows_use_ids_the_set_has() {
+        for id in ["palette", "folder", "format_background", "copy", "ungroup", "eye_off", "ink_to_text", "spelling", "add", "pin", "painter", "clear_format", "settings", "para_spacing", "rotate_right", "rotate_left", "flip_h", "flip_v"] {
+            assert!(waraq_icons::info(id).is_some(), "{id}");
+        }
+    }
+
+    #[test]
     fn every_icon_has_a_shared_drawing() {
         assert_eq!(missing_count(), 0, "icons and marks without a drawing in waraq-icons");
         for icon in crate::icons::tests::ALL {

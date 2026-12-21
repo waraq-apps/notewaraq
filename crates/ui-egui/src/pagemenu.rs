@@ -96,10 +96,10 @@ pub fn show(
         if !locked && let Some(menu) = spelling {
             let (block, cell, start, end) = menu.place;
             if menu.suggestions.is_empty() {
-                floating::menu_row_if(ui, false, None, crate::tl_id!("ui.spelling_no_suggestions"), t);
+                floating::menu_row_if(ui, false, Some(Glyph::Shared("spelling")), crate::tl_id!("ui.spelling_no_suggestions"), t);
             }
             for with in &menu.suggestions {
-                if floating::menu_row(ui, None, with, t).clicked() {
+                if floating::menu_row(ui, Some(Glyph::Shared("spelling")), with, t).clicked() {
                     acts.push(Act::SpellingChange { block, cell, start, end, with: with.clone() });
                     picked = true;
                 }
@@ -108,7 +108,7 @@ pub fn show(
                 acts.push(Act::SpellingIgnore(menu.word.clone()));
                 picked = true;
             }
-            if floating::menu_row(ui, None, crate::tl_id!("ui.spelling_add"), t).clicked() {
+            if floating::menu_row(ui, Some(Glyph::Shared("add")), crate::tl_id!("ui.spelling_add"), t).clicked() {
                 acts.push(Act::SpellingAdd(menu.word.clone()));
                 picked = true;
             }
