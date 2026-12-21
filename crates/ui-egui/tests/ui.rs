@@ -591,7 +591,8 @@ fn ar_xb_can_be_selected_saved_and_restored_from_the_language_picker() {
     h.get_by_label("Interface language: English").click();
     h.run();
     h.get_by_label("Arabic (Pseudo, RTL)").click();
-    h.run();
+    // The Arabic ribbon measures its groups over a few frames, so it settles rather than running once.
+    settle(&mut h);
     settle(&mut h);
     assert_eq!(Settings::at(t.path().join("settings.toml")).get("ui_language").as_deref(), Some("ar-XB"));
     assert!(h.query_all_by_label_contains("$$$Home@@@").count() > 0, "RTL pseudo text is visible");
