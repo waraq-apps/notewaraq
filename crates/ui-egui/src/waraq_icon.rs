@@ -118,8 +118,9 @@ pub fn mark_id(mark: Mark) -> &'static str {
 }
 
 /// How many icons and marks have no drawing in the shared set. The target is 0.
+#[cfg(test)]
 pub fn missing_count() -> usize {
-    let icons = Icon::ALL.iter().filter(|i| waraq_icons::info(icon_id(**i)).is_none()).count();
+    let icons = crate::icons::tests::ALL.iter().filter(|i| waraq_icons::info(icon_id(**i)).is_none()).count();
     let marks = Mark::ALL.iter().filter(|m| waraq_icons::info(mark_id(**m)).is_none()).count();
     icons + marks
 }
@@ -195,7 +196,7 @@ mod tests {
     #[test]
     fn every_icon_has_a_shared_drawing() {
         assert_eq!(missing_count(), 0, "icons and marks without a drawing in waraq-icons");
-        for icon in Icon::ALL {
+        for icon in crate::icons::tests::ALL {
             let id = icon_id(icon);
             for dark in [false, true] {
                 assert!(waraq_icons::svg(id, 24, if dark { Theme::Dark } else { Theme::Light }, false).is_some(), "{id}");
