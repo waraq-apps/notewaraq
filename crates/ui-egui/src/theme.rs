@@ -418,7 +418,7 @@ pub fn picker_popup_style(tokens: Tokens) -> egui::style::StyleModifier {
         // accent). Do not inherit the app's unrelated widget foreground colors.
         style.visuals.override_text_color = Some(tokens.text);
         style.visuals.window_stroke = egui::Stroke::new(1.0, tokens.container_border);
-        style.visuals.menu_corner_radius = egui::CornerRadius::same(8);
+        style.visuals.menu_corner_radius = waraq_egui_kit::Tokens::get(false).corner("r-md");
         style.visuals.selection.bg_fill = tokens.row_selected;
         style.visuals.selection.stroke = egui::Stroke::new(1.0, tokens.accent);
         style.visuals.widgets.hovered.bg_fill = tokens.row_hover;

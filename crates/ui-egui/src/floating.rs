@@ -45,7 +45,23 @@ impl Glyph {
 
 /// How wide a context menu is.
 pub const MENU_W: f32 = 232.0;
-const ROW_H: f32 = 26.0;
+/// The shared look of a menu row, read from the Waraq tokens (`waraq-egui-kit`) when the row is
+/// drawn, so a change to the shared look reaches this app with the next kit revision.
+fn kit(ui: &Ui) -> &'static waraq_egui_kit::Tokens {
+    waraq_egui_kit::Tokens::of(ui)
+}
+
+/// A row's height: the ribbon's small button plus half the smallest gap.
+fn row_h(ui: &Ui) -> f32 {
+    let k = kit(ui);
+    k.data.ribbon.small_button.height + k.space("s-1") / 2.0
+}
+
+/// A row's corner radius and the fill under the pointer.
+fn row_look(ui: &Ui) -> (f32, egui::Color32) {
+    let k = kit(ui);
+    (k.radius("r-sm"), k.color.hover)
+}
 /// The column the pictures sit in, to the left of the words.
 const ICON_COL: f32 = 30.0;
 const GLYPH: f32 = 16.0;
@@ -215,16 +231,19 @@ pub fn menu_row(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Tokens) -> R
     // Context-menu parents can report the full remaining window width. Cap the row so a
     // four-item menu does not become a large empty ribbon across the page.
     let width = ui.available_width().min(MENU_W);
-    let (rect, resp) = ui.allocate_exact_size(vec2(width, ROW_H), Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(vec2(width, row_h(ui)), Sense::click());
     take_first_row(ui, &resp);
     let painter = ui.painter_at(rect);
     if resp.hovered() || resp.has_focus() {
-        painter.rect_filled(rect, 3.0, t.row_hover);
+        {
+            let (radius, fill) = row_look(ui);
+            painter.rect_filled(rect, radius, fill);
+        }
     }
     // The row the keyboard is on is ringed as well as lit (issue #380), so a menu opened from
     // the keyboard shows where Enter will go.
     if resp.has_focus() {
-        painter.rect_stroke(rect.shrink(0.5), 3.0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
+        painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     if let Some(glyph) = glyph {
         glyph.paint(&painter, Rect::from_center_size(egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y), vec2(GLYPH, GLYPH)), t);
@@ -267,16 +286,19 @@ pub fn menu_row_shortcut(ui: &mut Ui, glyph: Option<Glyph>, label: &str, shortcu
 pub fn menu_row_danger(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Tokens) -> Response {
     let label = crate::tl!(label);
     let width = ui.available_width().min(MENU_W);
-    let (rect, resp) = ui.allocate_exact_size(vec2(width, ROW_H), Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(vec2(width, row_h(ui)), Sense::click());
     take_first_row(ui, &resp);
     let painter = ui.painter_at(rect);
     if resp.hovered() || resp.has_focus() {
-        painter.rect_filled(rect, 3.0, t.row_hover);
+        {
+            let (radius, fill) = row_look(ui);
+            painter.rect_filled(rect, radius, fill);
+        }
     }
     // The row the keyboard is on is ringed as well as lit (issue #380), so a menu opened from
     // the keyboard shows where Enter will go.
     if resp.has_focus() {
-        painter.rect_stroke(rect.shrink(0.5), 3.0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
+        painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     let icon = Rect::from_center_size(egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y), vec2(GLYPH, GLYPH));
     match glyph {
@@ -301,16 +323,19 @@ pub fn menu_row_danger(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Token
 pub fn menu_check_row(ui: &mut Ui, checked: bool, label: &str, t: &Tokens) -> Response {
     let label = crate::tl!(label);
     let width = ui.available_width().min(MENU_W);
-    let (rect, resp) = ui.allocate_exact_size(vec2(width, ROW_H), Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(vec2(width, row_h(ui)), Sense::click());
     take_first_row(ui, &resp);
     let painter = ui.painter_at(rect);
     if resp.hovered() || resp.has_focus() {
-        painter.rect_filled(rect, 3.0, t.row_hover);
+        {
+            let (radius, fill) = row_look(ui);
+            painter.rect_filled(rect, radius, fill);
+        }
     }
     // The row the keyboard is on is ringed as well as lit (issue #380), so a menu opened from
     // the keyboard shows where Enter will go.
     if resp.has_focus() {
-        painter.rect_stroke(rect.shrink(0.5), 3.0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
+        painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     if checked {
         let c = egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y);
@@ -520,12 +545,15 @@ fn bar_button(ui: &mut Ui, b: &BarButton, t: &Tokens) -> Response {
     let (rect, resp) = ui.allocate_exact_size(vec2(BTN, BTN), Sense::click());
     let painter = ui.painter_at(rect);
     if resp.hovered() || resp.has_focus() {
-        painter.rect_filled(rect, 3.0, t.row_hover);
+        {
+            let (radius, fill) = row_look(ui);
+            painter.rect_filled(rect, radius, fill);
+        }
     }
     // The row the keyboard is on is ringed as well as lit (issue #380), so a menu opened from
     // the keyboard shows where Enter will go.
     if resp.has_focus() {
-        painter.rect_stroke(rect.shrink(0.5), 3.0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
+        painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     b.glyph.paint(&painter, Rect::from_center_size(rect.center(), vec2(GLYPH, GLYPH)), t);
     let enabled = ui.is_enabled();

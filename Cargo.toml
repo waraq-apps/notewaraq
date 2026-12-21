@@ -17,6 +17,8 @@ publish = false
 # The licence lock of the Waraq apps (private repository: CI fetches it with a read-only deploy key).
 waraq-licence = { git = "https://github.com/waraq-apps/waraq-licence", tag = "v1.2.4" }
 # The shared Waraq icon set (public repository, no dependencies of its own).
+# The shared look (tokens: colours, radii, sizes). The same revision the licence screens use.
+waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "d4955fb27703b362435a21f391d104008275d7fb" }
 waraq-icons = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.0" }
 craft-voice-core = { path = "crates/voice-core" }
 craft-voice-runtime = { path = "crates/voice-runtime" }
