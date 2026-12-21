@@ -316,6 +316,18 @@ fn wait_until_quiet(h: &mut Harness<'_, NoteCraftApp>) {
     panic!("the window was still asking for repaints after {LIMIT:?}");
 }
 
+/// Pumps until nothing is left to write: the autosave runs off the window's thread, so a test
+/// that reads the file straight after an edit has to wait for the write, not guess how long it takes.
+fn wait_until_saved(h: &mut Harness<'_, NoteCraftApp>) {
+    let deadline = std::time::Instant::now() + Duration::from_secs(20);
+    while h.state().is_dirty() && std::time::Instant::now() < deadline {
+        pump(h);
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    assert!(!h.state().is_dirty(), "the page was still unsaved after 20 seconds");
+    pump(h);
+}
+
 fn settle(h: &mut Harness<'_, NoteCraftApp>) {
     const BACKGROUND: Duration = Duration::from_millis(500);
     const QUIET: Duration = Duration::from_millis(40);
@@ -8788,7 +8800,7 @@ fn deleting_a_box_on_an_html_page_removes_it_from_the_file() {
     select_box_by_handle(&mut h, ox, oy, 160.0);
     ask(&mut h, "ui.key", json!({"key": "Delete"})).expect("press Delete");
     settle(&mut h);
-    settle(&mut h);
+    wait_until_saved(&mut h);
     let v = look_at(&mut h);
     assert_eq!(v.pointer("/page/blocks").and_then(Value::as_u64), Some(blocks - 2), "its two blocks are gone: {v}");
     // The page's own title stays in its <title>; what goes is the body's heading and paragraph.
