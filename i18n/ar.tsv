@@ -724,7 +724,7 @@
 @id	ui.title_saved	تم حفظ العنوان
 @id	ui.title_the_folder_name_does_not_change	العنوان (لا يتغير اسم المجلد)
 @id	ui.to_do_2	للقيام به
-@id	ui.to_do_tag_2	للقضاء{\n}الوسم
+@id	ui.to_do_tag_2	للقيام به\nالوسم
 @id	ui.today_s_date	تاريخ اليوم
 @id	ui.toml	TOML
 @id	ui.took_it_off_the_rack	أخذته من الحامل

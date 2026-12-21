@@ -299,6 +299,30 @@ mod tests {
             "the host must dispose of immediate viewports after the callback"
         );
     }
+    /// One click on the close button closes the window: the first close request, on a window with
+    /// nothing unsaved, is answered with Close in the same pass and never with CancelClose.
+    #[test]
+    fn a_single_close_request_closes_a_saved_window() {
+        let t = notecraft_store::testing::TempDir::new("single-close");
+        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        settings.set("privacy_welcome_seen", "true").expect("settings");
+        let mut session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteCraftApp::new(session);
+        app.open_path(&sample.html_page.to_string_lossy());
+        app.set_body("<p>typed just before closing</p>");
+        let mut host = Host::new(app);
+        let ctx = egui::Context::default();
+        let mut input = egui::RawInput::default();
+        input.viewports.entry(egui::ViewportId::ROOT).or_default().events.push(egui::ViewportEvent::Close);
+        let mut output = ctx.run_ui(input, |ui| host.show(ui));
+        output.textures_delta.clear();
+        let commands: Vec<_> = output.viewport_output.values().flat_map(|v| v.commands.iter()).collect();
+        assert!(commands.iter().any(|c| matches!(c, egui::ViewportCommand::Close)), "one request closes the window: {commands:?}");
+        assert!(!commands.iter().any(|c| matches!(c, egui::ViewportCommand::CancelClose)), "and is never cancelled: {commands:?}");
+        assert!(notecraft_store::page::load_page(&sample.html_page).expect("saved page").body.contains("typed just before closing"));
+    }
+
     #[test]
     fn update_close_requests_every_window() {
         let t = notecraft_store::testing::TempDir::new("update-window-close");
