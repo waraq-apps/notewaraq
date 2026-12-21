@@ -117,8 +117,8 @@ fn request(backend: &mut dyn Backend, method: &str, params: &Value) -> Result<Va
 mod tests {
     use super::*;
     use crate::backend::Headless;
-    use notecraft_store::Settings;
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::Settings;
+    use notewaraq_store::testing::TempDir;
 
     fn backend(name: &str) -> (TempDir, Headless) {
         let t = TempDir::new(name);

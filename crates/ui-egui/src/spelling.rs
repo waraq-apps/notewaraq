@@ -10,8 +10,8 @@
 //! it, the words ignored until NoteWaraq is closed, and the thesauri read so far.
 
 use crate::pageedit;
-use notecraft_formats::Block;
-use notecraft_proofing::{Catalog, Personal, Proofer, Status, Thesaurus};
+use notewaraq_formats::Block;
+use notewaraq_proofing::{Catalog, Personal, Proofer, Status, Thesaurus};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -82,14 +82,14 @@ pub fn check(blocks: &[Block], proofer: &Proofer, shown_title: &str) -> Found {
 /// The word at character `at` of `text`, or touching it from either side, as a character range.
 pub fn word_at(text: &str, at: usize) -> Option<(usize, usize)> {
     let len = text.chars().count();
-    notecraft_proofing::words(text, &[(0, len)]).into_iter().find(|&(a, b)| a <= at && at <= b)
+    notewaraq_proofing::words(text, &[(0, len)]).into_iter().find(|&(a, b)| a <= at && at <= b)
 }
 
 /// The last word that ends at or before character `at`: the word just written, when the caret
 /// is after its full stop.
 pub fn word_before(text: &str, at: usize) -> Option<(usize, usize)> {
     let len = text.chars().count();
-    notecraft_proofing::words(text, &[(0, len)]).into_iter().rev().find(|&(_, b)| b <= at)
+    notewaraq_proofing::words(text, &[(0, len)]).into_iter().rev().find(|&(_, b)| b <= at)
 }
 
 /// The words of a line, `text`, from `start` to `end` in characters.
@@ -268,10 +268,10 @@ impl Proofing {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_formats::markdown::parse;
+    use notewaraq_formats::markdown::parse;
 
     struct Small;
-    impl notecraft_proofing::Engine for Small {
+    impl notewaraq_proofing::Engine for Small {
         fn check(&self, word: &str) -> bool {
             ["The", "the", "cat", "sat", "on", "mat", "Name", "a", "code"].contains(&word)
         }

@@ -8,7 +8,7 @@ A page is one of two things on disk:
 | **CommonMark + GFM** | `index.md` | Clean diffs and merges, and reading the file by itself |
 
 Both are edited the same way, and both carry the page's metadata with them: front matter in the
-Markdown page, `<meta name="notecraft:...">` tags in the HTML page.
+Markdown page, `<meta name="notewaraq:...">` tags in the HTML page.
 
 ## Where the choice is made
 
@@ -29,7 +29,7 @@ new pages get.
 - **For a section or a notebook**: in its Add dialog, the format you pick is the default for
   pages below it. In the file: `format = "cmgfm"` in its `_node.toml`.
 - **Globally**: the **New pages** box in the status bar, or
-  `notecraft-cli run settings.default_format.set format=cmgfm`.
+  `notewaraq-cli run settings.default_format.set format=cmgfm`.
 
 The current page's format and save state are shown in the status bar. Hover over them to see
 the page's folder path. The source, search and full-page buttons stay above the note.

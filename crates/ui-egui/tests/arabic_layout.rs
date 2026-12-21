@@ -3,8 +3,8 @@
 //! and `char_at` (and `docs/gaps.md`) should be revisited.
 
 use egui_kittest::Harness;
-use notecraft_model::Dir;
-use notecraft_ui_egui::{fonts, pageedit, pagetext, theme::Theme};
+use notewaraq_model::Dir;
+use notewaraq_ui_egui::{fonts, pageedit, pagetext, theme::Theme};
 
 /// A harness with NoteWaraq's fonts in it, which is what puts Arabic glyphs there at all.
 fn harness() -> Harness<'static> {
@@ -95,7 +95,7 @@ fn latin_hit_testing_is_unchanged() {
 fn parley_and_egui_agree_on_the_width_of_an_arabic_run() {
     let t = Theme::DEFAULT.tokens();
     let h = harness();
-    let mut text = notecraft_text::Text::new();
+    let mut text = notewaraq_text::Text::new();
     for sample in ["مرحبا", "مرحبا بالعالم", LINE] {
         for size in [14.0f32, 16.0, 22.0] {
             let parley = text.layout(sample, size, None).width();
@@ -116,8 +116,8 @@ fn parley_and_egui_agree_on_the_width_of_an_arabic_run() {
 /// between the Arabic, and the page really draws through that painter.
 #[test]
 fn a_number_inside_an_arabic_line_is_drawn_in_order() {
-    use notecraft_formats::markdown;
-    use notecraft_ui_egui::bidi;
+    use notewaraq_formats::markdown;
+    use notewaraq_ui_egui::bidi;
     let t = Theme::DEFAULT.tokens();
     let line = "السعر 17 ريال";
     assert!(bidi::is_mixed(line), "this is the case egui gets wrong");
@@ -136,7 +136,7 @@ fn a_number_inside_an_arabic_line_is_drawn_in_order() {
     // picture egui paints by itself, because egui puts the digits the other way round.
     let blocks = markdown::parse(line);
     let page = render(move |ui| {
-        notecraft_ui_egui::preview::show(ui, &blocks, std::path::Path::new("."), &Theme::DEFAULT.tokens(), Some(Dir::Rtl), &Default::default());
+        notewaraq_ui_egui::preview::show(ui, &blocks, std::path::Path::new("."), &Theme::DEFAULT.tokens(), Some(Dir::Rtl), &Default::default());
     });
     let plain_egui = render(move |ui| {
         let t = Theme::DEFAULT.tokens();

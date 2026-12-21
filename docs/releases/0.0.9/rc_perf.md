@@ -1,4 +1,4 @@
-# NoteCraft v0.0.8 Release Candidate - Performance & Instrumentation
+# NoteWaraq v0.0.8 Release Candidate - Performance & Instrumentation
 
 **Status:** Planning & Investigation  
 **Target Release:** Q4 2026 or Q1 2027  
@@ -9,7 +9,7 @@
 
 ## Vision
 
-Make NoteCraft's performance **visible, measurable, and optimizable**. By v0.0.8, developers and users should understand:
+Make NoteWaraq's performance **visible, measurable, and optimizable**. By v0.0.8, developers and users should understand:
 - Where time is spent (profiling)
 - Where memory is allocated (memory analysis)
 - How to identify and fix bottlenecks
@@ -21,7 +21,7 @@ This is **not about shipping faster code in v0.0.8**, but about **building the t
 ## Phase 1: Instrumentation Infrastructure (v0.0.8)
 
 ### Goal
-Add lightweight instrumentation to NoteCraft so performance data can be collected without impacting production users.
+Add lightweight instrumentation to NoteWaraq so performance data can be collected without impacting production users.
 
 ### Tier 1: Core Instrumentation (Mandatory)
 
@@ -101,7 +101,7 @@ Create a standalone tool that consumes tracing logs and generates performance vi
 - **Statistical summaries:** Min/max/median/p95/p99
 
 **2.3 Integration**
-- [ ] CLI tool: `notecraft-perf-analyze <logfile>`
+- [ ] CLI tool: `notewaraq-perf-analyze <logfile>`
 - [ ] HTML dashboard: Interactive performance explorer
 - [ ] CI integration: Auto-generate reports on benchmarks
 
@@ -155,7 +155,7 @@ fn render_frame(ctx: &Context) -> Response {
 
 **Usage:**
 ```bash
-RUST_LOG=debug cargo run --bin notecraft
+RUST_LOG=debug cargo run --bin notewaraq
 # Outputs structured timing data
 ```
 
@@ -164,7 +164,7 @@ RUST_LOG=debug cargo run --bin notecraft
 **1. Collect Data**
 ```bash
 # Terminal 1: Run with tracing
-RUST_LOG=debug cargo run --bin notecraft > /tmp/perf.log 2>&1
+RUST_LOG=debug cargo run --bin notewaraq > /tmp/perf.log 2>&1
 
 # Terminal 2: Load notebook, edit, render, etc.
 # Ctrl-C to stop
@@ -172,7 +172,7 @@ RUST_LOG=debug cargo run --bin notecraft > /tmp/perf.log 2>&1
 
 **2. Generate Flamegraph**
 ```bash
-CARGO_PROFILE_RELEASE_DEBUG=true cargo flamegraph --bin notecraft
+CARGO_PROFILE_RELEASE_DEBUG=true cargo flamegraph --bin notewaraq
 open flamegraph.svg
 ```
 
@@ -183,7 +183,7 @@ open flamegraph.svg
 
 **4. Investigate**
 ```bash
-RUST_LOG=info,notecraft::formats=debug cargo run --bin notecraft
+RUST_LOG=info,notewaraq::formats=debug cargo run --bin notewaraq
 # Focus on specific module
 ```
 
@@ -375,7 +375,7 @@ RUST_LOG=info,notecraft::formats=debug cargo run --bin notecraft
 
 - `rc_feature.md` - v0.0.8 feature planning (perf is P1 item #2)
 - `work/PERF_INSTRUMENTATION.md` - Detailed research on Rust profiling tools
-- `docs/profiling.md` - User guide for profiling NoteCraft (to be created)
+- `docs/profiling.md` - User guide for profiling NoteWaraq (to be created)
 - `work/perf-baseline-0.0.6.md` - Performance baseline (to be created)
 
 ---
@@ -393,16 +393,16 @@ RUST_LOG=info,notecraft::formats=debug cargo run --bin notecraft
 
 ```bash
 # Development: Run with tracing enabled
-RUST_LOG=debug cargo run --bin notecraft
+RUST_LOG=debug cargo run --bin notewaraq
 
 # Production-like: Just info level
-RUST_LOG=info cargo run --bin notecraft
+RUST_LOG=info cargo run --bin notewaraq
 
 # Specific module: Quiet except formats parsing
-RUST_LOG=info,notecraft::formats=debug cargo run --bin notecraft
+RUST_LOG=info,notewaraq::formats=debug cargo run --bin notewaraq
 
 # Generate flamegraph
-CARGO_PROFILE_RELEASE_DEBUG=true cargo flamegraph --bin notecraft
+CARGO_PROFILE_RELEASE_DEBUG=true cargo flamegraph --bin notewaraq
 
 # Run benchmarks
 cargo bench --bench page_parsing

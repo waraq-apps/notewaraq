@@ -16,7 +16,7 @@
 - **NSAttributedString:** Handles direction
 - **Status:** Mature, well-tested
 
-## NoteCraft on macOS
+## NoteWaraq on macOS
 
 - **GUI Framework:** egui (custom Rust)
 - **Shaping:** parley + HarfBuzz (via shaping crate)
@@ -41,7 +41,7 @@
 - [ ] Mission Control (app switching) doesn't corrupt
 - [ ] Dark mode works
 
-## Wordcraft on macOS
+## Wordwaraq on macOS
 
 - **Engine:** Native macOS text engine
 - **Bidi:** Excellent (built-in)

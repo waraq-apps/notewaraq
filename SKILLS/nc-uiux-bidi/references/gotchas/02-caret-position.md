@@ -26,7 +26,7 @@ Click at visual position "3" -> lands at logical offset 6, not offset 0
 
 ## Solution
 
-**NoteCraft verified in tests:**
+**NoteWaraq verified in tests:**
 - Use parley's layout output, which maps character positions correctly
 - Don't use visual x-position as text index (skill rule #1)
 - Test specifically: `a_click_inside_a_vowelled_letter_lands_beside_it`
@@ -52,6 +52,6 @@ for run in runs {
 
 ## References
 
-- NoteCraft test: `crates/ui-egui/tests/rtl_quality.rs::a_click_inside_a_vowelled_letter_lands_beside_it`
+- NoteWaraq test: `crates/ui-egui/tests/rtl_quality.rs::a_click_inside_a_vowelled_letter_lands_beside_it`
 - Unicode Bidi: https://www.unicode.org/reports/tr9/ (UAX #9, Rules L1-L4)
 - parley layout engine: https://github.com/linebender/parley

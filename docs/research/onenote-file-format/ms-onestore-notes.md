@@ -149,7 +149,7 @@ OneDrive and written by OneNote for Windows 10 are in it: the header's
 one. Desktop files, like the owner's backup, are the on-disk revision store
 described above.
 
-How NoteCraft reads it (`crates/onenote/src/packaged.rs`, from [MS-ONESTORE] 2.7
+How NoteWaraq reads it (`crates/onenote/src/packaged.rs`, from [MS-ONESTORE] 2.7
 and 2.8 and [MS-FSSHTTPB] 2.2.1):
 
 - After the 64-byte GUID header and 4 reserved bytes: a 32-bit stream object

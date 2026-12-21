@@ -17,24 +17,24 @@ All 5 phases implemented and compiled successfully:
 
 ### Prerequisites
 ```bash
-cd Z:\dev\p-NoteCraft\.repos\o-NoteCraft_2
+cd Z:\dev\p-NoteWaraq\.repos\o-NoteWaraq_2
 # Use temp target to avoid VirtualBox file lock issues:
-$env:CARGO_TARGET_DIR = "C:\Users\mameen\AppData\Local\Temp\notecraft_target"
+$env:CARGO_TARGET_DIR = "C:\Users\mameen\AppData\Local\Temp\notewaraq_target"
 ```
 
 ### Build
 ```bash
-cargo build -p notecraft
-# Binary: C:\Users\mameen\AppData\Local\Temp\notecraft_target\debug\notecraft.exe
+cargo build -p notewaraq
+# Binary: C:\Users\mameen\AppData\Local\Temp\notewaraq_target\debug\notewaraq.exe
 ```
 
 ### Run with Logging
 ```bash
-$env:RUST_LOG = "notecraft_ui_egui=debug"
-notecraft --notebooks <your-notebook-path> --control 47123
+$env:RUST_LOG = "notewaraq_ui_egui=debug"
+notewaraq --notebooks <your-notebook-path> --control 47123
 ```
 
-Log location: `%APPDATA%\NoteCraft\notecraft.log`
+Log location: `%APPDATA%\NoteWaraq\notewaraq.log`
 
 ---
 

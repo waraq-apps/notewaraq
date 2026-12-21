@@ -6,7 +6,7 @@
 #
 # Reads the GitHub secrets LINUX_GPG_PRIVATE_KEY (ASCII-armoured private key) and
 # LINUX_GPG_PASSPHRASE from the environment. Writes SHA256SUMS.txt.asc (a detached signature)
-# and notecraft-linux-signing.public.asc into the folder. With no key set, it prints a warning
+# and notewaraq-linux-signing.public.asc into the folder. With no key set, it prints a warning
 # and exits 0, the same as packaging/windows/sign.ps1: the release is then published unsigned.
 set -euo pipefail
 
@@ -32,11 +32,11 @@ printf '%s' "$LINUX_GPG_PASSPHRASE" | gpg --batch --yes --quiet --pinentry-mode 
     --passphrase-fd 0 --local-user "$FPR" --armor --detach-sign \
     --output "$DIST/SHA256SUMS.txt.asc" "$DIST/SHA256SUMS.txt"
 
-gpg --batch --quiet --armor --export "$FPR" > "$DIST/notecraft-linux-signing.public.asc"
+gpg --batch --quiet --armor --export "$FPR" > "$DIST/notewaraq-linux-signing.public.asc"
 
 # Check the signature we just wrote, against the public key we just exported.
 VERIFY_HOME="$(mktemp -d)"
 trap 'rm -rf "$GNUPG_HOME" "$VERIFY_HOME"' EXIT
-GNUPGHOME="$VERIFY_HOME" gpg --batch --quiet --import "$DIST/notecraft-linux-signing.public.asc"
+GNUPGHOME="$VERIFY_HOME" gpg --batch --quiet --import "$DIST/notewaraq-linux-signing.public.asc"
 GNUPGHOME="$VERIFY_HOME" gpg --batch --quiet --verify "$DIST/SHA256SUMS.txt.asc" "$DIST/SHA256SUMS.txt"
 echo "sign-checksums: signed SHA256SUMS.txt with key $FPR"

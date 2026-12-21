@@ -1,5 +1,5 @@
 //! Logic for the font name and size boxes, with no egui in it, so it can move to a shared library
-//! later without changes. Ported from WordCraft's `widgets/combo.rs` (font matching and recents)
+//! later without changes. Ported from WordWaraq's `widgets/combo.rs` (font matching and recents)
 //! and its font dialog (size check). Keep this file free of UI types.
 
 /// Separates the names of the recent list when it is saved. A family name cannot contain it.
@@ -21,7 +21,7 @@ pub const RECENT_CAP: usize = 8;
 
 /// Indices of the `items` matching `query`, ignoring case: exact matches, then names starting with
 /// it, then names containing it, each group in list order. A blank query matches everything.
-/// (WordCraft's ranking; NoteWaraq used list order only before this.)
+/// (WordWaraq's ranking; NoteWaraq used list order only before this.)
 pub fn matches(query: &str, items: &[String]) -> Vec<usize> {
     let q = query.trim().to_lowercase();
     if q.is_empty() {

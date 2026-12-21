@@ -1,12 +1,12 @@
-# NoteCraft Issue Prioritization
+# NoteWaraq Issue Prioritization
 
 Status: Draft, for owner review. Not adopted.
 Date: 2026-11-17.
-Repository: AlienTechSoftware/notecraft.
+Repository: AlienTechSoftware/notewaraq.
 
 ## 1. Purpose
 
-This document defines how NoteCraft issues are prioritized. It gives every
+This document defines how NoteWaraq issues are prioritized. It gives every
 issue one priority, P0 to P3, derived from two axes: Impact and Urgency.
 
 The system exists so that triage is repeatable. Two people scoring the same
@@ -245,7 +245,7 @@ A parity issue that fails to reproduce a OneNote P1 scenario is P1.
 
 - Parity issues are linked to OneNote. Each one reproduces a OneNote
   scenario: a task the user performs in OneNote.
-- If the scenario is P1 in OneNote, missing it in NoteCraft is a P1
+- If the scenario is P1 in OneNote, missing it in NoteWaraq is a P1
   issue. P1 in OneNote means a core scenario the user relies on daily
   and would notice immediately if it were missing or broken.
 - The P1 scenario list is decided by the owner, not assumed. Until the
@@ -363,7 +363,7 @@ the existing scheme:
 
 ## 12. Worked examples
 
-These examples apply the system to real NoteCraft issues. They are scored
+These examples apply the system to real NoteWaraq issues. They are scored
 as of 2026-11-17 and will change as the issues change.
 
 ### #19: OneNote import drops page content

@@ -6,7 +6,7 @@
 | Title | Ink drawings as a model block that keeps the original stroke data |
 | Status | Accepted by the owner (section 8). Implementation in progress. |
 | Version of this RFC | `ink-rfc 0.1-draft` |
-| Owner | The NoteCraft owner. Working skills: `nc-dom-ser`, `nc-uiux-drawing`. |
+| Owner | The NoteWaraq owner. Working skills: `nc-dom-ser`, `nc-uiux-drawing`. |
 | Affects | `crates/formats` (`markdown.rs`, `render.rs`), `crates/model`, `crates/import` (OneNote ink), `crates/onenote` (ink reader), `SKILLS/nc-dom-ser/references/fidelity-matrix.md` (Ink Drawings rows), `docs/ink-and-pressure.md` |
 | Related | RFC 0001, RFC 0002, `docs/ink-and-pressure.md`, `SKILLS/nc-uiux-drawing/references/ink-scaling-and-edge-treatment.md` |
 

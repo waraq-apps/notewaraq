@@ -1,10 +1,10 @@
-//! NoteCraft OCR lab: a manual test and label tool for OCR. It runs the product's own OCR code
-//! (`notecraft-ocr`) on a folder of pictures, shows what it reads over the picture, and lets a
+//! NoteWaraq OCR lab: a manual test and label tool for OCR. It runs the product's own OCR code
+//! (`notewaraq-ocr`) on a folder of pictures, shows what it reads over the picture, and lets a
 //! person draw and correct the true boxes and text. It is for testing only and is never shipped.
 //!
-//! Usage: `cargo run -p notecraft-ocr-lab -- [--folder <dir>] [--models <dir>]`
+//! Usage: `cargo run -p notewaraq-ocr-lab -- [--folder <dir>] [--models <dir>]`
 //! `--folder` defaults to the OCR fixtures in the repository. `--models` (or the environment
-//! variable NOTECRAFT_OCR_MODELS) is the folder holding `text-detection.onnx` and
+//! variable NOTEWARAQ_OCR_MODELS) is the folder holding `text-detection.onnx` and
 //! `text-recognition.onnx`.
 
 mod app;
@@ -47,7 +47,7 @@ fn main() -> eframe::Result {
     let models = argument(&args, "--models")
         .map(PathBuf::from)
         .or_else(|| saved.models.clone())
-        .or_else(|| std::env::var("NOTECRAFT_OCR_MODELS").ok().map(PathBuf::from));
+        .or_else(|| std::env::var("NOTEWARAQ_OCR_MODELS").ok().map(PathBuf::from));
     let log = telemetry::Log::open(&lab_root().join("local").join("ocr-lab.log"));
     if args.iter().any(|a| a == "--check") {
         std::process::exit(check(&folder, models.as_deref(), log));
@@ -67,22 +67,22 @@ fn main() -> eframe::Result {
     // lab.restore_open_path(saved.open_path.clone());
     // lab.restore_ribbon(saved.ribbon_tab.clone(), saved.ribbon_folded);
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_inner_size([1400.0, 900.0]).with_title("NoteCraft OCR lab").with_decorations(false),
+        viewport: egui::ViewportBuilder::default().with_inner_size([1400.0, 900.0]).with_title("NoteWaraq OCR lab").with_decorations(false),
         ..Default::default()
     };
-    eframe::run_native("NoteCraft OCR lab", options, Box::new(move |_cc| Ok(Box::new(Shell(lab)))))
+    eframe::run_native("NoteWaraq OCR lab", options, Box::new(move |_cc| Ok(Box::new(Shell(lab)))))
 }
 
 /// Headless run for a test folder: reads every picture with the product's engine, scores it
 /// against its label file and prints one line per picture. Exits 1 when a picture cannot be read.
 fn check(folder: &Path, models: Option<&Path>, mut log: telemetry::Log) -> i32 {
     let Some(models) = models else {
-        eprintln!("--check needs --models <folder> (or NOTECRAFT_OCR_MODELS)");
+        eprintln!("--check needs --models <folder> (or NOTEWARAQ_OCR_MODELS)");
         return 2;
     };
     let mut timings = Vec::new();
     let reader = match telemetry::timed("model load", &mut timings, || {
-        notecraft_ocr::OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx"))
+        notewaraq_ocr::OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx"))
     }) {
         Ok(reader) => reader,
         Err(e) => {

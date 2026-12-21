@@ -234,8 +234,8 @@ def create_docx():
                 p.add_run('\n')
             p.add_run(f'[*] {point}')
 
-    doc.save('wordcraft_rtl_test_samples.docx')
-    print('[OK] Created: wordcraft_rtl_test_samples.docx')
+    doc.save('wordwaraq_rtl_test_samples.docx')
+    print('[OK] Created: wordwaraq_rtl_test_samples.docx')
 
 def create_html():
     """Create HTML with embedded images."""
@@ -297,9 +297,9 @@ def create_html():
 </body>
 </html>'''
 
-    with open('wordcraft_rtl_test_samples.html', 'w', encoding='utf-8') as f:
+    with open('wordwaraq_rtl_test_samples.html', 'w', encoding='utf-8') as f:
         f.write(html)
-    print('[OK] Created: wordcraft_rtl_test_samples.html')
+    print('[OK] Created: wordwaraq_rtl_test_samples.html')
 
 # ============================================================================
 # MAIN

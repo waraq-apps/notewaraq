@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-controls
-description: Build and review NoteCraft buttons, split buttons, dropdowns, menus, hover states, hit targets, and keyboard interaction.
+description: Build and review NoteWaraq buttons, split buttons, dropdowns, menus, hover states, hit targets, and keyboard interaction.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,7 +11,7 @@ metadata:
 
 ## Job to be done
 
-Implement NoteCraft interaction controls with clear hit regions, keyboard behavior, states, and selection semantics.
+Implement NoteWaraq interaction controls with clear hit regions, keyboard behavior, states, and selection semantics.
 
 Use this skill for buttons, ribbon controls, menus, galleries, split controls, toolbars, embedded
 object hit testing, selection, dragging, and small interaction regressions.

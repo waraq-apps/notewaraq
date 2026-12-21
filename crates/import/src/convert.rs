@@ -4,9 +4,9 @@
 //! the block model both page formats are written from, and hands every picture and file to
 //! the caller to store beside the page. Nothing here touches the file system.
 
-use notecraft_formats::markdown::{Block, Span};
-use notecraft_model::Container;
-use notecraft_onenote::{Content, List, Page, Run, Store};
+use notewaraq_formats::markdown::{Block, Span};
+use notewaraq_model::Container;
+use notewaraq_onenote::{Content, List, Page, Run, Store};
 
 use crate::file_data::FileData;
 use crate::ink::PER_HALF_INCH;
@@ -499,13 +499,13 @@ mod tests {
     }
 
     fn empty_store() -> Store {
-        let data = notecraft_onenote::testing::OneNote::new().finish();
-        notecraft_onenote::read(&data).expect("an empty section reads")
+        let data = notewaraq_onenote::testing::OneNote::new().finish();
+        notewaraq_onenote::read(&data).expect("an empty section reads")
     }
 
     #[test]
     fn a_page_with_ink_keeps_its_boxes_where_they_were_and_pictures_their_size() {
-        use notecraft_onenote::{Ink, InkPoint, InkStroke, Place};
+        use notewaraq_onenote::{Ink, InkPoint, InkStroke, Place};
         let line = |t: &str| Content::Text { runs: vec![Run { text: t.into(), ..Run::default() }], list: None, depth: 0 };
         let stroke = InkStroke { points: vec![InkPoint { x: 1.0, y: 1.0, pressure: None }], colour: None, width: 0.1, highlighter: false };
         let page = Page {
@@ -515,7 +515,7 @@ mod tests {
             places: vec![Place { x: Some(2.0), y: Some(5.0), width: Some(10.0), picture: None, blocks: 2 }, Place { blocks: 2, ..Place::default() }],
             ink: Ink { strokes: vec![stroke], unread: 0, ..Ink::default() },
         };
-        let store = notecraft_onenote::read(&notecraft_onenote::testing::OneNote::new().finish()).expect("an empty section");
+        let store = notewaraq_onenote::read(&notewaraq_onenote::testing::OneNote::new().finish()).expect("an empty section");
         let out = convert_page(&store, &[], &page, false, &mut |_, _| None);
         let boxes = out.boxes.expect("boxes");
         assert_eq!(boxes.iter().map(|b| b.blocks).sum::<usize>(), out.blocks.len());

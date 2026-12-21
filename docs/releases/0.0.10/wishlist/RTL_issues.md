@@ -2,5 +2,5 @@
 
 ## Wishlist items
 
-- Kashida justification for both DocCraft and NoteCraft
+- Kashida justification for both DocWaraq and NoteWaraq
 - Correct the arrow placement in paragraph direction (RTL/LTR)

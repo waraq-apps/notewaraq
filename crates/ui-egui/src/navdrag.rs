@@ -6,7 +6,7 @@
 //! letting go anywhere it cannot go, leaves everything where it was. A press that hardly moves
 //! is still a click and opens the row, as before.
 
-use notecraft_model::NodeKind;
+use notewaraq_model::NodeKind;
 use std::path::{Path, PathBuf};
 
 /// What is being carried.

@@ -56,7 +56,7 @@ impl Recorder {
             let (started, startup) = std::sync::mpsc::sync_channel(1);
             let (state, output) = (shared.clone(), path.to_path_buf());
             let worker = std::thread::Builder::new()
-                .name("craft-recorder".into())
+                .name("waraq-recorder".into())
                 .spawn(move || {
                     let setup = crate::capture::Capture::start(device.as_deref()).and_then(|capture| {
                         let writer = crate::wav::WavWriter::create(&output, capture.rate)?;

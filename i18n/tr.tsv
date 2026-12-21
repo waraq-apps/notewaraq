@@ -17,7 +17,7 @@
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	Yeni bir not defteri, {folder} içinde bulunan ve içinde bir bölüm ile bir sayfa yer alan bir klasördür.
 @id	ui.a_new_page_in_this_section	Bu bölümde yeni bir sayfa
 @id	ui.a_new_section_in_the_chosen_notebook	Seçilen not defterinde yeni bir bölüm
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	Sayfanın yanında, GridCraft'ta açılan yeni bir elektronik tablo
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	Sayfanın yanında, SheetsWaraq'ta açılan yeni bir elektronik tablo
 @id	ui.a_numbered_list	Numaralı liste
 @id	ui.a_page_here	Buraya bir sayfa
 @id	ui.a_row_above_the_caret_s	İmlecin bulunduğu satırın üstüne bir satır
@@ -26,8 +26,8 @@
 @id	ui.a_table_pick_its_size	Bir tablo: boyutunu seçin
 @id	ui.a_tag_goes_on_a_line_of_text	Metin satırına bir etiket eklenir
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Bu satıra yapılacaklar kutusu (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Kendi sayfalarında gösterilen bir NoteWaraq turu. İlk başlatmada boş not defterleri klasörüne eklenir; bu işlem onu yeniden ekler veya hâlâ buradaysa açar.
-@id	ui.about_notecraft	NoteWaraq Hakkında
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	Kendi sayfalarında gösterilen bir NoteWaraq turu. İlk başlatmada boş not defterleri klasörüne eklenir; bu işlem onu yeniden ekler veya hâlâ buradaysa açar.
+@id	ui.about_notewaraq	NoteWaraq Hakkında
 @id	ui.accent_accent	Vurgu: {accent}
 @id	ui.accept	Kabul Et
 @id	ui.add	Ekle
@@ -46,7 +46,7 @@
 @id	ui.added_a_link_to_name_at_the_end_of_the_page	Sayfanın sonuna {name} bağlantısı eklendi
 @id	ui.added_a_tool	{tool} eklendi
 @id	ui.address	Adres
-@id	ui.android_no_file_picker	Android henüz bu dosya iletişim kutusunu gösteremiyor. Not defterleri Android/data/com.alientechsoftware.notecraft/files/NoteWaraq konumundadır.
+@id	ui.android_no_file_picker	Android henüz bu dosya iletişim kutusunu gösteremiyor. Not defterleri Android/data/com.alientechsoftware.notewaraq/files/NoteWaraq konumundadır.
 @id	ui.the_line_changed_put_the_link_in_again	Satır değişti; bağlantıyı yeniden ekleyin
 @id	ui.select_words_in_one_line_for_a_link	Bağlantı için tek bir satırdaki sözcükleri seçin
 @id	ui.that_address_cannot_be_used_for_a_link	Bu adres bağlantı için kullanılamaz
@@ -58,7 +58,7 @@
 @id	ui.all_of_them_live_in_folder	Hepsi {folder} içinde yer alır
 @id	ui.always_on_top	Her zaman üstte
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	TeX ile yazılmış bir denklem: başlamak için birini seçin
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Uygulama tercihleri sıfırlandı. Tüm varsayılanları uygulamak için NoteWaraq'ı yeniden başlatın.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	Uygulama tercihleri sıfırlandı. Tüm varsayılanları uygulamak için NoteWaraq'ı yeniden başlatın.
 @id	ui.appearance	Görünüm
 @id	ui.append_link	Bağlantıyı sona ekle
 @id	ui.application_preferences	Uygulama tercihleri
@@ -142,8 +142,8 @@
 @id	ui.bullets	Madde İşaretleri
 @id	ui.cancel	İptal
 @id	ui.cancel_import	İçe aktarmayı iptal et
-@id	ui.cannot_open_gridcraft_error	GridCraft açılamıyor: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	Tablo GridCraft'ta açılamıyor: {error}
+@id	ui.cannot_open_sheetswaraq_error	SheetsWaraq açılamıyor: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	Tablo SheetsWaraq'ta açılamıyor: {error}
 @id	ui.cannot_read_the_picture_error	Resim okunamıyor: {error}
 @id	ui.cannot_save_the_pasted_picture_error	Yapıştırılan resim kaydedilemiyor: {error}
 @id	ui.cannot_write_name_error	{name} yazılamıyor: {error}
@@ -160,7 +160,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Sayfalarını görmek için bir bölüm seçin.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	İmleç konumuna eklenecek bir simge seçin
 @id	ui.choose_how_to_insert_a_picture	Resmin nasıl ekleneceğini seçin
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	NoteWaraq'ın yerel olarak neleri kaydedeceğini seçin. Hiçbir veri otomatik olarak karşıya yüklenmez.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	NoteWaraq'ın yerel olarak neleri kaydedeceğini seçin. Hiçbir veri otomatik olarak karşıya yüklenmez.
 @id	ui.chosen_for_this_page	bu sayfa için seçildi
 @id	ui.circle	Daire
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Tüm yerel telemetri oturumları ve dışa aktarılan telemetri ZIP dosyaları temizlensin mi?
@@ -195,7 +195,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	İletişim
 @id	ui.convert	Dönüştür
-@id	ui.convert_to_gridcraft_2	GridCraft'a\nDönüştür
+@id	ui.convert_to_sheetswaraq_2	SheetsWaraq'a\nDönüştür
 @id	ui.copied	Kopyalandı
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Dosyayı kopyalar ve yazdırılan her sayfa için bir resim ekler.
 @id	ui.copy	Kopyala
@@ -324,7 +324,7 @@
 @id	ui.green	Yeşil
 @id	ui.green_2	yeşil
 @id	ui.grey	gri
-@id	ui.gridcraft_is_not_installed	GridCraft yüklü değil
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq yüklü değil
 @id	ui.help	Yardım
 @id	ui.hide	Gizle
 @id	ui.hide_everything_but_the_page	Sayfa dışındaki her şeyi gizle
@@ -411,7 +411,7 @@
 @id	ui.local_diagnostics	Yerel tanılama
 @id	ui.local_diagnostics_and_usage	Yerel tanılama ve kullanım
 @id	ui.logging_folder_folder	Günlük klasörü: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Günlükler ve telemetri verileri bu cihazda kalır. NoteWaraq bunları otomatik olarak göndermez.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	Günlükler ve telemetri verileri bu cihazda kalır. NoteWaraq bunları otomatik olarak göndermez.
 @id	ui.magenta	Macenta
 @id	ui.make_subpage	Alt Sayfa Yap
 @id	ui.make_the_page_larger	Sayfayı büyüt
@@ -456,12 +456,12 @@
 @id	ui.name_2	Ad
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} henüz geliştirilmedi. Nelerin geleceğini görmek için yol haritasına bakın.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} artık bu sayfanın klasöründe bir dosya
-@id	ui.name_is_open_in_gridcraft	{name}, GridCraft'ta açık
+@id	ui.name_is_open_in_sheetswaraq	{name}, SheetsWaraq'ta açık
 @id	ui.name_not_used_by_the_page	{name}: sayfa tarafından kullanılmıyor
 @id	ui.narrow	Dar
 @id	ui.narrow_ruled	Dar çizgili
-@id	ui.new_gridcraft_spreadsheet	Yeni GridCraft Elektronik Tablosu
-@id	ui.new_gridcraft_spreadsheet_not_installed	Yeni GridCraft Elektronik Tablosu (yüklü değil)
+@id	ui.new_sheetswaraq_spreadsheet	Yeni SheetsWaraq Elektronik Tablosu
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	Yeni SheetsWaraq Elektronik Tablosu (yüklü değil)
 @id	ui.new_notebook	Yeni not defteri
 @id	ui.new_notebook_2	Yeni not defteri...
 @id	ui.new_page	Yeni sayfa
@@ -483,7 +483,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Henüz not defteri yok. "Yeni not defteri" seçeneğini kullanın.
 @id	ui.no_pages_in_this_section_yet	Bu bölümde henüz sayfa yok.
 @id	ui.no_pages_match	Eşleşen sayfa yok.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Henüz kayıtlı sürüm yok. NoteWaraq, sayfa değiştiğinde bir kopya saklar.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	Henüz kayıtlı sürüm yok. NoteWaraq, sayfa değiştiğinde bir kopya saklar.
 @id	ui.none	Yok
 @id	ui.normal_view	Normal\ngörünüm
 @id	ui.not_built	Geliştirilmedi
@@ -510,11 +510,11 @@
 @id	ui.notebooks_folder_folder	Not defterleri klasörü: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Açtığınız not defterleri burada görünür.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq, bu sayfa tarafından referans verilmeyen bir ek buldu:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq, oluşturulmuş simgesi olmayan bir ek buldu:
-@id	ui.notecraft_ruled	NoteWaraq çizgili
-@id	ui.notecraft_squares	NoteWaraq kareli
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq, bu sayfa tarafından referans verilmeyen bir ek buldu:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq, oluşturulmuş simgesi olmayan bir ek buldu:
+@id	ui.notewaraq_ruled	NoteWaraq çizgili
+@id	ui.notewaraq_squares	NoteWaraq kareli
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Düz klasörler hâlinde notlar. Başlamak için bir sayfa açın veya not defteri oluşturun.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path} konumunda hiçbir şey yok: bağlantı orada olmayan bir sayfayı veya dosyayı işaret ediyor
 @id	ui.nothing_here_can_show_this_kind_of_file	Burada bu tür bir dosyayı gösterebilecek hiçbir şey yok.
@@ -640,7 +640,7 @@
 @id	ui.replay	Yeniden oynat
 @id	ui.reset_app_preferences	Uygulama tercihlerini sıfırla
 @id	ui.reset_app_preferences_2	Uygulama tercihlerini sıfırla…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteWaraq'ın kayıtlı tercihleri yerleşik varsayılanlarına sıfırlansın mı?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	NoteWaraq'ın kayıtlı tercihleri yerleşik varsayılanlarına sıfırlansın mı?
 @id	ui.reset_preferences	Tercihleri sıfırla
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Temaları, düzeni, şerit seçimlerini ve diğer kayıtlı NoteWaraq tercihlerini varsayılanlarına sıfırlayın.
 @id	ui.restore	Geri yükle
@@ -724,7 +724,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Metin parçası yönü
-@id	ui.thank_you_for_trying_notecraft	NoteWaraq'ı denediğiniz için teşekkür ederiz!
+@id	ui.thank_you_for_trying_notewaraq	NoteWaraq'ı denediğiniz için teşekkür ederiz!
 @id	ui.that_file_has_nothing_in_it_to_put_back	Bu dosyada geri yüklenecek bir şey yok
 @id	ui.that_file_is_not_in_this_page_s_folder	Bu dosya bu sayfanın klasöründe değil
 @id	ui.that_is_not_something_a_page_can_hold	Bir sayfa bu tür bir içerik barındıramaz
@@ -736,7 +736,7 @@
 @id	ui.the_file_could_not_be_opened_error	Dosya açılamadı: {error}
 @id	ui.the_file_is_gone	Dosya artık yok
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Dosya diskten kaldırılır. Geri al işlemi dosyayı geri getirmez.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Dosya güvende. NoteWaraq sayfanın sonuna dosyaya giden bir bağlantı ekleyebilir.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	Dosya güvende. NoteWaraq sayfanın sonuna dosyaya giden bir bağlantı ekleyebilir.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Dosya eklenemedi: ekleme komutu beklenmeyen bir sonuç döndürdü.
 @id	ui.the_folder_could_not_be_opened_error	Klasör açılamadı: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	Biçim, sayfa oluşturulurken belirlenir
@@ -744,7 +744,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Son araç rafta kalır
 @id	ui.the_notebook_could_not_be_deleted_error	Not defteri silinemedi: {error}
 @id	ui.the_notebook_or_section_setting	not defteri veya bölüm ayarı
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Özgün dosya hâlâ güvende. NoteWaraq yanındaki simgeyi yeniden oluşturabilir.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	Özgün dosya hâlâ güvende. NoteWaraq yanındaki simgeyi yeniden oluşturabilir.
 @id	ui.the_page_beside_the_notebooks	Not defterlerinin yanındaki sayfa
 @id	ui.the_page_is_colour	Sayfa rengi: {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	Sayfa, temanın kendi renginde
@@ -775,7 +775,7 @@
 @id	ui.this_is_the_last_page	Bu son sayfa
 @id	ui.this_notebook_s_recycle_bin_is_empty	Bu not defterinin geri dönüşüm kutusu boş.
 @id	ui.this_page	Bu sayfa
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Bu sayfa, NoteWaraq'ın henüz düzenleyemediği biçimlendirme içeriyor; bu yüzden olduğu gibi gösteriliyor.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	Bu sayfa, NoteWaraq'ın henüz düzenleyemediği biçimlendirme içeriyor; bu yüzden olduğu gibi gösteriliyor.
 @id	ui.this_page_reads_left_to_right	Bu sayfa soldan sağa okunur
 @id	ui.this_page_reads_right_to_left	Bu sayfa sağdan sola okunur
 @id	ui.this_paragraph_decides_from_its_own_first_letter	Bu paragraf yönünü kendi ilk harfine göre belirler
@@ -815,7 +815,7 @@
 @id	ui.undo_stroke	Çizgiyi\ngeri al
 @id	ui.unread	Okunmamış
 @id	ui.updated_the_welcome_notebook	Karşılama not defteri güncellendi
-@id	ui.use_notecraft_s_own_title_bar	NoteWaraq'ın kendi başlık çubuğunu kullan
+@id	ui.use_notewaraq_s_own_title_bar	NoteWaraq'ın kendi başlık çubuğunu kullan
 @id	ui.use_the_system_title_bar	Sistem başlık çubuğunu kullan
 @id	ui.version_version_alpha	Sürüm {version} (alfa)
 @id	ui.very_large	Çok büyük
@@ -824,7 +824,7 @@
 @id	ui.views	Görünümler
 @id	ui.warn	uyarı
 @id	ui.web_site_to_visit	Ziyaret edilecek web sitesi
-@id	ui.welcome_to_notecraft	NoteWaraq'a Hoş Geldiniz
+@id	ui.welcome_to_notewaraq	NoteWaraq'a Hoş Geldiniz
 @id	ui.what_should_happen_to_this_file	Bu dosyaya ne yapılsın?
 @id	ui.what_to_add	Ne eklenecek
 @id	ui.wide	Geniş
@@ -832,7 +832,7 @@
 @id	ui.window	Pencere
 @id	ui.write_anywhere_on_the_page	Sayfanın herhangi bir yerine yazın
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	Çizimi, başkasına göndermek üzere kalem verileri olmadan yeniden yazın
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	Tabloyu dışa aktarıp GridCraft'ta açın
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	Tabloyu dışa aktarıp SheetsWaraq'ta açın
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	Sarı
@@ -914,7 +914,7 @@
 @id	ui.insert_space_how	Daha fazla alan istediğiniz yerde aşağı, alanı azaltmak için yukarı sürükleyin. Esc aracı bırakır.
 @id	ui.pen_keys_typing	Yazma (Alt+0)
 @id	ui.pen_keys_picked	Kalem {number} (Alt+{number})
-@id	ui.spreadsheet_gridcraft_is_not_installed	Elektronik tablo: GridCraft yüklü değil
+@id	ui.spreadsheet_sheetswaraq_is_not_installed	Elektronik tablo: SheetsWaraq yüklü değil
 @id	ui.redo_stroke	Çizgiyi\nyinele
 @id	ui.put_back_the_stroke_undo_stroke_took_back	Çizgiyi geri al işleminin geri aldığı çizgiyi geri getir
 @id	ui.version_and_updates	Sürüm ve güncellemeler
@@ -1264,8 +1264,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	Mikrofondan henüz ses gelmiyor. Doğru mikrofonun seçili olduğundan ve sesinin kapalı olmadığından emin olun.
 @id	voice.no_speech_was_recognized_7ff9a913	Hiçbir konuşma tanınmadı.
 @id	voice.not_found_475c8486	Bulunamadı
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq mikrofonunuzu duyamıyor. Bağlı olduğundan ve sesinin kapalı olmadığından, Dikte kurulumunda doğru mikrofonun seçildiğinden ve {system} sisteminin masaüstü uygulamalarının mikrofonu kullanmasına izin verdiğinden emin olun.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq sayfayı kaydedemediği için dikte edilen sözcükleri henüz sayfaya eklemeyecek.
+@id	voice.notewaraq_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq mikrofonunuzu duyamıyor. Bağlı olduğundan ve sesinin kapalı olmadığından, Dikte kurulumunda doğru mikrofonun seçildiğinden ve {system} sisteminin masaüstü uygulamalarının mikrofonu kullanmasına izin verdiğinden emin olun.
+@id	voice.notewaraq_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq sayfayı kaydedemediği için dikte edilen sözcükleri henüz sayfaya eklemeyecek.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	Dikte etmek için bir sayfa açın.
 @id	voice.open_system_microphone_settings_11e3ebb5	{system} mikrofon ayarlarını aç
 @id	voice.page_view_6a49efac	Sayfa görünümü

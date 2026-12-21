@@ -3,7 +3,7 @@
 
 use crate::error::{Result, StoreError};
 use crate::tree::page_file;
-use notecraft_model::names;
+use notewaraq_model::names;
 use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
@@ -47,7 +47,7 @@ fn assets_dir(page_dir: &Path) -> Result<std::path::PathBuf> {
 /// from the attachment list and removed with its attachment, when it is recorded here or the
 /// page shows it as an attachment's icon: a name alone, such as `report.pdf.png`, may just as
 /// well be a picture the user attached (issue #103).
-const ICON_RECORD: &str = ".notecraft/icons";
+const ICON_RECORD: &str = ".notewaraq/icons";
 
 fn recorded_icons(page_dir: &Path) -> HashSet<String> {
     fs::read_to_string(page_dir.join(ICON_RECORD))
@@ -185,8 +185,8 @@ pub fn set_alt_text(page_dir: &Path, picture: &str, text: &str) -> Result<()> {
     let page = crate::page::load_page(page_dir)?;
     let target = format!("assets/{picture}");
     let (body, found) = match page.format {
-        notecraft_model::PageFormat::Html => set_html_alt(&page.body, &target, text),
-        notecraft_model::PageFormat::Cmgfm => set_markdown_alt(&page.body, &target, text),
+        notewaraq_model::PageFormat::Html => set_html_alt(&page.body, &target, text),
+        notewaraq_model::PageFormat::Cmgfm => set_markdown_alt(&page.body, &target, text),
     };
     if !found {
         return Err(StoreError::NotFound(format!("this page does not show {picture}")));
@@ -197,9 +197,9 @@ pub fn set_alt_text(page_dir: &Path, picture: &str, text: &str) -> Result<()> {
 
 /// The alt text of every picture the page shows, with the picture's name: from `<img alt>` in HTML,
 /// from `![alt](...)` in CommonMark.
-pub fn alt_texts(body: &str, format: notecraft_model::PageFormat) -> Vec<(String, String)> {
+pub fn alt_texts(body: &str, format: notewaraq_model::PageFormat) -> Vec<(String, String)> {
     match format {
-        notecraft_model::PageFormat::Html => html_images(body)
+        notewaraq_model::PageFormat::Html => html_images(body)
             .into_iter()
             .filter_map(|tag| {
                 let src = attr_value(&tag, "src")?;
@@ -208,7 +208,7 @@ pub fn alt_texts(body: &str, format: notecraft_model::PageFormat) -> Vec<(String
                 (!alt.trim().is_empty()).then_some((name, alt))
             })
             .collect(),
-        notecraft_model::PageFormat::Cmgfm => markdown_images(body)
+        notewaraq_model::PageFormat::Cmgfm => markdown_images(body)
             .into_iter()
             .filter(|(alt, target)| !alt.trim().is_empty() && target.starts_with("assets/"))
             .map(|(alt, target)| (target["assets/".len()..].to_string(), alt))
@@ -572,7 +572,7 @@ mod tests {
     use crate::ops;
     use crate::settings::Settings;
     use crate::testing::TempDir;
-    use notecraft_model::NodeKind;
+    use notewaraq_model::NodeKind;
 
     fn page(t: &TempDir) -> std::path::PathBuf {
         let s = Settings::at(t.path().join("s.toml"));
@@ -589,7 +589,7 @@ mod tests {
         set_alt_text(&page, "a.png", " a \"quoted\" <b> & more ").expect("alt");
         let body = crate::page::load_page(&page).expect("load").body;
         assert!(body.contains("<img src=\"assets/a.png\" width=\"40\" alt=\"a &quot;quoted&quot; &lt;b&gt; &amp; more\">"), "{body}");
-        assert_eq!(alt_texts(&body, notecraft_model::PageFormat::Html), vec![("a.png".to_string(), "a \"quoted\" <b> & more".to_string())]);
+        assert_eq!(alt_texts(&body, notewaraq_model::PageFormat::Html), vec![("a.png".to_string(), "a \"quoted\" <b> & more".to_string())]);
         set_alt_text(&page, "a.png", "changed").expect("alt again");
         let body = crate::page::load_page(&page).expect("load").body;
         assert_eq!(body.matches("alt=").count(), 1, "replaced, not added: {body}");
@@ -599,7 +599,7 @@ mod tests {
     fn markdown_page(t: &TempDir, body: &str) -> std::path::PathBuf {
         let s = Settings::at(t.path().join("s.toml"));
         let nb = ops::create_notebook(&t.path().join("nb"), "NB", None, &s).expect("nb");
-        let page = ops::create_node(&nb, "P", NodeKind::Page, Some(notecraft_model::PageFormat::Cmgfm), &s).expect("page");
+        let page = ops::create_node(&nb, "P", NodeKind::Page, Some(notewaraq_model::PageFormat::Cmgfm), &s).expect("page");
         attach_bytes(&page, "cat.png", b"x").expect("cat");
         attach_bytes(&page, "a.png", b"x").expect("a");
         crate::page::save_body(&page, body).expect("save");
@@ -633,7 +633,7 @@ mod tests {
         let text = "see ](x) and C:\\new folder [1]\nsecond line";
         set_alt_text(&page, "a.png", text).expect("writes");
         let body = crate::page::load_page(&page).expect("load").body;
-        let read = alt_texts(&body, notecraft_model::PageFormat::Cmgfm);
+        let read = alt_texts(&body, notewaraq_model::PageFormat::Cmgfm);
         assert_eq!(read, vec![("a.png".to_string(), "see ](x) and C:\\new folder [1] second line".to_string())], "{body}");
         set_alt_text(&page, "a.png", "again").expect("a second edit still finds the image");
         let body = crate::page::load_page(&page).expect("load").body;
@@ -676,7 +676,7 @@ mod tests {
     #[test]
     fn a_greater_than_inside_a_quoted_value_does_not_end_the_tag() {
         let body = "<img src=\"assets/a.png\" alt=\"a > b\"><p>after</p>";
-        assert_eq!(alt_texts(body, notecraft_model::PageFormat::Html), vec![("a.png".to_string(), "a > b".to_string())]);
+        assert_eq!(alt_texts(body, notewaraq_model::PageFormat::Html), vec![("a.png".to_string(), "a > b".to_string())]);
         let (out, found) = set_html_alt(body, "assets/a.png", "c");
         assert!(found);
         assert!(out.ends_with("<p>after</p>") && out.contains("alt=\"c\""), "{out}");
@@ -685,13 +685,13 @@ mod tests {
     #[test]
     fn an_html_alt_round_trips_with_quotes_and_ampersands() {
         let (out, _) = set_html_alt("<img src=\"assets/a.png\">", "assets/a.png", "Tom & \"Jerry\"");
-        assert_eq!(alt_texts(&out, notecraft_model::PageFormat::Html), vec![("a.png".to_string(), "Tom & \"Jerry\"".to_string())], "{out}");
+        assert_eq!(alt_texts(&out, notewaraq_model::PageFormat::Html), vec![("a.png".to_string(), "Tom & \"Jerry\"".to_string())], "{out}");
     }
 
     #[test]
     fn an_image_inside_a_link_label_is_not_the_pictures_alt_text() {
         let body = "[![old.pdf](assets/old.pdf.png) old.pdf](assets/old.pdf)";
-        assert!(alt_texts(body, notecraft_model::PageFormat::Cmgfm).is_empty(), "a card icon is not alt text");
+        assert!(alt_texts(body, notewaraq_model::PageFormat::Cmgfm).is_empty(), "a card icon is not alt text");
     }
 
     #[test]
@@ -699,13 +699,13 @@ mod tests {
         let t = TempDir::new("assets-alt-md");
         let s = Settings::at(t.path().join("s.toml"));
         let nb = ops::create_notebook(&t.path().join("nb"), "NB", None, &s).expect("nb");
-        let page = ops::create_node(&nb, "P", NodeKind::Page, Some(notecraft_model::PageFormat::Cmgfm), &s).expect("page");
+        let page = ops::create_node(&nb, "P", NodeKind::Page, Some(notewaraq_model::PageFormat::Cmgfm), &s).expect("page");
         attach_bytes(&page, "a.png", b"x").expect("attach");
         crate::page::save_body(&page, "Intro\n\n![old](assets/a.png)\n\nText").expect("save");
         set_alt_text(&page, "a.png", "a [draft] chart").expect("alt");
         let body = crate::page::load_page(&page).expect("load").body;
         assert!(body.contains("![a \\[draft\\] chart](assets/a.png)"), "{body}");
-        assert_eq!(alt_texts(&body, notecraft_model::PageFormat::Cmgfm), vec![("a.png".to_string(), "a [draft] chart".to_string())]);
+        assert_eq!(alt_texts(&body, notewaraq_model::PageFormat::Cmgfm), vec![("a.png".to_string(), "a [draft] chart".to_string())]);
     }
 
     #[test]
@@ -810,10 +810,10 @@ mod tests {
         let nb = ops::create_notebook(&t.path().join("nb"), "NB", None, &s).expect("nb");
         for (format, card) in [
             (
-                notecraft_model::PageFormat::Html,
+                notewaraq_model::PageFormat::Html,
                 "<p><a href=\"assets/old.pdf\"><img src=\"assets/old.pdf.png\" alt=\"\" width=\"48\"><br>old.pdf</a></p>",
             ),
-            (notecraft_model::PageFormat::Cmgfm, "[![old.pdf](assets/old.pdf.png) old.pdf](assets/old.pdf)\n\n![old.pdf.svg](assets/old.pdf.svg)\n"),
+            (notewaraq_model::PageFormat::Cmgfm, "[![old.pdf](assets/old.pdf.png) old.pdf](assets/old.pdf)\n\n![old.pdf.svg](assets/old.pdf.svg)\n"),
         ] {
             let p = ops::create_node(&nb, &format!("P {}", format.id()), NodeKind::Page, Some(format), &s).expect("page");
             crate::page::save_body(&p, card).expect("the card");

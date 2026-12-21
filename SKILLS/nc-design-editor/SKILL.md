@@ -1,9 +1,9 @@
 ---
 name: nc-design-editor
-description: Design and review how NoteCraft edits and content changes reach the editor, so every one of them is recorded in the editor's history and can be undone and redone. Covers page text, formatting, tables, images, ink, and any command that changes content.
+description: Design and review how NoteWaraq edits and content changes reach the editor, so every one of them is recorded in the editor's history and can be undone and redone. Covers page text, formatting, tables, images, ink, and any command that changes content.
 ---
 
-# NoteCraft design editor
+# NoteWaraq design editor
 
 Use this skill when a change adds or alters anything that changes what a page contains:
 typing, formatting, lists, tables, pictures, attachments, ink (draw, erase, select, move,

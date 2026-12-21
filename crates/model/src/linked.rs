@@ -21,7 +21,7 @@ pub enum Kind {
     Web,
     /// A file on this computer, opened in the program the system has for it.
     File,
-    /// A NoteWaraq page, by its `notecraft:` link.
+    /// A NoteWaraq page, by its `notewaraq:` link.
     Page,
     /// A moment in a recording beside the page (issue #261): `assets/<name>#t=<seconds>`, the
     /// time the paragraph was written while it was being recorded. Played in NoteWaraq.
@@ -53,7 +53,7 @@ impl Kind {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Source {
     pub kind: Kind,
-    /// The address, path or `notecraft:` link.
+    /// The address, path or `notewaraq:` link.
     pub target: String,
     /// What it is called, as the person sees it.
     pub title: String,
@@ -70,7 +70,7 @@ impl Source {
         let lower = target.to_ascii_lowercase();
         let kind = if lower.starts_with("https://") || lower.starts_with("http://") {
             Kind::Web
-        } else if lower.starts_with("notecraft:") {
+        } else if lower.starts_with("notewaraq:") {
             Kind::Page
         } else {
             Kind::File
@@ -265,7 +265,7 @@ mod tests {
     fn what_the_person_types_is_read_as_a_web_page_a_page_or_a_file() {
         let web = Source::from_text(" https://example.org/a/b/ ").expect("web");
         assert_eq!((web.kind, web.title.as_str()), (Kind::Web, "example.org/a/b"));
-        let page = Source::from_text("notecraft:/Work/Plans/Budget?id=12").expect("page");
+        let page = Source::from_text("notewaraq:/Work/Plans/Budget?id=12").expect("page");
         assert_eq!((page.kind, page.title.as_str()), (Kind::Page, "Budget"));
         let file = Source::from_text("\"C:\\papers\\report.pdf\"").expect("file");
         assert_eq!((file.kind, file.target.as_str(), file.title.as_str()), (Kind::File, "C:\\papers\\report.pdf", "report.pdf"));

@@ -16,7 +16,7 @@
 - **Shaping:** Excellent
 - **Status:** Part of Android OS
 
-## NoteCraft on Android (v0.0.10 Planning)
+## NoteWaraq on Android (v0.0.10 Planning)
 
 - **GUI Framework:** Cross-platform GUI needed (Kotlin Compose or Flutter?)
 - **Shaping:** Must use native Android text APIs or HarfBuzz
@@ -86,9 +86,9 @@ If page is RTL:
   - Text layout must be efficient
   - Caching important
 
-## Wordcraft Equivalence
+## Wordwaraq Equivalence
 
-Wordcraft is Windows-only (no Android version). This is greenfield.
+Wordwaraq is Windows-only (no Android version). This is greenfield.
 
 ## Recommendation
 

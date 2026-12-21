@@ -3,16 +3,16 @@
 Status: verified against Microsoft documentation on 2026-10-26. This is the Windows-specific
 input reference for the `nc-uiux-drawing` skill.
 
-## Confirmed NoteCraft finding
+## Confirmed NoteWaraq finding
 
 On 2026-10-26, the XP-Pen driver control panel showed:
 
 - `0` at rest;
 - `8191` under hard pressure.
 
-The hardware and its driver therefore expose a changing pressure signal. In the NoteCraft
+The hardware and its driver therefore expose a changing pressure signal. In the NoteWaraq
 pressure canvas, the corresponding diagnostic showed **No pressure pen detected**, `now 1.000`,
-`hardest 0.000`, and `0 readings`. That means the current NoteCraft window is falling back to
+`hardest 0.000`, and `0 readings`. That means the current NoteWaraq window is falling back to
 mouse behavior; it is not receiving a usable pen-pressure event.
 
 The current `crates/ui-egui/src/stylus.rs` implementation only consumes
@@ -34,7 +34,7 @@ The standard Windows pointer stack can report these pen properties:
 
 The Win32 `POINTER_PEN_INFO` structure reports pressure, rotation, and tilt. Its pressure value
 is normalized to `0..1024`; if the device does not report pressure, Windows supplies zero. The
-`penMask` field says which optional values are valid, so NoteCraft must check the mask instead of
+`penMask` field says which optional values are valid, so NoteWaraq must check the mask instead of
 assuming that every pen supports every metric.
 
 Windows Ink's `PointerPointProperties.Pressure` presents pressure as a floating-point value from
@@ -49,7 +49,7 @@ may display `0..8191`, while the Windows pointer layer normalizes the same signa
 
 The raw HID descriptor can specify logical and physical ranges, but the device is responsible for
 reporting accurate values. Windows also normalizes pressure before delivering it through the
-standard pointer path. A driver hardness curve can compress the useful range before NoteCraft
+standard pointer path. A driver hardness curve can compress the useful range before NoteWaraq
 receives it; the application cannot infer the original physical force from the normalized value.
 
 ## Device and pen identity
@@ -58,7 +58,7 @@ Windows can enumerate pointer devices and their supported capabilities. HID digi
 may also include vendor and transducer identifiers, including a transducer serial number, when
 the hardware provides them. These identifiers are optional and must not be required for drawing.
 
-NoteCraft should key a calibration profile by the strongest stable identity available:
+NoteWaraq should key a calibration profile by the strongest stable identity available:
 
 1. transducer identifier or serial number, when exposed;
 2. tablet device identity and vendor/product information;
@@ -67,7 +67,7 @@ NoteCraft should key a calibration profile by the strongest stable identity avai
 Do not claim that a Windows device identity proves the pen's physical hardness or pressure curve.
 Those remain device- and driver-specific.
 
-## NoteCraft implementation plan
+## NoteWaraq implementation plan
 
 The Windows input adapter should:
 
@@ -115,7 +115,7 @@ diagnostic must identify which input path produced each reading.
 Calibration must be explicit about its stages:
 
 ```text
-driver/device reading -> Windows normalization -> NoteCraft calibration -> sensitivity curve -> ink width
+driver/device reading -> Windows normalization -> NoteWaraq calibration -> sensitivity curve -> ink width
 ```
 
 At minimum, record the observed light, normal, and hard readings for the selected device. A

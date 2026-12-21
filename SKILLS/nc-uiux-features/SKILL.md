@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-features
-description: Add complete NoteCraft UI features with coherent user flows, persistence, accessibility, and regression coverage.
+description: Add complete NoteWaraq UI features with coherent user flows, persistence, accessibility, and regression coverage.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,7 +11,7 @@ metadata:
 
 ## Job to be done
 
-Implement complete NoteCraft user-facing features with coherent flows, persistence, accessibility, and regression coverage.
+Implement complete NoteWaraq user-facing features with coherent flows, persistence, accessibility, and regression coverage.
 
 Use this skill when a feature crosses ribbon, page content, settings, storage, or dialogs.
 

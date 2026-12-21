@@ -27,7 +27,7 @@ mitgelieferte Schriften:
 | **Absatz** | Das Ausrichtungsmenü in **Basistext** | In welche Richtung der Absatz mit dem Cursor gelesen wird |
 | **Lauf** | **Mehr...** in der Gruppe Richtung | In welche Richtung die Auswahl gelesen wird, oder was Sie als Nächstes tippen |
 
-Die Seitenrichtung ist NoteCrafts eigene; die Anwendungen, von denen die Leute kommen, haben
+Die Seitenrichtung ist NoteWaraqs eigene; die Anwendungen, von denen die Leute kommen, haben
 keine solche Einstellung, und ein auf Arabisch geschriebenes Notizbuch braucht sie.
 
 ## Wo die Einstellung gespeichert wird

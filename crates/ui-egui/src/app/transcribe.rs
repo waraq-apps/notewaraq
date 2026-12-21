@@ -1,8 +1,8 @@
 //! Insert reviewed text from an explicitly selected local audio file.
 
 use super::*;
-use craft_voice_runtime::recorded::{AUDIO_EXTENSIONS, Event, Job, Recording, bundled_config, is_audio};
-use craft_voice_runtime::whisper::Segment;
+use waraq_voice_runtime::recorded::{AUDIO_EXTENSIONS, Event, Job, Recording, bundled_config, is_audio};
+use waraq_voice_runtime::whisper::Segment;
 
 pub(super) struct Review {
     page: PathBuf,
@@ -26,7 +26,7 @@ enum Action {
 
 impl Review {
     fn new(page: PathBuf, cache: PathBuf) -> Self {
-        let assets = notecraft_store::assets::list(&page).into_iter().map(|(name, _)| name).filter(|name| is_audio(Path::new(name))).collect();
+        let assets = notewaraq_store::assets::list(&page).into_iter().map(|(name, _)| name).filter(|name| is_audio(Path::new(name))).collect();
         Self {
             page,
             assets,
@@ -180,7 +180,7 @@ fn reviewed_text(segments: &[Segment]) -> String {
         .join("\n")
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     pub(super) fn open_transcription(&mut self) {
         let Some(ed) = self.editor.as_ref().filter(|ed| ed.writable && !self.show_source) else {
             self.say(crate::tl_id!("transcribe.editable_page"));
@@ -246,17 +246,17 @@ mod tests {
     #[test]
     fn reviewed_recording_survives_save_reopen_and_editor_history_in_both_formats() {
         for format in PageFormat::ALL {
-            let temp = notecraft_store::testing::TempDir::new("transcript-insertion");
-            let settings = notecraft_store::Settings::at(temp.path().join("settings.toml"));
+            let temp = notewaraq_store::testing::TempDir::new("transcript-insertion");
+            let settings = notewaraq_store::Settings::at(temp.path().join("settings.toml"));
             settings.set("privacy_welcome_seen", "true").expect("setup");
             let mut session = Session::new(&temp.path().join("notebooks"), settings).expect("notebooks");
             session.run("notebook.create", &params(&[("name", "Audio"), ("format", format.id())])).expect("notebook");
             let page = session.root().join("audio/new-section-1/untitled-page");
-            let mut app = NoteCraftApp::new(session);
+            let mut app = NoteWaraqApp::new(session);
             app.open_page(&page);
             let before = app.editor.as_ref().expect("page").blocks.clone();
             let source = temp.path().join("Meeting.wav");
-            let wav = craft_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
+            let wav = waraq_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
             std::fs::write(&source, &wav).expect("source");
             let segments = [
                 Segment { text: "Edited <words> *with markup*".into(), range_ms: Some((250, 1800)) },
@@ -272,16 +272,16 @@ mod tests {
             app.redo();
             assert_eq!(app.editor.as_ref().expect("page").blocks, after);
             app.save_now();
-            let saved = notecraft_store::page::load_page(&page).expect("saved");
-            assert_eq!(notecraft_formats::boxes::read(format, &saved.body).0, after);
-            let notecraft_formats::Block::Paragraph(spans, _) = &after[before.len()] else { panic!("source link") };
+            let saved = notewaraq_store::page::load_page(&page).expect("saved");
+            assert_eq!(notewaraq_formats::boxes::read(format, &saved.body).0, after);
+            let notewaraq_formats::Block::Paragraph(spans, _) = &after[before.len()] else { panic!("source link") };
             assert_eq!(spans[0].link.as_deref(), Some("assets/Meeting.wav"));
             assert_eq!(pageedit::caret_text(&after[before.len() + 1]), "[00:00:00.250 - 00:00:01.800] Edited <words> *with markup*");
-            let mut reopened = NoteCraftApp::new(Session::new(app.session.root(), app.session.settings.clone()).expect("session"));
+            let mut reopened = NoteWaraqApp::new(Session::new(app.session.root(), app.session.settings.clone()).expect("session"));
             reopened.open_page(&page);
             assert_eq!(reopened.editor.as_ref().expect("reopened").blocks, after);
             reopened.insert_reviewed_audio(&page, &source, Some("Meeting.wav"), &segments).expect("reused page attachment");
-            assert_eq!(notecraft_store::assets::list(&page), [("Meeting.wav".into(), wav.len() as u64)]);
+            assert_eq!(notewaraq_store::assets::list(&page), [("Meeting.wav".into(), wav.len() as u64)]);
         }
     }
 

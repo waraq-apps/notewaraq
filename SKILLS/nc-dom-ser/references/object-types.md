@@ -7,20 +7,20 @@ Status: proposal for owner review. Nothing here changes the file format until an
 1. **Identifier.** Every object type has a stable identifier in the form `family.kind`, lower case, dot
    separated: `inline.image`, `block.table`, `onenote.ink`. The identifier is what the file stores. It
    never changes once written. A renamed type gets a new identifier and the old one stays readable.
-2. **Rust name.** PascalCase, the same word WordCraft uses where WordCraft has the object (`Image`,
-   `Field`, `Equation`, `Opaque`). Where WordCraft has no object, use the OneNote word, or a plain English
+2. **Rust name.** PascalCase, the same word WordWaraq uses where WordWaraq has the object (`Image`,
+   `Field`, `Equation`, `Opaque`). Where WordWaraq has no object, use the OneNote word, or a plain English
    one.
 3. **Family.** `block` for a whole block, `inline` for an object inside a paragraph's text, `container`
    for a box, `onenote` for a type that exists because of OneNote import or OneNote's model, `ext` for a
-   type from outside NoteCraft (see Future room).
+   type from outside NoteWaraq (see Future room).
 4. **Paired markers.** A start and an end marker share a family and end in `.start` and `.end`, as
-   WordCraft's `FieldStart`/`FieldEnd` do.
+   WordWaraq's `FieldStart`/`FieldEnd` do.
 5. **No format-specific names.** The identifier does not say HTML or CMGFM. Each format has a mapping
    column below.
 
 ## The table
 
-| Identifier | Rust name | WordCraft | OneNote | NoteCraft today | HTML | CMGFM | Layer |
+| Identifier | Rust name | WordWaraq | OneNote | NoteWaraq today | HTML | CMGFM | Layer |
 |---|---|---|---|---|---|---|---|
 | `block.paragraph` | `Paragraph` | `Block::Para` | paragraph | `Paragraph` | `p` | text | model, formats |
 | `block.heading` | `Heading` | paragraph style | heading 1-6 | `Heading` | `h1`-`h6` | `#` | model, formats |
@@ -62,17 +62,17 @@ Notes on the table:
 - **Not yet** means no type in the model. Adding one is a change to this table first, then the model,
   then both formats.
 - **n/a** means the source has no such object, or the marker is not needed in that format.
-- The OneNote rows are the types NoteCraft already imports or needs for OneNote parity. OneNote's
+- The OneNote rows are the types NoteWaraq already imports or needs for OneNote parity. OneNote's
   own names are used where they exist.
 
 ## Future room
 
 - **Open kinds.** Readers keep an unknown object as `ext.opaque`, with its identifier and its original
-  content. An unknown kind is never dropped on save. This is WordCraft's `Opaque` rule.
+  content. An unknown kind is never dropped on save. This is WordWaraq's `Opaque` rule.
 - **Versioned object payloads.** Each object payload carries a version. A reader that meets a newer
   version keeps the object as opaque.
 - **Namespaces.** `ext.<vendor>.<kind>` is reserved for types that come from another app (for example
-  `ext.artcraft.chart`). They round-trip the same way as opaque objects until NoteCraft implements them.
+  `ext.artwaraq.chart`). They round-trip the same way as opaque objects until NoteWaraq implements them.
 - **Inline or block.** An object is either inline (a character in the text) or a block. Adding a type
   means choosing one. The table says which.
 
@@ -80,7 +80,7 @@ Notes on the table:
 
 1. The identifier is in this table, with its mapping for HTML and CMGFM.
 2. A round-trip test: HTML to model to HTML, and CMGFM to model to CMGFM, with the object unchanged.
-3. Cross-format parity (`cargo test -p notecraft-formats --test format_parity`).
+3. Cross-format parity (`cargo test -p notewaraq-formats --test format_parity`).
 4. An opaque fallback test: a file with the object read by a build that doesn't know it.
 5. The page model doc (`docs/dom_serialization/page-model.md`) names it.
 

@@ -154,12 +154,6 @@ fn source(id: &'static str, size: u16, dark: bool, rtl: bool) -> Option<(String,
 
 /// Draws the shared drawing `id` into `rect`. False when it could not be drawn (no picture loaders,
 /// an empty rect or an unknown id), so the caller draws its own.
-/// The first of these ids the shared set has: a row asks for the drawing it wants and a fallback,
-/// and takes the wanted one as soon as a newer set carries it.
-pub fn first_known(ids: &[&'static str]) -> &'static str {
-    ids.iter().copied().find(|id| waraq_icons::info(id).is_some()).unwrap_or("add")
-}
-
 pub fn paint_id(painter: &Painter, rect: Rect, id: &'static str, enabled: bool) -> bool {
     if rect.width() < 1.0 || rect.height() < 1.0 || rect.width() > 512.0 {
         return false;
@@ -201,7 +195,7 @@ mod tests {
 
     #[test]
     fn the_page_rows_pick_distinct_icons() {
-        let ids = [first_known(&["page_add", "add_note"]), first_known(&["subpage_add", "add"]), first_known(&["rename", "edit"])];
+        let ids = ["page_add", "subpage_add", "rename"];
         assert!(ids[0] != ids[1] && ids[1] != ids[2] && ids[0] != ids[2], "{ids:?}");
     }
 

@@ -1,6 +1,6 @@
 # Look inside a page
 
-A OneNote section is one binary file. Open it in a text editor and you see noise. A NoteCraft page
+A OneNote section is one binary file. Open it in a text editor and you see noise. A NoteWaraq page
 is a folder of plain files, and the code view shows you that folder, file by file, so you can see
 for yourself what your notes are made of.
 
@@ -12,7 +12,7 @@ Press the **`< >`** button beside the page. The page steps aside, the files of t
 place, and a **Source** tab appears on the ribbon. Press the button again to go back.
 
 While the code view is open the page is not drawn. There is only one copy of the page you can
-change at a time, so what you see is what is in the file. When you close the view, NoteCraft reads
+change at a time, so what you see is what is in the file. When you close the view, NoteWaraq reads
 the text again, draws the page, and live editing is back.
 
 ## What is on the screen

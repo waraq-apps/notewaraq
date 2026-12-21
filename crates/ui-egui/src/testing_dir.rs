@@ -1,2 +1,2 @@
 //! Test helper: a temp folder, reusing the store's.
-pub use notecraft_store::testing::TempDir as Dir;
+pub use notewaraq_store::testing::TempDir as Dir;

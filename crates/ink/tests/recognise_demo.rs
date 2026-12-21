@@ -2,14 +2,14 @@
 //! in both page formats: written letters are never turned into shapes, and the shapes page's
 //! drawn shapes are read as what they are.
 
-use notecraft_ink::recognise::recognise;
+use notewaraq_ink::recognise::recognise;
 use std::path::Path;
 
 fn kinds(format: &str, page: &str) -> Vec<Option<&'static str>> {
     let path =
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook").join(format).join("10-en/how-to").join(page).join("ink.svg");
     let text = std::fs::read_to_string(&path).expect("demo ink");
-    let (drawing, _) = notecraft_ink::svg::read(&text).expect("readable ink");
+    let (drawing, _) = notewaraq_ink::svg::read(&text).expect("readable ink");
     drawing.strokes.iter().map(|s| recognise(s).map(|r| r.id())).collect()
 }
 

@@ -1,6 +1,6 @@
-# NoteCraft visual regression
+# NoteWaraq visual regression
 
-Visual tests answer whether NoteCraft is laid out and painted as intended.
+Visual tests answer whether NoteWaraq is laid out and painted as intended.
 Semantic UI tests answer whether controls and state transitions behave as
 intended. Accessibility tests answer whether assistive technology can discover
 and operate the interface. Keep these assertions separate.

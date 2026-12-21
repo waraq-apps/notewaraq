@@ -1,6 +1,6 @@
 ---
 name: nc-ua
-description: Maintain NoteCraft's user-facing product coverage, multilingual demo notebook, generated outputs, scratch copy, release version consistency, and user-facing assistant guidance.
+description: Maintain NoteWaraq's user-facing product coverage, multilingual demo notebook, generated outputs, scratch copy, release version consistency, and user-facing assistant guidance.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,20 +11,20 @@ metadata:
 
 ## Job to be done
 
-Author NoteCraft user-facing coverage while preserving multilingual demo parity, generated outputs, and public guidance.
+Author NoteWaraq user-facing coverage while preserving multilingual demo parity, generated outputs, and public guidance.
 
 Use this skill when changing the welcome/demo notebook, user-facing guidance, translations,
 release screenshots, generated scratch copies, or the set of product features presented to users.
 
 ## Helping Users Understand the Folder Model
 
-NoteCraft notebooks are plain folders. User-facing guidance must make this clear and practical:
+NoteWaraq notebooks are plain folders. User-facing guidance must make this clear and practical:
 
 - **Backup:** Copy the notebook folder anywhere; it's a complete backup.
 - **Sync:** Drop the folder into OneDrive, Google Drive, Dropbox, git, rsync, or any sync tool. User controls sync.
 - **Open and inspect:** User can open the notebook folder in Finder/Explorer, browse sections and pages as files, read `.html` or `index.md` in a text editor.
 - **Move, share, archive:** Notebooks are just folders. Standard file operations work.
-- **Format:** Pages are `.html` (rich, editable in NoteCraft) or `index.md` (CommonMark, editable anywhere).
+- **Format:** Pages are `.html` (rich, editable in NoteWaraq) or `index.md` (CommonMark, editable anywhere).
 - **Assets:** Images and files live in `_assets/` folders next to their pages, linked by relative path. User can move or replace assets by editing the folder.
 
 Demo and help content must show:
@@ -131,7 +131,7 @@ Use it only for a check the headless runner cannot show.
 ## Verification
 
 Run `cargo xtask demo`, `cargo xtask demo-check`, and
-`cargo test -p notecraft-formats --test format_parity`. Perform a matching visual check of HTML
+`cargo test -p notewaraq-formats --test format_parity`. Perform a matching visual check of HTML
 and CMGFM and report the source path and scratch refresh explicitly. Review the product coverage
 map and report the RedMesa and online revision checked, the features demonstrated in the notebook,
 and the features verified through another path.

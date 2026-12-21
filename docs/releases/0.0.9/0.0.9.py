@@ -224,7 +224,7 @@ def frame(title, content, step, total, kind="text"):
     foreground_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     header_draw = ImageDraw.Draw(foreground_layer, "RGBA")
 
-    centered(header_draw, "NOTECRAFT 0.0.9", 75, get_font(56, bold=True), PURPLE, width)
+    centered(header_draw, "NOTEWARAQ 0.0.9", 75, get_font(56, bold=True), PURPLE, width)
     centered(header_draw, "Release notes", 145, get_font(17, bold=True), VIOLET, width)
     centered(header_draw, title, 220, get_font(43, bold=True), PURPLE, width)
     header_draw.line((width // 2 - 170, 285, width // 2 + 170, 285), fill=VIOLET, width=3)
@@ -286,14 +286,14 @@ def frame(title, content, step, total, kind="text"):
 
 def slides():
     feature_slides = [
-        ("First Android release", ["NoteCraft comes to", "Android"], "01-android-release.png", "text"),
+        ("First Android release", ["NoteWaraq comes to", "Android"], "01-android-release.png", "text"),
         ("Infinite canvas", ["Draw in", "open page space", "beyond text blocks"], "02-infinite-canvas.png", "text"),
         ("Languages", None, "03-languages.png", "flags"),
     ]
 
     link_slides = [
-        ("Online links", [("Project profile", "https://notecraft.cloud/"), ("GitHub", ["https://github.com/", "AlienTechSoftware/notecraft"])], "04-links-project-github.png", "links"),
-        ("Online links", [("Reddit", "https://www.reddit.com/r/notecraftai/"), ("Playground", "https://playground.daijro.dev/head/notecraft/")], "05-links-community.png", "links"),
+        ("Online links", [("Project profile", "https://notewaraq.cloud/"), ("GitHub", ["https://github.com/", "AlienTechSoftware/notewaraq"])], "04-links-project-github.png", "links"),
+        ("Online links", [("Reddit", "https://www.reddit.com/r/notewaraqai/"), ("Playground", "https://playground.daijro.dev/head/notewaraq/")], "05-links-community.png", "links"),
         ("Online links", [("Discord", ["https://discord.com/", "channels/1359579021108842617/", "1559147620084088982"]), ("Contributors guide", "CONTRIBUTING.md")], "06-links-discord-guide.png", "links"),
     ]
 
@@ -301,7 +301,7 @@ def slides():
         ("@tanmaysinghx", "RTL layout, deadlock, and blank-box fixes."),
         ("@MPro87", "Added the app ID; reported Linux install issues."),
         ("@rastacalavera", "Built and verified macOS app, DMG, and CLI packages."),
-        ("@MostafaXS1", "Created the ArtCraft Android project used by NoteCraft."),
+        ("@MostafaXS1", "Created the ArtWaraq Android project used by NoteWaraq."),
         ("@AKRking", "Suggested improvements to pen input (#44)."),
         ("@Christian-Espinosa", "Reported cloud sign-in and import-color issues."),
         ("@AshOtis", "Reported image-insertion and theme issues."),

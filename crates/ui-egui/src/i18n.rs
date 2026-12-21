@@ -1,11 +1,11 @@
 // Interface-language lookup. English UI wording is sourced from i18n/en.tsv; stable IDs are
-// resolved by the generated catalog map and locale parsing/matching stays in craft-i18n.
+// resolved by the generated catalog map and locale parsing/matching stays in waraq-i18n.
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::sync::{LazyLock, Mutex};
 
-use craft_i18n::{I18n, Lang};
+use waraq_i18n::{I18n, Lang};
 
 include!(concat!(env!("OUT_DIR"), "/i18n_source_ids.rs"));
 
@@ -14,7 +14,7 @@ pub const AUTO: &str = "auto";
 
 /// Languages shown by NoteWaraq. XA/XB are ordinary catalog-backed locales whose translations
 /// mark the English source; a missing row deliberately falls back to unmarked English.
-static EMBEDDED: &craft_i18n::Embedded = &[
+static EMBEDDED: &waraq_i18n::Embedded = &[
     ("en-XA", "", include_str!("../../../i18n/en-XA.tsv")),
     ("ar-XB", "", include_str!("../../../i18n/ar-XB.tsv")),
     ("ar", "", include_str!("../../../i18n/ar.tsv")),
@@ -218,7 +218,7 @@ pub fn pseudo_dynamic(text: &str) -> String {
 pub fn format_message(source: &str, args: &[(&str, &str)]) -> String {
     match source_id(source) {
         Some(id) => format_message_id(id, args),
-        None => craft_i18n::fmt(source, args),
+        None => waraq_i18n::fmt(source, args),
     }
 }
 
@@ -228,7 +228,7 @@ pub fn format_message_id(id: &str, args: &[(&str, &str)]) -> String {
     if is_pseudo(language) {
         PSEUDO_LOOKED_UP.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(id.to_owned());
     }
-    pseudo_render(language, &craft_i18n::fmt(t_id(id), args))
+    pseudo_render(language, &waraq_i18n::fmt(t_id(id), args))
 }
 
 /// Format a count with the locale's plural rule, translating both the singular and plural forms.
@@ -242,7 +242,7 @@ pub fn format_count(one: &str, other: &str, count: u64) -> String {
 }
 
 /// Format a plural message by stable catalog ID. The English catalog stores its singular and
-/// plural source forms separated by `|`; craft-i18n selects the locale's plural form.
+/// plural source forms separated by `|`; waraq-i18n selects the locale's plural form.
 pub fn format_count_id(id: &str, count: u64) -> String {
     let Some(pair) = english_text(id) else {
         log::warn!("interface catalog has no English plural value for ID {id:?}");
@@ -274,16 +274,16 @@ pub fn format_count_message_id(id: &str, count: u64, args: &[(&str, &str)]) -> S
         PSEUDO_LOOKED_UP.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(id.to_owned());
     }
     let translated = I18N.trn(language, count, one, other);
-    pseudo_render(language, &craft_i18n::fmt(&translated, args))
+    pseudo_render(language, &waraq_i18n::fmt(&translated, args))
 }
 
 /// Translate and format a user-facing message in a specified language, falling back to English.
 pub fn format_message_for(language: &str, source: &str, args: &[(&str, &str)]) -> String {
     let language = I18N.from_code(language).unwrap_or(Lang::EN);
     let Some(id) = source_id(source) else {
-        return craft_i18n::fmt(source, args);
+        return waraq_i18n::fmt(source, args);
     };
-    pseudo_render(language, &craft_i18n::fmt(lookup_id(language, id), args))
+    pseudo_render(language, &waraq_i18n::fmt(lookup_id(language, id), args))
 }
 
 /// Translate a source string in a specified language, falling back to English.

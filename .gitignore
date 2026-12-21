@@ -17,8 +17,8 @@ out/
 
 # Stray directories created from malformed Windows path strings during local
 # development. Keep the exact names out of Git until their source is fixed.
-/Zdevp-NoteCraftwork/
-/Cdevp-NoteCraft.reposo-NoteCraft_2my-notebooks/
+/Zdevp-NoteWaraqwork/
+/Cdevp-NoteWaraq.reposo-NoteWaraq_2my-notebooks/
 
 # Pictures a failing visual test writes next to the one it compared.
 /crates/*/tests/**/*.diff.png
@@ -40,16 +40,16 @@ MEMORY.md
 *.dmp
 
 # OfficeIMO bridge build output and temporary upstream source inspection.
-/tools/officeimo/OfficeIMO.NoteCraft.Bridge/bin/
-/tools/officeimo/OfficeIMO.NoteCraft.Bridge/obj/
+/tools/officeimo/OfficeIMO.NoteWaraq.Bridge/bin/
+/tools/officeimo/OfficeIMO.NoteWaraq.Bridge/obj/
 /.work-officeimo-*/
 
-# website/demo is the compiled WASM build of notecraft-web. It is built fresh
+# website/demo is the compiled WASM build of notewaraq-web. It is built fresh
 # by the deploy workflow (.github/workflows/deploy-website.yml), never
 # committed — a local copy here is for manual inspection only.
 /website/demo/
 
-# The vendored winit is its own workspace for its tests (vendor/winit/NOTECRAFT.md).
+# The vendored winit is its own workspace for its tests (vendor/winit/NOTEWARAQ.md).
 /vendor/winit/Cargo.lock
 
 # OCR lab (tools/ocr-lab): its logs and reports are per-machine.

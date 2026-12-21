@@ -64,7 +64,7 @@ HTML and CMGFM. These controls are available for the current note.
 
 | Control | What it changes |
 |---|---|
-| Font name | Apply an installed desktop font family. When a family is missing, NoteCraft reports it and draws with a fallback. |
+| Font name | Apply an installed desktop font family. When a family is missing, NoteWaraq reports it and draws with a fallback. |
 | Font size | Use one of these sizes in points: 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, or 72. |
 | Font Colour and Text Highlight Colour | Set the color of the words and of the highlight behind them independently. Automatic and No Colour clear the corresponding color. |
 | Emphasis and scripts | Apply bold, italic, underline, strikethrough, subscript, or superscript. |
@@ -85,7 +85,7 @@ ambiguous selections have limits. See [known limits](../gaps.md) for details.
 ## Equations
 
 Insert, then **Equation**, or type TeX between dollar signs: `$E = mc^2$` inline, or a block
-between `$$` lines. NoteCraft draws it itself, in real maths fonts: fractions, roots, sums,
+between `$$` lines. NoteWaraq draws it itself, in real maths fonts: fractions, roots, sums,
 integrals, matrices, cases, accents and the rest. Anything it cannot read stays visible as text
 rather than disappearing. See [Write equations](write-equations.md).
 
@@ -120,7 +120,7 @@ Kickoff notes for the **first release**.
 ```
 
 Both carry their metadata with them: the Markdown page in front matter, the HTML page in
-`<meta name="notecraft:...">` tags. [Choose the page format](choose-the-page-format.md) explains
+`<meta name="notewaraq:...">` tags. [Choose the page format](choose-the-page-format.md) explains
 which one a new page gets.
 
 ## One limit worth knowing

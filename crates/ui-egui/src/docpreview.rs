@@ -115,7 +115,7 @@ impl Preview {
         }
         let (tell, news) = channel();
         let source: PathBuf = path.to_path_buf();
-        let spawned = std::thread::Builder::new().name("notecraft-preview".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("notewaraq-preview".into()).spawn(move || {
             let progress = Mutex::new(tell.clone());
             let done = printout::render_bounded(
                 &source,
@@ -212,7 +212,7 @@ impl Preview {
 #[cfg(test)]
 mod tests {
     use super::{Preview, Status, ZOOM_RANGE};
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::testing::TempDir;
 
     fn settle(preview: &mut Preview) {
         let started = std::time::Instant::now();

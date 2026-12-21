@@ -21,7 +21,7 @@ The text in memory is always logical (reading order). Display is visual (visual 
 
 The standard says: **use logical order in interchange** (copy/paste, files, etc.). This is correct.
 
-## NoteCraft & Wordcraft
+## NoteWaraq & Wordwaraq
 
 Both preserve logical order in clipboard (correct per Unicode standard). But:
 - User mental model: visual order
@@ -57,4 +57,4 @@ text.insert(cursor, pasted);       // Insert maintains logical structure
 
 - Unicode Standard: https://www.unicode.org/reports/tr9/#Handling_Bidirectional_Text
 - HTML dir attribute (mentions logical order): https://www.w3.org/TR/html401/dirlang.html
-- NoteCraft: clipboard handling in `crates/ui-egui/`
+- NoteWaraq: clipboard handling in `crates/ui-egui/`

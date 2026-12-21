@@ -4,7 +4,7 @@
 //! lines: one request object per line, one reply line each. Every request needs the window's
 //! key, a random 256-bit value written to `control-key.local-PORT` next to the settings file
 //! and removed when the window closes. The protocol is in `docs/control-protocol.md`; it
-//! mirrors the control channel of the other Craft apps so the same tools can drive them.
+//! mirrors the control channel of the other Waraq apps so the same tools can drive them.
 
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Read, Write};

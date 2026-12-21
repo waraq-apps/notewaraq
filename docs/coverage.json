@@ -8,11 +8,11 @@
   "platforms": {
     "linux": {
       "crates": {
-        "apps/notecraft": {
+        "apps/notewaraq": {
           "count": 394,
           "lines": 47.5
         },
-        "apps/notecraft-cli": {
+        "apps/notewaraq-cli": {
           "count": 302,
           "lines": 57.3
         },
@@ -87,19 +87,19 @@
           "count": 434,
           "lines": 96.3
         },
-        "apps/notecraft": {
+        "apps/notewaraq": {
           "count": 1731,
           "lines": 50.5
         },
-        "apps/notecraft-cli": {
+        "apps/notewaraq-cli": {
           "count": 891,
           "lines": 51.1
         },
-        "apps/notecraft-setup": {
+        "apps/notewaraq-setup": {
           "count": 804,
           "lines": 84.1
         },
-        "crates/craft-update": {
+        "crates/waraq-update": {
           "count": 11500,
           "lines": 58.4
         },

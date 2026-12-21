@@ -103,7 +103,7 @@ impl Scratch {
         fs::create_dir_all(&base).map_err(|e| format!("cannot make a folder to unpack into: {e}"))?;
         loop {
             let n = SCRATCH_COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            let path = base.join(format!("notecraft-onepkg-{}-{stamp}-{n}", std::process::id()));
+            let path = base.join(format!("notewaraq-onepkg-{}-{stamp}-{n}", std::process::id()));
             match fs::create_dir(&path) {
                 Ok(()) => return Ok(Scratch { path }),
                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
@@ -123,7 +123,7 @@ impl Drop for Scratch {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::testing::TempDir;
 
     const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/3p/officeimo");
 

@@ -34,7 +34,7 @@ pub mod testing;
 pub mod tree;
 
 pub use error::{Result, StoreError};
-pub use notecraft_model::{NodeKind, PageFormat};
+pub use notewaraq_model::{NodeKind, PageFormat};
 pub use settings::{FormatSource, Settings};
 pub use tree::{Node, NodeInfo};
 

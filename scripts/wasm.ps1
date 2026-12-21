@@ -1,4 +1,4 @@
-# wasm.ps1 - build the browser (WASM) version of NoteCraft and serve it on this computer.
+# wasm.ps1 - build the browser (WASM) version of NoteWaraq and serve it on this computer.
 #
 # Called by run.cmd:  run.cmd --wasm build | start | stop
 #
@@ -68,7 +68,7 @@ function Invoke-Build {
 
         $demo = Join-Path $src 'website\demo'
         if (Test-Path $demo) { Remove-Item -Recurse -Force $demo }
-        Push-Location 'apps\notecraft-web'
+        Push-Location 'apps\notewaraq-web'
         try { Invoke-Checked 'trunk build' { trunk build --release --dist $demo --public-url ./ } } finally { Pop-Location }
 
         $wasmOpt = Get-WasmOpt

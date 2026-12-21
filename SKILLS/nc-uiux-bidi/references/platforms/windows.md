@@ -15,7 +15,7 @@
 - **Bidi:** Limited
 - **Status:** Deprecated, avoid
 
-## NoteCraft on Windows
+## NoteWaraq on Windows
 
 - **GUI Framework:** egui (custom Rust)
 - **Shaping:** parley + HarfBuzz (via shaping crate)
@@ -39,7 +39,7 @@
 - [ ] High-DPI monitors (scaling works)
 - [ ] Theme switching (dark/light) works
 
-## Wordcraft on Windows
+## Wordwaraq on Windows
 
 - **Engine:** Native Word engine (COM)
 - **Bidi:** Excellent (built-in)

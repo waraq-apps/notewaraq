@@ -1,6 +1,6 @@
 ---
 name: nc-info-ocr
-description: Architecture and design reference for NoteCraft's image text work: traditional OCR of printed text in pictures (companion text, line boxes, search hits) and AI image descriptions for alt text, with the engines, models, licences, status and open decisions. Use before changing the OCR crate, its companion files, the description path, or any decision about OCR engines or models.
+description: Architecture and design reference for NoteWaraq's image text work: traditional OCR of printed text in pictures (companion text, line boxes, search hits) and AI image descriptions for alt text, with the engines, models, licences, status and open decisions. Use before changing the OCR crate, its companion files, the description path, or any decision about OCR engines or models.
 license: MIT
 metadata:
   version: "0.0.20261122"
@@ -13,7 +13,7 @@ metadata:
 
 ## What this skill covers
 
-NoteCraft pages can hold pictures (`assets/*.png`, `*.jpg`). This skill describes two different
+NoteWaraq pages can hold pictures (`assets/*.png`, `*.jpg`). This skill describes two different
 jobs that both produce text about a picture, and why they are kept apart:
 
 1. **Traditional OCR (content).** Reads the printed text that is in the picture, with the box of
@@ -46,7 +46,7 @@ The owner strongly prefers to stay local. Every design choice here follows that:
 
 | Part | State |
 |---|---|
-| OCR crate `crates/ocr` (`notecraft-ocr`, layer 1) | Built on branch `feat/ocr/agent-1`, local only, not pushed |
+| OCR crate `crates/ocr` (`notewaraq-ocr`, layer 1) | Built on branch `feat/ocr/agent-1`, local only, not pushed |
 | Engine | `ocrs` 0.14 (MIT or Apache-2.0, pure Rust), behind the `PictureReader` trait; loads the official ONNX models |
 | Companion job | Built: hash check, text and hash files written through a temporary file |
 | Acceptance A1 to A5 | Pass against the POC pictures |
@@ -152,7 +152,7 @@ Shipping them needs an owner decision. Measuring them does not.
 
 - Test first. Each criterion (A1 to A11) has a test, written before the behaviour, per `AGENTS.md`.
 - Tests that need the POC pictures or the model files read them from environment variables
-  (`NOTECRAFT_OCR_FIXTURES`, `NOTECRAFT_OCR_MODELS`). Never commit the POC notebook or model weights.
+  (`NOTEWARAQ_OCR_FIXTURES`, `NOTEWARAQ_OCR_MODELS`). Never commit the POC notebook or model weights.
 - Scratch tests copy the picture into a temporary folder; they never write companion files into
   the fixtures.
 - New engines implement `PictureReader`. New dependencies need the owner's GO.
@@ -163,7 +163,7 @@ Shipping them needs an owner decision. Measuring them does not.
 
 ## OCR test and label lab
 
-`tools/ocr-lab` (`notecraft-ocr-lab`) is a developer tool that runs `notecraft-ocr` on a folder of
+`tools/ocr-lab` (`notewaraq-ocr-lab`) is a developer tool that runs `notewaraq-ocr` on a folder of
 test pictures. It lets you check and correct boxes and text, and it is never shipped. Start it with
 `run.cmd --ocr-lab`. The full guide is `tools/ocr-lab/README.md`. The devx skill (`nc-devx`) has the
 start flags and the headless `--check` mode. Labels and runs it writes are per-machine; see the
@@ -172,8 +172,8 @@ guide's "Where things live" table.
 ## Commands
 
 ```
-NOTECRAFT_OCR_FIXTURES=<POC Images folder> NOTECRAFT_OCR_MODELS=<folder with text-detection.onnx and text-recognition.onnx> cargo test -p notecraft-ocr
-cargo clippy -p notecraft-ocr --all-targets -- -D warnings
+NOTEWARAQ_OCR_FIXTURES=<POC Images folder> NOTEWARAQ_OCR_MODELS=<folder with text-detection.onnx and text-recognition.onnx> cargo test -p notewaraq-ocr
+cargo clippy -p notewaraq-ocr --all-targets -- -D warnings
 ```
 
 ## References

@@ -4,18 +4,18 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use notecraft_import::{Options, run};
-use notecraft_model::PageFormat;
-use notecraft_store::testing::TempDir;
+use notewaraq_import::{Options, run};
+use notewaraq_model::PageFormat;
+use notewaraq_store::testing::TempDir;
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/synthetic");
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 fn page_folders(root: &Path, out: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(root).expect("dir").flatten() {
         let path = entry.path();
-        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notecraft") {
+        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notewaraq") {
             continue;
         }
         if path.join("index.md").exists() || path.join("index.html").exists() {

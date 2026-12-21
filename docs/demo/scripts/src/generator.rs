@@ -16,9 +16,9 @@
 //! cargo xtask demo-check    # build to a scratch folder and compare, without writing
 //! ```
 
-use notecraft_model::{kv, names};
-use notecraft_store::check;
-use notecraft_store::links::{self, Link};
+use notewaraq_model::{kv, names};
+use notewaraq_store::check;
+use notewaraq_store::links::{self, Link};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -92,7 +92,7 @@ struct Source {
     /// `rtl` or `ltr` when the front matter says; otherwise the language decides.
     dir: Option<String>,
     /// The paragraphs this page justifies, by their position among its blocks, as the
-    /// page's head records them (`notecraft_model::justify`). Checked against the body when
+    /// page's head records them (`notewaraq_model::justify`). Checked against the body when
     /// the file is read, so a page edited without moving the number fails the build rather
     /// than quietly justifying the wrong paragraph.
     justify: Option<String>,
@@ -172,17 +172,17 @@ fn workspace_version(here: &Path) -> Result<String, String> {
 /// nothing) is replaced, so a wrong path cannot delete someone's notes.
 fn build_in_place(content: &Path, out: &Path, art: &Path, version: &str, formats: &[DemoFormat]) -> Result<(), String> {
     if out.exists() {
-        let old_node = notecraft_store::tree::read_node(out);
+        let old_node = notewaraq_store::tree::read_node(out);
         let old_layout = old_node.as_ref().is_some_and(|n| n.title == NOTEBOOK_TITLE);
-        let html_node = notecraft_store::tree::read_node(&out.join("html"));
-        let cmgfm_node = notecraft_store::tree::read_node(&out.join("cmgfm"));
+        let html_node = notewaraq_store::tree::read_node(&out.join("html"));
+        let cmgfm_node = notewaraq_store::tree::read_node(&out.join("cmgfm"));
         let paired_layout = html_node.as_ref().is_some_and(|node| node.title == NOTEBOOK_TITLE)
             && cmgfm_node.as_ref().is_some_and(|node| node.title == NOTEBOOK_TITLE);
         let partial_layout = html_node.as_ref().is_some_and(|node| node.title == NOTEBOOK_TITLE)
             || cmgfm_node.as_ref().is_some_and(|node| node.title == NOTEBOOK_TITLE);
         let selected_layout = formats.iter().any(|format| {
             let path = out.join(format.folder());
-            notecraft_store::tree::read_node(&path).is_some_and(|node| node.title == NOTEBOOK_TITLE)
+            notewaraq_store::tree::read_node(&path).is_some_and(|node| node.title == NOTEBOOK_TITLE)
         });
         let ours = old_layout || paired_layout || partial_layout || selected_layout;
         let empty = fs::read_dir(out).map(|mut rd| rd.next().is_none()).unwrap_or(false);
@@ -210,7 +210,7 @@ fn build_in_place(content: &Path, out: &Path, art: &Path, version: &str, formats
 
 /// Builds into a scratch folder and compares it with `out`, file by file.
 fn check_in_place(content: &Path, out: &Path, art: &Path, version: &str) -> Result<(), String> {
-    let scratch = std::env::temp_dir().join(format!("notecraft-demo-check-{}", std::process::id()));
+    let scratch = std::env::temp_dir().join(format!("notewaraq-demo-check-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let fresh = scratch.join("DemoNotebook");
     let both = selected_formats("both")?;
@@ -263,20 +263,20 @@ impl DemoFormat {
         }
     }
 
-    fn page_format(self) -> notecraft_model::PageFormat {
+    fn page_format(self) -> notewaraq_model::PageFormat {
         match self {
-            Self::Html => notecraft_model::PageFormat::Html,
-            Self::Cmgfm => notecraft_model::PageFormat::Cmgfm,
+            Self::Html => notewaraq_model::PageFormat::Html,
+            Self::Cmgfm => notewaraq_model::PageFormat::Cmgfm,
         }
     }
 }
 
-fn build_variant(content: &Path, out: &Path, art: &Path, target_format: notecraft_model::PageFormat, version: &str) -> Result<Built, String> {
+fn build_variant(content: &Path, out: &Path, art: &Path, target_format: notewaraq_model::PageFormat, version: &str) -> Result<Built, String> {
     let mut built = Built::default();
     fs::create_dir_all(out).map_err(|e| format!("cannot create {}: {e}", out.display()))?;
     let format_name = match target_format {
-        notecraft_model::PageFormat::Html => "html",
-        notecraft_model::PageFormat::Cmgfm => "cmgfm",
+        notewaraq_model::PageFormat::Html => "html",
+        notewaraq_model::PageFormat::Cmgfm => "cmgfm",
     };
     write(&out.join("_node.toml"), &node_toml("notebook", NOTEBOOK_TITLE, &id_for("notebook"), 10, Some(format_name), Some("purple")))?;
 
@@ -436,14 +436,14 @@ fn write_page(dir: &Path, s: &Source, id: &str, default_dir: Option<&str>, art: 
 }
 
 /// Converts a source page into the selected notebook format without changing its blocks or layout.
-fn convert_source(mut source: Source, target: notecraft_model::PageFormat, path: &Path) -> Result<Source, String> {
-    let input = if source.html { notecraft_model::PageFormat::Html } else { notecraft_model::PageFormat::Cmgfm };
+fn convert_source(mut source: Source, target: notewaraq_model::PageFormat, path: &Path) -> Result<Source, String> {
+    let input = if source.html { notewaraq_model::PageFormat::Html } else { notewaraq_model::PageFormat::Cmgfm };
     if input == target {
         return Ok(source);
     }
-    let (blocks, containers) = notecraft_formats::boxes::read(input, &source.body);
-    let body = notecraft_formats::boxes::write(target, &blocks, containers.as_deref());
-    let (converted_blocks, converted_containers) = notecraft_formats::boxes::read(target, &body);
+    let (blocks, containers) = notewaraq_formats::boxes::read(input, &source.body);
+    let body = notewaraq_formats::boxes::write(target, &blocks, containers.as_deref());
+    let (converted_blocks, converted_containers) = notewaraq_formats::boxes::read(target, &body);
     if blocks != converted_blocks || containers != converted_containers {
         let difference = blocks
             .iter()
@@ -458,10 +458,10 @@ fn convert_source(mut source: Source, target: notecraft_model::PageFormat, path:
         ));
     }
     if let Some(justify) = &source.justify {
-        check_justify(path, justify, target == notecraft_model::PageFormat::Html, &body)?;
+        check_justify(path, justify, target == notewaraq_model::PageFormat::Html, &body)?;
     }
     source.body = body;
-    source.html = target == notecraft_model::PageFormat::Html;
+    source.html = target == notewaraq_model::PageFormat::Html;
     Ok(source)
 }
 
@@ -515,7 +515,7 @@ fn copy_assets(dir: &Path, body: &str, art: &Path) -> Result<(), String> {
 /// the only honest way to show it. The strokes are drawn here with the same crate the pen
 /// uses, so the file the demo ships is the file the pen would have written.
 fn write_ink(dir: &Path) -> Result<(), String> {
-    use notecraft_ink::{Dab, Drawing, Rgb, Stroke, Tool};
+    use notewaraq_ink::{Dab, Drawing, Rgb, Stroke, Tool};
     let mut drawing = Drawing::new(820.0, 1100.0);
 
     // A hand-drawn underline under the page's first heading, and a tick beside it.
@@ -539,33 +539,33 @@ fn write_ink(dir: &Path) -> Result<(), String> {
     }
     drawing.add(tick);
 
-    let svg = notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable);
+    let svg = notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable);
     write(&dir.join("ink.svg"), &svg)
 }
 
 /// A two-column sheet of every shape offered by the Draw tab.
 fn write_shapes_ink(dir: &Path) -> Result<(), String> {
-    use notecraft_ink::{Drawing, Rgb, Stroke, Tool};
+    use notewaraq_ink::{Drawing, Rgb, Stroke, Tool};
     let mut drawing = Drawing::new(820.0, 800.0);
-    for (index, shape) in notecraft_ink::shapes::Shape::ALL.into_iter().enumerate() {
+    for (index, shape) in notewaraq_ink::shapes::Shape::ALL.into_iter().enumerate() {
         let column = index % 2;
         let row = index / 2;
         let x = 160.0 + column as f32 * 420.0;
         let y = 300.0 + row as f32 * 100.0;
-        let dabs = notecraft_ink::shapes::trace(shape, (x, y), (x + 80.0, y + 60.0), 0.75);
+        let dabs = notewaraq_ink::shapes::trace(shape, (x, y), (x + 80.0, y + 60.0), 0.75);
         let mut stroke = Stroke::new(Tool::Pen, Rgb(0x28, 0x57, 0x8a), 4.0);
         for dab in dabs {
             stroke.add(dab);
         }
         drawing.add(stroke);
     }
-    let svg = notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable);
+    let svg = notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable);
     write(&dir.join("ink.svg"), &svg)
 }
 
 /// Handwritten words and a small landscape, saved as editable pen strokes.
 fn write_handwriting_ink(dir: &Path) -> Result<(), String> {
-    use notecraft_ink::{Dab, Drawing, Rgb, Stroke, Tool};
+    use notewaraq_ink::{Dab, Drawing, Rgb, Stroke, Tool};
     let mut drawing = Drawing::new(820.0, 700.0);
     let mut x = 70.0;
     for ch in "Meet me at 3".chars() {
@@ -658,7 +658,7 @@ fn write_handwriting_ink(dir: &Path) -> Result<(), String> {
         }
         drawing.add(stroke);
     }
-    let svg = notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable);
+    let svg = notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable);
     write(&dir.join("ink.svg"), &svg)
 }
 
@@ -729,22 +729,22 @@ fn look_of(slug: &str) -> Look {
 fn html_page(title: &str, id: &str, order: u32, dir: Option<&str>, body: &str, look: Look, justify: Option<&str>) -> String {
     let t = escape(title);
     let mut head = format!(
-        "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>{t}</title>\n<meta name=\"notecraft:id\" content=\"{id}\">\n<meta name=\"notecraft:order\" content=\"{order}\">\n<meta name=\"notecraft:created\" content=\"{DATE}\">\n<meta name=\"notecraft:updated\" content=\"{DATE}\">\n"
+        "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>{t}</title>\n<meta name=\"notewaraq:id\" content=\"{id}\">\n<meta name=\"notewaraq:order\" content=\"{order}\">\n<meta name=\"notewaraq:created\" content=\"{DATE}\">\n<meta name=\"notewaraq:updated\" content=\"{DATE}\">\n"
     );
     if let Some(d) = dir {
-        head.push_str(&format!("<meta name=\"notecraft:dir\" content=\"{d}\">\n"));
+        head.push_str(&format!("<meta name=\"notewaraq:dir\" content=\"{d}\">\n"));
     }
     if let Some(j) = justify {
-        head.push_str(&format!("<meta name=\"notecraft:justify\" content=\"{j}\">\n"));
+        head.push_str(&format!("<meta name=\"notewaraq:justify\" content=\"{j}\">\n"));
     }
     if let Some(p) = look.paper {
-        head.push_str(&format!("<meta name=\"notecraft:paper\" content=\"{p}\">\n"));
+        head.push_str(&format!("<meta name=\"notewaraq:paper\" content=\"{p}\">\n"));
     }
     if let Some(c) = look.colour {
-        head.push_str(&format!("<meta name=\"notecraft:page-color\" content=\"{c}\">\n"));
+        head.push_str(&format!("<meta name=\"notewaraq:page-color\" content=\"{c}\">\n"));
     }
     if let Some(b) = look.background {
-        head.push_str(&format!("<meta name=\"notecraft:background\" content=\"{b}\">\n"));
+        head.push_str(&format!("<meta name=\"notewaraq:background\" content=\"{b}\">\n"));
     }
     format!("{head}</head>\n<body>\n{}\n</body>\n</html>\n", body.trim())
 }
@@ -805,15 +805,15 @@ fn read_source(path: &Path, order: u32) -> Result<Source, String> {
 /// with the reader the editor itself uses: a number that has drifted onto a heading, a table
 /// or off the end of the page stops the build.
 fn check_justify(path: &Path, line: &str, html: bool, body: &str) -> Result<(), String> {
-    let marked = notecraft_model::justify::parse(line);
+    let marked = notewaraq_model::justify::parse(line);
     if marked.is_empty() {
         return Err(format!("{}: justify is block numbers separated by commas, not '{line}'", path.display()));
     }
-    let format = if html { notecraft_model::PageFormat::Html } else { notecraft_model::PageFormat::Cmgfm };
-    let blocks = notecraft_formats::boxes::read(format, body).0;
+    let format = if html { notewaraq_model::PageFormat::Html } else { notewaraq_model::PageFormat::Cmgfm };
+    let blocks = notewaraq_formats::boxes::read(format, body).0;
     for (at, _) in marked.marks() {
         match blocks.get(*at) {
-            Some(notecraft_formats::Block::Paragraph(_, _)) => {}
+            Some(notewaraq_formats::Block::Paragraph(_, _)) => {}
             Some(other) => return Err(format!("{}: justify names block {at}, which is a {}, not a paragraph", path.display(), name_of(other))),
             None => return Err(format!("{}: justify names block {at}, and the page has {} blocks", path.display(), blocks.len())),
         }
@@ -822,8 +822,8 @@ fn check_justify(path: &Path, line: &str, html: bool, body: &str) -> Result<(), 
 }
 
 /// What a block is, for an error message.
-fn name_of(block: &notecraft_formats::Block) -> &'static str {
-    use notecraft_formats::Block;
+fn name_of(block: &notewaraq_formats::Block) -> &'static str {
+    use notewaraq_formats::Block;
     match block {
         Block::Heading { .. } => "heading",
         Block::Paragraph(_, _) => "paragraph",
@@ -901,8 +901,8 @@ fn verify_pair(out: &Path) -> Result<(), String> {
 /// Every page folder under `dir` with the text of its file.
 fn pages_under(dir: &Path) -> Result<Vec<(PathBuf, String)>, String> {
     let mut out = Vec::new();
-    for child in notecraft_store::tree::child_dirs(dir) {
-        if let Some((_, file)) = notecraft_store::tree::page_file(&child) {
+    for child in notewaraq_store::tree::child_dirs(dir) {
+        if let Some((_, file)) = notewaraq_store::tree::page_file(&child) {
             let text = fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
             out.push((child.clone(), text));
         }
@@ -979,7 +979,7 @@ mod tests {
     }
 
     fn scratch(label: &str) -> PathBuf {
-        let p = std::env::temp_dir().join(format!("notecraft-demo-test-{label}-{}", std::process::id()));
+        let p = std::env::temp_dir().join(format!("notewaraq-demo-test-{label}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&p);
         p
     }
@@ -1065,12 +1065,12 @@ page-color: yellow
             "{dressed}"
         );
         let dressed_html = html_page("T", "id", 10, None, "<p>x</p>", Look { paper: Some("grid-medium"), colour: None, background: None }, None);
-        assert!(dressed_html.contains("notecraft:paper"), "{dressed_html}");
+        assert!(dressed_html.contains("notewaraq:paper"), "{dressed_html}");
         assert!(!dressed_html.contains("page-color"), "and says nothing about a colour it was not given");
         assert!(html.contains("<title>A &lt;b&gt;</title>"));
-        assert!(html.contains("name=\"notecraft:id\" content=\"abc\""));
-        assert!(!html.contains("notecraft:dir"));
-        assert!(html.contains("notecraft:justify\" content=\"0\""), "the justified paragraphs are a meta tag: {html}");
+        assert!(html.contains("name=\"notewaraq:id\" content=\"abc\""));
+        assert!(!html.contains("notewaraq:dir"));
+        assert!(html.contains("notewaraq:justify\" content=\"0\""), "the justified paragraphs are a meta tag: {html}");
         let node = node_toml("section-group", "Español", "id1", 30, None, Some("blue"));
         assert_eq!(
             node,
@@ -1097,12 +1097,12 @@ page-color: yellow
         assert!(built.languages.contains(&"en".to_string()));
         let html = out.join("html");
         let cmgfm = out.join("cmgfm");
-        let html_tree = notecraft_store::tree::load_tree(&html).expect("HTML notebook tree");
-        let cmgfm_tree = notecraft_store::tree::load_tree(&cmgfm).expect("CMGFM notebook tree");
+        let html_tree = notewaraq_store::tree::load_tree(&html).expect("HTML notebook tree");
+        let cmgfm_tree = notewaraq_store::tree::load_tree(&cmgfm).expect("CMGFM notebook tree");
         assert_eq!(html_tree.info.title, NOTEBOOK_TITLE);
         assert_eq!(cmgfm_tree.info.title, NOTEBOOK_TITLE);
-        assert_eq!(html_tree.info.format, Some(notecraft_model::PageFormat::Html));
-        assert_eq!(cmgfm_tree.info.format, Some(notecraft_model::PageFormat::Cmgfm));
+        assert_eq!(html_tree.info.format, Some(notewaraq_model::PageFormat::Html));
+        assert_eq!(cmgfm_tree.info.format, Some(notewaraq_model::PageFormat::Cmgfm));
         assert_eq!(html_tree.children.len(), cmgfm_tree.children.len(), "both editions have the same top-level sections");
         let first = html_tree.children.first().expect("a first child");
         assert_eq!(first.info.title, START_TITLE, "the start section sorts first");
@@ -1110,7 +1110,7 @@ page-color: yellow
         for (html_group, cmgfm_group) in html_tree.children.iter().zip(&cmgfm_tree.children) {
             assert_eq!(html_group.info.title, cmgfm_group.info.title);
             assert_eq!(html_group.children.len(), cmgfm_group.children.len(), "matching structure in {}", html_group.path.display());
-            if html_group.info.kind == notecraft_model::NodeKind::SectionGroup {
+            if html_group.info.kind == notewaraq_model::NodeKind::SectionGroup {
                 let folder = html_group.path.file_name().and_then(|name| name.to_str()).expect("language group folder");
                 let language = LANGUAGES.iter().find(|language| language.folder() == folder).expect("known language group");
                 // OCR remains optional for languages without authored OCR content.
@@ -1237,12 +1237,12 @@ A nested test page.
             assert!(sub.join(index).is_file(), "the nested subpage in {format}");
             assert!(sub.join("assets").join("banner-en.png").is_file(), "its picture is copied in {format}");
         }
-        let html_tree = notecraft_store::tree::load_tree(&out.join("html")).expect("HTML tree");
+        let html_tree = notewaraq_store::tree::load_tree(&out.join("html")).expect("HTML tree");
         let english = html_tree.children.iter().find(|g| g.info.title == "English").expect("English group");
         let titles: Vec<&str> = english.children.iter().map(|s| s.info.title.as_str()).collect();
         assert_eq!(titles.len(), 2, "How to and OCR: {titles:?}");
         let ocr = english.children.iter().find(|g| g.info.title == "OCR").expect("OCR section");
-        assert_eq!(ocr.info.kind, notecraft_model::NodeKind::Section, "OCR is a section");
+        assert_eq!(ocr.info.kind, notewaraq_model::NodeKind::Section, "OCR is a section");
         let pages: Vec<&str> = ocr.children.iter().map(|p| p.info.title.as_str()).collect();
         assert!(pages.contains(&"Images") && pages.contains(&"Handwriting") && pages.contains(&"Printed"), "{pages:?}");
         let _ = fs::remove_dir_all(content.parent().expect("parent"));

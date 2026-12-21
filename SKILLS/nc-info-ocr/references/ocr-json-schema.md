@@ -22,7 +22,7 @@ the picture's bytes change.
 
 ```json
 {
-  "schema": "notecraft.ocr",
+  "schema": "notewaraq.ocr",
   "version": 1,
   "picture": {
     "name": "drawing-1.png",
@@ -32,7 +32,7 @@ the picture's bytes change.
   },
   "produced": {
     "at": 1732500000,
-    "by": "ocrs 0.14 through notecraft-ocr"
+    "by": "ocrs 0.14 through notewaraq-ocr"
   },
   "text": "Testing\nSourdough 6.00",
   "lines": [
@@ -53,7 +53,7 @@ the picture's bytes change.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema` | string | Always `"notecraft.ocr"`. A reader checks this first. |
+| `schema` | string | Always `"notewaraq.ocr"`. A reader checks this first. |
 | `version` | integer | `1` for this layout. A reader that sees a higher number refuses the file. |
 | `picture.name` | string | The picture's file name, so a moved pair is recognisable. |
 | `picture.sha256` | string | SHA-256 of the picture's bytes. A file whose hash no longer matches is stale. |

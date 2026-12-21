@@ -55,7 +55,7 @@ jobs:
         shell: bash
         env:
           WARAQ_SHOTS: ${{ github.workspace }}/shots
-        run: cargo test --locked -p notecraft-ui-egui --test waraq_arabic --test menu_shots --test gate_shots --test licence_shots
+        run: cargo test --locked -p notewaraq-ui-egui --test waraq_arabic --test menu_shots --test gate_shots --test licence_shots
       - uses: actions/upload-artifact@v4
         with:
           name: arabic-pictures
@@ -95,7 +95,7 @@ jobs:
         env:
           CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: -C target-feature=+crt-static
         run: |
-          cargo build --release --locked -p notecraft -p notecraft-cli --target x86_64-pc-windows-msvc
+          cargo build --release --locked -p notewaraq -p notewaraq-cli --target x86_64-pc-windows-msvc
           if ($LASTEXITCODE -ne 0) { throw 'cargo build failed' }
       - name: Package portable zip
         id: pack
@@ -116,8 +116,8 @@ jobs:
           $Dir = Join-Path 'dist' $Name
           New-Item -ItemType Directory -Force -Path $Dir | Out-Null
           $Bin = 'target\x86_64-pc-windows-msvc\release'
-          Copy-Item (Join-Path $Bin 'notecraft.exe') (Join-Path $Dir 'NoteWaraq.exe')
-          Copy-Item (Join-Path $Bin 'notecraft-cli.exe') (Join-Path $Dir 'notewaraq-cli.exe')
+          Copy-Item (Join-Path $Bin 'notewaraq.exe') (Join-Path $Dir 'NoteWaraq.exe')
+          Copy-Item (Join-Path $Bin 'notewaraq-cli.exe') (Join-Path $Dir 'notewaraq-cli.exe')
 
           # PE checks: x64, GUI subsystem for the app, console for the CLI, Waraq version information.
           foreach ($check in @(@('NoteWaraq.exe', 2), @('notewaraq-cli.exe', 3))) {
@@ -159,7 +159,7 @@ jobs:
           # OneNote import helper (OfficeIMO, MIT).
           $Bridge = "$PWD\target\officeimo"
           New-Item -ItemType Directory -Force -Path $Bridge | Out-Null
-          .\tools\officeimo\package.ps1 -BridgeProject 'tools\officeimo\OfficeIMO.NoteCraft.Bridge\OfficeIMO.NoteCraft.Bridge.csproj' -Rid 'win-x64' -Version $Version -OutputRoot $Bridge
+          .\tools\officeimo\package.ps1 -BridgeProject 'tools\officeimo\OfficeIMO.NoteWaraq.Bridge\OfficeIMO.NoteWaraq.Bridge.csproj' -Rid 'win-x64' -Version $Version -OutputRoot $Bridge
           Copy-Item "$Bridge\importers" $Dir -Recurse
           if (-not (Test-Path "$Dir\importers\officeimo\win-x64\officeimo-notewaraq.exe")) { throw 'import helper missing' }
 

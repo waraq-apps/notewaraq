@@ -7,7 +7,7 @@
 //! insert is one step that Undo takes back, and the picture is a file beside the page like any
 //! other, so it can be resized and moved.
 
-use super::NoteCraftApp;
+use super::NoteWaraqApp;
 use crate::screenclip::{self, Capture, Outcome, Tool};
 use serde_json::{Value, json};
 use std::path::PathBuf;
@@ -39,7 +39,7 @@ pub(super) struct ScreenClip {
     ctx: Option<egui::Context>,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Insert > Screen Clipping: hides the window and starts the capture tool.
     pub fn start_screen_clip(&mut self) {
         if self.screen_clip.is_some() {
@@ -195,8 +195,8 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.page_is_read_only"));
             return;
         }
-        let stamp: String = notecraft_model::time::iso_now().chars().filter(char::is_ascii_alphanumeric).collect();
-        let link = match notecraft_store::assets::attach_bytes(&page, &format!("screen-clipping-{stamp}.png"), &png) {
+        let stamp: String = notewaraq_model::time::iso_now().chars().filter(char::is_ascii_alphanumeric).collect();
+        let link = match notewaraq_store::assets::attach_bytes(&page, &format!("screen-clipping-{stamp}.png"), &png) {
             Ok(link) => link,
             Err(e) => {
                 self.complain(&crate::i18n::format_message_id("ui.cannot_save_the_pasted_picture_error", &[("error", &e.to_string())]));
@@ -209,7 +209,7 @@ impl NoteCraftApp {
         let at = at.min(ed.blocks.len());
         ed.blocks.insert(
             at,
-            notecraft_formats::markdown::Block::Image {
+            notewaraq_formats::markdown::Block::Image {
                 alt: crate::tl_id!("ui.screen_clip_alt").to_string(),
                 src: link,
                 width: None,
@@ -220,7 +220,7 @@ impl NoteCraftApp {
         let marks = ed.blocks_inserted(at, 1);
         ed.rebuild_body();
         Self::mark_dirty_from_blocks(ed);
-        ed.attachments = notecraft_store::assets::list(&page);
+        ed.attachments = notewaraq_store::assets::list(&page);
         Self::remember_edit(ed);
         self.save_block_marks(marks);
         self.say(crate::i18n::format_message_id("ui.screen_clip_inserted", &[("width", &width.to_string()), ("height", &height.to_string())]));

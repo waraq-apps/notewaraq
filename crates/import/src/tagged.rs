@@ -4,14 +4,14 @@
 //! star or question mark beside a line come out as plain words. So a section with a tag in it
 //! is read here instead, and a tag becomes what a person writes in NoteWaraq: a To Do is a task
 //! item, and every other tag that NoteWaraq knows is its marker word at the start of the line
-//! (see `notecraft_model::tag`). A tag NoteWaraq does not know keeps its name as words in front
+//! (see `notewaraq_model::tag`). A tag NoteWaraq does not know keeps its name as words in front
 //! of the line, so nothing is lost.
 //!
 //! Text and tables are read. Pictures and embedded files are not yet, so the caller keeps the
 //! other reader for a section that has them.
 
-use notecraft_formats::markdown::{Block, Span};
-use notecraft_model::Tag;
+use notewaraq_formats::markdown::{Block, Span};
+use notewaraq_model::Tag;
 use onenote_parser::Parser;
 use onenote_parser::contents::{OutlineItem, RichText, Table};
 use onenote_parser::page::{Page, PageContent};
@@ -217,7 +217,7 @@ mod tests {
     }
 
     #[test]
-    fn a_tag_known_to_notecraft_is_written_as_its_marker_word_at_the_start_of_the_line() {
+    fn a_tag_known_to_notewaraq_is_written_as_its_marker_word_at_the_start_of_the_line() {
         let lines: Vec<String> = fixture()[0].blocks.iter().map(text).collect();
         assert!(lines.contains(&"#important Important".to_string()), "{lines:?}");
         assert!(lines.contains(&"#remember Remember for later".to_string()), "{lines:?}");
@@ -231,7 +231,7 @@ mod tests {
     }
 
     #[test]
-    fn a_tag_notecraft_does_not_know_keeps_its_name_as_words() {
+    fn a_tag_notewaraq_does_not_know_keeps_its_name_as_words() {
         let lines: Vec<String> = fixture()[0].blocks.iter().map(text).collect();
         assert!(lines.contains(&"Movie to see: Movie".to_string()), "{lines:?}");
     }

@@ -7,7 +7,7 @@
 | Status | Draft, for owner review. Not accepted. Stopgap until RFC 0001 is accepted. |
 | Version of this RFC | `modes-rfc 0.1-draft` |
 | Versioning | Independent of the app version. This RFC's version changes only when this document changes. |
-| Owner | The NoteCraft owner, with `nc-dom-ser` as the working skill |
+| Owner | The NoteWaraq owner, with `nc-dom-ser` as the working skill |
 | Affects | `crates/formats` (`render.rs`, `markdown.rs`), `crates/model`, `crates/ui-egui` (page editor: `pageedit.rs`, `preview.rs`, `app.rs`), `docs/dom_serialization/`, `SKILLS/nc-dom-ser/references/object-types.md` |
 | Related | RFC 0001, `object-types.md`, `caret-options.md`, `code-blocks.md`, `page-model.md`, issue #242, issue #60 |
 | Superseded by | RFC 0001, on its acceptance, for every question this RFC defers (section 9) |
@@ -140,7 +140,7 @@ Rules:
 
 ## 7. The Editor object
 
-NoteCraft uses Model-View-Controller (`nc-arch`). `Session` is the
+NoteWaraq uses Model-View-Controller (`nc-arch`). `Session` is the
 controller: it routes commands, manages MCP integration, handles test hooks
 and owns autosave. The Editor is a controller object beside `Session`, for
 object editing.

@@ -23,7 +23,7 @@ mod tagged;
 /// is read by the other reader.
 #[cfg(target_arch = "wasm32")]
 mod tagged {
-    use notecraft_formats::markdown::Block;
+    use notewaraq_formats::markdown::Block;
     use std::path::Path;
 
     #[derive(Clone, Debug, PartialEq)]
@@ -41,14 +41,14 @@ mod tagged {
 use convert::{Loss, convert_with_assets};
 use discover::{Planned, Scan};
 use file_data::FileData;
-use notecraft_formats::boxes;
-use notecraft_formats::markdown::{Block, Span};
-use notecraft_formats::render::{blocks_to_html, blocks_to_markdown};
-use notecraft_model::text::{Dir, direction};
-use notecraft_model::{NodeKind, PageFormat};
-use notecraft_onenote::{OneError, Page, Section, Toc};
-use notecraft_store::tree::{child_dirs, read_node};
-use notecraft_store::{Settings, assets, ops, page};
+use notewaraq_formats::boxes;
+use notewaraq_formats::markdown::{Block, Span};
+use notewaraq_formats::render::{blocks_to_html, blocks_to_markdown};
+use notewaraq_model::text::{Dir, direction};
+use notewaraq_model::{NodeKind, PageFormat};
+use notewaraq_onenote::{OneError, Page, Section, Toc};
+use notewaraq_store::tree::{child_dirs, read_node};
+use notewaraq_store::{Settings, assets, ops, page};
 use std::fmt;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -277,7 +277,7 @@ pub fn run(options: &Options, progress: &mut dyn FnMut(&Event)) -> Result<Report
     let loaded_tocs: Vec<LoadedToc> = scan
         .tocs
         .iter()
-        .filter_map(|file| match fs::read(&file.path).ok().and_then(|bytes| notecraft_onenote::read_toc(&bytes).ok()) {
+        .filter_map(|file| match fs::read(&file.path).ok().and_then(|bytes| notewaraq_onenote::read_toc(&bytes).ok()) {
             Some(toc) => {
                 report.toc_files_read += 1;
                 Some(LoadedToc { folders: file.folders.clone(), toc })
@@ -406,7 +406,7 @@ fn import_section(
     report: &mut Report,
 ) -> Result<(), String> {
     let data = fs::read(&item.file.path).map_err(|e| format!("cannot read the file: {e}"))?;
-    let store = match notecraft_onenote::read(&data) {
+    let store = match notewaraq_onenote::read(&data) {
         Ok(s) => s,
         Err(OneError::Encrypted) => return Err("password protected".to_string()),
         Err(OneError::NotASection(_)) => return Err("not a .one section file".to_string()),
@@ -415,7 +415,7 @@ fn import_section(
         Err(OneError::TooLarge(_)) => return Err("larger than the importer can read".to_string()),
         Err(e) => return Err(format!("cannot be read: {e}")),
     };
-    let section = notecraft_onenote::section(&store);
+    let section = notewaraq_onenote::section(&store);
     let encrypted = store.spaces.iter().filter(|s| s.encrypted).count();
     if section.pages.is_empty() {
         return Err(if encrypted > 0 { "password protected".to_string() } else { "no pages".to_string() });
@@ -518,7 +518,7 @@ fn notebook_color_for(section_folders: &[String], tocs: &[LoadedToc]) -> Option<
     tocs.iter().find(|toc| same_folders(&toc.folders, notebook_folders)).and_then(|toc| toc.toc.color)
 }
 
-fn section_color_for(file: &discover::SectionFile, identity: notecraft_onenote::Guid, tocs: &[LoadedToc]) -> Option<u32> {
+fn section_color_for(file: &discover::SectionFile, identity: notewaraq_onenote::Guid, tocs: &[LoadedToc]) -> Option<u32> {
     let filename = file.path.file_name()?.to_string_lossy();
     for toc in tocs.iter().filter(|toc| same_folders(&toc.folders, &file.folders)) {
         for entry in &toc.toc.sections {
@@ -557,8 +557,8 @@ fn toc_filename_matches(toc_name: &str, file_name: &str) -> bool {
 /// Maps OneNote's free-form ARGB values to NoteWaraq's named container palette by hue.
 /// This is intentionally lossy; alpha is ignored because OneNote section colors commonly
 /// store it as zero, and near-neutral colors use NoteWaraq's Gray option.
-fn node_color(argb: u32) -> Option<notecraft_model::NodeColor> {
-    use notecraft_model::NodeColor;
+fn node_color(argb: u32) -> Option<notewaraq_model::NodeColor> {
+    use notewaraq_model::NodeColor;
 
     if argb == u32::MAX {
         return None;
@@ -618,13 +618,13 @@ fn write_pages(
 }
 
 /// A reader that cannot carry ink would also drop the warnings about incomplete ink.
-fn has_ink(ink: &notecraft_onenote::Ink) -> bool {
+fn has_ink(ink: &notewaraq_onenote::Ink) -> bool {
     !ink.strokes.is_empty() || ink.unread != 0 || ink.cut_short
 }
 
 /// What a page says about ink it does not carry: strokes that could not be read or did not
 /// fit (`left_out`), and ink the reader stopped short of.
-fn ink_notes(ink: &notecraft_onenote::Ink, left_out: usize) -> Vec<String> {
+fn ink_notes(ink: &notewaraq_onenote::Ink, left_out: usize) -> Vec<String> {
     let mut notes = Vec::new();
     let missing = ink.unread + left_out;
     if missing > 0 {
@@ -764,9 +764,9 @@ fn reads_right_to_left(title: &str, blocks: &[Block]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_onenote::testing::OneNote;
-    use notecraft_store::testing::TempDir;
-    use notecraft_store::tree::load_tree;
+    use notewaraq_onenote::testing::OneNote;
+    use notewaraq_store::testing::TempDir;
+    use notewaraq_store::tree::load_tree;
 
     fn section_file(root: &Path, folders: &[&str], file: &str, one: OneNote) {
         let mut dir = root.to_path_buf();
@@ -781,15 +781,15 @@ mod tests {
 
     #[test]
     fn imported_colors_map_to_the_named_palette_and_ignore_undefined_values() {
-        for color in notecraft_model::NodeColor::ALL {
-            if color == notecraft_model::NodeColor::Gray {
+        for color in notewaraq_model::NodeColor::ALL {
+            if color == notewaraq_model::NodeColor::Gray {
                 continue;
             }
             let (red, green, blue) = color.rgb(false);
             let argb = (u32::from(red) << 16) | (u32::from(green) << 8) | u32::from(blue);
             assert_eq!(node_color(argb), Some(color), "{color:?}");
         }
-        assert_eq!(node_color(0x0080_8080), Some(notecraft_model::NodeColor::Gray));
+        assert_eq!(node_color(0x0080_8080), Some(notewaraq_model::NodeColor::Gray));
         assert_eq!(node_color(u32::MAX), None);
     }
 
@@ -829,7 +829,7 @@ mod tests {
         for name in ["Zebra", "Apple", "Mango", "Unlisted"] {
             section_file(&src, &[], &format!("{name}.one"), OneNote::new().with_page(name, &[OneNote::line("x")]));
         }
-        let toc = notecraft_onenote::testing::Toc::new()
+        let toc = notewaraq_onenote::testing::Toc::new()
             .section_without_identity("Zebra.one", None)
             .section_without_identity("Mango.one", None)
             .section_without_identity("Apple.one", None)
@@ -986,7 +986,7 @@ mod tests {
     /// right-to-left words.
     #[test]
     fn notes_about_missing_ink_leave_a_right_to_left_page_right_to_left() {
-        use notecraft_onenote::testing::Pen;
+        use notewaraq_onenote::testing::Pen;
         let t = TempDir::new("import-rtl-ink");
         let (src, dest) = (t.path().join("src"), t.path().join("dest"));
         let mut one = OneNote::new();
@@ -1000,7 +1000,7 @@ mod tests {
     fn page_bodies(dir: &Path, out: &mut Vec<String>) {
         for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
             let path = entry.path();
-            if path.file_name().is_some_and(|n| n == ".notecraft") {
+            if path.file_name().is_some_and(|n| n == ".notewaraq") {
                 // Version history: earlier copies of the same pages, not the pages themselves.
                 continue;
             }
@@ -1046,10 +1046,10 @@ mod tests {
     /// read, stays with the reader that brings it over or says what it left out.
     #[test]
     fn a_section_with_ink_keeps_the_reader_that_carries_ink() {
-        use notecraft_onenote::testing::Pen;
+        use notewaraq_onenote::testing::Pen;
         let section_of = |one: OneNote| {
             let data = one.finish();
-            notecraft_onenote::section(&notecraft_onenote::read(&data).expect("read"))
+            notewaraq_onenote::section(&notewaraq_onenote::read(&data).expect("read"))
         };
         let mut words = OneNote::new();
         words.page("Words", 1, &[OneNote::line("no ink here")]);
@@ -1064,7 +1064,7 @@ mod tests {
 
     #[test]
     fn ink_alone_and_ink_beside_words_arrive_in_both_page_formats() {
-        use notecraft_onenote::testing::Pen;
+        use notewaraq_onenote::testing::Pen;
         for format in [PageFormat::Html, PageFormat::Cmgfm] {
             let temp = TempDir::new("import-ink");
             let (src, dest) = (temp.path().join("src"), temp.path().join("dest"));
@@ -1082,7 +1082,7 @@ mod tests {
             assert_eq!(pages.len(), 2, "{pages:?}");
             for ink in pages {
                 let dir = ink.parent().expect("a page folder");
-                let (drawing, lost) = notecraft_ink::svg::read(&fs::read_to_string(&ink).expect("ink")).expect("our ink");
+                let (drawing, lost) = notewaraq_ink::svg::read(&fs::read_to_string(&ink).expect("ink")).expect("our ink");
                 assert_eq!((drawing.strokes.len(), lost), (1, 0));
                 let body: String = walk(dir)
                     .iter()
@@ -1101,15 +1101,15 @@ mod tests {
     /// beside any count of strokes it could not read.
     #[test]
     fn a_page_read_short_says_ink_may_be_missing() {
-        let short = notecraft_onenote::Ink { cut_short: true, ..Default::default() };
+        let short = notewaraq_onenote::Ink { cut_short: true, ..Default::default() };
         let notes = ink_notes(&short, 0);
         assert_eq!(notes.len(), 1);
         assert!(notes.iter().all(|n| n.contains("may be missing")), "{notes:?}");
-        let both = notecraft_onenote::Ink { unread: 2, cut_short: true, ..Default::default() };
+        let both = notewaraq_onenote::Ink { unread: 2, cut_short: true, ..Default::default() };
         let notes = ink_notes(&both, 1);
         assert_eq!(notes.len(), 2, "{notes:?}");
         assert!(notes.iter().any(|n| n.contains("3 pen strokes")), "{notes:?}");
-        assert!(ink_notes(&notecraft_onenote::Ink::default(), 0).is_empty());
+        assert!(ink_notes(&notewaraq_onenote::Ink::default(), 0).is_empty());
     }
 
     fn walk(dir: &Path) -> Vec<PathBuf> {

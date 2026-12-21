@@ -6,7 +6,7 @@
 //! artifacts and the view's own known page revisions, debounces bursts over [`DEBOUNCE`],
 //! and wakes the UI only when external changes settle on disk.
 
-use notecraft_store::coordination::Revision;
+use notewaraq_store::coordination::Revision;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -26,10 +26,10 @@ pub struct WatchChanges {
 pub fn is_sync_temp(path: &Path) -> bool {
     for comp in path.components() {
         let name = comp.as_os_str().to_string_lossy();
-        if name == ".git" || name == ".notecraft" {
+        if name == ".git" || name == ".notewaraq" {
             return true;
         }
-        if name.starts_with(".st") || name.starts_with(".syncthing.") || name.starts_with("~syncthing~") || name.starts_with(".notecraft-tmp") {
+        if name.starts_with(".st") || name.starts_with(".syncthing.") || name.starts_with("~syncthing~") || name.starts_with(".notewaraq-tmp") {
             return true;
         }
     }
@@ -116,7 +116,7 @@ mod imp {
                 cv: Condvar::new(),
             });
             let bg = Arc::clone(&shared);
-            let worker = std::thread::Builder::new().name("notecraft-file-watcher".into()).spawn(move || run_loop(&bg)).ok();
+            let worker = std::thread::Builder::new().name("notewaraq-file-watcher".into()).spawn(move || run_loop(&bg)).ok();
             Self { shared, worker }
         }
 
@@ -349,7 +349,7 @@ mod imp {
             if !kind.is_dir() {
                 continue;
             }
-            let has_page = notecraft_store::tree::page_file(&path).is_some();
+            let has_page = notewaraq_store::tree::page_file(&path).is_some();
             let node_meta = std::fs::metadata(path.join("_node.toml")).ok().map(|m| (m.len(), m.modified().ok()));
             out.insert(path.clone(), (has_page, node_meta));
             collect_tree(&path, out, depth + 1);
@@ -409,7 +409,7 @@ mod tests {
             Path::new("page/.~lock.index.md#"),
             Path::new("page/assets/pic.png.part"),
             Path::new(".git/HEAD"),
-            Path::new("page/.notecraft/versions/123"),
+            Path::new("page/.notewaraq/versions/123"),
         ] {
             assert!(is_sync_temp(ignored), "expected sync temp to be ignored: {}", ignored.display());
         }
@@ -428,7 +428,7 @@ mod tests {
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
     #[test]
     fn watcher_ignores_own_revision_and_wakes_on_debounced_external_write() {
-        let dir = notecraft_store::testing::TempDir::new("engine-file-watcher");
+        let dir = notewaraq_store::testing::TempDir::new("engine-file-watcher");
         let root = dir.path().join("notebooks");
         let page = root.join("work").join("notes").join("page-one");
         std::fs::create_dir_all(page.join("assets")).expect("create page dirs");
@@ -491,7 +491,7 @@ mod tests {
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
     #[test]
     fn external_notebook_tree_changes_report_tree_changed() {
-        let dir = notecraft_store::testing::TempDir::new("engine-tree-watcher");
+        let dir = notewaraq_store::testing::TempDir::new("engine-tree-watcher");
         let root = dir.path().join("notebooks");
         let section = root.join("work").join("notes");
         std::fs::create_dir_all(&section).expect("create root");
@@ -528,7 +528,7 @@ mod tests {
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
     #[test]
     fn initial_tree_baseline_requests_refresh() {
-        let dir = notecraft_store::testing::TempDir::new("engine-tree-initial-baseline");
+        let dir = notewaraq_store::testing::TempDir::new("engine-tree-initial-baseline");
         let root = dir.path().join("notebooks");
         std::fs::create_dir_all(&root).expect("create root");
 
@@ -553,7 +553,7 @@ mod tests {
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
     #[test]
     fn page_switch_preserves_pending_tree_change() {
-        let dir = notecraft_store::testing::TempDir::new("engine-tree-page-switch");
+        let dir = notewaraq_store::testing::TempDir::new("engine-tree-page-switch");
         let root = dir.path().join("notebooks");
         let section = root.join("work").join("notes");
         let page1 = section.join("page-one");

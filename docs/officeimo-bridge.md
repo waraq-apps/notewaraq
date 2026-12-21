@@ -1,7 +1,7 @@
 # OfficeIMO bridge
 
-The OfficeIMO importer is optional. NoteCraft remains a Rust application; the bridge is a
-separate process that converts a OneNote input into a NoteCraft folder.
+The OfficeIMO importer is optional. NoteWaraq remains a Rust application; the bridge is a
+separate process that converts a OneNote input into a NoteWaraq folder.
 
 ## Contract
 
@@ -15,22 +15,22 @@ It must return exit code zero only after the output folder is complete. Its stan
 diagnostic JSON or text for the caller. A failure must use a non-zero exit code and write a useful
 diagnostic to standard error.
 
-The window's import reads OneNote files with NoteCraft's own reader and calls the bridge only
+The window's import reads OneNote files with NoteWaraq's own reader and calls the bridge only
 for a section that reader cannot read, and for files that are not OneNote files (issue #19).
-`notecraft-cli import officeimo` runs the bridge for every section.
+`notewaraq-cli import officeimo` runs the bridge for every section.
 
-The NoteCraft caller accepts either one `.one` section file or a folder tree. For a folder tree,
-NoteCraft uses the selected folder name as the notebook, nested folders as section groups, and
+The NoteWaraq caller accepts either one `.one` section file or a folder tree. For a folder tree,
+NoteWaraq uses the selected folder name as the notebook, nested folders as section groups, and
 each `.one` file as a section. A section group is made only once a section in it has been
 converted. The bridge itself remains a single-section converter.
 
 ## Installation
 
-For development, set `NOTECRAFT_OFFICEIMO_BRIDGE` to an explicitly built executable. Installed
-artifacts use this layout under the NoteCraft data directory:
+For development, set `NOTEWARAQ_OFFICEIMO_BRIDGE` to an explicitly built executable. Installed
+artifacts use this layout under the NoteWaraq data directory:
 
 ```text
-importers/officeimo/<target>/officeimo-notecraft[.exe]
+importers/officeimo/<target>/officeimo-notewaraq[.exe]
 ```
 
 The initial target names are `win-x64`, `linux-x64`, `osx-x64` and `osx-arm64`. Release tooling

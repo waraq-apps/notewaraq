@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An exploratory comparison of local handwriting recognition, OCR, and image description options for NoteCraft.">
-  <title>Local OCR and Image Understanding Options | NoteCraft 0.0.9</title>
+  <meta name="description" content="An exploratory comparison of local handwriting recognition, OCR, and image description options for NoteWaraq.">
+  <title>Local OCR and Image Understanding Options | NoteWaraq 0.0.9</title>
   <style>
     :root { color-scheme: light dark; --ink:#22212a; --muted:#686674; --paper:#fff; --wash:#f4f1f8; --line:#ddd8e5; --purple:#7140aa; --blue:#3278a8; --green:#318064; --gold:#a36c00; --red:#a94e4e; }
     @media (prefers-color-scheme: dark) { :root { --ink:#eeecf3; --muted:#b8b4c2; --paper:#201f25; --wash:#2b2932; --line:#484450; --purple:#bb91f1; --blue:#75b9e3; --green:#6ac49e; --gold:#e2b252; --red:#ed9292; } }
@@ -38,7 +38,7 @@
 <body>
 <main>
   <header>
-    <div class="eyebrow">Exploration · NoteCraft · 6 November 2026</div>
+    <div class="eyebrow">Exploration · NoteWaraq · 6 November 2026</div>
     <h1>Local handwriting, OCR, and image descriptions</h1>
     <p class="lede">A comparison of options that can keep working without a network connection. “OCR” covers several different jobs here, and the best fit depends on what the input is.</p>
   </header>
@@ -56,10 +56,10 @@
   </section>
 
   <section>
-    <h2>Working proposal for NoteCraft</h2>
+    <h2>Working proposal for NoteWaraq</h2>
     <p>This is a discussion proposal, not an implementation decision. Keep recognition optional and preserve the original ink or image unchanged.</p>
     <div class="grid">
-      <article class="card"><span class="tag">1 · Notes written with the pen</span><h3>Recognize the stroke data</h3><p>Use an on-device platform recognizer when its model is already available. Apple PencilKit is a strong iPad candidate. On Android, evaluate the open <a href="https://github.com/PellelNitram/OnlineHTR">OnlineHTR</a> research engine and compare it with ML Kit. ML Kit is no-cost and supports many languages, but its digital-ink language packs are dynamically downloaded and cannot be bundled through its documented installation paths.</p><p><strong>Proposal:</strong> treat Android stroke recognition as an evaluation gap until a model can be provisioned without a network at use time, its model/data terms are clear, and it performs well on NoteCraft's scripts.</p></article>
+      <article class="card"><span class="tag">1 · Notes written with the pen</span><h3>Recognize the stroke data</h3><p>Use an on-device platform recognizer when its model is already available. Apple PencilKit is a strong iPad candidate. On Android, evaluate the open <a href="https://github.com/PellelNitram/OnlineHTR">OnlineHTR</a> research engine and compare it with ML Kit. ML Kit is no-cost and supports many languages, but its digital-ink language packs are dynamically downloaded and cannot be bundled through its documented installation paths.</p><p><strong>Proposal:</strong> treat Android stroke recognition as an evaluation gap until a model can be provisioned without a network at use time, its model/data terms are clear, and it performs well on NoteWaraq's scripts.</p></article>
       <article class="card"><span class="tag">2 · Text inside photos and scans</span><h3>Start with printed OCR</h3><p>Use Apple Vision on Apple devices and ML Kit Text Recognition's bundled model on Android. These are on-device, have no per-call fee, and can be available without a runtime model download. Keep handwritten-photo recognition as a separate, later-quality question.</p></article>
       <article class="card"><span class="tag">3 · Describing an image</span><h3>Generate an editable draft</h3><p>Use Apple's on-device Foundation Models on eligible devices. Evaluate Gemma 3n E2B on Android as a local multimodal candidate; also compare Apache-2.0 SmolVLM2 if its target-device runtime and model size are practical. Generate only when requested, and let the user accept, edit, or discard the description.</p></article>
     </div>
@@ -118,7 +118,7 @@
   <section>
     <h2>Simple decision map</h2>
     <pre class="mermaid">flowchart TD
-      A[What should NoteCraft understand?]
+      A[What should NoteWaraq understand?]
       A -- Pen strokes already captured --> B[Digital ink recognition]
       B -- Apple device --> D[Evaluate PencilKit stroke recognition]
       B -- Android --> C[Evaluate bundled open stroke model]
@@ -142,7 +142,7 @@
   <section>
     <h2>Practical takeaways</h2>
     <ol>
-      <li><strong>For handwriting created in NoteCraft, start with the strokes.</strong> Keep ink as the original content. Recognition can generate a searchable or copyable text result without replacing the drawing.</li>
+      <li><strong>For handwriting created in NoteWaraq, start with the strokes.</strong> Keep ink as the original content. Recognition can generate a searchable or copyable text result without replacing the drawing.</li>
       <li><strong>Plan model setup separately from offline use.</strong> “Runs offline” often means after a model has been downloaded or bundled. Offer a way to prepare models before a trip or in a no-network environment.</li>
       <li><strong>Keep scan OCR and ink recognition as separate options.</strong> Stroke order helps digital-ink recognition; images need text detection, line segmentation, and image-based recognition.</li>
       <li><strong>Describe pictures with an explicit, editable draft.</strong> Generated captions can miss context or make mistakes. Let the user accept, edit, or discard them.</li>

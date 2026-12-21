@@ -22,7 +22,7 @@ created, which is why the bar kept working there.
 
 `inkpad::show` now takes a separate `hit` rectangle: `body` still defines the
 paint and coordinate space, while `hit` is the only region that may take the
-pointer. `NoteCraftApp` remembers the page ScrollArea's vertical bar strip from
+pointer. `NoteWaraqApp` remembers the page ScrollArea's vertical bar strip from
 the previous frame (`page_scroll_strip`, computed from the same
 `bar_width`/`bar_outer_margin`/clip math egui uses for its bar interact rect)
 and shrinks `hit` to end at the strip's left edge. Ink painting, selection and
@@ -30,10 +30,10 @@ coordinate conversion are unchanged.
 
 ## Verification
 
-- `cargo test -p notecraft-ui-egui --test ui the_page_scroll_bar_works_while_the_select_tool_is_active`
+- `cargo test -p notewaraq-ui-egui --test ui the_page_scroll_bar_works_while_the_select_tool_is_active`
   failed before the fix (Select left the page origin unchanged) and passes after.
-- `cargo test -p notecraft-ui-egui`: 269 passed.
-- `cargo clippy -p notecraft-ui-egui --all-targets -- -D warnings`: clean.
+- `cargo test -p notewaraq-ui-egui`: 269 passed.
+- `cargo clippy -p notewaraq-ui-egui --all-targets -- -D warnings`: clean.
 - `cargo fmt --all -- --check`: clean.
 - `cargo xtask ci`: all checks passed.
 

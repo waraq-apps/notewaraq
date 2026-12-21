@@ -4,13 +4,13 @@
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use notecraft_engine::Session;
-use notecraft_engine::sample::create_sample;
-use notecraft_store::Settings;
-use notecraft_store::testing::TempDir;
-use notecraft_ui_egui::i18n::{format_message_id, t_id};
-use notecraft_ui_egui::theme::{Accent, Mode, Theme};
-use notecraft_ui_egui::{LOGO_PNG, NoteCraftApp};
+use notewaraq_engine::Session;
+use notewaraq_engine::sample::create_sample;
+use notewaraq_store::Settings;
+use notewaraq_store::testing::TempDir;
+use notewaraq_ui_egui::i18n::{format_message_id, t_id};
+use notewaraq_ui_egui::theme::{Accent, Mode, Theme};
+use notewaraq_ui_egui::{LOGO_PNG, NoteWaraqApp};
 use std::path::PathBuf;
 
 mod support;
@@ -31,8 +31,8 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
     settings.set("pressure_unavailable_never", "true").expect("settings");
     let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
     let sample = create_sample(&mut session, Some(LOGO_PNG)).expect("sample");
-    let title = notecraft_store::tree::read_node(&sample.md_page).expect("page").title;
-    let mut app = NoteCraftApp::new(session);
+    let title = notewaraq_store::tree::read_node(&sample.md_page).expect("page").title;
+    let mut app = NoteWaraqApp::new(session);
     app.set_redact_paths(true);
     app.set_theme(Theme { mode: if dark { Mode::Dark } else { Mode::Light }, accent: Accent::Default });
     app.open_path(&sample.md_page.to_string_lossy());
@@ -41,8 +41,8 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
         .with_pixels_per_point(1.0)
         .with_accessibility_check(false)
         .renderer(support::gui::renderer())
-        .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
-    let settle = |h: &mut Harness<'_, NoteCraftApp>| {
+        .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
+    let settle = |h: &mut Harness<'_, NoteWaraqApp>| {
         for _ in 0..20 {
             h.step();
             std::thread::sleep(std::time::Duration::from_millis(25));
@@ -78,7 +78,7 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
     settle(&mut h);
     let image = support::gui::render(&mut h).expect("picture");
     if language == "ar" {
-        let misses = notecraft_ui_egui::i18n::arabic_misses();
+        let misses = notewaraq_ui_egui::i18n::arabic_misses();
         assert!(misses.is_empty(), "English texts drawn in the Arabic interface:\n{}", misses.join("\n"));
     }
     if let Some(dir) = std::env::var_os("WARAQ_SHOTS") {

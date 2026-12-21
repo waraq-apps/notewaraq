@@ -20,7 +20,7 @@ copied nodes new identities; export preserves the identities in the reviewed sna
 
 A page or section export retains its notebook ancestry so the result can be opened as a
 notebook. Linked local pages and files are included transitively inside that notebook;
-the review lists dependencies added outside the selected scope. NoteCraft page links are
+the review lists dependencies added outside the selected scope. NoteWaraq page links are
 rewritten to relative links. Links to missing files or outside that notebook stop preparation
 with an error. Choose a wider scope or repair the link before trying again. External web
 links are retained and disclosed. Their content is never downloaded.
@@ -31,7 +31,7 @@ discards the review. Destination failures retain it for retry. Existing output i
 overwritten; repeated writes get separate export folders. Failed writes remove their staging
 folder. If cleanup fails, the error identifies the remaining folder.
 
-Only content is exported. The `.notecraft` records containing saved versions, recycle bins
+Only content is exported. The `.notewaraq` records containing saved versions, recycle bins
 and templates are excluded, as are Git, Mercurial and Subversion records. Symbolic links,
 outside references, more than 4096 files, more than 256 MiB of content, and folders nested
 more than 64 levels are refused. A page must

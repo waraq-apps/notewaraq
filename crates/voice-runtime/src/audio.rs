@@ -1,7 +1,7 @@
 //! Bounded speech audio and its portable PCM16 WAV representation.
 
 pub const SAMPLE_RATE: usize = 16000;
-pub const MAX_SAMPLES: usize = SAMPLE_RATE * craft_voice_core::MAX_SECONDS;
+pub const MAX_SAMPLES: usize = SAMPLE_RATE * waraq_voice_core::MAX_SECONDS;
 
 #[derive(Clone, Debug, Default)]
 pub struct PcmAudio {

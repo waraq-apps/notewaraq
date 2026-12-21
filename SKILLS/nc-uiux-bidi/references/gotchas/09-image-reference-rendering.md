@@ -78,8 +78,8 @@ playwright install chromium  # ~200MB, bundled
 
 - [[01-bidi-not-implemented]] - Why apps need bidi support
 - [[07-kashida]] - Proper text shaping requirements
-- Wordcraft gap #16 - RTL completeness testing
-- NoteCraft gaps #1-#5 - Bidi implementation
+- Wordwaraq gap #16 - RTL completeness testing
+- NoteWaraq gaps #1-#5 - Bidi implementation
 
 ## References
 

@@ -1,5 +1,5 @@
 //! The update card and its state machine, in NoteWaraq's own UI layer. The shared logic
-//! (checks, downloads, installs) is in the `craft-update` crate; this module only draws it.
+//! (checks, downloads, installs) is in the `waraq-update` crate; this module only draws it.
 pub mod dialog;
 pub mod macos;
 pub mod updater;
@@ -7,10 +7,10 @@ pub mod updater;
 #[cfg(test)]
 mod tests {
     use super::updater::{CheckSource, Updater};
-    use craft_update::release::Release;
+    use waraq_update::release::Release;
     use std::sync::Arc;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
+    static APP: waraq_update::App = waraq_update::App::new("notewaraq", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// The card's button follows the decision made once, not a fresh check while drawing: with
     /// `installable` set, the prompt is installable even when the system would say no.
@@ -18,12 +18,12 @@ mod tests {
     fn the_card_uses_the_decision_made_once() {
         let release = Release {
             tag: "v9.9.9".to_string(),
-            version: craft_update::version::parse("9.9.9"),
+            version: waraq_update::version::parse("9.9.9"),
             html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v9.9.9".to_string(),
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
-        let pins = std::env::temp_dir().join("notecraft-card-test-no-pins").join("versions.json");
+        let pins = std::env::temp_dir().join("notewaraq-card-test-no-pins").join("versions.json");
         let mut updater = Updater::new(&APP, "0.0.1").with_source(source).with_installable(true).with_pins_path(pins);
         let ctx = egui::Context::default();
         for _ in 0..500 {
@@ -47,12 +47,12 @@ mod tests {
     fn a_release_with_no_installer_here_offers_download() {
         let release = Release {
             tag: "v9.9.9".to_string(),
-            version: craft_update::version::parse("9.9.9"),
+            version: waraq_update::version::parse("9.9.9"),
             html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v9.9.9".to_string(),
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
-        let pins = std::env::temp_dir().join("notecraft-card-test-no-installer").join("versions.json");
+        let pins = std::env::temp_dir().join("notewaraq-card-test-no-installer").join("versions.json");
         let mut updater = Updater::new(&APP, "0.0.1").with_source(source).with_installable(false).with_pins_path(pins);
         let ctx = egui::Context::default();
         for _ in 0..500 {
@@ -77,13 +77,13 @@ mod macos_route_tests {
     use super::macos::manual_update_page;
     use super::updater::Updater;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
+    static APP: waraq_update::App = waraq_update::App::new("notewaraq", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// On macOS, Update and Restart opens the GitHub releases page instead of installing, and on
     /// other systems nothing changes. Pinned until NoteWaraq is signed for macOS.
     #[test]
     fn macos_update_opens_the_releases_page_and_other_systems_do_not() {
-        let pins = std::env::temp_dir().join("notecraft-macos-route-no-pins").join("versions.json");
+        let pins = std::env::temp_dir().join("notewaraq-macos-route-no-pins").join("versions.json");
         let mut updater = Updater::new(&APP, "0.0.1").with_pins_path(pins);
         assert!(!updater.manual_on_this_os(false), "other systems keep the in-place update");
         assert!(updater.pending_open.is_none());
@@ -97,22 +97,22 @@ mod macos_route_tests {
 #[cfg(test)]
 mod version_rule_tests {
     use super::updater::{CheckSource, Updater};
-    use craft_update::release::Release;
+    use waraq_update::release::Release;
     use std::sync::Arc;
 
-    static APP: craft_update::App = craft_update::App::new("notecraft", "NoteWaraq", "test", "waraq-apps/notewaraq");
+    static APP: waraq_update::App = waraq_update::App::new("notewaraq", "NoteWaraq", "test", "waraq-apps/notewaraq");
 
     /// Runs one check against a release `version`, from an installed copy at `running`, and says
     /// whether the card opened an offer.
     fn offers(running: &str, version: &str) -> bool {
         let release = Release {
             tag: format!("v{version}"),
-            version: craft_update::version::parse(version),
+            version: waraq_update::version::parse(version),
             html_url: "https://github.com/waraq-apps/notewaraq/releases/tag/v".to_string() + version,
             ..Release::default()
         };
         let source: CheckSource = Arc::new(move || Ok(Some(release.clone())));
-        let pins = std::env::temp_dir().join("notecraft-version-rule-no-pins").join("versions.json");
+        let pins = std::env::temp_dir().join("notewaraq-version-rule-no-pins").join("versions.json");
         let mut updater = Updater::new(&APP, running).with_source(source).with_installable(true).with_pins_path(pins);
         let ctx = egui::Context::default();
         for _ in 0..200 {
@@ -151,15 +151,15 @@ mod version_rule_tests {
     /// E4: a file that does not match its published checksum is refused and removed.
     #[test]
     fn a_checksum_mismatch_is_refused() {
-        let dir = std::env::temp_dir().join("notecraft-checksum-test");
+        let dir = std::env::temp_dir().join("notewaraq-checksum-test");
         let _ = std::fs::create_dir_all(&dir);
         let src = dir.join("source.msi");
         std::fs::write(&src, b"not the file it claims to be").expect("write the test file");
         let dest = dir.join("dest.msi");
         let url = format!("file:///{}", src.display().to_string().replace(char::from(92u8), "/"));
         let wrong = "0".repeat(64);
-        let http = craft_update::Http::new("NoteWaraq-test/0").expect("http");
-        let stop = craft_update::Stop::default();
+        let http = waraq_update::Http::new("NoteWaraq-test/0").expect("http");
+        let stop = waraq_update::Stop::default();
         let result = http.download(&url, &dest, 28, &wrong, &stop, &mut |_| {});
         assert!(result.is_err(), "a mismatched checksum is refused");
         assert!(!dest.exists(), "the refused file is not kept");
@@ -168,14 +168,14 @@ mod version_rule_tests {
     /// E5: a release with no checksum is refused and nothing is downloaded.
     #[test]
     fn a_missing_checksum_is_refused() {
-        let dir = std::env::temp_dir().join("notecraft-checksum-test-missing");
+        let dir = std::env::temp_dir().join("notewaraq-checksum-test-missing");
         let _ = std::fs::create_dir_all(&dir);
         let src = dir.join("source.msi");
         std::fs::write(&src, b"file").expect("write the test file");
         let dest = dir.join("dest.msi");
         let url = format!("file:///{}", src.display().to_string().replace(char::from(92u8), "/"));
-        let http = craft_update::Http::new("NoteWaraq-test/0").expect("http");
-        let stop = craft_update::Stop::default();
+        let http = waraq_update::Http::new("NoteWaraq-test/0").expect("http");
+        let stop = waraq_update::Stop::default();
         let result = http.download(&url, &dest, 4, "", &stop, &mut |_| {});
         assert!(result.is_err(), "a release with no checksum is refused");
         assert!(!dest.exists());

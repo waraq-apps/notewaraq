@@ -1,6 +1,6 @@
 ---
 name: nc-release-signoff
-description: Run NoteCraft's complete pre-release signoff, including the OneNote feature and serialization matrix, version, demo parity, tests, lint, packaging, installers, assets, and release evidence.
+description: Run NoteWaraq's complete pre-release signoff, including the OneNote feature and serialization matrix, version, demo parity, tests, lint, packaging, installers, assets, and release evidence.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,9 +11,9 @@ metadata:
 
 ## Job to be done
 
-Verify NoteCraft release readiness with complete version, demo, test, packaging, installer, asset, and evidence checks.
+Verify NoteWaraq release readiness with complete version, demo, test, packaging, installer, asset, and evidence checks.
 
-Use this skill before declaring a NoteCraft release ready.
+Use this skill before declaring a NoteWaraq release ready.
 
 ## Signoff gates
 
@@ -23,7 +23,7 @@ Use this skill before declaring a NoteCraft release ready.
    Minor and major bumps still need the owner's approval, each time. Confirm the tag and the
    release notes; do not bump `main` by hand.
    Where the official number comes from: the newest published, non-draft `vX.Y.Z` tag on GitHub
-   (`gh release list --repo AlienTechSoftware/notecraft --exclude-drafts --limit 5`, or the
+   (`gh release list --repo AlienTechSoftware/notewaraq --exclude-drafts --limit 5`, or the
    `Latest` label). Pre-releases and drafts are not the official number. The next nightly is the
    highest of those tags plus one patch.
 2. Check branch, status, diff, tags, and release notes. No unrelated or generated scratch files.
@@ -62,7 +62,7 @@ Use this skill before declaring a NoteCraft release ready.
     `Deploy website` run must be successful for the release source commit, and its live-version
     check must match `[workspace.package] version` for both the WASM and the separate Welcome
     notebook archive. Test the demo in a clean browser session and confirm it opens the official
-    `Welcome to NoteCraft` notebook, not the engine's generic sample. If deployment was cancelled,
+    `Welcome to NoteWaraq` notebook, not the engine's generic sample. If deployment was cancelled,
     rerun it from `main` and verify the live assets before signoff.
 14. Keep deployment provenance aligned. Run desktop Packaging and Release from the same `main`
     commit; confirm the Release workflow accepted that exact Packaging run. For Android, record
@@ -163,7 +163,7 @@ certificate is self-signed, so the VM does not trust it; the updater does not ch
 while that is postponed).
 
 **Manual runs.** Start the nightly through the workflow, never by hand-building a release. Use
-`gh workflow run "Nightly release" --repo AlienTechSoftware/notecraft --ref main`. Add
+`gh workflow run "Nightly release" --repo AlienTechSoftware/notewaraq --ref main`. Add
 `-f force=true` only on purpose.
 
 ## Release checklist

@@ -5,8 +5,8 @@ use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use notecraft_onenote::Store;
-use notecraft_store::assets::MAX_ASSET_BYTES;
+use notewaraq_onenote::Store;
+use notewaraq_store::assets::MAX_ASSET_BYTES;
 
 pub(crate) struct FileData<'a> {
     store: &'a Store,

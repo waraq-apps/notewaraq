@@ -19,7 +19,7 @@
 - **X11:** Older, more compatibility issues
 - **IME:** Different implementations per window manager
 
-## NoteCraft on Linux
+## NoteWaraq on Linux
 
 - **GUI Framework:** egui (custom Rust)
 - **Shaping:** parley + HarfBuzz (via shaping crate)

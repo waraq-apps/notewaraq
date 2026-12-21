@@ -1,10 +1,10 @@
 //! The pen for digital drawings. The tools, colours and widths are the app's own: the rack and the
-//! tool kinds come from `notecraft-ink`, so a pen here is the same pen as on a page in the app. The
+//! tool kinds come from `notewaraq-ink`, so a pen here is the same pen as on a page in the app. The
 //! lab paints the pen onto a raster picture, which is what OCR reads.
 
 use image::RgbaImage;
-use notecraft_ink::Tool;
-use notecraft_ink::rack::{self, Nib};
+use notewaraq_ink::Tool;
+use notewaraq_ink::rack::{self, Nib};
 
 /// The pens the lab offers, and which one is in hand.
 pub struct Pen {
@@ -35,20 +35,20 @@ pub fn sensitivity_width(sensitivity: u8) -> f32 {
 pub fn gain(sensitivity: u8) -> f32 {
     let share = f32::from(sensitivity.min(100)) / 50.0;
     if share <= 1.0 {
-        notecraft_ink::MIN_GAIN + (1.0 - notecraft_ink::MIN_GAIN) * share
+        notewaraq_ink::MIN_GAIN + (1.0 - notewaraq_ink::MIN_GAIN) * share
     } else {
-        1.0 + (notecraft_ink::MAX_GAIN - 1.0) * (share - 1.0)
+        1.0 + (notewaraq_ink::MAX_GAIN - 1.0) * (share - 1.0)
     }
 }
 
 /// The stroke a pen lays down at this sensitivity: the nib's width times `sensitivity_width`, with the gain.
-pub fn stroke(nib: Nib, sensitivity: u8) -> notecraft_ink::Stroke {
-    notecraft_ink::Stroke::with_gain(nib.tool, nib.colour, nib.width() * sensitivity_width(sensitivity), gain(sensitivity))
+pub fn stroke(nib: Nib, sensitivity: u8) -> notewaraq_ink::Stroke {
+    notewaraq_ink::Stroke::with_gain(nib.tool, nib.colour, nib.width() * sensitivity_width(sensitivity), gain(sensitivity))
 }
 
 /// The nib to paint with for a stroke at this pressure: the width the app draws at that pressure.
-pub fn drawn_nib(stroke: &notecraft_ink::Stroke, pressure: f32) -> Nib {
-    let width = notecraft_ink::shape::width_at(stroke, pressure);
+pub fn drawn_nib(stroke: &notewaraq_ink::Stroke, pressure: f32) -> Nib {
+    let width = notewaraq_ink::shape::width_at(stroke, pressure);
     Nib::new(stroke.tool, stroke.colour, (width * 10.0).round() as u16)
 }
 
@@ -69,7 +69,7 @@ pub fn line(image: &mut RgbaImage, from: [f32; 2], to: [f32; 2], nib: Nib) {
 pub fn erase_line(image: &mut RgbaImage, from: [f32; 2], to: [f32; 2], radius: f32) {
     // A nib's width is in tenths of a point, so a radius of r pixels is a width of 20r tenths.
     let tenths = (radius * 20.0).round().clamp(f32::from(rack::MIN_TENTHS), f32::from(rack::MAX_TENTHS)) as u16;
-    line(image, from, to, Nib::new(Tool::Pen, notecraft_ink::Rgb(255, 255, 255), tenths));
+    line(image, from, to, Nib::new(Tool::Pen, notewaraq_ink::Rgb(255, 255, 255), tenths));
 }
 
 /// Paints one round dab of the nib's width, blending its colour over what is there.
@@ -98,7 +98,7 @@ fn disc(image: &mut RgbaImage, x: f32, y: f32, nib: Nib) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_ink::Rgb;
+    use notewaraq_ink::Rgb;
 
     #[test]
     fn a_pen_paints_its_colour_and_a_highlighter_blends_over_what_is_there() {
@@ -112,13 +112,13 @@ mod tests {
 
     #[test]
     fn a_stroke_comes_back_from_the_svg_the_lab_writes() {
-        let mut drawing = notecraft_ink::Drawing::new(100.0, 100.0);
-        let mut stroke = notecraft_ink::Stroke::new(Tool::Pen, Rgb(0, 0, 0), 3.0);
-        stroke.add(notecraft_ink::Dab::new(10.0, 10.0, 1.0));
-        stroke.add(notecraft_ink::Dab::new(60.0, 40.0, 1.0));
+        let mut drawing = notewaraq_ink::Drawing::new(100.0, 100.0);
+        let mut stroke = notewaraq_ink::Stroke::new(Tool::Pen, Rgb(0, 0, 0), 3.0);
+        stroke.add(notewaraq_ink::Dab::new(10.0, 10.0, 1.0));
+        stroke.add(notewaraq_ink::Dab::new(60.0, 40.0, 1.0));
         assert!(drawing.add(stroke), "a stroke with dabs is kept");
-        let text = notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable);
-        let (back, _) = notecraft_ink::svg::read(&text).expect("the SVG reads back");
+        let text = notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable);
+        let (back, _) = notewaraq_ink::svg::read(&text).expect("the SVG reads back");
         assert!(!back.is_empty(), "the stroke is there after the round trip");
     }
 
@@ -138,11 +138,11 @@ mod tests {
         (0..image.height()).filter(|&y| image.get_pixel(x, y).0[0] < 128).count()
     }
 
-    // P0 checks, run only when asked: `cargo test -p notecraft-ocr-lab -- --ignored`. They keep the
+    // P0 checks, run only when asked: `cargo test -p notewaraq-ocr-lab -- --ignored`. They keep the
     // ribbon's sensitivity and pressure behaviour from regressing.
 
     #[test]
-    #[ignore = "P0 check, run with: cargo test -p notecraft-ocr-lab -- --ignored"]
+    #[ignore = "P0 check, run with: cargo test -p notewaraq-ocr-lab -- --ignored"]
     fn p0_sensitivity_thickens_the_line_on_the_picture() {
         let nib = Nib::new(Tool::Pen, Rgb(0, 0, 0), 30);
         let mut neutral = RgbaImage::from_pixel(60, 40, image::Rgba([255, 255, 255, 255]));
@@ -154,7 +154,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "P0 check, run with: cargo test -p notecraft-ocr-lab -- --ignored"]
+    #[ignore = "P0 check, run with: cargo test -p notewaraq-ocr-lab -- --ignored"]
     fn p0_a_light_press_writes_thinner_than_a_full_press() {
         let nib = Nib::new(Tool::Pen, Rgb(0, 0, 0), 60);
         let s = stroke(nib, 50);
@@ -166,7 +166,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "P0 check, run with: cargo test -p notecraft-ocr-lab -- --ignored"]
+    #[ignore = "P0 check, run with: cargo test -p notewaraq-ocr-lab -- --ignored"]
     fn p0_the_gain_is_neutral_at_fifty_and_turned_up_at_the_top() {
         assert_eq!(gain(50), 1.0);
         assert!(gain(100) > 1.0, "the top of the control turns the pen up");

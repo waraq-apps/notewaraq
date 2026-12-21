@@ -1,6 +1,6 @@
 ---
 name: nc-runtime-diagnostics
-description: Diagnose NoteCraft runtime failures using its local logs, telemetry sessions, settings, manifests, event records, and privacy-preserving evidence workflow.
+description: Diagnose NoteWaraq runtime failures using its local logs, telemetry sessions, settings, manifests, event records, and privacy-preserving evidence workflow.
 license: MIT
 metadata:
   version: "0.0.20261101"
@@ -11,12 +11,12 @@ metadata:
 
 ## Job to be done
 
-Diagnose NoteCraft runtime failures from local logs, sessions, settings, manifests, and privacy-preserving evidence.
+Diagnose NoteWaraq runtime failures from local logs, sessions, settings, manifests, and privacy-preserving evidence.
 
-Use this skill when an agent must understand a NoteCraft failure from runtime
+Use this skill when an agent must understand a NoteWaraq failure from runtime
 evidence, find logs or telemetry, correlate an issue with a session, explain
 what data is local, or add diagnostic behavior. It is the canonical operational
-guide for NoteCraft's diagnostics system.
+guide for NoteWaraq's diagnostics system.
 
 This skill describes the current implementation. If the code and this document
 disagree, trust the code, record the discrepancy, and update this skill with the
@@ -46,7 +46,7 @@ It does not own product policy. Route as follows:
 
 ## Core invariants
 
-1. Logs and telemetry are local. NoteCraft does not upload them automatically.
+1. Logs and telemetry are local. NoteWaraq does not upload them automatically.
 2. Notebook content is not intentionally logged, but panic text or error text
    can still reveal content being processed. Inspect before sharing.
 3. Never ask a user to attach an entire settings or telemetry directory without
@@ -63,15 +63,15 @@ When a runtime issue is reported:
 
 1. Identify the build and platform. Ask whether it is debug, release, or an
    installed production build.
-2. Find the active settings file and its sibling `notecraft.log` and `telemetry`
-   directory. These are separate outputs: `notecraft.log` is the application log;
+2. Find the active settings file and its sibling `notewaraq.log` and `telemetry`
+   directory. These are separate outputs: `notewaraq.log` is the application log;
    `telemetry/<session-id>/` contains structured session events. The Options page's
    Folder value is the telemetry directory, not the application log. Do not assume
    the installed-production path for a development checkout or the Windows path
    when running Linux or WSL.
 3. Record the visible Session ID from About or Options, or read
    `telemetry_session_id` from settings if the UI cannot open.
-4. Inspect `notecraft.log` from startup through the failure, including the
+4. Inspect `notewaraq.log` from startup through the failure, including the
    rotated `.old` file if the event predates the current log.
 5. Inspect only the matching telemetry session's `manifest.json` and
    `events.jsonl` when the collection level permits the event.
@@ -99,7 +99,7 @@ Read the focused reference before taking action:
 - Add a regression test for new level filtering, redaction, session correlation,
   rotation, export, or clear behavior.
 - Keep diagnostics failure-tolerant: failure to write a log or telemetry event
-  must not prevent NoteCraft from opening or saving a notebook.
+  must not prevent NoteWaraq from opening or saving a notebook.
 
 ## Completion checklist
 

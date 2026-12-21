@@ -1,4 +1,4 @@
-use craft_voice_runtime::audio::{AudioBuffer, MAX_SAMPLES, PcmAudio, peak};
+use waraq_voice_runtime::audio::{AudioBuffer, MAX_SAMPLES, PcmAudio, peak};
 
 #[test]
 fn the_level_meter_reads_the_loudest_sample() {

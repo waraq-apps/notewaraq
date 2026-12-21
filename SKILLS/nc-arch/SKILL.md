@@ -1,6 +1,6 @@
 ---
 name: nc-arch
-description: Define NoteCraft system architecture and design boundaries for crate relationships, data flow, ownership, and cross-cutting concerns.
+description: Define NoteWaraq system architecture and design boundaries for crate relationships, data flow, ownership, and cross-cutting concerns.
 license: MIT
 metadata:
   version: "0.0.20261024.1"
@@ -8,11 +8,11 @@ metadata:
   related_skills: [nc-hl-design, nc-code-rust, nc-prod]
 ---
 
-# nc-arch - NoteCraft Architecture
+# nc-arch - NoteWaraq Architecture
 
 ## Job to be done
 
-Define NoteCraft system architecture while preserving crate boundaries, ownership, and platform-neutral contracts.
+Define NoteWaraq system architecture while preserving crate boundaries, ownership, and platform-neutral contracts.
 
 **STATUS: EVOLVING** - This skill is maintained against the current implementation in this checkout and refined as new features are added.
 
@@ -101,7 +101,7 @@ Serialization and deserialization for page content.
 OneNote `.one` section file import.
 
 - `parse_section(bytes) -> Result<NotebookFragment, ImportError>`
-- Converts OneNote structures → NoteCraft model
+- Converts OneNote structures → NoteWaraq model
 - Tested against real `.one` files in `tests/fixtures/`
 
 ### UI (`crates/ui-egui`)
@@ -285,7 +285,7 @@ If async work is added later, must handle:
 
 ## Architecture Style: MVC (Not MVVM)
 
-NoteCraft uses **Model-View-Controller** architecture, not MVVM. This choice is deliberate:
+NoteWaraq uses **Model-View-Controller** architecture, not MVVM. This choice is deliberate:
 
 ### Why MVC
 - **Controllers own orchestration:** `Session` is the controller - it routes commands, manages MCP integration, handles test hooks, and owns autosave logic. Simple and explicit.
@@ -293,7 +293,7 @@ NoteCraft uses **Model-View-Controller** architecture, not MVVM. This choice is 
 - **Views are stateless:** UI layer (egui, CLI) responds to controller commands. Window state and theme live in the view; notebook state lives in the model/controller.
 - **Rust-friendly:** Rust's ownership model and MVVM's two-way data binding don't mesh well. MVC sidesteps that complexity.
 
-### MVC Boundaries in NoteCraft
+### MVC Boundaries in NoteWaraq
 ```
 Model (pure types)
   ↓
@@ -398,7 +398,7 @@ appropriate UI/UX skills. Do not put dialog copy, button layout, or visual behav
 
 ```
 ~/MyNotebook/                 # Notebook root
-├── .notecraft/
+├── .notewaraq/
 │   ├── notebook.json         # Metadata (version, created_at, etc.)
 │   └── search_index.db       # (optional) full-text search cache
 ├── Section1/
@@ -418,7 +418,7 @@ appropriate UI/UX skills. Do not put dialog copy, button layout, or visual behav
 - One notebook = one folder tree
 - One page = one `.html` or `index.md` file
 - Assets in sibling `_assets` folder
-- Metadata in `.notecraft/notebook.json`
+- Metadata in `.notewaraq/notebook.json`
 
 ### Metadata Format
 
@@ -496,8 +496,8 @@ fn html_round_trip() {
 
 ## References & Links
 
-- [Code Quality Audit](C:\dev\p-NoteCraft\work\code-quality\implementation-audit.md)
-- [Tidy-Up Tasks](C:\dev\p-NoteCraft\work\code-quality\tidy-up-tasks.md)
+- [Code Quality Audit](C:\dev\p-NoteWaraq\work\code-quality\implementation-audit.md)
+- [Tidy-Up Tasks](C:\dev\p-NoteWaraq\work\code-quality\tidy-up-tasks.md)
 - [Product Principles](nc-prod)
 - [High-Level Design](nc-hl-design)
 - [Rust Code Standards](nc-code-rust)

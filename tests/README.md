@@ -21,8 +21,8 @@ review both versions side by side at the same settings after any rendering or de
 change. Run the automated comparison with:
 
 ```text
-cargo test -p notecraft-formats --test format_parity
-cargo run -p notecraft-cli -- --notebooks tests check test-notebook
+cargo test -p notewaraq-formats --test format_parity
+cargo run -p notewaraq-cli -- --notebooks tests check test-notebook
 ```
 
 The built-in Welcome notebook opens on its HTML start page.

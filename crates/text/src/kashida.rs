@@ -32,7 +32,7 @@
 //! character, so the stretch comes in steps of one tatweel. A face with a `JSTF` table or a
 //! variable elongation axis would do it smoothly, and that is a later question.
 
-use notecraft_model::justify::Strength;
+use notewaraq_model::justify::Strength;
 
 /// The tatweel, U+0640: the character that *is* the stretched join.
 pub const TATWEEL: char = '\u{0640}';

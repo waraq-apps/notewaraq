@@ -98,7 +98,7 @@ pub fn font_colours() -> [(&'static str, &'static str); 11] {
 
 /// The highlight colours offered, as OneNote's highlighter has them.
 pub fn highlights() -> [(&'static str, &'static str); 16] {
-    // Word's highlight colours, in its order (Highlight::ALL in Wordcraft's doc crate, without No Color).
+    // Word's highlight colours, in its order (Highlight::ALL in Wordwaraq's doc crate, without No Color).
     [
         (crate::tl_id!("ui.colour_yellow"), "#ffff00"),
         (crate::tl_id!("ui.colour_bright_green"), "#00ff00"),
@@ -121,7 +121,7 @@ pub fn highlights() -> [(&'static str, &'static str); 16] {
 
 /// A `#rrggbb` value as a colour.
 pub fn parse(hex: &str) -> Option<Color32> {
-    let hex = notecraft_formats::markdown::css_colour(hex)?;
+    let hex = notewaraq_formats::markdown::css_colour(hex)?;
     let v = u32::from_str_radix(hex.trim_start_matches('#'), 16).ok()?;
     #[allow(clippy::cast_possible_truncation)]
     Some(Color32::from_rgb((v >> 16) as u8, (v >> 8) as u8, v as u8))

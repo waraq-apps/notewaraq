@@ -1,7 +1,7 @@
 # Draw diagrams and charts
 
-A diagram in NoteCraft is Mermaid source: plain text that says what to draw. The page keeps the
-text, and NoteCraft draws it where it stands, in your theme's colours. Nothing is a picture until
+A diagram in NoteWaraq is Mermaid source: plain text that says what to draw. The page keeps the
+text, and NoteWaraq draws it where it stands, in your theme's colours. Nothing is a picture until
 you look at it, and nothing is sent anywhere.
 
 ![A page with a pie chart and a bar and line chart drawn where they stand](../images/diagrams.png)
@@ -24,7 +24,7 @@ In either page format, so the same diagram looks the same:
 | Page format | The diagram is |
 |---|---|
 | Markdown | a fenced block: three backticks and `mermaid`, the diagram, three backticks |
-| HTML | `<pre class="diagram">` as NoteCraft writes it, or `<pre class="mermaid">` or `<div class="mermaid">` as Mermaid's own pages do. `<` and `>` are written as `&lt;` and `&gt;`, as in any HTML |
+| HTML | `<pre class="diagram">` as NoteWaraq writes it, or `<pre class="mermaid">` or `<div class="mermaid">` as Mermaid's own pages do. `<` and `>` are written as `&lt;` and `&gt;`, as in any HTML |
 
 A diagram's source can also be a file of its own in the page's folder, with the name ending `.mmd`
 or `.mermaid`. The code view lists it, and you can type in it. The page does not draw a file that

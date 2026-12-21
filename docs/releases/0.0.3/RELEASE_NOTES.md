@@ -1,6 +1,6 @@
-# NoteCraft 0.0.3
+# NoteWaraq 0.0.3
 
-> Historical release record. NoteCraft was an early alpha and Windows x64 was the only
+> Historical release record. NoteWaraq was an early alpha and Windows x64 was the only
 > tested release platform at this point.
 
 ## Highlights
@@ -15,4 +15,4 @@
 - The installer and uninstaller do not touch notebooks.
 - See [`docs/gaps.md`](../../gaps.md) for known limitations.
 
-Original release: [v0.0.3 on GitHub](https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.3).
+Original release: [v0.0.3 on GitHub](https://github.com/AlienTechSoftware/notewaraq/releases/tag/v0.0.3).

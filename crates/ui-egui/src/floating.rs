@@ -15,7 +15,7 @@ use crate::ribbon::Act;
 use crate::ribbon_icons::{self, Mark};
 use crate::theme::Tokens;
 use egui::{Align2, Area, Context, Frame, Id, Order, Painter, Rect, Response, Sense, Ui, vec2};
-use notecraft_model::Tag;
+use notewaraq_model::Tag;
 
 /// A picture on a menu row or a bar button: one of the ribbon's marks, or one of the app's icons.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -423,7 +423,7 @@ pub struct FontBoxes {
 }
 
 /// The egui memory key under which the ribbon stores the [`FontBoxes`] for this frame.
-pub const FONT_BOXES_KEY: &str = "notecraft-font-boxes";
+pub const FONT_BOXES_KEY: &str = "notewaraq-font-boxes";
 
 /// A mini toolbar: rows of buttons. Plain data, so any place can build its own.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -511,7 +511,7 @@ pub fn show_bar(ctx: &Context, id: Id, anchor: Rect, bar: &Bar, t: &Tokens, acts
                             width: 96.0,
                             items: &fonts.families,
                             empty_note: fonts.families_note.as_deref(),
-                            accept: &|typed| notecraft_formats::markdown::valid_font_family(typed),
+                            accept: &|typed| notewaraq_formats::markdown::valid_font_family(typed),
                             filter: true,
                             recent: &fonts.recent,
                             missing: fonts.family_missing,

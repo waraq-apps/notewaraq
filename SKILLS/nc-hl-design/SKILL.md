@@ -1,26 +1,26 @@
 ---
 name: nc-hl-design
-description: Design NoteCraft features, refactors, and architectural work with explicit scope, boundaries, data flow, decisions, risks, and acceptance criteria.
+description: Design NoteWaraq features, refactors, and architectural work with explicit scope, boundaries, data flow, decisions, risks, and acceptance criteria.
 license: MIT
 metadata:
   version: "0.0.20261024.2"
   related_skills: [code-assistant, nc-arch, nc-dom-ser, nc-prod]
 ---
 
-# nc-hl-design - NoteCraft High-Level Design
+# nc-hl-design - NoteWaraq High-Level Design
 
 ## Job to be done
 
-Design approved NoteCraft changes with explicit scope, boundaries, data flow, risks, and observable acceptance criteria.
+Design approved NoteWaraq changes with explicit scope, boundaries, data flow, risks, and observable acceptance criteria.
 
 ## Runtime and diagnostics baseline
 
-Designs that add diagnostics or user settings must preserve NoteCraft's three build environments:
+Designs that add diagnostics or user settings must preserve NoteWaraq's three build environments:
 `debug` for local development, `release` for optimized artifacts, and `production` for the
 installed release binary. Local collection has exactly five levels: `None`, `Usage`, `Warning`,
 `Error`, and `Debug`. Debug defaults to `Debug`; release and production default to `None` unless
 the user opts in. Settings live in the platform config directory, not beside the executable.
-Telemetry means local usage and diagnostic records only. NoteCraft must not upload them.
+Telemetry means local usage and diagnostic records only. NoteWaraq must not upload them.
 
 ## Core Constraint: Notebooks, Sections, Pages Are Folders
 
@@ -33,7 +33,7 @@ Every design decision flows from this:
 
 ### Installation artifact boundary
 
-Any design that packages or installs NoteCraft must follow the single product contract in
+Any design that packages or installs NoteWaraq must follow the single product contract in
 `packaging/installation artifacts.md`. Keep
 application binaries and the User Assistance demo notebook as separate logical artifacts, even
 when one installer file contains both. Installation tools deploy both. The app may discover and
@@ -71,7 +71,7 @@ Follow this process. Do not skip to code.
 
 ### Test-driven behavior contract
 
-For NoteCraft 0.0.7 and later, a design is not ready for implementation until
+For NoteWaraq 0.0.7 and later, a design is not ready for implementation until
 the behavior has a testable contract:
 
 1. State the user requirement in plain language.
@@ -386,7 +386,7 @@ pub enum StoreError {
 ## Before You Design: Read the Architecture
 
 Before starting Step 1, read [nc-arch](nc-arch). It documents:
-- **MVC pattern:** why NoteCraft uses MVC (not MVVM), controller ownership, model purity
+- **MVC pattern:** why NoteWaraq uses MVC (not MVVM), controller ownership, model purity
 - **Design patterns:** Command, Builder, Visitor, Strategy
 - **Layered architecture:** UI → Engine → Store → Format → Model
 - **Crate boundaries:** what imports what, module invariants
@@ -540,7 +540,7 @@ graph TD
 ### Prose (One-liner per decision)
 ```
 ✓ Use a single Session per open notebook (not per page)
-✓ Store metadata in .notecraft/notebook.json
+✓ Store metadata in .notewaraq/notebook.json
 ✓ Pages are immutable during a session (changes logged, written on save)
 ✗ Do not use a database (local files only, user controls backup)
 ```
@@ -562,10 +562,10 @@ Then move to `code-assistant` for implementation.
 
 ## References
 
-- [NoteCraft Architecture](nc-arch) - design patterns and principles
+- [NoteWaraq Architecture](nc-arch) - design patterns and principles
 - [Product Principles](nc-prod) - must-haves and deal-breakers
-- [Code Quality Audit](C:\dev\p-NoteCraft\work\code-quality\implementation-audit.md) - existing system architecture
-- [ArtCraft Patterns](C:\dev\p-NoteCraft\ideation\code-style-guide\architecture-artcraft.md) - proven patterns from sibling project
+- [Code Quality Audit](C:\dev\p-NoteWaraq\work\code-quality\implementation-audit.md) - existing system architecture
+- [ArtWaraq Patterns](C:\dev\p-NoteWaraq\ideation\code-style-guide\architecture-artwaraq.md) - proven patterns from sibling project
 
 ---
 

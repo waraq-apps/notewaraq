@@ -1,7 +1,7 @@
-# NoteCraft developer setup and check - Windows
+# NoteWaraq developer setup and check - Windows
 # Run from the repository root: .\SKILLS\nc-devx\scripts\setup.ps1
 #
-# Checks each tool NoteCraft needs. On a machine that is already set up it only reports, all OK.
+# Checks each tool NoteWaraq needs. On a machine that is already set up it only reports, all OK.
 # What is missing is installed:
 #   - the MSVC C++ build tools (the Rust linker on Windows), through winget
 #   - rustup, and the Rust named in rust-toolchain.toml with clippy and rustfmt
@@ -78,7 +78,7 @@ function DotNet-SdkMajor {
 
 function Wix-Ok { (Have wix) -and ((& wix --version 2>$null) -like "$WixVersion*") }
 
-Write-Host "NoteCraft developer setup (Windows)" -ForegroundColor Cyan
+Write-Host "NoteWaraq developer setup (Windows)" -ForegroundColor Cyan
 if ($CheckOnly) { Write-Host "Check only: nothing is installed or changed." }
 Set-Location $Root
 Update-Path
@@ -235,7 +235,7 @@ if ($allGood) {
 Write-Host ""
 if ($script:Failed.Count -eq 0) {
     Write-Host "All green." -ForegroundColor Green
-    Write-Host "  cargo run -p notecraft      run the app"
+    Write-Host "  cargo run -p notewaraq      run the app"
     Write-Host "  cargo xtask ci              the full gate"
     Write-Host "Open a new terminal if a tool was installed, so it is on PATH there too."
     exit 0

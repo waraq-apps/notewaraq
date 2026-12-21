@@ -21,7 +21,7 @@ pub mod send;
 
 use crate::theme::Tokens;
 use egui::{Align2, Context, vec2};
-use notecraft_model::paper::{Paper, Size};
+use notewaraq_model::paper::{Paper, Size};
 use raster::{Canvas, RgbImage, Textures};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, TryRecvError};
@@ -70,13 +70,13 @@ pub struct PrintedPage {
 
 /// Draws the page in `dir` on sheets laid out as `layout` says.
 pub fn print_page(dir: &Path, layout: &Layout) -> Result<PrintedPage, String> {
-    let page = notecraft_store::page::load_page(dir).map_err(|e| e.to_string())?;
-    let (blocks, in_the_text) = notecraft_formats::boxes::read(page.format, &page.body);
-    let older = notecraft_store::page::containers(dir).unwrap_or_default();
+    let page = notewaraq_store::page::load_page(dir).map_err(|e| e.to_string())?;
+    let (blocks, in_the_text) = notewaraq_formats::boxes::read(page.format, &page.body);
+    let older = notewaraq_store::page::containers(dir).unwrap_or_default();
     let arranged = in_the_text.is_some() || !older.is_empty();
     let mut boxes = in_the_text.unwrap_or(older);
-    let columns = notecraft_store::page::table_columns(dir).unwrap_or_default();
-    let justified = notecraft_store::page::justified(dir).unwrap_or_default();
+    let columns = notewaraq_store::page::table_columns(dir).unwrap_or_default();
+    let justified = notewaraq_store::page::justified(dir).unwrap_or_default();
     let pad = crate::inkpad::Pad::of_page(dir);
     let ink = pad.drawing().strokes.clone();
     let ink_bounds = pad.bounds();
@@ -169,7 +169,7 @@ pub fn print_page(dir: &Path, layout: &Layout) -> Result<PrintedPage, String> {
 }
 
 fn printing_id() -> egui::Id {
-    egui::Id::new("notecraft-printing")
+    egui::Id::new("notewaraq-printing")
 }
 
 /// Whether `ctx` is drawing a note for print: the page's controls (a block's add-emoji button)
@@ -220,13 +220,13 @@ pub fn pages_of(scope: Scope, page: &Path) -> Vec<PathBuf> {
         Scope::Section => {
             let section = page
                 .ancestors()
-                .find(|p| notecraft_store::tree::read_node(p).is_some_and(|n| n.kind == notecraft_model::NodeKind::Section))
+                .find(|p| notewaraq_store::tree::read_node(p).is_some_and(|n| n.kind == notewaraq_model::NodeKind::Section))
                 .map(Path::to_path_buf);
             let Some(section) = section else { return vec![page.to_path_buf()] };
             let mut pages = Vec::new();
             fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
-                for child in notecraft_store::tree::child_dirs(dir) {
-                    if notecraft_store::tree::page_file(&child).is_some() {
+                for child in notewaraq_store::tree::child_dirs(dir) {
+                    if notewaraq_store::tree::page_file(&child).is_some() {
                         out.push(child.clone());
                         walk(&child, out);
                     }
@@ -290,8 +290,8 @@ impl Dialog {
     /// paper printed on last (`remembered`), else on A4; to the printer printed on last
     /// (`printer`) while it is there, else to the default printer.
     pub fn new(page: &Path, remembered: Option<Paper>, printer: Option<String>) -> Dialog {
-        let paper = notecraft_store::page::paper_size(page).ok().flatten().or(remembered).unwrap_or_else(|| Paper::new(Size::A4));
-        let title = notecraft_store::page::load_page(page).map(|p| p.title).unwrap_or_default();
+        let paper = notewaraq_store::page::paper_size(page).ok().flatten().or(remembered).unwrap_or_else(|| Paper::new(Size::A4));
+        let title = notewaraq_store::page::load_page(page).map(|p| p.title).unwrap_or_default();
         #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
         let _ = printer;
         Dialog {
@@ -382,7 +382,7 @@ impl Dialog {
         };
         let in_thread = std::sync::Arc::clone(&work);
         // A browser has no threads to start: there the sheets are drawn at once.
-        if std::thread::Builder::new().name("notecraft-print".into()).spawn(move || run(&in_thread)).is_err() {
+        if std::thread::Builder::new().name("notewaraq-print".into()).spawn(move || run(&in_thread)).is_err() {
             run(&work);
         }
         self.news = Some(news);
@@ -684,9 +684,9 @@ mod tests {
 
     // ---------- real pages, drawn as the window draws them ----------
 
-    fn session(t: &notecraft_store::testing::TempDir) -> notecraft_engine::Session {
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
-        notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session")
+    fn session(t: &notewaraq_store::testing::TempDir) -> notewaraq_engine::Session {
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
+        notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session")
     }
 
     /// How many pixels of `sheet` are dark, in its rows `rows`.
@@ -696,23 +696,23 @@ mod tests {
 
     #[test]
     fn a_page_prints_its_title_its_words_its_picture_and_its_ink() {
-        let t = notecraft_store::testing::TempDir::new("print-page");
+        let t = notewaraq_store::testing::TempDir::new("print-page");
         let mut s = session(&t);
-        let sample = notecraft_engine::sample::create_sample(&mut s, Some(crate::LOGO_PNG)).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut s, Some(crate::LOGO_PNG)).expect("sample");
         // The Markdown sample page: words, a table, tasks, equations, a diagram and a picture.
         let page = sample.md_page.clone();
         // A line of ink far down the page, below anything a window shows without scrolling.
-        let mut drawing = notecraft_ink::Drawing::new(800.0, 2000.0);
-        let mut stroke = notecraft_ink::Stroke { width: 6.0, ..Default::default() };
+        let mut drawing = notewaraq_ink::Drawing::new(800.0, 2000.0);
+        let mut stroke = notewaraq_ink::Stroke { width: 6.0, ..Default::default() };
         for x in 0..200 {
-            stroke.dabs.push(notecraft_ink::Dab::new(20.0 + x as f32, 1400.0, 1.0));
+            stroke.dabs.push(notewaraq_ink::Dab::new(20.0 + x as f32, 1400.0, 1.0));
         }
         drawing.strokes.push(stroke);
-        std::fs::write(page.join(crate::inkpad::FILE), notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("ink");
+        std::fs::write(page.join(crate::inkpad::FILE), notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("ink");
         let layout = Layout { paper: Paper::new(Size::A4), fit_width: true, dpi: 72.0 };
         let printed = print_page(&page, &layout).expect("printed");
         // Review pictures, never asserted on: the sheets as they print, at print resolution.
-        if let Some(dir) = std::env::var_os("NOTECRAFT_UI_VISUAL_DIR") {
+        if let Some(dir) = std::env::var_os("NOTEWARAQ_UI_VISUAL_DIR") {
             let dir = PathBuf::from(dir);
             let _ = std::fs::create_dir_all(&dir);
             if let Ok(sharp) = print_page(&page, &Layout { dpi: DPI, ..layout }) {
@@ -736,13 +736,13 @@ mod tests {
 
     #[test]
     fn a_note_wider_than_the_paper_is_fitted_or_said_to_be_cut_off() {
-        let t = notecraft_store::testing::TempDir::new("print-wide");
+        let t = notewaraq_store::testing::TempDir::new("print-wide");
         let mut s = session(&t);
-        let sample = notecraft_engine::sample::create_sample(&mut s, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut s, None).expect("sample");
         let page = sample.html_page.clone();
         let path = page.to_string_lossy().into_owned();
         let body = "<div class=\"nc-box\" data-x=\"0\" data-y=\"0\" data-width=\"200\"><p>Left</p></div>\n<div class=\"nc-box\" data-x=\"1400\" data-y=\"0\" data-width=\"200\"><p>Far right words</p></div>\n";
-        s.run("page.save", &notecraft_engine::Params::from([("path".to_string(), path), ("body".to_string(), body.to_string())])).expect("page");
+        s.run("page.save", &notewaraq_engine::Params::from([("path".to_string(), path), ("body".to_string(), body.to_string())])).expect("page");
         let mut paper = Paper::new(Size::A5);
         paper.margins = [10.0; 4];
         let fitted = print_page(&page, &Layout { paper, fit_width: true, dpi: 200.0 }).expect("fitted");
@@ -759,9 +759,9 @@ mod tests {
 
     #[test]
     fn a_section_prints_its_pages_and_subpages_in_order() {
-        let t = notecraft_store::testing::TempDir::new("print-section");
+        let t = notewaraq_store::testing::TempDir::new("print-section");
         let mut s = session(&t);
-        let sample = notecraft_engine::sample::create_sample(&mut s, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut s, None).expect("sample");
         let pages = pages_of(Scope::Section, &sample.html_page);
         assert!(pages.len() > 1, "{pages:?}");
         assert_eq!(pages.first(), Some(&sample.html_page), "the section's first page comes first");

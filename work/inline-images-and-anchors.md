@@ -5,7 +5,7 @@ Date: 2026-10-24
 
 ## Product behavior
 
-NoteCraft should treat an inserted picture as an atomic document object. A picture inserted in a
+NoteWaraq should treat an inserted picture as an atomic document object. A picture inserted in a
 paragraph participates in text flow and moves with its surrounding text. A picture can also be
 selected and dragged to a different location. A floating picture keeps its text anchor while
 storing independent page position, size, and stacking order.

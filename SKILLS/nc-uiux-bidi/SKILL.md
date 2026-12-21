@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-bidi
-description: Design, implement, and test NoteCraft bidirectional text, RTL controls, caret placement, selection, and mixed-script UI.
+description: Design, implement, and test NoteWaraq bidirectional text, RTL controls, caret placement, selection, and mixed-script UI.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -43,7 +43,7 @@ placement, selection, and mirrored layout.
   next word.
 - Edges are reported by layout (line start, line end, last line, right-to-left line) so the command
   moves to the next block in the right direction.
-- The rules are tests, copied from WordCraft's `docs/typing-parity.md` where they apply.
+- The rules are tests, copied from WordWaraq's `docs/typing-parity.md` where they apply.
 
 Research and options: `references/caret-research.md` and `references/caret-options.md`.
 
@@ -52,8 +52,8 @@ Research and options: `references/caret-research.md` and `references/caret-optio
 Read `work/rtl-and-caret-bar.md` before changing this area. Run focused bidi/caret tests and the
 cross-platform UI checks; record visual review at matching scale and theme.
 
-See `references/GOTCHAS_AND_GAPS.md` for cross-app RTL lessons and common pitfalls from NoteCraft and Wordcraft.
+See `references/GOTCHAS_AND_GAPS.md` for cross-app RTL lessons and common pitfalls from NoteWaraq and Wordwaraq.
 
-## Reference: WordCraft and NoteCraft document models
+## Reference: WordWaraq and NoteWaraq document models
 
-See `references/wordcraft_x_notecraft_dom.md` for the comparison of the two document models and what it means for caret, runs and inline objects.
+See `references/wordwaraq_x_notewaraq_dom.md` for the comparison of the two document models and what it means for caret, runs and inline objects.

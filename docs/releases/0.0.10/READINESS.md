@@ -1,4 +1,4 @@
-# NoteCraft v0.0.10 Readiness
+# NoteWaraq v0.0.10 Readiness
 
 ## Release identity
 
@@ -8,7 +8,7 @@
 | Release branch | `rc_0.0.10` |
 | Source commit | Not selected |
 | Previous release | v0.0.9 |
-| Signoff owner | NoteCraft owner |
+| Signoff owner | NoteWaraq owner |
 | Release status | Planning; no platform is signed off |
 
 This file is a readiness record, not release approval. No build, package, upload,
@@ -36,7 +36,7 @@ platform branches before signing off.
 | Approved release scope and version | NOT VERIFIED | Owner decision required |
 | `cargo xtask ci` | NOT RUN | |
 | `cargo xtask demo-check` | NOT RUN | |
-| `cargo test -p notecraft-formats --test format_parity` | NOT RUN | |
+| `cargo test -p notewaraq-formats --test format_parity` | NOT RUN | |
 | Platform builds and tests | NOT RUN | Record exact commands per target |
 | Package provenance and hashes | NOT RUN | Record source commit, artifact path, and SHA-256 |
 | Clean install or launch checks | NOT RUN | Record target OS/device and result |

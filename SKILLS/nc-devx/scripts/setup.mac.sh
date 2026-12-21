@@ -1,8 +1,8 @@
 #!/bin/bash
-# NoteCraft developer setup and check - macOS
+# NoteWaraq developer setup and check - macOS
 # Run from the repository root: bash SKILLS/nc-devx/scripts/setup.mac.sh
 #
-# Checks each tool NoteCraft needs. On a machine that is already set up it only reports, all OK.
+# Checks each tool NoteWaraq needs. On a machine that is already set up it only reports, all OK.
 # What is missing is installed:
 #   - the Xcode Command Line Tools (the compiler and linker); this opens Apple's installer, and
 #     the script is run again once it finishes
@@ -34,7 +34,7 @@ have() { command -v "$1" > /dev/null 2>&1; }
 # Puts rustup's folder on PATH for this run, if it is there.
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-echo -e "\033[36mNoteCraft developer setup (macOS)\033[0m"
+echo -e "\033[36mNoteWaraq developer setup (macOS)\033[0m"
 [ "$CHECK_ONLY" = "1" ] && echo "Check only: nothing is installed or changed."
 
 if [ "$SKIP_XCODE" = "0" ]; then
@@ -105,7 +105,7 @@ fi
 echo
 if [ ${#FAILED[@]} -eq 0 ]; then
     echo -e "\033[32mAll green.\033[0m"
-    echo "  cargo run -p notecraft      run the app"
+    echo "  cargo run -p notewaraq      run the app"
     echo "  cargo xtask ci              the full gate"
     echo "Open a new terminal if a tool was installed, so it is on PATH there too."
     exit 0

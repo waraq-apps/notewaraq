@@ -46,22 +46,22 @@ highlighter thicknesses and colours:
 - [Change the color and thickness of ink strokes](https://support.microsoft.com/en-us/onenote/change-the-color-and-thickness-of-ink-strokes-in-onenote-for-windows-10)
 
 The documentation does not define a black or red pen as a Sharpie, marker, brush, or any other
-special nib merely because of its colour. NoteCraft therefore follows this rule:
+special nib merely because of its colour. NoteWaraq therefore follows this rule:
 
 1. Black and red rack entries are ordinary **Pens** unless their tool type explicitly says
    otherwise.
 2. The **Highlighter** remains a separate, broad, translucent tool with its own thickness and
    colour behavior; users should recognize it visually as the marker-like option.
-3. If NoteCraft later adds a Sharpie or marker, it must be an explicit tool type with a documented
+3. If NoteWaraq later adds a Sharpie or marker, it must be an explicit tool type with a documented
    width, opacity, edge, and pressure contract - not a reinterpretation of every colored pen.
 4. Ribbon glyphs should communicate the tool type before the colour: a red pen must still look
    like a pen, while a highlighter must retain the broad marker silhouette.
 
 This prevents a misleading "row of crayons" treatment and keeps the drawing ribbon aligned with
-the public OneNote vocabulary while preserving NoteCraft's configurable rack.
+the public OneNote vocabulary while preserving NoteWaraq's configurable rack.
 
 The documentation describes pressure sensitivity as a behavior of the ink, not as a replacement
-for the selected pen thickness. A NoteCraft pen therefore needs both a configured full-pressure
+for the selected pen thickness. A NoteWaraq pen therefore needs both a configured full-pressure
 width and a pressure response curve.
 
 ## What the documentation does not establish
@@ -77,12 +77,12 @@ them:
 - whether a particular driver setting is passed through unchanged.
 
 The XP-Pen driver and OneNote are separate calibration stages. A driver can compress the
-physical force range before NoteCraft receives it. Hardware testing must therefore record the
+physical force range before NoteWaraq receives it. Hardware testing must therefore record the
 pressure values that reach the application, not only the driver's slider position.
 
-## NoteCraft decision
+## NoteWaraq decision
 
-NoteCraft should preserve the stronger, user-visible capability of a tunable pressure response,
+NoteWaraq should preserve the stronger, user-visible capability of a tunable pressure response,
 but the default should remain OneNote-like:
 
 1. the selected thickness is the full-pressure width;

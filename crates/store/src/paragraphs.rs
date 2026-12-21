@@ -1,21 +1,21 @@
 //! Paragraph ids and the sources of Linked Notes, kept in a page's own file (issues #530 and
-//! #522). The rules are in [`notecraft_model::anchors`] and [`notecraft_model::linked`]; this
+//! #522). The rules are in [`notewaraq_model::anchors`] and [`notewaraq_model::linked`]; this
 //! module reads and writes their lines, in the head of an HTML page or the front matter of a
 //! CMGFM one, and keeps the ids on their paragraphs whenever the page is saved.
 
 use crate::error::{Result, StoreError};
 use crate::page::write_atomic;
 use crate::tree::page_file;
-use notecraft_formats::{boxes, frontmatter, html, render};
-use notecraft_model::anchors::{self, Anchors};
-use notecraft_model::linked::{self, Linked, Source};
-use notecraft_model::{PageFormat, id::new_id};
+use notewaraq_formats::{boxes, frontmatter, html, render};
+use notewaraq_model::anchors::{self, Anchors};
+use notewaraq_model::linked::{self, Linked, Source};
+use notewaraq_model::{PageFormat, id::new_id};
 use std::fs;
 use std::path::Path;
 
-const ANCHORS: (&str, &str) = ("notecraft:anchors", "anchors");
-const SOURCES: (&str, &str) = ("notecraft:sources", "sources");
-const LINKED: (&str, &str) = ("notecraft:linked", "linked");
+const ANCHORS: (&str, &str) = ("notewaraq:anchors", "anchors");
+const SOURCES: (&str, &str) = ("notewaraq:sources", "sources");
+const LINKED: (&str, &str) = ("notewaraq:linked", "linked");
 
 /// The fingerprint of each block of a page body, in the order the window numbers them.
 pub fn block_prints(format: PageFormat, body: &str) -> Vec<u64> {
@@ -210,9 +210,9 @@ mod tests {
     fn page(t: &TempDir, format: PageFormat, md: &str) -> std::path::PathBuf {
         let settings = crate::settings::Settings::at(t.path().join("settings.toml"));
         let notebook = crate::ops::create_notebook(t.path(), &format!("Notebook {}", format.id()), None, &settings).expect("notebook");
-        let dir = crate::ops::create_node(&notebook, "Page", notecraft_model::NodeKind::Page, Some(format), &settings).expect("page");
+        let dir = crate::ops::create_node(&notebook, "Page", notewaraq_model::NodeKind::Page, Some(format), &settings).expect("page");
         let body = match format {
-            PageFormat::Html => render::blocks_to_html(&notecraft_formats::markdown::parse(md)),
+            PageFormat::Html => render::blocks_to_html(&notewaraq_formats::markdown::parse(md)),
             PageFormat::Cmgfm => md.to_string(),
         };
         crate::page::save_body(&dir, &body).expect("body");

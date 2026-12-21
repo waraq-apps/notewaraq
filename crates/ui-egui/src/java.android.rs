@@ -1,4 +1,4 @@
-//! Calls into the APK's Java activity, `com.alientechsoftware.notecraft.NoteCraftActivity`
+//! Calls into the APK's Java activity, `com.alientechsoftware.notewaraq.NoteWaraqActivity`
 //! (`android/java`), for what Android offers only to Java: the clipboard (issue #671), the soft
 //! keyboard's composing text (issue #672) and access to shared storage (issues #636, #657).
 //!
@@ -26,7 +26,7 @@ fn call<T>(what: &str, f: impl for<'local> FnOnce(&mut Env<'local>, &JClass<'loc
         }
     };
     let result = vm.attach_current_thread(|env| -> jni::errors::Result<T> {
-        let class = env.load_class(jni_str!("com.alientechsoftware.notecraft.NoteCraftActivity"))?;
+        let class = env.load_class(jni_str!("com.alientechsoftware.notewaraq.NoteWaraqActivity"))?;
         f(env, &class)
     });
     match result {

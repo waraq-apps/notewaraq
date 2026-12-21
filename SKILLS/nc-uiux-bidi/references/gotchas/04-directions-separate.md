@@ -42,19 +42,19 @@ Reorder: text reorders but keeps TODO visible
 If "TODO" was alone: first strong is T (Latin, LTR), would flip
 ```
 
-## NoteCraft Implementation
+## NoteWaraq Implementation
 
 - **Page direction:** explicit mark (Dir::Rtl or Dir::Ltr)
 - **Cascade:** page -> section -> paragraph -> inline
 - **Text direction:** detected from first strong character (UAX #9 Rule P2)
 - **UI direction:** STILL A GAP - doesn't follow page direction
 
-## Wordcraft Implementation
+## Wordwaraq Implementation
 
 - Document-level direction
 - Table/section direction
 - Paragraph direction
-- Each recomputed independently per Wordcraft's paginated model
+- Each recomputed independently per Wordwaraq's paginated model
 
 ## Why It Matters
 
@@ -73,6 +73,6 @@ If "TODO" was alone: first strong is T (Latin, LTR), would flip
 
 ## References
 
-- NoteCraft model: `crates/model/src/lib.rs` (Dir enum)
+- NoteWaraq model: `crates/model/src/lib.rs` (Dir enum)
 - Unicode Bidi Algorithm: https://www.unicode.org/reports/tr9/ (UAX #9, Rules P1-P3)
 - HTML dir attribute: https://www.w3.org/TR/html401/dirlang.html

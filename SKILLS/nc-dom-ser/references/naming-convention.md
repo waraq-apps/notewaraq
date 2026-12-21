@@ -6,15 +6,15 @@ Status: proposal for owner review. It applies to new object types and to the tab
 ## Terms
 
 "DOM" in this repo means the semantic page model, not the browser DOM (see
-`docs/dom_serialization/README.md`). WordCraft's `crates/doc` uses overlapping names (`Block`, `Frame`,
-`ListItem`) with different meanings, so every name in this convention is NoteCraft's own. Research
+`docs/dom_serialization/README.md`). WordWaraq's `crates/doc` uses overlapping names (`Block`, `Frame`,
+`ListItem`) with different meanings, so every name in this convention is NoteWaraq's own. Research
 context: `dom-naming-context.md` (untracked).
 
 ## Why
 
-Neither WordCraft nor craft-libs has a written naming scheme for its document model. WordCraft's names
+Neither WordWaraq nor waraq-libs has a written naming scheme for its document model. WordWaraq's names
 are the Rust type names in `crates/doc`, which are good, but they don't say how a name is stored in a
-file. NoteCraft stores pages as HTML and CMGFM, so every name must work in both formats and never change
+file. NoteWaraq stores pages as HTML and CMGFM, so every name must work in both formats and never change
 once written. This convention fixes that.
 
 ## The three names of one object
@@ -24,7 +24,7 @@ Each object type has three names. They are kept in one place (`object-types.md`)
 | Name | Rule | Example (`inline.image`) |
 |---|---|---|
 | Identifier | `family.kind`, lower case, dot separated, stored in the file | `inline.image` |
-| Rust name | PascalCase, WordCraft's word where it has one | `Image` |
+| Rust name | PascalCase, WordWaraq's word where it has one | `Image` |
 | Format form | the HTML tag and class, and the CMGFM syntax, from the table | `img`, `![alt](src)` |
 
 The identifier is the contract. The Rust name and the format form may change with the code; the
@@ -34,7 +34,7 @@ identifier may not.
 
 1. **Lower case, dot separated, no spaces.** `inline.image`, not `Inline-Image` or `image`.
 2. **Families are fixed:** `block`, `inline`, `container`, `onenote`, `ext`. A new family needs an ADR.
-3. **Kind words are singular nouns**, taken from WordCraft where it has the object (`image`, `field`,
+3. **Kind words are singular nouns**, taken from WordWaraq where it has the object (`image`, `field`,
    `equation`, `control`, `bookmark`, `comment`), otherwise from OneNote (`ink`, `tag`, `pagelink`), and
    otherwise a plain English noun.
 4. **Start and end markers** share the kind and add `.start` or `.end`: `inline.bookmark.start`.
@@ -46,7 +46,7 @@ identifier may not.
 7. **Data attributes use the same words.** `data-nc-kind="inline.image"`, so a reader can check the kind
    without parsing the class.
 8. **Opaque and extension names are reserved.** `ext.opaque` is the fallback. `ext.<vendor>.<kind>` is
-   reserved for types from other apps; the vendor is a short lower-case name, for example `artcraft`.
+   reserved for types from other apps; the vendor is a short lower-case name, for example `artwaraq`.
 9. **Never reuse an identifier.** A removed type keeps its identifier in the table, marked retired, so an
    old file still reads.
 10. **Renames are new identifiers.** The old one is kept as an alias in the reader until a migration
@@ -57,7 +57,7 @@ identifier may not.
 Adding an inline callout (a highlighted note inside a paragraph):
 
 - Identifier: `inline.callout`
-- Rust name: `Callout` (no WordCraft equivalent; OneNote has no such object, so the plain noun is used)
+- Rust name: `Callout` (no WordWaraq equivalent; OneNote has no such object, so the plain noun is used)
 - HTML: `<span class="nc-inline-callout" data-nc-kind="inline.callout">…</span>`
 - CMGFM: no native syntax, so the object is written as a `ext.opaque`-style HTML fragment in CMGFM and
   listed in the parity exceptions with its reason. Parity exceptions need an owner decision.
@@ -72,5 +72,5 @@ Adding an inline callout (a highlighted note inside a paragraph):
 
 ## Decision needed
 
-Owner: accept this convention as NoteCraft's naming rule for page objects, and decide who owns the
+Owner: accept this convention as NoteWaraq's naming rule for page objects, and decide who owns the
 `object-types.md` table (suggested: `nc-dom-ser`).

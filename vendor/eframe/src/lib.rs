@@ -143,10 +143,10 @@
 
 #![warn(missing_docs)] // let's keep eframe well-documented
 
-// NoteCraft patch: the released crate refused `accesskit` with `android-native-activity`,
-// because `accesskit_winit` only found GameActivity's view. NoteCraft's vendored
+// NoteWaraq patch: the released crate refused `accesskit` with `android-native-activity`,
+// because `accesskit_winit` only found GameActivity's view. NoteWaraq's vendored
 // `accesskit_winit` asks the activity for its view instead, so the two work together
-// (vendor/eframe/NOTECRAFT.md).
+// (vendor/eframe/NOTEWARAQ.md).
 
 // Re-export all useful libraries:
 pub use {egui, egui::emath, egui::epaint};

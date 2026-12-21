@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-NoteCraft Release Notes GIF Generator - Simple Numbers, Clean Design
+NoteWaraq Release Notes GIF Generator - Simple Numbers, Clean Design
 
 Usage:
     python release-notes-gif-generator.py <version>
@@ -143,8 +143,8 @@ def create_frame(background, data, frame_num, version="0.0.7", color_idx=0):
     # lower-right corner, so the feature copy uses a left column with breathing room.
     y_offset = int(h * 0.055)
 
-    # Title on all frames: NoteCraft v<version> (large, black)
-    frame_title = f"NoteCraft v{version}"
+    # Title on all frames: NoteWaraq v<version> (large, black)
+    frame_title = f"NoteWaraq v{version}"
     bbox = draw.textbbox((0, 0), frame_title, font=title_font)
     text_w = bbox[2] - bbox[0]
     x = (w - text_w) // 2
@@ -263,7 +263,7 @@ def main():
         print(f"Error: {version_dir} not found")
         sys.exit(1)
 
-    print(f"NoteCraft v{version} Release Notes GIF\n")
+    print(f"NoteWaraq v{version} Release Notes GIF\n")
 
     # Release highlights with numbers and colors. Keep the content here rather than
     # hand-editing generated frames so rerunning this script is deterministic.
@@ -317,7 +317,7 @@ def main():
         {
             'number': 1,
             'circle_color': (100, 180, 255),
-            'title': f'NoteCraft v{version}',
+            'title': f'NoteWaraq v{version}',
             'subtitle': 'Linux Support & Installation',
             'body': ['Cross-platform deployment', 'Windows, Linux ready'],
         },

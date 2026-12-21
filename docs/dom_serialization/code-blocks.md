@@ -10,7 +10,7 @@ formats carry it as they carry any language.
 | Code | `rust`, or empty | ` ```rust ` | `<pre class="rust">` |
 | 123|code | `123\|rust`, or `123\|` for no language | ` ```123\|rust ` | `<pre class="123\|rust">` |
 
-- `123|` is the one name for "number the lines". `notecraft_formats::markdown::{NUMBERED, code_lang}` split a
+- `123|` is the one name for "number the lines". `notewaraq_formats::markdown::{NUMBERED, code_lang}` split a
   `lang` into whether it is numbered and the language, so no other code spells the prefix.
 - A page read by something that knows nothing of the prefix shows the code under an odd language name and
   loses nothing.

@@ -8,10 +8,10 @@
 
 ## The Question
 
-With minimal effort, which OneNote parser should NoteCraft use for Android import?
+With minimal effort, which OneNote parser should NoteWaraq use for Android import?
 
 Three Rust options available:
-1. `crates/onenote` - embedded in o-NoteCraft
+1. `crates/onenote` - embedded in o-NoteWaraq
 2. `onenote.rs` - external mature library (v2.1)
 3. `one2html` - tool built on onenote.rs (not suitable)
 
@@ -19,17 +19,17 @@ Three Rust options available:
 
 ## Option 1: Embedded `crates/onenote`
 
-**What:** Clean-room OneNote parser already in o-NoteCraft  
-**Location:** `.repos/o-NoteCraft/crates/onenote`  
-**License:** (NoteCraft's own)  
+**What:** Clean-room OneNote parser already in o-NoteWaraq  
+**Location:** `.repos/o-NoteWaraq/crates/onenote`  
+**License:** (NoteWaraq's own)  
 **Android Effort:** 1.5-2 weeks
 
 ### Analysis
-- Already integrated with NoteCraft data pipeline
+- Already integrated with NoteWaraq data pipeline
 - No external dependencies or licensing concerns
 - Pure Rust, cross-platform ready
 - May have format gaps (unknown vs onenote.rs)
-- Maintenance burden on NoteCraft team
+- Maintenance burden on NoteWaraq team
 
 ### Unknowns
 - [ ] Feature completeness vs onenote.rs (OneDrive files, ink, math?)
@@ -42,7 +42,7 @@ Three Rust options available:
 ## Option 2: `onenote.rs` External Library
 
 **What:** Mature Rust OneNote parser (v2.1)  
-**Location:** `C:\dev\p-NoteCraft\.repos\onenote.rs`  
+**Location:** `C:\dev\p-NoteWaraq\.repos\onenote.rs`  
 **Repository:** github.com/msiemens/onenote.rs  
 **License:** Mozilla Public License 2.0  
 **Android Effort:** 1-2 weeks
@@ -65,10 +65,10 @@ Three Rust options available:
 - Can add as dependency via Cargo.toml
 
 ### Unknowns
-- [ ] MPL 2.0 license compatible with NoteCraft? (Need legal review)
-- [ ] Integration effort with NoteCraft's block/format system
+- [ ] MPL 2.0 license compatible with NoteWaraq? (Need legal review)
+- [ ] Integration effort with NoteWaraq's block/format system
 - [ ] Performance on Android (untested on mobile)
-- [ ] Any missing features NoteCraft needs?
+- [ ] Any missing features NoteWaraq needs?
 
 ---
 
@@ -76,11 +76,11 @@ Three Rust options available:
 
 **What:** CLI tool that converts OneNote to HTML  
 **Built on:** onenote.rs  
-**Location:** `C:\dev\p-NoteCraft\.repos\one2html`  
+**Location:** `C:\dev\p-NoteWaraq\.repos\one2html`  
 **Android Effort:** High/Impractical
 
 ### Why Not
-- Converts to HTML output, not NoteCraft format
+- Converts to HTML output, not NoteWaraq format
 - Would need complete CLI tool ported to Android
 - Over-engineered for our use case
 - Overkill when we have parser libraries
@@ -131,7 +131,7 @@ START: Which parser for Android?
   |     [✓ More mature]
   |     [✓ More features (OneDrive, ink, math)]
   |     [? License (MPL 2.0) compatibility]
-  |     [? Integration effort with NoteCraft blocks]
+  |     [? Integration effort with NoteWaraq blocks]
   |     Action: Legal review of MPL 2.0, integration spike
   |
   +-- Option 3: Use one2html?
@@ -163,7 +163,7 @@ DECISION: After unknowns resolved -> pick Option 1 or 2
 - **Who:** Legal/owner review
 - **Check:**
   - [ ] Review Mozilla Public License 2.0 terms
-  - [ ] Confirm compatible with NoteCraft's licensing model
+  - [ ] Confirm compatible with NoteWaraq's licensing model
   - [ ] Check if any other dependencies have conflicts
 - **Impact:** If incompatible, must use crates/onenote
 
@@ -171,7 +171,7 @@ DECISION: After unknowns resolved -> pick Option 1 or 2
 - **Who:** Implementation team (integration spike)
 - **Check:**
   - [ ] Build proof-of-concept using onenote.rs
-  - [ ] Map onenote.rs API to NoteCraft blocks
+  - [ ] Map onenote.rs API to NoteWaraq blocks
   - [ ] Estimate integration effort
 - **Impact:** If <1 week, onenote.rs is viable; if >1 week, prefer crates/onenote
 
@@ -208,7 +208,7 @@ DECISION: After unknowns resolved -> pick Option 1 or 2
 
 3. **Integration Spike (if using onenote.rs)**
    - Proof-of-concept using onenote.rs
-   - Map API to NoteCraft blocks
+   - Map API to NoteWaraq blocks
    - Estimate effort
 
 ### After Decision

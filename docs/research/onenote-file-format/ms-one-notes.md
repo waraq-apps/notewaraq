@@ -59,7 +59,7 @@ develop implementations; read the patent notice before shipping).
   indent. The first page of a series MUST be 1. This is the source of OneNote's
   limit of three page levels: it is a rule of the file format, not only of the
   user interface.
-- Consequence for NoteCraft: folder nesting has no such limit, but an importer
+- Consequence for NoteWaraq: folder nesting has no such limit, but an importer
   must flatten OneNote's flat list plus levels into a folder tree. A page at
   level 2 or 3 becomes a child of the nearest earlier page with a lower level.
   This mapping is my reading; it is not stated in the spec.
@@ -198,7 +198,7 @@ develop implementations; read the patent notice before shipping).
 - **Read-only, deletable, cannot-be-selected, cannot-be-moved** flags exist on
   several node types.
 
-## What this means for NoteCraft (proposals, not decisions)
+## What this means for NoteWaraq (proposals, not decisions)
 
 | OneNote concept | Plain-file mapping idea |
 |---|---|

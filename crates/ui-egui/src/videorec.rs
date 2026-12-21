@@ -96,7 +96,7 @@ impl Part {
     /// Starts `command` recording into `file`.
     pub fn start(command: &Command, file: &Path) -> Result<Part, String> {
         let log = std::env::temp_dir().join(format!(
-            "notecraft-video-{}-{}.log",
+            "notewaraq-video-{}-{}.log",
             std::process::id(),
             file.file_stem().unwrap_or_default().to_string_lossy()
         ));

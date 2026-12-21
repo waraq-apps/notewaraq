@@ -22,10 +22,10 @@ use crate::ribbon;
 use crate::snippets;
 use crate::theme::{Accent, Mode, ModePref, Theme, Tokens};
 use egui::{Align2, Color32, Context, Id, Key, Modifiers, Sense, Ui, vec2};
-use notecraft_engine::{EngineError, Output, Params, Session};
-use notecraft_model::{NodeColor, NodeKind, PageFormat};
-use notecraft_store::search::Ranked;
-use notecraft_store::tree::Node;
+use notewaraq_engine::{EngineError, Output, Params, Session};
+use notewaraq_model::{NodeColor, NodeKind, PageFormat};
+use notewaraq_store::search::Ranked;
+use notewaraq_store::tree::Node;
 use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
@@ -59,7 +59,7 @@ struct PendingOpen {
     refresh_ocr: bool,
 }
 
-/// Reads the files a page is opened from (its own, and those in `.notecraft`, but not its pictures,
+/// Reads the files a page is opened from (its own, and those in `.notewaraq`, but not its pictures,
 /// which are read as they are drawn, nor its old versions) on a thread of their own, so that a
 /// synced folder fetches any not on this computer yet. `None` when they were read within `wait`,
 /// or no thread could be had: the page is then opened at once, reading them in place. Otherwise
@@ -67,8 +67,8 @@ struct PendingOpen {
 fn fetch_page_files(dir: &Path, wait: Duration) -> Option<std::sync::mpsc::Receiver<()>> {
     let (tx, rx) = std::sync::mpsc::channel();
     let page = dir.to_path_buf();
-    let spawned = std::thread::Builder::new().name("notecraft-page-files".into()).spawn(move || {
-        for folder in [page.clone(), page.join(".notecraft")] {
+    let spawned = std::thread::Builder::new().name("notewaraq-page-files".into()).spawn(move || {
+        for folder in [page.clone(), page.join(".notewaraq")] {
             let Ok(entries) = std::fs::read_dir(&folder) else { continue };
             for entry in entries.flatten() {
                 if entry.file_type().is_ok_and(|t| !t.is_dir()) {
@@ -131,7 +131,7 @@ fn voice_cache_root(session: &Session) -> Result<PathBuf, String> {
     let in_notebook = |path: &Path| {
         path.starts_with(session.root())
             || session.opened_elsewhere().iter().any(|root| std::fs::canonicalize(root).is_ok_and(|root| path.starts_with(root)))
-            || path.ancestors().any(|dir| notecraft_store::tree::read_node(dir).is_some_and(|node| node.kind == notecraft_model::NodeKind::Notebook))
+            || path.ancestors().any(|dir| notewaraq_store::tree::read_node(dir).is_some_and(|node| node.kind == notewaraq_model::NodeKind::Notebook))
     };
     if in_notebook(&parent) {
         return Err(crate::tl_id!("voice.keep_the_settings_folder_outside_notebooks_before_a55ba6bc").into());
@@ -161,7 +161,7 @@ const INK_SAVE_AFTER: std::time::Duration = std::time::Duration::from_millis(250
 type InkSaving = (PathBuf, u64, bool, std::sync::mpsc::Receiver<std::io::Result<crate::inkpad::Written>>);
 /// The three-bar button: what OneNote puts at the top left of the navigation pane.
 const BARS: &str = "\u{2630}";
-/// The ArtCraft community chat. Opened in the browser, never fetched by the app.
+/// The ArtWaraq community chat. Opened in the browser, never fetched by the app.
 
 /// Where the pen rack and the tool in hand are remembered between runs.
 const RACK_KEY: &str = "pen_rack";
@@ -180,7 +180,7 @@ const BODY_FONT_KEY: &str = "new_page_body_font";
 const BODY_SIZE_KEY: &str = "new_page_body_size";
 
 /// The page layout preferences kept in `settings`, each one its default where it is not set.
-fn page_prefs_in(settings: &notecraft_store::Settings) -> backstage::PagePrefs {
+fn page_prefs_in(settings: &notewaraq_store::Settings) -> backstage::PagePrefs {
     let default = backstage::PagePrefs::default();
     let read = |key: &str, default: bool| settings.get(key).map_or(default, |v| v.trim() == "true");
     backstage::PagePrefs {
@@ -240,7 +240,7 @@ fn paint_search_snippet(ui: &Ui, painter: &egui::Painter, at: egui::Pos2, text: 
     let emphasis = egui::TextFormat { color: tokens.strong, background: tokens.selection, ..normal.clone() };
     let mut pieces = Vec::new();
     let mut end = 0;
-    for range in notecraft_store::search::snippet_matches(text, query) {
+    for range in notewaraq_store::search::snippet_matches(text, query) {
         if end < range.start {
             pieces.push((end..range.start, normal.clone()));
         }
@@ -311,7 +311,7 @@ fn result_row(ui: &mut Ui, t: &Tokens, title: &str, notebook: &str, section: &[S
 /// When the page was last saved, as an ISO time, for Page Versions' "Current page": the stamp the
 /// page keeps in its own file, which the web build's files can give as well as a desktop's.
 fn page_saved_at(page: &Path) -> Option<String> {
-    notecraft_store::recent::stamp(page).map(notecraft_model::time::iso_from_secs)
+    notewaraq_store::recent::stamp(page).map(notewaraq_model::time::iso_from_secs)
 }
 
 /// One row of Page Versions' list (issue #382): what it is ("Current page", "Saved version") over
@@ -462,7 +462,7 @@ fn missing_attachment_icon(page: &Path, src: &str) -> Option<String> {
     {
         return None;
     }
-    if notecraft_store::assets::media_kind(src) != notecraft_store::assets::MediaKind::Other {
+    if notewaraq_store::assets::media_kind(src) != notewaraq_store::assets::MediaKind::Other {
         return None;
     }
     // A missing attachment is not a missing-icon case. Do not warn about an icon
@@ -538,7 +538,7 @@ mod attachment_reference_tests {
     #[cfg(not(target_os = "windows"))]
     #[test]
     fn a_windows_png_sidecar_is_a_valid_icon_on_posix() {
-        let t = notecraft_store::testing::TempDir::new("attachment-icon");
+        let t = notewaraq_store::testing::TempDir::new("attachment-icon");
         let page = t.path().join("page");
         std::fs::create_dir_all(page.join("assets")).expect("assets");
         std::fs::write(page.join("assets/brief.docx"), b"attachment").expect("attachment");
@@ -572,7 +572,7 @@ fn first_unreferenced_attachment(attachments: &[(String, u64)], source: &str) ->
 
 #[allow(dead_code)]
 fn prepare_unreferenced_attachment(page: &Path, name: &str) -> bool {
-    match notecraft_store::assets::ensure_icon(page, name) {
+    match notewaraq_store::assets::ensure_icon(page, name) {
         Ok(()) => {
             log::debug!("generated icon before detached attachment warning: page={:?} attachment={name:?}", page);
             true
@@ -592,7 +592,7 @@ fn first_legacy_attachment_in_source(source: &str) -> Option<String> {
         let name = &rest[..end];
         if !name.is_empty()
             && !name.ends_with(".svg")
-            && notecraft_store::assets::media_kind(&format!("assets/{name}")) == notecraft_store::assets::MediaKind::Other
+            && notewaraq_store::assets::media_kind(&format!("assets/{name}")) == notewaraq_store::assets::MediaKind::Other
             && (source.contains(&format!("<a href=\"assets/{name}\">")) || source.contains(&format!("[{name}](assets/{name})")))
         {
             return Some(name.to_string());
@@ -603,7 +603,7 @@ fn first_legacy_attachment_in_source(source: &str) -> Option<String> {
 }
 
 fn shown(p: &Path) -> String {
-    notecraft_store::tree::display_path(p)
+    notewaraq_store::tree::display_path(p)
 }
 
 /// The widest empty stretch Collect All leaves between things on a page, in page points.
@@ -690,7 +690,7 @@ impl RecentRange {
 fn notebook_for(path: &Path) -> Option<PathBuf> {
     let mut current = path;
     loop {
-        if notecraft_store::tree::read_node(current).is_some_and(|node| node.kind == NodeKind::Notebook) {
+        if notewaraq_store::tree::read_node(current).is_some_and(|node| node.kind == NodeKind::Notebook) {
             return Some(current.to_path_buf());
         }
         current = current.parent()?;
@@ -735,7 +735,7 @@ enum SearchScope {
 struct PinnedSearch {
     query: String,
     scope: String,
-    hits: Vec<notecraft_store::search::Ranked>,
+    hits: Vec<notewaraq_store::search::Ranked>,
     trails: Vec<String>,
     chosen: Option<usize>,
 }
@@ -802,7 +802,7 @@ struct TagsPane {
     unchecked: bool,
     /// How the lines found are put together (issue #565).
     group: TagGroup,
-    found: Vec<notecraft_store::tags::Tagged>,
+    found: Vec<notewaraq_store::tags::Tagged>,
 }
 
 /// How the Tags Summary groups what it found (issue #565): by the tag, as OneNote does first,
@@ -852,7 +852,7 @@ const TAGS_GROUP_KEY: &str = "tags_group";
 /// What heads a group of the Tags Summary.
 #[derive(Clone, Debug, PartialEq)]
 enum TagHead {
-    Tag(notecraft_model::Tag),
+    Tag(notewaraq_model::Tag),
     /// A section or a page: its title, and where it is.
     Place {
         title: String,
@@ -863,9 +863,9 @@ enum TagHead {
 /// The lines found, put together the way the Tags Summary groups them (issue #565): each group's
 /// head and the places of its lines in `found`, in the order they were found. Tags come in the
 /// order the Tags menu has them; sections and pages in the order they were first met.
-fn tag_groups(found: &[notecraft_store::tags::Tagged], by: TagGroup, tree: &[Node]) -> Vec<(TagHead, Vec<usize>)> {
+fn tag_groups(found: &[notewaraq_store::tags::Tagged], by: TagGroup, tree: &[Node]) -> Vec<(TagHead, Vec<usize>)> {
     match by {
-        TagGroup::Tag => notecraft_model::Tag::all()
+        TagGroup::Tag => notewaraq_model::Tag::all()
             .into_iter()
             .filter_map(|tag| {
                 let lines: Vec<usize> = found.iter().enumerate().filter(|(_, f)| f.tag == tag).map(|(i, _)| i).collect();
@@ -912,22 +912,22 @@ const THUMB_H: f32 = 70.0;
 /// The Page Templates pane (issue #173): every template, by category, each one a new page in
 /// the section; and a way to keep the open page as a template of its own.
 struct TemplatesPane {
-    templates: Vec<notecraft_store::page_templates::Template>,
+    templates: Vec<notewaraq_store::page_templates::Template>,
     /// What the open page will be called as a template.
     name: String,
 }
 
 /// A template's name as the pane shows it: a built-in one in the interface's language, one of
 /// the user's own as they named it.
-fn template_label(template: &notecraft_store::page_templates::Template) -> String {
-    if template.category == notecraft_store::page_templates::Category::Mine { template.name.clone() } else { crate::tl!(&template.name).to_string() }
+fn template_label(template: &notewaraq_store::page_templates::Template) -> String {
+    if template.category == notewaraq_store::page_templates::Category::Mine { template.name.clone() } else { crate::tl!(&template.name).to_string() }
 }
 
 /// The section a page is in: the nearest folder above it that is a section.
 fn section_for(path: &Path) -> Option<PathBuf> {
     let mut current = path.parent()?;
     loop {
-        match notecraft_store::tree::read_node(current).map(|node| node.kind) {
+        match notewaraq_store::tree::read_node(current).map(|node| node.kind) {
             Some(NodeKind::Section) => return Some(current.to_path_buf()),
             Some(NodeKind::Page) => {}
             _ => return None,
@@ -949,12 +949,12 @@ fn band_title_centre(centre: f32, start: f32, end: f32, width: f32) -> f32 {
 /// are left out; the section is the place. Empty when the page is not in the tree.
 /// One search result: its page's title, where it is, and the words around the match, the
 /// match marked. The popup's rows and the pinned results' rows alike (issue #527).
-fn search_row(ui: &mut Ui, h: &notecraft_store::search::Ranked, trail: &str, current: bool, searched: &str, tokens: &Tokens) -> egui::Response {
+fn search_row(ui: &mut Ui, h: &notewaraq_store::search::Ranked, trail: &str, current: bool, searched: &str, tokens: &Tokens) -> egui::Response {
     let row_width = ui.available_width();
     let lines = if trail.is_empty() { 2.0 } else { 3.0 };
     let (rect, row) = ui.allocate_exact_size(vec2(row_width, 8.0 + 17.0 * lines), Sense::click());
     // Words found in the page's handwriting say so (issue #549): they are not in its text.
-    let found = if h.source == notecraft_store::search::Source::Handwriting {
+    let found = if h.source == notewaraq_store::search::Source::Handwriting {
         crate::i18n::format_message_id("ui.search_in_handwriting", &[("words", &h.snippet)])
     } else {
         h.snippet.clone()
@@ -995,7 +995,7 @@ fn search_row(ui: &mut Ui, h: &notecraft_store::search::Ranked, trail: &str, cur
 /// case; else, as the search itself matches them, any of the query's words: in the block that has
 /// the most of them, the first one. A heading that only repeats the title shown above the page
 /// (`shown_title`) is not drawn, so it is passed over.
-fn find_words_in_blocks(blocks: &[notecraft_formats::Block], words: &str, shown_title: &str) -> Option<(usize, usize, usize)> {
+fn find_words_in_blocks(blocks: &[notewaraq_formats::Block], words: &str, shown_title: &str) -> Option<(usize, usize, usize)> {
     // Compared a character at a time, each lowered on its own, so the place found is a place in
     // the text as written even where lowering changes a letter's length.
     let lower = |c: char| c.to_lowercase().next().unwrap_or(c);
@@ -1005,7 +1005,7 @@ fn find_words_in_blocks(blocks: &[notecraft_formats::Block], words: &str, shown_
     }
     let shown = || {
         blocks.iter().enumerate().filter(|(at, b)| {
-            pageedit::is_writable(b) && !matches!(b, notecraft_formats::Block::Table { .. }) && !pageedit::is_title_echo(blocks, *at, shown_title)
+            pageedit::is_writable(b) && !matches!(b, notewaraq_formats::Block::Table { .. }) && !pageedit::is_title_echo(blocks, *at, shown_title)
         })
     };
     let phrase = shown().find_map(|(at, b)| {
@@ -1031,7 +1031,7 @@ fn find_words_in_blocks(blocks: &[notecraft_formats::Block], words: &str, shown_
     let mut best: Option<(usize, usize, usize, usize)> = None;
     for (at, b) in shown() {
         let text = pageedit::caret_text(b);
-        let ranges = notecraft_store::search::snippet_matches(&text, words);
+        let ranges = notewaraq_store::search::snippet_matches(&text, words);
         let Some(first) = ranges.first() else { continue };
         let distinct: std::collections::HashSet<String> = ranges.iter().map(|r| text[r.clone()].to_lowercase()).collect();
         if best.is_none_or(|(count, ..)| distinct.len() > count) {
@@ -1051,7 +1051,7 @@ type FoundAt = (usize, Option<(usize, usize)>, usize, usize);
 /// as a phrase, letter case and the kind of space between them aside, in the blocks the page
 /// shows as words and in each cell of its tables, row by row; the title's own echo below the
 /// title is passed over, as the search's first find is.
-fn find_all_in_blocks(blocks: &[notecraft_formats::Block], words: &str, shown_title: &str) -> Vec<FoundAt> {
+fn find_all_in_blocks(blocks: &[notewaraq_formats::Block], words: &str, shown_title: &str) -> Vec<FoundAt> {
     let lower = |c: char| c.to_lowercase().next().unwrap_or(c);
     let needle: Vec<char> = words.split_whitespace().collect::<Vec<_>>().join(" ").chars().map(lower).collect();
     let mut found = Vec::new();
@@ -1097,7 +1097,7 @@ fn find_all_in_blocks(blocks: &[notecraft_formats::Block], words: &str, shown_ti
 /// The note containers in the order the keyboard goes through them (issue #560): from the top
 /// down, with those whose tops are within a line of each other read as one row, from the left,
 /// or from the right on a right-to-left page.
-fn container_reading_order(boxes: &[notecraft_model::container::Container], rtl: bool) -> Vec<usize> {
+fn container_reading_order(boxes: &[notewaraq_model::container::Container], rtl: bool) -> Vec<usize> {
     const ROW: f32 = 16.0;
     let mut by_top: Vec<usize> = (0..boxes.len()).collect();
     by_top.sort_by(|&a, &b| boxes[a].y.total_cmp(&boxes[b].y).then(a.cmp(&b)));
@@ -1146,7 +1146,7 @@ fn recycled_place(notebook: &Path, original: &str) -> String {
     let mut names = Vec::new();
     for part in parts.iter().take(parts.len().saturating_sub(1)) {
         at.push(part);
-        match notecraft_store::tree::read_node(&at) {
+        match notewaraq_store::tree::read_node(&at) {
             // A sub-page's parent page is not a place: the section above it is.
             Some(node) if node.kind == NodeKind::Page => {}
             Some(node) => names.push(node.title),
@@ -1160,7 +1160,7 @@ fn recycled_place(notebook: &Path, original: &str) -> String {
 /// selection it was picked up from is not painted with itself), and whether it keeps painting.
 #[derive(Clone, Debug)]
 struct FormatPaint {
-    style: notecraft_formats::Span,
+    style: notewaraq_formats::Span,
     from: (usize, (usize, usize)),
     sticky: bool,
 }
@@ -1181,7 +1181,7 @@ struct PendingFormat {
     italic: bool,
     strike: bool,
     underline: bool,
-    script: Option<notecraft_formats::markdown::Script>,
+    script: Option<notewaraq_formats::markdown::Script>,
     /// Font Colour and Text Highlight Colour chosen at the caret (#260). The outer `Some`
     /// means one was chosen; Automatic and No Colour add nothing to new words.
     colour: Option<Option<String>>,
@@ -1204,10 +1204,10 @@ struct Editor {
     /// The text an autosave is writing in the background, until it is written.
     saving: Option<String>,
     dirty_since: Option<Instant>,
-    blocks: Vec<notecraft_formats::Block>,
+    blocks: Vec<notewaraq_formats::Block>,
     last_saved: Option<String>,
     /// Who the page says changed it, as its file keeps it (issue #292).
-    authors: notecraft_store::authors::Authors,
+    authors: notewaraq_store::authors::Authors,
     attachments: Vec<(String, u64)>,
     /// Where the caret is in the page, and the text of that block while it is written in.
     caret: Option<pageedit::Caret>,
@@ -1222,26 +1222,26 @@ struct Editor {
     locked: bool,
     /// Which way the whole page reads, if the writer said so. A line with no letters of its
     /// own follows it.
-    page_dir: Option<notecraft_model::Dir>,
+    page_dir: Option<notewaraq_model::Dir>,
     /// The boxes the page's blocks are arranged in, as the page's own file keeps them.
-    boxes: Vec<notecraft_model::Container>,
+    boxes: Vec<notewaraq_model::Container>,
     /// How wide the columns of this page's tables are drawn, from the same place.
-    columns: notecraft_model::tablecols::Widths,
+    columns: notewaraq_model::tablecols::Widths,
     /// Which paragraphs of this page are stretched to fill the column, from the same place.
-    /// The words themselves are never touched; see `notecraft_model::justify`.
-    justified: notecraft_model::justify::Justified,
+    /// The words themselves are never touched; see `notewaraq_model::justify`.
+    justified: notewaraq_model::justify::Justified,
     /// A selection dragged across more than one block. A caret belongs to one block, so a
     /// selection that leaves it is kept here; `None` is the ordinary case.
     across: Option<pageedit::Across>,
     /// The paper this page is drawn on and the colour behind it, as the page's own file
     /// keeps them. `None` means the page says nothing and the window's own choice stands.
     paper: Option<ribbon::RuleLines>,
-    colour: Option<notecraft_model::NodeColor>,
+    colour: Option<notewaraq_model::NodeColor>,
     /// A colour chosen with More Colors, which the page is drawn in exactly; `None` when the page
     /// has one of the named colours (or none).
     custom_colour: Option<egui::Color32>,
     /// The colour of this page's rule and grid lines, when it was given one (issue #288).
-    rule_colour: Option<notecraft_model::NodeColor>,
+    rule_colour: Option<notewaraq_model::NodeColor>,
     /// The picture repeated behind the page (a name such as `leaves`, or a picture in the page's
     /// own assets), when the page has one.
     background: Option<String>,
@@ -1249,7 +1249,7 @@ struct Editor {
     /// page is drawn without reading the file every frame.
     background_image: Option<egui::load::Bytes>,
     /// The sheet the page is written for; `None` is Auto (issue #269).
-    paper_size: Option<notecraft_model::paper::Paper>,
+    paper_size: Option<notewaraq_model::paper::Paper>,
     /// What the page looked like before each change, so a change can be taken back.
     history: crate::history::History,
     /// The ink files in the page's folder. The folder is what decides: the page's own
@@ -1280,7 +1280,7 @@ impl Editor {
         if count == 0 || self.boxes.is_empty() || counted + count != self.blocks.len() {
             return;
         }
-        let owner = if at == 0 { Some(0) } else { notecraft_model::container::place(&self.boxes, at - 1).map(|(i, _)| i) };
+        let owner = if at == 0 { Some(0) } else { notewaraq_model::container::place(&self.boxes, at - 1).map(|(i, _)| i) };
         if let Some(i) = owner {
             self.boxes[i].blocks += count;
         }
@@ -1297,7 +1297,7 @@ impl Editor {
         if !self.boxes.is_empty() && counted == self.blocks.len() + range.len() {
             // From the last back, so each block is still found in the box it was in.
             for at in range.clone().rev() {
-                if let Some((i, _)) = notecraft_model::container::place(&self.boxes, at) {
+                if let Some((i, _)) = notewaraq_model::container::place(&self.boxes, at) {
                     self.boxes[i].blocks -= 1;
                 }
             }
@@ -1311,14 +1311,14 @@ impl Editor {
         if counted != self.blocks.len() + 1 {
             return;
         }
-        if let Some((i, _)) = notecraft_model::container::place(&self.boxes, at) {
+        if let Some((i, _)) = notewaraq_model::container::place(&self.boxes, at) {
             self.boxes[i].blocks -= 1;
         }
     }
 
     /// [`Editor::count_inserted_in_boxes`], and justified paragraphs and table widths after the
     /// new blocks move down with their blocks. Returns whether the widths and the justified
-    /// paragraphs changed, for [`NoteCraftApp::save_block_marks`].
+    /// paragraphs changed, for [`NoteWaraqApp::save_block_marks`].
     fn blocks_inserted(&mut self, at: usize, count: usize) -> (bool, bool) {
         self.count_inserted_in_boxes(at, count);
         let (mut cols, mut justified) = (false, false);
@@ -1337,25 +1337,25 @@ impl Editor {
         if !self.arranged || self.boxes.len() < 2 || self.boxes.iter().map(|c| c.blocks).sum::<usize>() != self.blocks.len() {
             return self.body.clone();
         }
-        let last = (0..self.boxes.len()).max_by_key(|i| notecraft_model::container::blocks_of(&self.boxes, *i).end).unwrap_or(0);
-        let range = notecraft_model::container::blocks_of(&self.boxes, last);
+        let last = (0..self.boxes.len()).max_by_key(|i| notewaraq_model::container::blocks_of(&self.boxes, *i).end).unwrap_or(0);
+        let range = notewaraq_model::container::blocks_of(&self.boxes, last);
         // A task, or an item that carries a library style, is not blank even with no words: it is kept (review of #612).
-        let blank = |b: &notecraft_formats::Block| {
+        let blank = |b: &notewaraq_formats::Block| {
             crate::preview::is_blank(b)
-                && !matches!(b, notecraft_formats::Block::Item { task: Some(_), .. })
-                && !matches!(b, notecraft_formats::Block::Item { style: Some(_), .. })
+                && !matches!(b, notewaraq_formats::Block::Item { task: Some(_), .. })
+                && !matches!(b, notewaraq_formats::Block::Item { style: Some(_), .. })
         };
         if range.end != self.blocks.len() || range.is_empty() || !self.blocks[range.clone()].iter().all(blank) {
             return self.body.clone();
         }
         let mut boxes = self.boxes.clone();
         boxes.remove(last);
-        notecraft_formats::boxes::write(self.format, &self.blocks[..range.start], Some(&boxes))
+        notewaraq_formats::boxes::write(self.format, &self.blocks[..range.start], Some(&boxes))
     }
 
     fn rebuild_body(&mut self) {
         let arrangement = (self.arranged && !self.boxes.is_empty()).then_some(self.boxes.as_slice());
-        self.body = notecraft_formats::boxes::write(self.format, &self.blocks, arrangement);
+        self.body = notewaraq_formats::boxes::write(self.format, &self.blocks, arrangement);
     }
 
     fn apply_pending_format(&mut self, before: Option<&pageedit::Caret>) {
@@ -1381,7 +1381,7 @@ impl Editor {
         // Font markup is never written into code or math: the pending format is dropped there (review of #612).
         if matches!(
             self.blocks.get(block),
-            Some(notecraft_formats::markdown::Block::Code { .. } | notecraft_formats::markdown::Block::MathBlock(_, _))
+            Some(notewaraq_formats::markdown::Block::Code { .. } | notewaraq_formats::markdown::Block::MathBlock(_, _))
         ) {
             return;
         }
@@ -1399,11 +1399,11 @@ impl Editor {
         if caret.selection != (end, end) {
             return;
         }
-        let mut marker = "NoteCraftPendingTextMarker".to_string();
+        let mut marker = "NoteWaraqPendingTextMarker".to_string();
         while pending.family.as_ref().is_some_and(|family| family.contains(&marker)) {
             marker.push('X');
         }
-        let span = notecraft_formats::markdown::Span {
+        let span = notewaraq_formats::markdown::Span {
             text: marker.clone(),
             font_size: pending.size,
             font_family: pending.family,
@@ -1416,7 +1416,7 @@ impl Editor {
             highlight: pending.highlight.flatten(),
             ..Default::default()
         };
-        let template = notecraft_formats::render::spans_to_markdown(&[span]);
+        let template = notewaraq_formats::render::spans_to_markdown(&[span]);
         let Some((open, close)) = template.split_once(&marker) else {
             log::error!("Could not serialize pending formatting");
             return;
@@ -1559,7 +1559,7 @@ fn page_title(ui: &mut Ui, ed: &mut Editor, tokens: &Tokens, title_id: egui::Id,
 /// wrote (issue #292). Only a page that keeps names shows the line, so a page nobody saved
 /// with a name looks as it always did; History > Hide Authors takes the line away and leaves
 /// the names in the page.
-fn page_authors(ui: &mut Ui, authors: &notecraft_store::authors::Authors, tokens: &Tokens, zoom: f32) {
+fn page_authors(ui: &mut Ui, authors: &notewaraq_store::authors::Authors, tokens: &Tokens, zoom: f32) {
     if authors.unknown() {
         return;
     }
@@ -1583,7 +1583,7 @@ fn spacing_points(text: &str) -> Result<Option<u16>, ()> {
     if text.is_empty() {
         return Ok(None);
     }
-    text.parse::<u16>().ok().filter(|v| *v <= notecraft_model::justify::MAX_POINTS).map(Some).ok_or(())
+    text.parse::<u16>().ok().filter(|v| *v <= notewaraq_model::justify::MAX_POINTS).map(Some).ok_or(())
 }
 
 fn table_size(rows: &str, columns: &str) -> Option<(usize, usize)> {
@@ -1777,7 +1777,7 @@ enum Dialog {
     /// History > Find by Author (issue #292): everyone named in the open notebooks, and the
     /// pages of the one chosen. `Some(None)` is the pages nobody is named on.
     FindByAuthor {
-        pages: Vec<notecraft_store::authors::Page>,
+        pages: Vec<notewaraq_store::authors::Page>,
         chosen: Option<Option<String>>,
     },
     RecentEdits {
@@ -1785,11 +1785,11 @@ enum Dialog {
         /// Only the notebook the open page is in, rather than every open notebook.
         this_notebook: bool,
         filter: String,
-        items: Vec<notecraft_store::recent::Edited>,
+        items: Vec<notewaraq_store::recent::Edited>,
     },
     PageVersions {
         page: PathBuf,
-        versions: Vec<notecraft_store::page::Version>,
+        versions: Vec<notewaraq_store::page::Version>,
         /// A saved version opened for reading, before any Restore (issue #278).
         preview: Option<Box<crate::versions::Preview>>,
     },
@@ -1799,7 +1799,7 @@ enum Dialog {
         notebook: PathBuf,
         /// The notebook's own name, for the header.
         name: String,
-        items: Vec<notecraft_store::recycle::Recycled>,
+        items: Vec<notewaraq_store::recycle::Recycled>,
         /// Where each item came from, as the titles of the section and groups above it.
         places: Vec<String>,
         /// The id of the selected item.
@@ -1967,13 +1967,13 @@ const HIDE_AUTHORS_KEY: &str = "hide_authors";
 /// The version `--new-version` shows when no version is given. It is never downloaded.
 pub const SIMULATED_NEW_VERSION: &str = "0.0.99";
 
-pub struct NoteCraftApp {
+pub struct NoteWaraqApp {
     window_requests: Vec<crate::windows::Request>,
     secondary_window: bool,
     native_hosted: bool,
     native_close: std::cell::Cell<bool>,
     page_revision: Option<crate::windows::Revision>,
-    watcher: notecraft_engine::FileWatcher,
+    watcher: notewaraq_engine::FileWatcher,
     watcher_woken: bool,
     pending_tree_refresh: bool,
     /// When, on the window's clock, the page was last checked for another window's writes.
@@ -2059,7 +2059,7 @@ pub struct NoteCraftApp {
     customizing: Option<customize_ribbon::Editing>,
     /// Spoken words found in approved transcripts for the same query, while audio search is on
     /// (issue #550), and the recordings in the scope that have no timed transcript.
-    spoken: notecraft_store::spoken::Found,
+    spoken: notewaraq_store::spoken::Found,
     /// Where each search result is, as its notebook and section titles (issue #370).
     hit_trails: Vec<String>,
     /// The result chosen with the arrow keys, if any (issue #370).
@@ -2233,7 +2233,7 @@ pub struct NoteCraftApp {
     pointer: ribbon::Pointer,
     /// The tools on the rack, as the owner has arranged them, and which is in hand. Both
     /// are remembered between runs.
-    rack: Vec<notecraft_ink::rack::Nib>,
+    rack: Vec<notewaraq_ink::rack::Nib>,
     nib: usize,
     /// How readily the pen answers pressure, 0 to 100. 50 leaves the readings as the pen
     /// gave them; above that a light hand lays down more ink.
@@ -2253,9 +2253,9 @@ pub struct NoteCraftApp {
     file_downloads: Option<Vec<FileDownload>>,
     /// Lines or squares behind the page.
     rules: ribbon::RuleLines,
-    /// Where GridCraft is, when it is installed: a table can be handed to it. Looked for
+    /// Where SheetsWaraq is, when it is installed: a table can be handed to it. Looked for
     /// once, when the window opens.
-    gridcraft: Option<std::path::PathBuf>,
+    sheetswaraq: Option<std::path::PathBuf>,
     /// The page title line is hidden (OneNote: View, Hide Page Title).
     hide_title: bool,
     /// Boxes snap to the page's grid when moved or resized (View, Snap to grid; issue #79).
@@ -2334,10 +2334,10 @@ pub struct NoteCraftApp {
     welcome_notebook_setup: Option<Box<dyn FnMut(&Path, &str) -> Result<PathBuf, String>>>,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Replaces the clipboard the app uses. Made at startup by the caller, so the app never
     /// reaches a platform's clipboard by itself.
-    pub fn with_clipboard(mut self, board: Box<dyn crate::clipboard::Board>) -> NoteCraftApp {
+    pub fn with_clipboard(mut self, board: Box<dyn crate::clipboard::Board>) -> NoteWaraqApp {
         self.clipboard = board;
         self
     }
@@ -2356,7 +2356,7 @@ impl NoteCraftApp {
         self.keyboard_paste_plain = true;
     }
 
-    pub fn new(session: Session) -> NoteCraftApp {
+    pub fn new(session: Session) -> NoteWaraqApp {
         // The installed fonts are read in the background, so the window opens at once.
         #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
         crate::fonts::start_catalog();
@@ -2390,16 +2390,16 @@ impl NoteCraftApp {
         );
         let session_ribbon_collapsed = session.settings.get("ribbon_collapsed").map(|v| v.trim() == "true").unwrap_or(false);
         let session_ribbon_layout =
-            session.settings.get(notecraft_engine::RIBBON_LAYOUT_KEY).as_deref().and_then(ribbon::Layout::parse).unwrap_or_default();
+            session.settings.get(notewaraq_engine::RIBBON_LAYOUT_KEY).as_deref().and_then(ribbon::Layout::parse).unwrap_or_default();
         // Two columns in the side panel, the way OneNote separates the notebooks from the
         // pages. This is the product's default navigation layout; the one-tree view remains
         // available as an explicit preference.
         let session_split = session.settings.get("split_panes").map(|v| v.trim() == "true").unwrap_or(true);
         // The pen rack as the owner last arranged it, and which tool was in hand.
-        let rack = notecraft_ink::rack::parse(&session.settings.get(RACK_KEY).unwrap_or_default());
+        let rack = notewaraq_ink::rack::parse(&session.settings.get(RACK_KEY).unwrap_or_default());
         let nib = session.settings.get(NIB_KEY).and_then(|v| v.trim().parse::<usize>().ok()).unwrap_or(0).min(rack.len() - 1);
         let sensitivity = session.settings.get(SENSITIVITY_KEY).and_then(|v| v.trim().parse::<u8>().ok()).unwrap_or(DEFAULT_SENSITIVITY).min(100);
-        let draw_with_touch = match session.settings.get(notecraft_engine::DRAW_WITH_TOUCH_KEY).as_deref().map(str::trim) {
+        let draw_with_touch = match session.settings.get(notewaraq_engine::DRAW_WITH_TOUCH_KEY).as_deref().map(str::trim) {
             Some("true") => Some(true),
             Some("false") => Some(false),
             _ => None,
@@ -2417,11 +2417,11 @@ impl NoteCraftApp {
             .filter(|percent| backstage::UI_SCALES.contains(percent))
             .unwrap_or(100);
         let wizard_level = session.settings.get("telemetry_level").unwrap_or_else(|| "debug".to_string());
-        let author_name = session.settings.get(AUTHOR_KEY).and_then(|n| notecraft_store::authors::clean(&n));
+        let author_name = session.settings.get(AUTHOR_KEY).and_then(|n| notewaraq_store::authors::clean(&n));
         let hide_authors = session.settings.get(HIDE_AUTHORS_KEY).is_some_and(|v| v.trim() == "true");
         let saver = crate::saver::Saver::default();
         saver.set_author(author_name.clone());
-        NoteCraftApp {
+        NoteWaraqApp {
             session,
             saver,
             licence_flushed: false,
@@ -2465,7 +2465,7 @@ impl NoteCraftApp {
             native_hosted: false,
             native_close: std::cell::Cell::new(false),
             page_revision: None,
-            watcher: notecraft_engine::FileWatcher::new(),
+            watcher: notewaraq_engine::FileWatcher::new(),
             watcher_woken: false,
             pending_tree_refresh: false,
             changes_checked_at: None,
@@ -2570,7 +2570,7 @@ impl NoteCraftApp {
             pad: None,
             file_downloads: None,
             rules: session_rules,
-            gridcraft: None,
+            sheetswaraq: None,
             hide_title: session_hide_title,
             snap_to_grid: session_snap,
             painter: None,
@@ -2962,7 +2962,7 @@ impl NoteCraftApp {
     /// Moves NoteWaraq to the chosen notebooks folder now, or to the default folder for this build
     /// when `folder` is None, and remembers the choice for the next start.
     fn apply_notebooks_root_choice(&mut self, folder: Option<&std::path::Path>) {
-        let target = folder.map_or_else(notecraft_store::settings::build_default_notebooks_dir, std::path::Path::to_path_buf);
+        let target = folder.map_or_else(notewaraq_store::settings::build_default_notebooks_dir, std::path::Path::to_path_buf);
         if let Err(error) = self.save_notebooks_root(folder) {
             let message = crate::i18n::format_message_id("ui.could_not_save_the_notebooks_folder_error", &[("error", &error)]);
             self.complain(&message);
@@ -3131,12 +3131,12 @@ impl NoteCraftApp {
     fn quick_notes_section(&self) -> Result<Option<PathBuf>, ()> {
         match self.session.settings.get(QUICK_NOTES_KEY).filter(|p| !p.trim().is_empty()) {
             Some(chosen) => match self.session.resolve(chosen.trim()) {
-                Ok(path) if notecraft_store::tree::read_node(&path).is_some_and(|n| n.kind == NodeKind::Section) => Ok(Some(path)),
+                Ok(path) if notewaraq_store::tree::read_node(&path).is_some_and(|n| n.kind == NodeKind::Section) => Ok(Some(path)),
                 _ => Err(()),
             },
             None => {
                 let section = self.session.root().join("quick-notes").join("quick-notes");
-                Ok(notecraft_store::tree::read_node(&section).is_some_and(|n| n.kind == NodeKind::Section).then_some(section))
+                Ok(notewaraq_store::tree::read_node(&section).is_some_and(|n| n.kind == NodeKind::Section).then_some(section))
             }
         }
     }
@@ -4060,7 +4060,7 @@ impl NoteCraftApp {
     /// Opens Move or Copy for a page, section or section group (issue #167).
     pub fn open_move_or_copy(&mut self, path: &Path) {
         let Some(info) =
-            notecraft_store::tree::read_node(path).filter(|n| matches!(n.kind, NodeKind::Page | NodeKind::Section | NodeKind::SectionGroup))
+            notewaraq_store::tree::read_node(path).filter(|n| matches!(n.kind, NodeKind::Page | NodeKind::Section | NodeKind::SectionGroup))
         else {
             return;
         };
@@ -4075,7 +4075,7 @@ impl NoteCraftApp {
 
     /// Opens Merge into Another Section for a section (issue #517).
     pub fn open_merge_section(&mut self, path: &Path) {
-        let Some(info) = notecraft_store::tree::read_node(path).filter(|n| n.kind == NodeKind::Section) else { return };
+        let Some(info) = notewaraq_store::tree::read_node(path).filter(|n| n.kind == NodeKind::Section) else { return };
         self.dialog = Some(Dialog::MergeSection { path: path.to_path_buf(), title: info.title, dest: None });
     }
 
@@ -4088,8 +4088,8 @@ impl NoteCraftApp {
             return;
         }
         let editor_path = self.editor.as_ref().map(|editor| editor.dir.clone());
-        let title = notecraft_store::tree::read_node(from).map(|n| n.title).unwrap_or_default();
-        let place = notecraft_store::tree::read_node(into).map(|n| n.title).unwrap_or_default();
+        let title = notewaraq_store::tree::read_node(from).map(|n| n.title).unwrap_or_default();
+        let place = notewaraq_store::tree::read_node(into).map(|n| n.title).unwrap_or_default();
         let Some(Output::Text(report)) = self.run("section.merge", &params(&[("path", &path_str(from)), ("into", &path_str(into))])) else {
             return;
         };
@@ -4235,7 +4235,7 @@ impl NoteCraftApp {
     /// unless it is the page Shift-clicked.
     fn pick_page(&mut self, page: &Path, range: bool) {
         if self.picked_pages.is_empty()
-            && let Some(open) = self.selected.clone().filter(|p| notecraft_store::tree::page_file(p).is_some())
+            && let Some(open) = self.selected.clone().filter(|p| notewaraq_store::tree::page_file(p).is_some())
         {
             self.picked_pages.push(open.clone());
             self.pick_anchor = Some(open);
@@ -4312,12 +4312,12 @@ impl NoteCraftApp {
     fn say_new_page(&mut self, parent: &Path) {
         // The template comes from the section that holds the new page, as in `node.create`: a
         // subpage made under a page says the template of that page's section.
-        let section = parent.ancestors().find(|a| notecraft_store::tree::read_node(a).is_some_and(|n| n.kind != NodeKind::Page)).unwrap_or(parent);
-        let Some(id) = notecraft_store::ops::default_template(section) else {
+        let section = parent.ancestors().find(|a| notewaraq_store::tree::read_node(a).is_some_and(|n| n.kind != NodeKind::Page)).unwrap_or(parent);
+        let Some(id) = notewaraq_store::ops::default_template(section) else {
             self.say(crate::tl_id!("ui.new_page"));
             return;
         };
-        match notecraft_store::page_templates::find(self.session.root(), &id) {
+        match notewaraq_store::page_templates::find(self.session.root(), &id) {
             Some(template) => {
                 let name = template_label(&template);
                 self.say(crate::i18n::format_message_id("ui.page_from_template", &[("name", &name)]));
@@ -4327,7 +4327,7 @@ impl NoteCraftApp {
     }
 
     /// Templates pane > Template for new pages in this section (issue #519).
-    fn set_section_template(&mut self, section: &Path, template: Option<&notecraft_store::page_templates::Template>) {
+    fn set_section_template(&mut self, section: &Path, template: Option<&notewaraq_store::page_templates::Template>) {
         let mut p = vec![("path", path_str(section))];
         if let Some(template) = template {
             p.push(("template", template.id.clone()));
@@ -4344,17 +4344,17 @@ impl NoteCraftApp {
     /// All native note windows share this file and their read/write operations run on the
     /// same event-loop thread. Read it afresh so a later window does not write over marks
     /// kept by a previous window since this one was opened.
-    fn read_state(&self) -> notecraft_store::read_state::ReadState {
+    fn read_state(&self) -> notewaraq_store::read_state::ReadState {
         let file = self.session.settings.path().parent().unwrap_or(Path::new(".")).join("read-state.tsv");
-        notecraft_store::read_state::ReadState::load(&file)
+        notewaraq_store::read_state::ReadState::load(&file)
     }
 
     /// Records the page at `dir` as read as it stands. `opened` is true when the user opened
     /// it, which also clears a mark they put on it by hand; leaving or saving a page keeps
     /// that mark.
     fn note_read(&mut self, dir: &Path, opened: bool) {
-        let Some(id) = notecraft_store::tree::read_node(dir).filter(|n| n.kind == NodeKind::Page).map(|n| n.id) else { return };
-        let stamp = notecraft_store::read_state::page_stamp(dir);
+        let Some(id) = notewaraq_store::tree::read_node(dir).filter(|n| n.kind == NodeKind::Page).map(|n| n.id) else { return };
+        let stamp = notewaraq_store::read_state::page_stamp(dir);
         let mut state = self.read_state();
         if !opened && state.is_marked_unread(&id) {
             return;
@@ -4398,7 +4398,7 @@ impl NoteCraftApp {
             if here.as_deref() == Some(dir.as_path()) && !state.is_marked_unread(&id) {
                 continue;
             }
-            if state.is_unread(&id, notecraft_store::read_state::page_stamp(&dir).as_deref()) {
+            if state.is_unread(&id, notewaraq_store::read_state::page_stamp(&dir).as_deref()) {
                 unread.insert(dir);
             }
         }
@@ -4433,7 +4433,7 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
         };
-        let Some(id) = notecraft_store::tree::read_node(&dir).map(|n| n.id) else { return };
+        let Some(id) = notewaraq_store::tree::read_node(&dir).map(|n| n.id) else { return };
         let mut state = self.read_state();
         if state.is_marked_unread(&id) {
             self.note_read(&dir, true);
@@ -4449,10 +4449,10 @@ impl NoteCraftApp {
     }
     /// Every notebook that is open: those in the notebooks folder and those opened from
     /// elsewhere.
-    fn open_notebooks(&self) -> Vec<notecraft_store::tree::Node> {
-        let mut notebooks = notecraft_store::tree::load_notebooks(self.session.root());
+    fn open_notebooks(&self) -> Vec<notewaraq_store::tree::Node> {
+        let mut notebooks = notewaraq_store::tree::load_notebooks(self.session.root());
         for dir in self.session.opened_elsewhere() {
-            if let Some(nb) = notecraft_store::tree::load_tree(dir)
+            if let Some(nb) = notewaraq_store::tree::load_tree(dir)
                 && !notebooks.iter().any(|n| n.path == nb.path)
             {
                 notebooks.push(nb);
@@ -4546,7 +4546,7 @@ impl NoteCraftApp {
     pub fn set_author(&mut self, name: Option<String>) {
         // What was written before is saved under the name it was written with.
         self.save_now();
-        let name = name.as_deref().and_then(notecraft_store::authors::clean);
+        let name = name.as_deref().and_then(notewaraq_store::authors::clean);
         let _ = self.session.settings.set(AUTHOR_KEY, name.as_deref().unwrap_or(""));
         self.saver.set_author(name.clone());
         self.say(match &name {
@@ -4562,18 +4562,18 @@ impl NoteCraftApp {
     }
 
     /// The pages changed in `range`, in every open notebook or the open page's own.
-    fn recent_edits(&self, range: RecentRange, this_notebook: bool) -> Vec<notecraft_store::recent::Edited> {
+    fn recent_edits(&self, range: RecentRange, this_notebook: bool) -> Vec<notewaraq_store::recent::Edited> {
         let mut notebooks = self.open_notebooks();
         if this_notebook && let Some(here) = self.editor.as_ref().and_then(|e| notebook_for(&e.dir)) {
             notebooks.retain(|n| n.path == here);
         }
-        notecraft_store::recent::edited(&notebooks, range.since(notecraft_model::time::now_secs(), notecraft_model::time::local_offset()))
+        notewaraq_store::recent::edited(&notebooks, range.since(notewaraq_model::time::now_secs(), notewaraq_model::time::local_offset()))
     }
 
     fn show_find_by_author(&mut self) {
         // What is on screen is what is searched: the open page's last words are saved first.
         self.save_now();
-        let pages = notecraft_store::authors::pages(&self.open_notebooks());
+        let pages = notewaraq_store::authors::pages(&self.open_notebooks());
         self.dialog = Some(Dialog::FindByAuthor { pages, chosen: None });
     }
 
@@ -4603,29 +4603,29 @@ impl NoteCraftApp {
     fn can_move_page(path: &Path, up: bool) -> bool {
         let Some(parent) = path.parent() else { return false };
         let siblings: Vec<_> =
-            notecraft_store::tree::child_dirs(parent).into_iter().filter(|sibling| notecraft_store::tree::read_node(sibling).is_some()).collect();
+            notewaraq_store::tree::child_dirs(parent).into_iter().filter(|sibling| notewaraq_store::tree::read_node(sibling).is_some()).collect();
         let Some(index) = siblings.iter().position(|sibling| sibling == path) else { return false };
         let adjacent = if up { index.checked_sub(1) } else { index.checked_add(1).filter(|next| *next < siblings.len()) };
         adjacent
             .and_then(|adjacent| siblings.get(adjacent))
-            .and_then(|sibling| notecraft_store::tree::read_node(sibling))
+            .and_then(|sibling| notewaraq_store::tree::read_node(sibling))
             .is_some_and(|info| info.kind == NodeKind::Page)
     }
 
     fn can_make_subpage(path: &Path) -> bool {
         let Some(parent) = path.parent() else { return false };
         let siblings: Vec<_> =
-            notecraft_store::tree::child_dirs(parent).into_iter().filter(|sibling| notecraft_store::tree::read_node(sibling).is_some()).collect();
+            notewaraq_store::tree::child_dirs(parent).into_iter().filter(|sibling| notewaraq_store::tree::read_node(sibling).is_some()).collect();
         let Some(index) = siblings.iter().position(|sibling| sibling == path) else { return false };
         index
             .checked_sub(1)
             .and_then(|previous| siblings.get(previous))
-            .and_then(|previous| notecraft_store::tree::read_node(previous))
+            .and_then(|previous| notewaraq_store::tree::read_node(previous))
             .is_some_and(|info| info.kind == NodeKind::Page)
     }
 
     fn can_promote_subpage(path: &Path) -> bool {
-        path.parent().and_then(notecraft_store::tree::read_node).is_some_and(|info| info.kind == NodeKind::Page)
+        path.parent().and_then(notewaraq_store::tree::read_node).is_some_and(|info| info.kind == NodeKind::Page)
     }
 
     fn hierarchy_keys(&mut self, ctx: &Context) {
@@ -4646,7 +4646,7 @@ impl NoteCraftApp {
         // way, and reading its file here waited for the download on every key press.
         let Some(page) = self.selected.clone().filter(|path| match self.kind_in_tree(path) {
             Some(kind) => kind == NodeKind::Page,
-            None => notecraft_store::tree::read_node(path).is_some_and(|info| info.kind == NodeKind::Page),
+            None => notewaraq_store::tree::read_node(path).is_some_and(|info| info.kind == NodeKind::Page),
         }) else {
             return;
         };
@@ -4878,7 +4878,7 @@ impl NoteCraftApp {
         let (lo, hi) = (*range.start(), *range.end());
         let counted: usize = ed.boxes.iter().map(|c| c.blocks).sum();
         let held = if counted == ed.blocks.len() && !ed.boxes.is_empty() {
-            notecraft_model::container::place(&ed.boxes, lo).map(|(i, _)| notecraft_model::container::blocks_of(&ed.boxes, i))
+            notewaraq_model::container::place(&ed.boxes, lo).map(|(i, _)| notewaraq_model::container::blocks_of(&ed.boxes, i))
         } else {
             Some(0..ed.blocks.len())
         };
@@ -4971,8 +4971,8 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.this_page_has_one_note_container"));
             return;
         }
-        let order = container_reading_order(&ed.boxes, ed.page_dir == Some(notecraft_model::Dir::Rtl));
-        let here = ed.caret.as_ref().and_then(|c| notecraft_model::container::place(&ed.boxes, c.block)).map(|(i, _)| i);
+        let order = container_reading_order(&ed.boxes, ed.page_dir == Some(notewaraq_model::Dir::Rtl));
+        let here = ed.caret.as_ref().and_then(|c| notewaraq_model::container::place(&ed.boxes, c.block)).map(|(i, _)| i);
         let position = here.and_then(|h| order.iter().position(|&i| i == h));
         let next = match (position, down) {
             (Some(p), true) => order.get(p + 1).copied(),
@@ -4985,14 +4985,14 @@ impl NoteCraftApp {
             return;
         };
         let title = ed.title.clone();
-        let range = notecraft_model::container::blocks_of(&ed.boxes, next);
+        let range = notewaraq_model::container::blocks_of(&ed.boxes, next);
         let Some(block) = range.clone().find(|&i| pageedit::is_writable(&ed.blocks[i]) && !pageedit::is_title_echo(&ed.blocks, i, &title)) else {
             self.say(crate::tl_id!("ui.that_note_container_has_nothing_to_write_in"));
             return;
         };
         // A container that starts with a table is gone into at its first cell.
         let (text, cell) = match pageedit::cell_text(&ed.blocks[block], (0, 0)) {
-            Some(text) if matches!(ed.blocks[block], notecraft_formats::Block::Table { .. }) => (text, Some((0, 0))),
+            Some(text) if matches!(ed.blocks[block], notewaraq_formats::Block::Table { .. }) => (text, Some((0, 0))),
             _ => (pageedit::text_for_caret(&ed.blocks, block), None),
         };
         ed.across = None;
@@ -5220,7 +5220,7 @@ impl NoteCraftApp {
             && self.fetched.as_deref() != Some(dir)
             && let Some(done) = fetch_page_files(dir, OPEN_WAIT)
         {
-            let name = self.title_in_tree(dir).unwrap_or_else(|| notecraft_store::tree::folder_name(dir));
+            let name = self.title_in_tree(dir).unwrap_or_else(|| notewaraq_store::tree::folder_name(dir));
             self.opening = Some(PendingOpen { dir: dir.to_path_buf(), done, keep_list: false, retry_at: None, refresh_ocr });
             self.say(crate::i18n::format_message_id("ui.page_on_its_way", &[("page", &name)]));
             return;
@@ -5256,8 +5256,8 @@ impl NoteCraftApp {
                     self.scroll_to = Some(0.0);
                 }
             }
-            let (blocks, in_the_text) = notecraft_formats::boxes::read(page.format, &page.body);
-            let audit = notecraft_formats::boxes::span_audit(&page.body, &blocks);
+            let (blocks, in_the_text) = notewaraq_formats::boxes::read(page.format, &page.body);
+            let audit = notewaraq_formats::boxes::span_audit(&page.body, &blocks);
             log::debug!("page read span audit: page={:?} raw_span_tags={} styled_spans={}", dir, audit.raw_tags, audit.styled);
             // What the editor will show and edit: any block whose edit text still carries markup
             // is logged, with its index and the text, so a raw tag on screen is traceable.
@@ -5267,7 +5267,7 @@ impl NoteCraftApp {
                     log::warn!("raw markup in edit text: page={:?} block={index} shown={shown:?}", dir);
                 }
             }
-            let older = notecraft_store::page::containers(dir).unwrap_or_default();
+            let older = notewaraq_store::page::containers(dir).unwrap_or_default();
             let arranged = in_the_text.is_some() || !older.is_empty();
             let mut boxes = in_the_text.unwrap_or(older);
             log::debug!(
@@ -5282,7 +5282,7 @@ impl NoteCraftApp {
             // page whose last box was deliberately deleted remains boxless so
             // its open paper can create a new box on the next click.
             if blocks.is_empty() && !arranged && boxes.is_empty() {
-                boxes.push(notecraft_model::Container::new(0.0, 0.0, 360.0, 0));
+                boxes.push(notewaraq_model::Container::new(0.0, 0.0, 360.0, 0));
                 log::debug!(
                     "default page block created: page={:?} block_count={} container=(x=0,y=0,width=360,blocks=0) empty_block_min_height=22",
                     dir,
@@ -5293,10 +5293,10 @@ impl NoteCraftApp {
             // this far and no further.
             let first = (page.body.clone(), blocks.clone(), boxes.clone());
             // The paper this page is drawn on and the colour behind it are the page's own.
-            let appearance = notecraft_store::page::appearance(dir)
-                .map(|(p, c)| (p.and_then(|p| ribbon::RuleLines::parse(&p)), c.and_then(|c| notecraft_model::NodeColor::parse(&c))))
+            let appearance = notewaraq_store::page::appearance(dir)
+                .map(|(p, c)| (p.and_then(|p| ribbon::RuleLines::parse(&p)), c.and_then(|c| notewaraq_model::NodeColor::parse(&c))))
                 .unwrap_or((None, None));
-            let attachments = notecraft_store::assets::list(dir);
+            let attachments = notewaraq_store::assets::list(dir);
             let page_body = page.body.clone();
             // A page locked read only (issue #441) opens read only, whatever its markup allows.
             let writable = pageedit::round_trips(page.format, &page.body) && !page.read_only;
@@ -5312,9 +5312,9 @@ impl NoteCraftApp {
             self.touch.cancel_text_taps();
             self.editor = Some(Editor {
                 generation: 0,
-                authors: notecraft_store::authors::of(dir),
+                authors: notewaraq_store::authors::of(dir),
                 dir: dir.to_path_buf(),
-                page_id: notecraft_store::tree::read_node(dir).map(|n| n.id).filter(|id| !id.is_empty()),
+                page_id: notewaraq_store::tree::read_node(dir).map(|n| n.id).filter(|id| !id.is_empty()),
                 format: page.format,
                 title_buf,
                 titled: page.has_title,
@@ -5336,26 +5336,26 @@ impl NoteCraftApp {
                 arranged,
                 content_bottom: None,
                 shown_widths: Vec::new(),
-                columns: notecraft_store::page::table_columns(dir).unwrap_or_default(),
-                justified: notecraft_store::page::justified(dir).unwrap_or_default(),
+                columns: notewaraq_store::page::table_columns(dir).unwrap_or_default(),
+                justified: notewaraq_store::page::justified(dir).unwrap_or_default(),
                 across: None,
-                ink_files: notecraft_store::page::ink_files(dir),
+                ink_files: notewaraq_store::page::ink_files(dir),
                 paper: appearance.0,
                 colour: appearance.1,
-                custom_colour: notecraft_store::page::appearance(dir)
+                custom_colour: notewaraq_store::page::appearance(dir)
                     .ok()
                     .and_then(|(_, c)| c)
                     .filter(|c| c.starts_with('#'))
                     .and_then(|c| crate::textcolour::parse(&c)),
-                rule_colour: notecraft_store::page::rule_colour(dir).ok().flatten().and_then(|c| notecraft_model::NodeColor::parse(&c)),
-                background: notecraft_store::page::background(dir).ok().flatten(),
-                background_image: notecraft_store::page::background(dir)
+                rule_colour: notewaraq_store::page::rule_colour(dir).ok().flatten().and_then(|c| notewaraq_model::NodeColor::parse(&c)),
+                background: notewaraq_store::page::background(dir).ok().flatten(),
+                background_image: notewaraq_store::page::background(dir)
                     .ok()
                     .flatten()
                     .filter(|name| name.starts_with("assets/"))
                     .and_then(|name| crate::imagemenu::validate_and_read_image(dir, &name).ok())
                     .map(|(_, _, bytes)| egui::load::Bytes::from(bytes)),
-                paper_size: notecraft_store::page::paper_size(dir).ok().flatten(),
+                paper_size: notewaraq_store::page::paper_size(dir).ok().flatten(),
                 history: crate::history::History::new(crate::history::Step::new(first.0, first.1, first.2, None, crate::history::Kind::Edit)),
                 origin: egui::Pos2::ZERO,
                 origin_in_canvas: None,
@@ -5397,7 +5397,7 @@ impl NoteCraftApp {
     /// picture. Their strokes are moved onto the page's own ink and the picture is taken
     /// out of the words; the old file is left in the folder untouched.
     fn absorb_old_sheets(&mut self, dir: &Path) {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let olds: Vec<String> = self
             .editor
             .as_ref()
@@ -5480,10 +5480,10 @@ impl NoteCraftApp {
                 let author = self.author_name.clone().unwrap_or_default();
                 let mut save = params(&[("path", &path_str(&dir)), ("body", &body), ("expected_body", &expected), ("author", &author)]);
                 if cols {
-                    save.insert("columns".into(), notecraft_model::tablecols::write(&ed.columns));
+                    save.insert("columns".into(), notewaraq_model::tablecols::write(&ed.columns));
                 }
                 if justified {
-                    save.insert("justify".into(), notecraft_model::justify::write(&ed.justified));
+                    save.insert("justify".into(), notewaraq_model::justify::write(&ed.justified));
                 }
                 match self.session.run_with_page("page.save", &save, &dir, &expected) {
                     Ok((Output::Text(ts), snapshot)) => {
@@ -5491,7 +5491,7 @@ impl NoteCraftApp {
                         if let Some(ed) = self.editor.as_mut() {
                             ed.dirty_since = None;
                             ed.last_saved = Some(ts);
-                            ed.authors = notecraft_store::authors::of(&ed.dir);
+                            ed.authors = notewaraq_store::authors::of(&ed.dir);
                             ed.saved_body = snapshot.as_ref().map(|s| s.body.clone()).unwrap_or(body);
                         }
                         self.page_revision = snapshot.and_then(|s| s.revision);
@@ -5547,7 +5547,7 @@ impl NoteCraftApp {
                     let here = self.editor.as_mut().filter(|ed| ed.dir == saved.dir);
                     if let Some(ed) = here {
                         ed.last_saved = Some(ts);
-                        ed.authors = notecraft_store::authors::of(&ed.dir);
+                        ed.authors = notewaraq_store::authors::of(&ed.dir);
                         if ed.saving.as_ref() == Some(&saved.body) {
                             ed.saving = None;
                         }
@@ -5632,7 +5632,7 @@ impl NoteCraftApp {
     fn mark_dirty(ed: &mut Editor) {
         ed.generation = ed.generation.wrapping_add(1);
         ed.dirty_since = Some(Instant::now());
-        let (blocks, in_the_text) = notecraft_formats::boxes::read(ed.format, &ed.body);
+        let (blocks, in_the_text) = notewaraq_formats::boxes::read(ed.format, &ed.body);
         ed.blocks = blocks;
         ed.arranged = in_the_text.is_some();
         ed.boxes = in_the_text.unwrap_or_default();
@@ -5656,12 +5656,12 @@ impl NoteCraftApp {
     fn insert_printout_blocks(&mut self, text: &str) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some((index, at)) =
-            ed.caret.as_ref().and_then(|c| notecraft_model::container::place(&ed.boxes, c.block).map(|(index, _)| (index, c.block + 1)))
+            ed.caret.as_ref().and_then(|c| notewaraq_model::container::place(&ed.boxes, c.block).map(|(index, _)| (index, c.block + 1)))
         else {
             self.insert_in_own_container(text);
             return;
         };
-        let (added, _) = notecraft_formats::boxes::read(ed.format, text);
+        let (added, _) = notewaraq_formats::boxes::read(ed.format, text);
         if added.is_empty() {
             return;
         }
@@ -5682,8 +5682,8 @@ impl NoteCraftApp {
         Self::mark_dirty_from_blocks(ed);
         Self::remember_step(ed);
         let path = path_str(&ed.dir);
-        let cols = cols_moved.then(|| notecraft_model::tablecols::write(&ed.columns));
-        let justified = justified_moved.then(|| notecraft_model::justify::write(&ed.justified));
+        let cols = cols_moved.then(|| notewaraq_model::tablecols::write(&ed.columns));
+        let justified = justified_moved.then(|| notewaraq_model::justify::write(&ed.justified));
         if let Some(line) = cols {
             self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
         }
@@ -5697,7 +5697,7 @@ impl NoteCraftApp {
     fn insert_in_own_container(&mut self, text: &str) {
         let Some(ed) = self.editor.as_mut() else { return };
         let below = ed.content_bottom;
-        let (added, _) = notecraft_formats::boxes::read(ed.format, text);
+        let (added, _) = notewaraq_formats::boxes::read(ed.format, text);
         if added.is_empty() {
             return;
         }
@@ -5705,7 +5705,7 @@ impl NoteCraftApp {
         let before = ed.blocks.len();
         ed.blocks.extend(added.iter().cloned());
         let below = below.unwrap_or_else(|| ed.boxes.iter().map(|c| c.y + 60.0).fold(0.0, f32::max));
-        ed.boxes = notecraft_model::container::append(&ed.boxes, before, added.len(), width, below, 12.0);
+        ed.boxes = notewaraq_model::container::append(&ed.boxes, before, added.len(), width, below, 12.0);
         ed.arranged = true;
         ed.rebuild_body();
         Self::mark_dirty_from_blocks(ed);
@@ -5729,11 +5729,11 @@ impl NoteCraftApp {
     /// (issue #72).
     fn insert_snippet_blocks(&mut self, text: &str) {
         let Some(ed) = self.editor.as_ref() else { return };
-        let (added, _) = notecraft_formats::boxes::read(ed.format, text);
+        let (added, _) = notewaraq_formats::boxes::read(ed.format, text);
         self.insert_blocks_after_caret(added);
     }
 
-    fn insert_blocks_after_caret(&mut self, added: Vec<notecraft_formats::Block>) {
+    fn insert_blocks_after_caret(&mut self, added: Vec<notewaraq_formats::Block>) {
         let Some(ed) = self.editor.as_mut() else { return };
         if added.is_empty() {
             return;
@@ -5800,7 +5800,7 @@ impl NoteCraftApp {
             FileChoice::PrintoutPages => self.insert_printout(dir, file, format, true),
         }
         if let Some(ed) = self.editor.as_mut() {
-            ed.attachments = notecraft_store::assets::list(&ed.dir);
+            ed.attachments = notewaraq_store::assets::list(&ed.dir);
         }
     }
 
@@ -5862,7 +5862,7 @@ impl NoteCraftApp {
         if self.editor.as_ref().is_some_and(|ed| ed.dir == job.dir) {
             self.insert_printout_blocks(&text);
             if let Some(ed) = self.editor.as_mut() {
-                ed.attachments = notecraft_store::assets::list(&ed.dir);
+                ed.attachments = notewaraq_store::assets::list(&ed.dir);
             }
         } else if !self.add_to_page_file(&job.dir, &text) {
             return;
@@ -5889,7 +5889,7 @@ impl NoteCraftApp {
         };
         let Some(parent) = job.dir.parent().map(Path::to_path_buf) else { return };
         // The page after the one it was asked on, which the new pages go before.
-        let siblings = notecraft_store::tree::child_dirs(&parent);
+        let siblings = notewaraq_store::tree::child_dirs(&parent);
         let next = siblings.iter().position(|p| p == &job.dir).and_then(|at| siblings.get(at + 1)).cloned();
         let count = made.images.len();
         let fmt = match format {
@@ -5967,7 +5967,7 @@ impl NoteCraftApp {
         roots.extend(self.session.opened_elsewhere().iter().cloned());
         let mut text = snippets::attachment(format, &made.link, &job.name);
         for (n, page) in pages.iter().enumerate() {
-            let uri = notecraft_store::links::page_uri(&roots, page).unwrap_or_default();
+            let uri = notewaraq_store::links::page_uri(&roots, page).unwrap_or_default();
             let label = crate::i18n::format_message_id(
                 "ui.printout_page_title",
                 &[("name", &job.name), ("page", &(n + 1).to_string()), ("count", &count.to_string())],
@@ -5977,7 +5977,7 @@ impl NoteCraftApp {
         if self.editor.as_ref().is_some_and(|ed| ed.dir == job.dir) {
             self.insert_printout_blocks(&text);
             if let Some(ed) = self.editor.as_mut() {
-                ed.attachments = notecraft_store::assets::list(&ed.dir);
+                ed.attachments = notewaraq_store::assets::list(&ed.dir);
             }
         } else if !self.add_to_page_file(&job.dir, &text) {
             // The page asked on could not be written: no import half made, the new pages go.
@@ -5992,22 +5992,22 @@ impl NoteCraftApp {
     /// Adds `text` to the page in `dir`, which is not the one open, in a box of its own below its
     /// boxes, and writes it. Says why when it cannot, and returns whether it did.
     fn add_to_page_file(&mut self, dir: &Path, text: &str) -> bool {
-        let page = match notecraft_store::page::load_page(dir) {
+        let page = match notewaraq_store::page::load_page(dir) {
             Ok(page) => page,
             Err(e) => {
                 self.complain(&e.to_string());
                 return false;
             }
         };
-        let (mut blocks, arranged) = notecraft_formats::boxes::read(page.format, &page.body);
-        let (added, _) = notecraft_formats::boxes::read(page.format, text);
+        let (mut blocks, arranged) = notewaraq_formats::boxes::read(page.format, &page.body);
+        let (added, _) = notewaraq_formats::boxes::read(page.format, text);
         let body = match arranged {
             Some(boxes) if !boxes.is_empty() => {
                 let width = boxes.first().map_or(360.0, |c| c.width);
                 let below = boxes.iter().map(|c| c.y + 60.0).fold(0.0, f32::max);
-                let boxes = notecraft_model::container::append(&boxes, blocks.len(), added.len(), width, below, 12.0);
+                let boxes = notewaraq_model::container::append(&boxes, blocks.len(), added.len(), width, below, 12.0);
                 blocks.extend(added);
-                notecraft_formats::boxes::write(page.format, &blocks, Some(&boxes))
+                notewaraq_formats::boxes::write(page.format, &blocks, Some(&boxes))
             }
             _ => format!("{}\n{text}", page.body.trim_end()),
         };
@@ -6040,7 +6040,7 @@ impl NoteCraftApp {
                 self.put_down.clear();
                 // A folder with a page file is a page. Asked by its name only: reading the page,
                 // as `read_node` does, waited for it on a synced folder before it was even opened.
-                let is_page = notecraft_store::tree::page_file(&p).is_some();
+                let is_page = notewaraq_store::tree::page_file(&p).is_some();
                 if is_page {
                     self.open_page_soon(&p);
                 } else {
@@ -6115,9 +6115,9 @@ impl NoteCraftApp {
             }
             Act::RenumberAndAddPage(section, before) => {
                 // Where the page before the line sits among the pages now, before renumbering.
-                let position = notecraft_store::tree::child_dirs(&section)
+                let position = notewaraq_store::tree::child_dirs(&section)
                     .into_iter()
-                    .filter_map(|c| notecraft_store::tree::read_node(&c))
+                    .filter_map(|c| notewaraq_store::tree::read_node(&c))
                     .filter(|n| n.kind == NodeKind::Page)
                     .position(|n| n.order == before);
                 let path = path_str(&section);
@@ -6270,7 +6270,7 @@ impl NoteCraftApp {
         if self.is_dirty() {
             return false;
         }
-        let kind = notecraft_store::tree::read_node(path).map(|n| n.kind);
+        let kind = notewaraq_store::tree::read_node(path).map(|n| n.kind);
         let target = crate::navdrag::target(drop).to_path_buf();
         // The nodes beside the target, in their order: the notebooks, or what its parent holds.
         let beside: Vec<PathBuf> = {
@@ -6326,7 +6326,7 @@ impl NoteCraftApp {
     /// moves only now, so it stays where it was until it is pasted, and if the paste fails.
     fn paste_page(&mut self, target: &Path) {
         let Some((source, cut)) = self.held_page.clone() else { return };
-        if notecraft_store::tree::page_file(&source).is_none() {
+        if notewaraq_store::tree::page_file(&source).is_none() {
             self.held_page = None;
             self.complain(crate::tl_id!("ui.the_page_held_is_no_longer_there"));
             return;
@@ -6347,7 +6347,7 @@ impl NoteCraftApp {
             if !self.place_dropped(&source, &drop) {
                 return;
             }
-            if notecraft_store::tree::page_file(&source).is_none() {
+            if notewaraq_store::tree::page_file(&source).is_none() {
                 self.held_page = None;
             }
         } else {
@@ -6377,14 +6377,14 @@ impl NoteCraftApp {
         let t = &self.tokens;
         // A locked page keeps its menu, with the changes to it greyed out (issue #441). Read
         // from the page's head only while this menu is open.
-        let edits_off = node.info.kind == NodeKind::Page && notecraft_store::page::read_only(&node.path).unwrap_or(false);
+        let edits_off = node.info.kind == NodeKind::Page && notewaraq_store::page::read_only(&node.path).unwrap_or(false);
         // Issue #380: the shortcut sits in its own right-hand column, not in the words.
         let shortcut = if cfg!(target_os = "macos") { "Cmd+N" } else { "Ctrl+N" };
         if node.info.kind == NodeKind::Page
             && let Some(parent) = node.path.parent()
             && floating::menu_row_shortcut(
                 ui,
-                Some(floating::Glyph::Shared(crate::waraq_icon::first_known(&["page_add", "add_note"]))),
+                Some(floating::Glyph::Shared("page_add")),
                 crate::tl_id!("ui.new_page"),
                 shortcut,
                 t,
@@ -6409,7 +6409,7 @@ impl NoteCraftApp {
                 NodeKind::SectionGroup => floating::Glyph::Icon(Icon::SectionGroup),
                 NodeKind::Section => floating::Glyph::Icon(Icon::Section),
                 NodeKind::Page if node.info.kind == NodeKind::Page => {
-                    floating::Glyph::Shared(crate::waraq_icon::first_known(&["subpage_add", "add"]))
+                    floating::Glyph::Shared("subpage_add")
                 }
                 NodeKind::Page => floating::Glyph::Icon(Icon::Page),
                 NodeKind::Notebook => floating::Glyph::Icon(Icon::Notebook),
@@ -6493,7 +6493,7 @@ impl NoteCraftApp {
         floating::menu_separator(ui, t);
         if node.info.kind == NodeKind::Page {
             // Read from the page's head only while this menu is open, so no row pays for it.
-            let locked = notecraft_store::page::read_only(&node.path).unwrap_or(false);
+            let locked = notewaraq_store::page::read_only(&node.path).unwrap_or(false);
             let (label, icon) =
                 if locked { (crate::tl_id!("ui.unlock_read_only"), Icon::Unlock) } else { (crate::tl_id!("ui.lock_read_only"), Icon::Lock) };
             if floating::menu_row(ui, Some(floating::Glyph::Icon(icon)), label, t).clicked() {
@@ -6504,7 +6504,7 @@ impl NoteCraftApp {
         if floating::menu_row_if(
             ui,
             !edits_off,
-            Some(floating::Glyph::Shared(crate::waraq_icon::first_known(&["rename", "edit"]))),
+            Some(floating::Glyph::Shared("rename")),
             crate::tl_id!("ui.rename_ellipsis"),
             t,
         )
@@ -6904,7 +6904,7 @@ impl NoteCraftApp {
         }
         // The choice between the system's title bar and this one, kept in the settings.
         handle.context_menu(|ui| {
-            let label = if self.frameless { crate::tl_id!("ui.use_the_system_title_bar") } else { crate::tl_id!("ui.use_notecraft_s_own_title_bar") };
+            let label = if self.frameless { crate::tl_id!("ui.use_the_system_title_bar") } else { crate::tl_id!("ui.use_notewaraq_s_own_title_bar") };
             if ui.button(label).clicked() {
                 self.frameless = !self.frameless;
                 ctx.send_viewport_cmd(egui::ViewportCommand::Decorations(!self.frameless));
@@ -6916,7 +6916,7 @@ impl NoteCraftApp {
         let text = title.map_or_else(|| name.to_owned(), |t| format!("{t} - {name}"));
         let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
         left.add_space(8.0);
-        left.add(egui::Image::from_bytes("bytes://notecraft-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(18.0, 18.0)));
+        left.add(egui::Image::from_bytes("bytes://notewaraq-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(18.0, 18.0)));
         left.add_space(6.0);
         if self.qat.hidden || !self.qat.below {
             self.quick_access(&mut left, on);
@@ -7113,7 +7113,7 @@ impl NoteCraftApp {
         let mut backup_acts = Vec::new();
         let mut backups = std::mem::take(&mut self.backup_choice);
         if page == "Backups" {
-            let config = notecraft_store::backup::Config::read(&self.session.settings);
+            let config = notewaraq_store::backup::Config::read(&self.session.settings);
             backups.load(&config);
             if backups.listed != config.folder {
                 crate::backups::refresh(&mut backups, &config);
@@ -7280,7 +7280,7 @@ impl NoteCraftApp {
                         .and_then(|r| r.filter_map(Result::ok).find(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false)))
                         && let Some(destination) = rfd::FileDialog::new()
                             .set_title(crate::tl_id!("ui.export_telemetry_zip"))
-                            .set_file_name(format!("notecraft-{}-telemetry.zip", session.file_name().to_string_lossy()))
+                            .set_file_name(format!("notewaraq-{}-telemetry.zip", session.file_name().to_string_lossy()))
                             .save_file()
                     {
                         let _ = crate::telemetry_export::export(&session.path(), &destination);
@@ -7288,7 +7288,7 @@ impl NoteCraftApp {
                 }
                 backstage::Act::BackUpNow => {
                     self.backstage = Some("Backups");
-                    let config = notecraft_store::backup::Config::read(&self.session.settings);
+                    let config = notewaraq_store::backup::Config::read(&self.session.settings);
                     backups.load(&config);
                     self.back_up_now(&mut backups, &config);
                 }
@@ -7299,7 +7299,7 @@ impl NoteCraftApp {
                 }
                 backstage::Act::SetAuthor(name) => self.set_author(name),
                 backstage::Act::SaveCopy { node, folder } => {
-                    copy.result = Some(notecraft_store::ops::save_copy(&node, &folder).map_err(|e| e.to_string()));
+                    copy.result = Some(notewaraq_store::ops::save_copy(&node, &folder).map_err(|e| e.to_string()));
                     if let Some(Ok(at)) = &copy.result {
                         self.say(crate::i18n::format_message_id("ui.saved_a_copy_in_path", &[("path", &self.shown(at))]));
                     }
@@ -7372,7 +7372,7 @@ impl NoteCraftApp {
 
     /// File > Info > Back Up Now (issue #552). It runs off the window's thread; `tick_backups`
     /// says how it went.
-    fn back_up_now(&mut self, backups: &mut crate::backups::Choice, config: &notecraft_store::backup::Config) {
+    fn back_up_now(&mut self, backups: &mut crate::backups::Choice, config: &notewaraq_store::backup::Config) {
         if config.folder.is_none() {
             backups.message = Some(Err(crate::tl_id!("ui.backup_choose_a_folder_first").to_string()));
             return;
@@ -7392,7 +7392,7 @@ impl NoteCraftApp {
     /// What the File > Info > Backups page asked for (issue #552).
     fn backup_act(&mut self, act: crate::backups::Act, backups: &mut crate::backups::Choice) {
         use crate::backups::Act;
-        let save = |backups: &mut crate::backups::Choice, settings: &notecraft_store::Settings| {
+        let save = |backups: &mut crate::backups::Choice, settings: &notewaraq_store::Settings| {
             let config = backups.config();
             backups.automatic = config.automatic;
             if let Err(e) = config.save(settings) {
@@ -7419,10 +7419,10 @@ impl NoteCraftApp {
                 self.back_up_now(backups, &config);
             }
             Act::Refresh => {
-                let config = notecraft_store::backup::Config::read(&self.session.settings);
+                let config = notewaraq_store::backup::Config::read(&self.session.settings);
                 crate::backups::refresh(backups, &config);
             }
-            Act::Inspect(path) => match notecraft_store::backup::open(&path) {
+            Act::Inspect(path) => match notewaraq_store::backup::open(&path) {
                 Ok(snapshot) => match snapshot.tree() {
                     Some(tree) => backups.inspecting = Some((snapshot, tree)),
                     None => backups.message = Some(Err(crate::tl_id!("ui.this_backup_has_no_sections_or_pages").to_string())),
@@ -7451,7 +7451,7 @@ impl NoteCraftApp {
 
     /// Starts a scheduled backup when one is due, and reports one that has finished (issue #552).
     fn tick_backups(&mut self, ctx: &Context) {
-        crate::backups::tick(ctx, || self.backup_notebooks(), || notecraft_store::backup::Config::read(&self.session.settings));
+        crate::backups::tick(ctx, || self.backup_notebooks(), || notewaraq_store::backup::Config::read(&self.session.settings));
         let Some((manual, outcomes)) = crate::backups::take_finished() else { return };
         let summary = crate::backups::summary(&outcomes);
         match &summary {
@@ -7460,7 +7460,7 @@ impl NoteCraftApp {
             Err(why) => self.complain(why),
         }
         self.backup_choice.message = Some(summary);
-        let config = notecraft_store::backup::Config::read(&self.session.settings);
+        let config = notewaraq_store::backup::Config::read(&self.session.settings);
         crate::backups::refresh(&mut self.backup_choice, &config);
     }
 
@@ -7472,8 +7472,8 @@ impl NoteCraftApp {
             p.insert("snapshot_path".into(), path_str(&ed.dir));
             let mut body = ed.body_to_save();
             if let Some(pad) = self.pad.as_ref().filter(|pad| pad.dirty) {
-                p.insert("ink".into(), notecraft_ink::svg::write(&pad.drawing, notecraft_ink::svg::Flavour::Editable));
-                if !notecraft_formats::references::in_text(ed.format, &body).iter().any(|r| r.target == "ink.svg") {
+                p.insert("ink".into(), notewaraq_ink::svg::write(&pad.drawing, notewaraq_ink::svg::Flavour::Editable));
+                if !notewaraq_formats::references::in_text(ed.format, &body).iter().any(|r| r.target == "ink.svg") {
                     body.push_str(match ed.format {
                         PageFormat::Html => "\n<img src=\"ink.svg\" alt=\"Ink\">\n",
                         PageFormat::Cmgfm => "\n\n![Ink](ink.svg)\n",
@@ -7503,7 +7503,7 @@ impl NoteCraftApp {
             if !seen.insert(path.clone()) {
                 continue;
             }
-            if let Some(notebook) = notecraft_store::tree::load_tree(&path)
+            if let Some(notebook) = notewaraq_store::tree::load_tree(&path)
                 && notebook.info.kind == NodeKind::Notebook
             {
                 recent.push(notebook);
@@ -7581,9 +7581,9 @@ impl NoteCraftApp {
     /// Handles the folder returned by the native chooser, using the same notebook operations
     /// for a notebook itself, a parent containing notebooks, and an empty folder.
     fn open_notebooks_from_folder(&mut self, picked: PathBuf) {
-        let is_notebook = notecraft_store::tree::read_node(&picked).is_some_and(|i| i.kind == NodeKind::Notebook);
+        let is_notebook = notewaraq_store::tree::read_node(&picked).is_some_and(|i| i.kind == NodeKind::Notebook);
         let wanted: Vec<std::path::PathBuf> =
-            if is_notebook { vec![picked.clone()] } else { notecraft_store::tree::load_notebooks(&picked).into_iter().map(|n| n.path).collect() };
+            if is_notebook { vec![picked.clone()] } else { notewaraq_store::tree::load_notebooks(&picked).into_iter().map(|n| n.path).collect() };
         if wanted.is_empty() {
             self.open_notebook_from_path(&picked);
             return;
@@ -7614,7 +7614,7 @@ impl NoteCraftApp {
             return;
         }
         let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_onenote_notebook_folder"));
-        if let Some(backup) = notecraft_import::discover::default_source() {
+        if let Some(backup) = notewaraq_import::discover::default_source() {
             dialog = dialog.set_directory(backup);
         }
         let Some(source) = dialog.pick_folder() else { return };
@@ -7627,7 +7627,7 @@ impl NoteCraftApp {
             return;
         }
         let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_file_to_import"));
-        if let Some(backup) = notecraft_import::discover::default_source() {
+        if let Some(backup) = notewaraq_import::discover::default_source() {
             dialog = dialog.set_directory(backup);
         }
         let Some(source) = dialog.pick_file() else { return };
@@ -7643,8 +7643,8 @@ impl NoteCraftApp {
             .session
             .settings
             .get("page_format")
-            .and_then(|v| notecraft_model::PageFormat::parse(&v).ok())
-            .unwrap_or(notecraft_model::PageFormat::Html);
+            .and_then(|v| notewaraq_model::PageFormat::parse(&v).ok())
+            .unwrap_or(notewaraq_model::PageFormat::Html);
         // All source types produce a new notebook under this parent. Progress reports the
         // actual chosen path, so the view never guesses names or collision suffixes.
         let destination = self.session.root().to_path_buf();
@@ -7657,15 +7657,15 @@ impl NoteCraftApp {
         std::thread::spawn(move || {
             let mut progress = |event| {
                 let message = match event {
-                    notecraft_import::officeimo::Progress::Found { total } => ImportMessage::Found(total),
-                    notecraft_import::officeimo::Progress::Destination { path } => ImportMessage::Destination(path),
-                    notecraft_import::officeimo::Progress::Section { index, total, label } => {
+                    notewaraq_import::officeimo::Progress::Found { total } => ImportMessage::Found(total),
+                    notewaraq_import::officeimo::Progress::Destination { path } => ImportMessage::Destination(path),
+                    notewaraq_import::officeimo::Progress::Section { index, total, label } => {
                         ImportMessage::Section { index, total, label: label.to_string() }
                     }
                 };
                 let _ = tx.send(message);
             };
-            let result = notecraft_import::notebook::import(&source_for_worker, &output_for_worker, format, &worker_cancel, &mut progress);
+            let result = notewaraq_import::notebook::import(&source_for_worker, &output_for_worker, format, &worker_cancel, &mut progress);
             let _ = tx.send(ImportMessage::Finished(result));
         });
         self.import_job = Some(ImportJob {
@@ -7786,22 +7786,22 @@ impl NoteCraftApp {
     /// Follows a link written in the open page. Another page of the notebooks opens in the
     /// window; a notebook, section group or section opens on its first page; a file opens in
     /// the program the system has for it; a web address opens in the browser. A relative
-    /// path can never reach outside the notebooks folder (`notecraft_store::links`).
+    /// path can never reach outside the notebooks folder (`notewaraq_store::links`).
     /// Puts a link to a page on the clipboard, as OneNote's Copy Link to Page does.
     ///
     /// The link names the page from the notebooks folder down
-    /// (`notecraft:/book/section/page`), not relative to anything, because what a relative
+    /// (`notewaraq:/book/section/page`), not relative to anything, because what a relative
     /// link would be relative to is the page it is pasted into, and nobody knows that when
     /// the link is copied. Pasted into a page it reads as an ordinary link and opens the
     /// page it names.
     pub fn copy_link_to(&mut self, dir: &Path) {
         let mut roots = vec![self.session.root().to_path_buf()];
         roots.extend(self.session.opened_elsewhere().iter().cloned());
-        let Some(uri) = notecraft_store::links::page_uri(&roots, dir) else {
+        let Some(uri) = notewaraq_store::links::page_uri(&roots, dir) else {
             self.complain(crate::tl_id!("ui.that_page_is_not_in_a_notebook_that_is_open"));
             return;
         };
-        let title = notecraft_store::tree::read_node(dir).map(|n| n.title).unwrap_or_else(|| "Page".to_string());
+        let title = notewaraq_store::tree::read_node(dir).map(|n| n.title).unwrap_or_else(|| "Page".to_string());
         // Plain text keeps the title and address readable; the matching HTML flavor is an
         // anchor for clients that accept rich content.
         self.pending_copy = Some(format!("{title} ({uri})"));
@@ -7819,8 +7819,8 @@ impl NoteCraftApp {
         }
         let Some(ed) = self.editor.as_ref() else { return };
         let dir = ed.dir.clone();
-        let words = ed.blocks.get(block).map(|b| notecraft_formats::render::blocks_to_text(std::slice::from_ref(b))).unwrap_or_default();
-        let id = match notecraft_store::paragraphs::anchor_paragraph(&dir, block) {
+        let words = ed.blocks.get(block).map(|b| notewaraq_formats::render::blocks_to_text(std::slice::from_ref(b))).unwrap_or_default();
+        let id = match notewaraq_store::paragraphs::anchor_paragraph(&dir, block) {
             Ok(id) => id,
             Err(e) => {
                 self.complain(&e.to_string());
@@ -7831,7 +7831,7 @@ impl NoteCraftApp {
         self.page_revision = crate::windows::Revision::read(&dir).ok();
         let mut roots = vec![self.session.root().to_path_buf()];
         roots.extend(self.session.opened_elsewhere().iter().cloned());
-        let Some(uri) = notecraft_store::links::paragraph_uri(&roots, &dir, &id) else {
+        let Some(uri) = notewaraq_store::links::paragraph_uri(&roots, &dir, &id) else {
             self.complain(crate::tl_id!("ui.that_page_is_not_in_a_notebook_that_is_open"));
             return;
         };
@@ -7840,7 +7840,7 @@ impl NoteCraftApp {
             label = format!("{}\u{2026}", label.chars().take(59).collect::<String>());
         }
         if label.is_empty() {
-            label = notecraft_store::tree::read_node(&dir).map(|n| n.title).unwrap_or_else(|| "Page".to_string());
+            label = notewaraq_store::tree::read_node(&dir).map(|n| n.title).unwrap_or_else(|| "Page".to_string());
         }
         self.pending_copy = Some(format!("{label} ({uri})"));
         self.pending_copy_html = Some(crate::clipboard::html_link(&label, &uri));
@@ -7853,7 +7853,7 @@ impl NoteCraftApp {
         if self.editor.as_ref().is_none_or(|ed| ed.dir != dir) {
             return;
         }
-        match notecraft_store::paragraphs::find_paragraph(dir, id) {
+        match notewaraq_store::paragraphs::find_paragraph(dir, id) {
             Ok(Some(block)) => self.go_to_block(ctx, block),
             _ => {
                 self.status = crate::tl_id!("ui.the_linked_paragraph_is_no_longer_on_this_page").to_string();
@@ -7863,7 +7863,7 @@ impl NoteCraftApp {
     }
 
     pub fn follow_link(&mut self, ctx: &Context, href: &str) {
-        use notecraft_store::links::{Link, resolve_in};
+        use notewaraq_store::links::{Link, resolve_in};
         let Some(page) = self.editor.as_ref().map(|e| e.dir.clone()) else { return };
         // Every folder a notebook is open from, not just the notebooks folder: a notebook
         // opened from elsewhere is as much inside as one that lives there, and judging it
@@ -7876,9 +7876,9 @@ impl NoteCraftApp {
                 self.say(crate::i18n::format_message_id("ui.opened_url_in_the_browser", &[("url", &url)]));
             }
             Link::Node(dir) => {
-                if notecraft_store::tree::read_node(&dir).is_some_and(|n| n.kind == NodeKind::Page) {
+                if notewaraq_store::tree::read_node(&dir).is_some_and(|n| n.kind == NodeKind::Page) {
                     self.open_path(&path_str(&dir));
-                    if let Some(id) = notecraft_store::links::paragraph_of(href) {
+                    if let Some(id) = notewaraq_store::links::paragraph_of(href) {
                         self.go_to_paragraph(ctx, &dir, &id);
                     }
                 } else if self.kind_in_tree(&dir) == Some(NodeKind::Section) {
@@ -8011,7 +8011,7 @@ impl NoteCraftApp {
             table_borders: self.caret_table_has_borders(),
             table_align: self.caret_cells_align(),
             table_shade: self.caret_cells_shade(),
-            gridcraft: self.gridcraft.is_some(),
+            sheetswaraq: self.sheetswaraq.is_some(),
             page_colour: self.editor.as_ref().and_then(|e| e.colour),
             rule_colour: self.editor.as_ref().and_then(|e| e.rule_colour),
             paper_size: self.editor.as_ref().and_then(|e| e.paper_size),
@@ -8119,10 +8119,10 @@ impl NoteCraftApp {
     }
 
     fn font_selection(&self, ctx: &Context) -> pageedit::FontSelection {
-        use notecraft_formats::Block;
+        use notewaraq_formats::Block;
         let Some(ed) = self.editor.as_ref() else { return pageedit::FontSelection::default() };
         if let Some(index) = crate::containers::selected(ctx, &ed.dir) {
-            let range = notecraft_model::container::blocks_of(&ed.boxes, index);
+            let range = notewaraq_model::container::blocks_of(&ed.boxes, index);
             let Some(blocks) = ed.blocks.get(range) else { return pageedit::FontSelection::default() };
             let spans = blocks.iter().flat_map(|block| match block {
                 Block::Heading { spans, .. } | Block::Paragraph(spans, _) | Block::Quote(spans, _) | Block::Item { spans, .. } => spans.as_slice(),
@@ -8168,8 +8168,8 @@ impl NoteCraftApp {
             m.italic |= pending.italic;
             m.strike |= pending.strike;
             m.underline |= pending.underline;
-            m.subscript |= pending.script == Some(notecraft_formats::markdown::Script::Subscript);
-            m.superscript |= pending.script == Some(notecraft_formats::markdown::Script::Superscript);
+            m.subscript |= pending.script == Some(notewaraq_formats::markdown::Script::Subscript);
+            m.superscript |= pending.script == Some(notewaraq_formats::markdown::Script::Superscript);
             // The colours chosen at the caret show in the palettes and the Colors dialog until
             // something is typed (#260), as the marks do.
             if let Some(colour) = &pending.colour {
@@ -8185,7 +8185,7 @@ impl NoteCraftApp {
     /// What a ribbon button does while a container is selected: selecting a box selects everything in
     /// it, so Cut, Copy, the marks and the styles take all of it. True when the act was one of those.
     fn act_on_box(&mut self, ctx: &Context, at: usize, act: &ribbon::Act) -> bool {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let wanted = matches!(
             act,
             ribbon::Act::Clipboard(_)
@@ -8202,7 +8202,7 @@ impl NoteCraftApp {
                 | ribbon::Act::Align(_)
         );
         let Some(ed) = self.editor.as_mut().filter(|_| wanted) else { return false };
-        let range = notecraft_model::container::blocks_of(&ed.boxes, at);
+        let range = notewaraq_model::container::blocks_of(&ed.boxes, at);
         if range.end > ed.blocks.len() || range.is_empty() {
             return false;
         }
@@ -8215,7 +8215,7 @@ impl NoteCraftApp {
             ribbon::Act::FontSize(_) | ribbon::Act::FontFamily(_) => {
                 let format = match act {
                     ribbon::Act::FontSize(size) if ribbon::FONT_SIZES.contains(size) => pageedit::InlineFormat::Size(*size),
-                    ribbon::Act::FontFamily(family) if notecraft_formats::markdown::valid_font_family(family) => {
+                    ribbon::Act::FontFamily(family) if notewaraq_formats::markdown::valid_font_family(family) => {
                         pageedit::InlineFormat::Family(family.clone())
                     }
                     _ => {
@@ -8289,7 +8289,7 @@ impl NoteCraftApp {
                 // All of them have the tag already: the same button takes it off every one.
                 let has = |b: &Block| pageedit::tag_of(b).0 == Some(*tag);
                 // A to-do line carries no other tag, so it is left out of every tag but its own.
-                let can = |b: &Block| words(b) && (*tag == notecraft_model::Tag::ToDo || !matches!(b, Block::Item { task: Some(_), .. }));
+                let can = |b: &Block| words(b) && (*tag == notewaraq_model::Tag::ToDo || !matches!(b, Block::Item { task: Some(_), .. }));
                 let all = range.clone().filter_map(|i| ed.blocks.get(i)).filter(|b| can(b)).all(has);
                 for i in range {
                     if ed.blocks.get(i).is_some_and(|b| can(b) && (all || !has(b))) {
@@ -8470,12 +8470,12 @@ impl NoteCraftApp {
                 };
                 Self::remember_step(ed);
                 for index in targets {
-                    let is_item = matches!(ed.blocks.get(index), Some(notecraft_formats::markdown::Block::Item { .. }));
+                    let is_item = matches!(ed.blocks.get(index), Some(notewaraq_formats::markdown::Block::Item { .. }));
                     if !is_item {
                         pageedit::set_kind(&mut ed.blocks, index, if numbered { "number" } else { "bullet" });
                     }
                     // A bullet item chosen from the numbering library becomes numbered, and the numbers follow (review of #612).
-                    if let Some(notecraft_formats::markdown::Block::Item { ordered, style: current, .. }) = ed.blocks.get_mut(index) {
+                    if let Some(notewaraq_formats::markdown::Block::Item { ordered, style: current, .. }) = ed.blocks.get_mut(index) {
                         *ordered = numbered;
                         *current = style.clone();
                     }
@@ -8497,7 +8497,7 @@ impl NoteCraftApp {
                     // What was written before is kept as it stood, so Undo takes back only the space.
                     Self::remember_step(ed);
                     let at = ed.caret.as_ref().map(|c| c.block + 1).unwrap_or(ed.blocks.len()).min(ed.blocks.len());
-                    ed.blocks.insert(at, notecraft_formats::Block::Paragraph(Vec::new(), Vec::new()));
+                    ed.blocks.insert(at, notewaraq_formats::Block::Paragraph(Vec::new(), Vec::new()));
                     let marks = ed.blocks_inserted(at, 1);
                     ed.rebuild_body();
                     ed.caret = Some(pageedit::Caret {
@@ -8518,11 +8518,11 @@ impl NoteCraftApp {
                 "online-video" => self.open_online_video_dialog(),
                 "equation" => self.insert_in_page("$E = mc^2$"),
                 "date" | "time" | "datetime" => {
-                    let now = notecraft_model::time::iso_now();
+                    let now = notewaraq_model::time::iso_now();
                     let stamp = match what {
-                        "time" => notecraft_model::time::clock_from_iso(&now),
-                        "datetime" => notecraft_model::time::long_from_iso(&now),
-                        _ => notecraft_model::time::date_from_iso(&now),
+                        "time" => notewaraq_model::time::clock_from_iso(&now),
+                        "datetime" => notewaraq_model::time::long_from_iso(&now),
+                        _ => notewaraq_model::time::date_from_iso(&now),
                     };
                     self.insert_in_page(&stamp.unwrap_or(now));
                 }
@@ -8663,7 +8663,7 @@ impl NoteCraftApp {
                 self.refresh_tags();
             }
             ribbon::Act::CustomizeTags => {
-                self.custom_tags = Some(crate::customtags::Dialog::new(notecraft_model::tag::custom()));
+                self.custom_tags = Some(crate::customtags::Dialog::new(notewaraq_model::tag::custom()));
             }
             ribbon::Act::InkHelp => self.open_ink_help(),
             ribbon::Act::LiveCaptions => {
@@ -8845,7 +8845,7 @@ impl NoteCraftApp {
                     return;
                 }
                 let path = path_str(&ed.dir);
-                if self.run("page.paper", &params(&[("path", &path), ("rules", c.map(notecraft_model::NodeColor::id).unwrap_or("none"))])).is_none() {
+                if self.run("page.paper", &params(&[("path", &path), ("rules", c.map(notewaraq_model::NodeColor::id).unwrap_or("none"))])).is_none() {
                     return;
                 }
                 if let Some(ed) = self.editor.as_mut() {
@@ -8866,10 +8866,10 @@ impl NoteCraftApp {
                     None => crate::tl_id!("ui.the_page_is_the_theme_s_own_colour").to_string(),
                 });
             }
-            ribbon::Act::PaperSize(paper) => self.set_paper_size(paper.as_deref().and_then(notecraft_model::paper::Paper::parse)),
-            ribbon::Act::ToGridCraft => self.hand_table_to_gridcraft(),
-            ribbon::Act::FromGridCraft => self.read_table_from_gridcraft(),
-            ribbon::Act::NewGridCraft => self.new_gridcraft(),
+            ribbon::Act::PaperSize(paper) => self.set_paper_size(paper.as_deref().and_then(notewaraq_model::paper::Paper::parse)),
+            ribbon::Act::ToSheetsWaraq => self.hand_table_to_sheetswaraq(),
+            ribbon::Act::FromSheetsWaraq => self.read_table_from_sheetswaraq(),
+            ribbon::Act::NewSheetsWaraq => self.new_sheetswaraq(),
             ribbon::Act::InsertTable(rows, columns) => self.insert_table(rows, columns),
             ribbon::Act::InsertTableDialog => {
                 if self.editor.is_none() {
@@ -8913,7 +8913,7 @@ impl NoteCraftApp {
     fn picture_clipboard(&mut self, src: &str, block: usize, cut: bool) {
         let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else { return };
         let still_there =
-            matches!(self.editor.as_ref().and_then(|e| e.blocks.get(block)), Some(notecraft_formats::Block::Image { src: s, .. }) if s.trim() == src);
+            matches!(self.editor.as_ref().and_then(|e| e.blocks.get(block)), Some(notewaraq_formats::Block::Image { src: s, .. }) if s.trim() == src);
         if !still_there {
             return;
         }
@@ -8940,7 +8940,7 @@ impl NoteCraftApp {
         let cols = ed.columns.remove_blocks(block..block + 1);
         let justified = ed.justified.remove_blocks(block..block + 1);
         if ed.blocks.is_empty() {
-            ed.blocks.push(notecraft_formats::Block::Paragraph(Vec::new(), Vec::new()));
+            ed.blocks.push(notewaraq_formats::Block::Paragraph(Vec::new(), Vec::new()));
             ed.count_inserted_in_boxes(0, 1);
         }
         pageedit::renumber(&mut ed.blocks);
@@ -8957,16 +8957,16 @@ impl NoteCraftApp {
     fn convert_permanently(&mut self, src: &str, index: usize) {
         let Some(ed) = self.editor.as_mut() else { return };
         // The block the menu was opened on, so a second copy of the same picture is left alone.
-        if !matches!(ed.blocks.get(index), Some(notecraft_formats::Block::Image { src: s, .. }) if s.trim() == src) {
+        if !matches!(ed.blocks.get(index), Some(notewaraq_formats::Block::Image { src: s, .. }) if s.trim() == src) {
             return;
         }
         let Some(lines) = crate::image_text::saved_text_lines(&ed.dir.join(src)) else {
             self.complain(crate::tl_id!("ui.image_text_none_yet"));
             return;
         };
-        let paragraphs: Vec<notecraft_formats::Block> = lines
+        let paragraphs: Vec<notewaraq_formats::Block> = lines
             .into_iter()
-            .map(|line| notecraft_formats::Block::Paragraph(vec![notecraft_formats::markdown::Span { text: line, ..Default::default() }], Vec::new()))
+            .map(|line| notewaraq_formats::Block::Paragraph(vec![notewaraq_formats::markdown::Span { text: line, ..Default::default() }], Vec::new()))
             .collect();
         let added = paragraphs.len();
         // The caret may point at a block that has moved or gone, so it is put down, as delete_table does.
@@ -8986,10 +8986,10 @@ impl NoteCraftApp {
     }
     /// Adds, removes, moves or changes a tool on the rack, and remembers the result. The
     /// rules about what may not happen - the last tool cannot be taken off, a tool cannot
-    /// be moved off either end - live in `notecraft_ink::rack`, so they hold wherever the
+    /// be moved off either end - live in `notewaraq_ink::rack`, so they hold wherever the
     /// rack is edited from.
     fn edit_rack(&mut self, edit: ribbon::RackEdit) {
-        use notecraft_ink::rack;
+        use notewaraq_ink::rack;
         match edit {
             ribbon::RackEdit::Add(tool) => {
                 if self.rack.len() >= rack::MAX_NIBS {
@@ -9138,7 +9138,7 @@ impl NoteCraftApp {
         Self::place_caret_for_format(ed);
         // A page with nothing to write in yet gets a line to paste into.
         if ed.caret.is_none() {
-            ed.blocks.push(notecraft_formats::Block::Paragraph(Vec::new(), Vec::new()));
+            ed.blocks.push(notewaraq_formats::Block::Paragraph(Vec::new(), Vec::new()));
             let block = ed.blocks.len() - 1;
             let more = ed.blocks_inserted(block, 1);
             marks = (marks.0 || more.0, marks.1 || more.1);
@@ -9158,10 +9158,10 @@ impl NoteCraftApp {
             || matches!(
                 ed.blocks.get(caret.block),
                 Some(
-                    notecraft_formats::Block::Paragraph(..)
-                        | notecraft_formats::Block::Heading { .. }
-                        | notecraft_formats::Block::Quote(..)
-                        | notecraft_formats::Block::Item { .. }
+                    notewaraq_formats::Block::Paragraph(..)
+                        | notewaraq_formats::Block::Heading { .. }
+                        | notewaraq_formats::Block::Quote(..)
+                        | notewaraq_formats::Block::Item { .. }
                 )
             );
         if !words {
@@ -9199,7 +9199,7 @@ impl NoteCraftApp {
 
     /// Pastes `new` blocks at the caret, or after the last block. False, with nothing done,
     /// when there is nothing to paste or the page cannot be written.
-    fn paste_blocks(&mut self, new: Vec<notecraft_formats::Block>) -> bool {
+    fn paste_blocks(&mut self, new: Vec<notewaraq_formats::Block>) -> bool {
         let Some(ed) = self.editor.as_mut().filter(|ed| ed.writable) else { return false };
         if new.is_empty() {
             return false;
@@ -9208,7 +9208,7 @@ impl NoteCraftApp {
         Self::remember_edit(ed);
         let at = ed.caret.as_ref().map_or(ed.blocks.len().saturating_sub(1), |c| c.block);
         if ed.blocks.is_empty() {
-            ed.blocks.push(notecraft_formats::markdown::Block::Paragraph(Vec::new(), Vec::new()));
+            ed.blocks.push(notewaraq_formats::markdown::Block::Paragraph(Vec::new(), Vec::new()));
         }
         let before = ed.blocks.len();
         pageedit::paste_at(&mut ed.blocks, &mut ed.caret, at, new);
@@ -9225,8 +9225,8 @@ impl NoteCraftApp {
     fn save_block_marks(&mut self, (cols, justified): (bool, bool)) {
         let Some(ed) = self.editor.as_ref() else { return };
         let path = path_str(&ed.dir);
-        let cols = cols.then(|| notecraft_model::tablecols::write(&ed.columns));
-        let justified = justified.then(|| notecraft_model::justify::write(&ed.justified));
+        let cols = cols.then(|| notewaraq_model::tablecols::write(&ed.columns));
+        let justified = justified.then(|| notewaraq_model::justify::write(&ed.justified));
         if let Some(line) = cols {
             self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
         }
@@ -9247,7 +9247,7 @@ impl NoteCraftApp {
             .or_else(pick_calendar_file);
         let Some(file) = file else { return };
         let mut choice = crate::meeting::Choice {
-            day: (notecraft_model::time::now_secs() + i64::from(notecraft_model::time::local_offset())).div_euclid(86_400),
+            day: (notewaraq_model::time::now_secs() + i64::from(notewaraq_model::time::local_offset())).div_euclid(86_400),
             ..Default::default()
         };
         choice.read(&file);
@@ -9260,8 +9260,8 @@ impl NoteCraftApp {
     /// The meeting picked in an open Meeting Details dialog, put on the page under the caret's
     /// line as editable lines, as one Undo step. For the dialog's Insert button, tests and
     /// automation.
-    pub fn insert_meeting(&mut self, event: &notecraft_formats::ics::Event, occurrence: &notecraft_formats::ics::Occurrence) {
-        let lines = crate::meeting::details(event, occurrence, notecraft_model::time::local_offset());
+    pub fn insert_meeting(&mut self, event: &notewaraq_formats::ics::Event, occurrence: &notewaraq_formats::ics::Occurrence) {
+        let lines = crate::meeting::details(event, occurrence, notewaraq_model::time::local_offset());
         let Some(ed) = self.editor.as_mut().filter(|e| e.writable) else { return };
         Self::remember_step(ed);
         let at = ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1).min(ed.blocks.len());
@@ -9286,20 +9286,20 @@ impl NoteCraftApp {
             return;
         };
         let words = if let Some(open) = ed.across.filter(|a| !a.inside_one_block()) {
-            pageedit::copied_span(&ed.blocks, open).map(|b| notecraft_formats::render::blocks_to_text(&b)).unwrap_or_default()
+            pageedit::copied_span(&ed.blocks, open).map(|b| notewaraq_formats::render::blocks_to_text(&b)).unwrap_or_default()
         } else if let Some(caret) = ed.caret.as_ref() {
             let picked = caret.selection.0 != caret.selection.1;
             let block = ed.blocks.get(caret.block);
             let copied = if picked { block.and_then(|b| caret.copied_blocks(b)) } else { block.map(|b| vec![b.clone()]) };
-            copied.map(|b| notecraft_formats::render::blocks_to_text(&b)).unwrap_or_default()
+            copied.map(|b| notewaraq_formats::render::blocks_to_text(&b)).unwrap_or_default()
         } else {
             String::new()
         };
         let dir = ed.dir.clone();
-        let title = if ed.title.trim().is_empty() { notecraft_store::tree::UNTITLED_PAGE.to_string() } else { ed.title.clone() };
+        let title = if ed.title.trim().is_empty() { notewaraq_store::tree::UNTITLED_PAGE.to_string() } else { ed.title.clone() };
         let mut roots = vec![self.session.root().to_path_buf()];
         roots.extend(self.session.opened_elsewhere().iter().cloned());
-        let uri = notecraft_store::links::page_uri(&roots, &dir);
+        let uri = notewaraq_store::links::page_uri(&roots, &dir);
         self.dialog = Some(Dialog::FollowUp(crate::followup::Choice::new(dir, &words, &title, due, uri)));
     }
 
@@ -9361,7 +9361,7 @@ impl NoteCraftApp {
         // The same sticker twice on a page is one file, not a copy for each.
         let file = format!("sticker-{}.svg", sticker.id);
         let have = std::fs::read(dir.join("assets").join(&file)).is_ok_and(|b| b == sticker.svg);
-        let attached = if have { Ok(format!("assets/{file}")) } else { notecraft_store::assets::attach_bytes(&dir, &file, sticker.svg) };
+        let attached = if have { Ok(format!("assets/{file}")) } else { notewaraq_store::assets::attach_bytes(&dir, &file, sticker.svg) };
         let link = match attached {
             Ok(link) => link,
             Err(e) => {
@@ -9375,7 +9375,7 @@ impl NoteCraftApp {
         let at = ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1).min(ed.blocks.len());
         ed.blocks.insert(
             at,
-            notecraft_formats::markdown::Block::Image {
+            notewaraq_formats::markdown::Block::Image {
                 alt: name.clone(),
                 src: link,
                 width: Some(crate::stickers::WIDTH),
@@ -9386,7 +9386,7 @@ impl NoteCraftApp {
         let marks = ed.blocks_inserted(at, 1);
         ed.rebuild_body();
         Self::mark_dirty_from_blocks(ed);
-        ed.attachments = notecraft_store::assets::list(&dir);
+        ed.attachments = notewaraq_store::assets::list(&dir);
         Self::remember_edit(ed);
         self.save_block_marks(marks);
         self.say(crate::i18n::format_message_id("ui.added_the_name_sticker", &[("name", &name)]));
@@ -9396,7 +9396,7 @@ impl NoteCraftApp {
         let name = crate::clipboard::picture_name();
         let (w, h) = (picture.width, picture.height);
         log::debug!("clipboard image paste received: width={w} height={h} bytes={}", picture.png.len());
-        match notecraft_store::assets::attach_bytes(dir, &name, &picture.png) {
+        match notewaraq_store::assets::attach_bytes(dir, &name, &picture.png) {
             Ok(link) => {
                 log::debug!("clipboard image paste attached: name={name:?} link={link:?}");
                 self.read_pictures(dir);
@@ -9404,7 +9404,7 @@ impl NoteCraftApp {
                     let at = ed.caret.as_ref().map_or(ed.blocks.len(), |c| c.block + 1).min(ed.blocks.len());
                     ed.blocks.insert(
                         at,
-                        notecraft_formats::markdown::Block::Image {
+                        notewaraq_formats::markdown::Block::Image {
                             alt: "Pasted picture".to_string(),
                             src: link,
                             width: None,
@@ -9415,7 +9415,7 @@ impl NoteCraftApp {
                     let marks = ed.blocks_inserted(at, 1);
                     ed.rebuild_body();
                     Self::mark_dirty_from_blocks(ed);
-                    ed.attachments = notecraft_store::assets::list(dir);
+                    ed.attachments = notewaraq_store::assets::list(dir);
                     self.save_block_marks(marks);
                 }
                 self.say(crate::i18n::format_message_id(
@@ -9461,7 +9461,7 @@ impl NoteCraftApp {
         let write = pad.prepare_save();
         let (file, had) = (write.file.clone(), pad.on_disk());
         let (tx, rx) = std::sync::mpsc::channel();
-        let spawned = std::thread::Builder::new().name("notecraft-ink-save".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("notewaraq-ink-save".into()).spawn(move || {
             let _ = tx.send(write.run());
         });
         match spawned {
@@ -9530,7 +9530,7 @@ impl NoteCraftApp {
     fn sync_ink_reference(&mut self) {
         let Some(ed) = self.editor.as_mut() else { return };
         // The folder is asked again: the pen has just written or deleted a file.
-        ed.ink_files = notecraft_store::page::ink_files(&ed.dir);
+        ed.ink_files = notewaraq_store::page::ink_files(&ed.dir);
         let (changed, marks) = Self::name_ink(ed);
         if changed {
             Self::mark_dirty_from_blocks(ed);
@@ -9548,7 +9548,7 @@ impl NoteCraftApp {
     ///
     /// Returns whether the text changed and which block-indexed layout marks need saving.
     fn name_ink(ed: &mut Editor) -> (bool, (bool, bool)) {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let files = ed.ink_files.clone();
         let (mut changed, mut cols_moved, mut justified_moved) = (false, false, false);
         // A line that names an ink file that is no longer in the folder goes.
@@ -9589,7 +9589,7 @@ impl NoteCraftApp {
     /// Writes the rack and which tool is in hand into the settings, so the next run opens
     /// with the pens the owner arranged.
     fn remember_rack(&mut self) {
-        let line = notecraft_ink::rack::write(&self.rack);
+        let line = notewaraq_ink::rack::write(&self.rack);
         let _ = self.session.settings.set(RACK_KEY, &line);
         let _ = self.session.settings.set(NIB_KEY, &self.nib.to_string());
     }
@@ -9597,7 +9597,7 @@ impl NoteCraftApp {
     /// The pen as the page's ink layer wants it: what it is, and what the pointer is for.
     fn pen(&self) -> crate::inkpad::Pen {
         let nib =
-            self.rack.get(self.nib).or_else(|| self.rack.first()).copied().unwrap_or_else(|| notecraft_ink::rack::new_nib(notecraft_ink::Tool::Pen));
+            self.rack.get(self.nib).or_else(|| self.rack.first()).copied().unwrap_or_else(|| notewaraq_ink::rack::new_nib(notewaraq_ink::Tool::Pen));
         crate::inkpad::Pen {
             pointer: self.pointer,
             tool: nib.tool,
@@ -9624,9 +9624,9 @@ impl NoteCraftApp {
     fn gain(&self) -> f32 {
         let share = f32::from(self.sensitivity.min(100)) / 50.0;
         if share <= 1.0 {
-            notecraft_ink::MIN_GAIN + (1.0 - notecraft_ink::MIN_GAIN) * share
+            notewaraq_ink::MIN_GAIN + (1.0 - notewaraq_ink::MIN_GAIN) * share
         } else {
-            1.0 + (notecraft_ink::MAX_GAIN - 1.0) * (share - 1.0)
+            1.0 + (notewaraq_ink::MAX_GAIN - 1.0) * (share - 1.0)
         }
     }
 
@@ -9659,13 +9659,13 @@ impl NoteCraftApp {
     pub fn open_page_stamp(&mut self, block: usize) {
         let Some(ed) = self.editor.as_ref().filter(|ed| pageedit::is_page_stamp(&ed.blocks, block)) else { return };
         let words = match &ed.blocks[block] {
-            notecraft_formats::Block::Paragraph(spans, _) => spans.iter().map(|s| s.text.as_str()).collect::<String>(),
+            notewaraq_formats::Block::Paragraph(spans, _) => spans.iter().map(|s| s.text.as_str()).collect::<String>(),
             _ => return,
         };
-        let now = notecraft_model::time::long_from_iso(&notecraft_model::time::iso_now()).and_then(|t| notecraft_model::time::parse_stamp(&t));
+        let now = notewaraq_model::time::long_from_iso(&notewaraq_model::time::iso_now()).and_then(|t| notewaraq_model::time::parse_stamp(&t));
         // Only a line that reads as a date and time: anything else is left alone.
-        let Some(shown) = notecraft_model::time::parse_stamp(&words).map(Some) else { return };
-        let pick = |stamp: Option<notecraft_model::time::Stamp>| stamp.unwrap_or(notecraft_model::time::Stamp { date: None, time: None });
+        let Some(shown) = notewaraq_model::time::parse_stamp(&words).map(Some) else { return };
+        let pick = |stamp: Option<notewaraq_model::time::Stamp>| stamp.unwrap_or(notewaraq_model::time::Stamp { date: None, time: None });
         let (shown, now) = (pick(shown), pick(now));
         self.dialog = Some(Dialog::PageStamp {
             page: ed.dir.clone(),
@@ -9680,19 +9680,19 @@ impl NoteCraftApp {
     /// Writes the page's stamp as the dialog left it (issue #541): the date, the time, or both,
     /// in the words the page shows; with neither, the line is taken off the page. One step for
     /// undo, saved like any other change, in either page format.
-    fn set_page_stamp(&mut self, page: &Path, block: usize, stamp: notecraft_model::time::Stamp) {
+    fn set_page_stamp(&mut self, page: &Path, block: usize, stamp: notewaraq_model::time::Stamp) {
         let Some(ed) = self.editor.as_mut().filter(|ed| ed.dir == page && pageedit::is_page_stamp(&ed.blocks, block)) else {
             self.complain(crate::tl_id!("ui.the_page_changed_try_again"));
             return;
         };
-        let text = notecraft_model::time::format_stamp(stamp);
+        let text = notewaraq_model::time::format_stamp(stamp);
         let marks = if text.is_empty() {
             ed.blocks.remove(block);
             ed.caret = None;
             ed.blocks_removed(block..block + 1)
         } else {
             let emoji = ed.blocks[block].emoji().to_vec();
-            ed.blocks[block] = notecraft_formats::Block::Paragraph(vec![notecraft_formats::markdown::Span { text, ..Default::default() }], emoji);
+            ed.blocks[block] = notewaraq_formats::Block::Paragraph(vec![notewaraq_formats::markdown::Span { text, ..Default::default() }], emoji);
             if ed.caret.as_ref().is_some_and(|c| c.block == block) {
                 ed.caret = None;
             }
@@ -9711,7 +9711,7 @@ impl NoteCraftApp {
 
     /// Draw > Rotate (issue #544): turns or mirrors the ink picked up, as one group about its
     /// middle, and writes the drawing. It stays picked up, to be turned again or moved.
-    fn turn_ink(&mut self, how: notecraft_ink::pick::Turn) {
+    fn turn_ink(&mut self, how: notewaraq_ink::pick::Turn) {
         self.take_ink_save(true);
         let Some(pad) = self.pad.as_mut().filter(|pad| pad.holding() > 0) else {
             self.say(crate::tl_id!("ui.pick_up_ink_first"));
@@ -9757,7 +9757,7 @@ impl NoteCraftApp {
             return pageedit::block_kind(block);
         }
         // A selected box has everything in it selected: its style is the one they all share.
-        let range = crate::containers::selected(ctx, &ed.dir).map(|i| notecraft_model::container::blocks_of(&ed.boxes, i)).unwrap_or_default();
+        let range = crate::containers::selected(ctx, &ed.dir).map(|i| notewaraq_model::container::blocks_of(&ed.boxes, i)).unwrap_or_default();
         let mut kinds = range.filter_map(|i| ed.blocks.get(i)).map(pageedit::block_kind);
         match kinds.next() {
             Some(first) if kinds.all(|k| k == first) => first,
@@ -9769,7 +9769,7 @@ impl NoteCraftApp {
         self.editor
             .as_ref()
             .and_then(|e| e.caret.as_ref().map(|c| (e, c)))
-            .is_some_and(|(e, c)| c.cell.is_some() && matches!(e.blocks.get(c.block), Some(notecraft_formats::markdown::Block::Table { .. })))
+            .is_some_and(|(e, c)| c.cell.is_some() && matches!(e.blocks.get(c.block), Some(notewaraq_formats::markdown::Block::Table { .. })))
     }
 
     /// Whether the table the caret is in is drawn with lines round its cells. A table has
@@ -9787,7 +9787,7 @@ impl NoteCraftApp {
         let ed = self.editor.as_ref()?;
         let c = ed.caret.as_ref()?;
         let here = c.cell?;
-        if !matches!(ed.blocks.get(c.block), Some(notecraft_formats::markdown::Block::Table { .. })) {
+        if !matches!(ed.blocks.get(c.block), Some(notewaraq_formats::markdown::Block::Table { .. })) {
             return None;
         }
         let cells = match pageedit::cell_range(c) {
@@ -9799,8 +9799,8 @@ impl NoteCraftApp {
 
     /// How the cells Table > Align would act on are aligned now, when they all agree. A cell
     /// given no alignment of its own reads as aligned left, which is how it is drawn.
-    fn caret_cells_align(&self) -> Option<notecraft_model::tablecols::Align> {
-        use notecraft_model::tablecols::Align;
+    fn caret_cells_align(&self) -> Option<notewaraq_model::tablecols::Align> {
+        use notewaraq_model::tablecols::Align;
         let ed = self.editor.as_ref()?;
         let (at, cells) = self.caret_cells()?;
         let mut aligns = cells.iter().map(|cell| ed.columns.align(at, *cell).unwrap_or(Align::Left));
@@ -9809,7 +9809,7 @@ impl NoteCraftApp {
     }
 
     /// The colour behind the cells Table > Shading would act on, when they all agree.
-    fn caret_cells_shade(&self) -> Option<Option<notecraft_model::NodeColor>> {
+    fn caret_cells_shade(&self) -> Option<Option<notewaraq_model::NodeColor>> {
         let ed = self.editor.as_ref()?;
         let (at, cells) = self.caret_cells()?;
         let mut shades = cells.iter().map(|cell| ed.columns.shade(at, *cell));
@@ -9820,7 +9820,7 @@ impl NoteCraftApp {
     /// Table > Shading: a colour behind the caret's cell, or behind every picked cell, and no
     /// other; No Colour takes it away. Kept with the page beside the cells' alignment, and
     /// noted on the page's history step as the borders and the alignment are (issue #169).
-    fn shade_table_cells(&mut self, shade: Option<notecraft_model::NodeColor>) {
+    fn shade_table_cells(&mut self, shade: Option<notewaraq_model::NodeColor>) {
         let Some((at, cells)) = self.caret_cells() else {
             self.say(crate::tl_id!("ui.click_in_the_table_first"));
             return;
@@ -9836,7 +9836,7 @@ impl NoteCraftApp {
     /// Table > Align Left, Center or Align Right: the words in the caret's cell, or in every
     /// cell picked, and nothing else; the columns keep their widths and the table its place.
     /// Kept with the page, like the widths and the borders, and one step of Undo (issue #170).
-    fn align_table_cells(&mut self, align: notecraft_model::tablecols::Align) {
+    fn align_table_cells(&mut self, align: notewaraq_model::tablecols::Align) {
         let Some((at, cells)) = self.caret_cells() else {
             self.say(crate::tl_id!("ui.click_in_the_table_first"));
             return;
@@ -9846,7 +9846,7 @@ impl NoteCraftApp {
             return;
         }
         // Left is how a cell is drawn when it was given nothing, so it is kept as nothing.
-        let keep = (align != notecraft_model::tablecols::Align::Left).then_some(align);
+        let keep = (align != notewaraq_model::tablecols::Align::Left).then_some(align);
         if !ed.columns.set_align(at, &cells, keep) {
             return;
         }
@@ -9866,7 +9866,7 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.click_in_the_table_first"));
             return;
         };
-        if !matches!(ed.blocks.get(at), Some(notecraft_formats::markdown::Block::Table { .. })) || !ed.columns.set_borders(at, !on) {
+        if !matches!(ed.blocks.get(at), Some(notewaraq_formats::markdown::Block::Table { .. })) || !ed.columns.set_borders(at, !on) {
             return;
         }
         // Noted on the step the page is at, which is how a dragged column is noted too: an
@@ -9890,7 +9890,7 @@ impl NoteCraftApp {
         }
         // The page file may be the one an autosave is still writing.
         self.take_saves(true);
-        if let Err(e) = notecraft_store::page::write_atomic(&path, text) {
+        if let Err(e) = notewaraq_store::page::write_atomic(&path, text) {
             self.complain(&crate::i18n::format_message_id("ui.cannot_write_name_error", &[("name", name), ("error", &e.to_string())]));
             return;
         }
@@ -9900,9 +9900,9 @@ impl NoteCraftApp {
             // the page is read again when the view closes.
             if let Some(ed) = self.editor.as_mut() {
                 ed.dirty_since = None;
-                ed.body = notecraft_store::page::load_page(&dir).map(|p| p.body).unwrap_or_else(|_| ed.body.clone());
-                let (blocks, _) = notecraft_formats::boxes::read(ed.format, &ed.body);
-                let audit = notecraft_formats::boxes::span_audit(&ed.body, &blocks);
+                ed.body = notewaraq_store::page::load_page(&dir).map(|p| p.body).unwrap_or_else(|_| ed.body.clone());
+                let (blocks, _) = notewaraq_formats::boxes::read(ed.format, &ed.body);
+                let audit = notewaraq_formats::boxes::span_audit(&ed.body, &blocks);
                 log::debug!("code view commit span audit: page={:?} raw_span_tags={} styled_spans={}", dir, audit.raw_tags, audit.styled);
             }
             self.code.page_edited = true;
@@ -9910,7 +9910,7 @@ impl NoteCraftApp {
         }
         // A drawing that was typed in is read again, so what the pen does next is done to
         // the file as it now stands rather than to the one the window remembered.
-        if notecraft_ink::svg::is_ink(text) {
+        if notewaraq_ink::svg::is_ink(text) {
             self.pad = Some(crate::inkpad::Pad::of_page(&dir));
         }
         self.sync_ink_reference();
@@ -9924,7 +9924,7 @@ impl NoteCraftApp {
 
     /// Gives the open page its own paper, its own colour, or both, and writes them into
     /// the page's file. `None` for either leaves that one as it is.
-    fn set_page_appearance(&mut self, paper: Option<ribbon::RuleLines>, colour: Option<Option<notecraft_model::NodeColor>>) {
+    fn set_page_appearance(&mut self, paper: Option<ribbon::RuleLines>, colour: Option<Option<notewaraq_model::NodeColor>>) {
         let Some(ed) = self.editor.as_mut() else {
             self.say("Open a page first");
             return;
@@ -9941,14 +9941,14 @@ impl NoteCraftApp {
         let pairs: Vec<(&str, &str)> = vec![
             ("path", path.as_str()),
             ("paper", paper.map(ribbon::RuleLines::id).unwrap_or("none")),
-            ("color", colour.map(notecraft_model::NodeColor::id).unwrap_or("none")),
+            ("color", colour.map(notewaraq_model::NodeColor::id).unwrap_or("none")),
         ];
         if self.run("page.paper", &params(&pairs)).is_some() {
             if let Some(c) = kept_custom {
                 // The command above wrote the named colour, which removed the custom one from the
                 // page's file: put it back.
                 let hex = crate::colour_picker::hex(c);
-                let _ = notecraft_store::page::set_appearance(&dir, paper.map(ribbon::RuleLines::id), Some(&hex));
+                let _ = notewaraq_store::page::set_appearance(&dir, paper.map(ribbon::RuleLines::id), Some(&hex));
             }
             if let Some(ed) = self.editor.as_mut() {
                 ed.paper = paper;
@@ -9971,9 +9971,9 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.page_is_read_only"));
             return;
         }
-        use notecraft_model::container::{self, BackgroundChange};
+        use notewaraq_model::container::{self, BackgroundChange};
         let Some((index, _)) = container::place(&ed.boxes, block) else { return };
-        if !matches!(ed.blocks.get(block), Some(notecraft_formats::Block::Image { .. })) {
+        if !matches!(ed.blocks.get(block), Some(notewaraq_formats::Block::Image { .. })) {
             self.say(crate::tl_id!("ui.picture_background_needs_own_box"));
             return;
         }
@@ -10008,7 +10008,7 @@ impl NoteCraftApp {
         let dir = ed.dir.clone();
         let paper = ed.paper.map(ribbon::RuleLines::id);
         let hex = crate::colour_picker::hex(c);
-        match notecraft_store::page::set_appearance(&dir, paper, Some(&hex)) {
+        match notewaraq_store::page::set_appearance(&dir, paper, Some(&hex)) {
             Ok(()) => {
                 if let Some(ed) = self.editor.as_mut() {
                     ed.custom_colour = Some(c);
@@ -10021,7 +10021,7 @@ impl NoteCraftApp {
 
     /// Gives the open page its sheet, or takes it back to Auto, and writes it into the page's
     /// file (issue #269). The words are not touched: only how the page is laid out to show it.
-    fn set_paper_size(&mut self, paper: Option<notecraft_model::paper::Paper>) {
+    fn set_paper_size(&mut self, paper: Option<notewaraq_model::paper::Paper>) {
         let Some(ed) = self.editor.as_mut() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -10035,7 +10035,7 @@ impl NoteCraftApp {
         }
         let was_size = ed.paper_size.map(|p| (std::mem::discriminant(&p.size), p.landscape));
         let path = path_str(&ed.dir);
-        let line = paper.map_or_else(|| "auto".to_string(), notecraft_model::paper::Paper::write);
+        let line = paper.map_or_else(|| "auto".to_string(), notewaraq_model::paper::Paper::write);
         if self.run("page.paper_size", &params(&[("path", &path), ("size", &line)])).is_none() {
             return;
         }
@@ -10086,7 +10086,7 @@ impl NoteCraftApp {
                         ed.pending_format = None;
                         ed.dirty_since = Some(Instant::now());
                         // The restored text says whether the page was arranged.
-                        ed.arranged = notecraft_formats::boxes::has_boxes(ed.format, &ed.body);
+                        ed.arranged = notewaraq_formats::boxes::has_boxes(ed.format, &ed.body);
                         // The table widths as they were then, written back when they differ.
                         if let Some(columns) = step.columns
                             && columns != ed.columns
@@ -10181,13 +10181,13 @@ impl NoteCraftApp {
     /// The file is the one Convert wrote for this table, beside the page. Nothing watches
     /// it: a page would be a strange thing to write in if its tables changed under the
     /// writer's hands, so the way back is a button, as the way out is.
-    fn read_table_from_gridcraft(&mut self) {
+    fn read_table_from_sheetswaraq(&mut self) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some(at) = ed.caret.as_ref().map(|c| c.block) else {
             self.say(crate::tl_id!("ui.click_in_the_table_first"));
             return;
         };
-        if !matches!(ed.blocks.get(at), Some(notecraft_formats::markdown::Block::Table { .. })) {
+        if !matches!(ed.blocks.get(at), Some(notewaraq_formats::markdown::Block::Table { .. })) {
             self.say(crate::tl_id!("ui.click_in_a_table_first"));
             return;
         }
@@ -10197,7 +10197,7 @@ impl NoteCraftApp {
             self.complain(&crate::i18n::format_message_id("ui.no_name_beside_this_page_hand_the_table_over_first", &[("name", &name)]));
             return;
         };
-        let Some((table, rows, columns)) = table_from_gridcraft_csv(&text) else {
+        let Some((table, rows, columns)) = table_from_sheetswaraq_csv(&text) else {
             self.complain(crate::tl_id!("ui.that_file_has_nothing_in_it_to_put_back"));
             return;
         };
@@ -10213,25 +10213,25 @@ impl NoteCraftApp {
         ));
     }
 
-    /// Hands the table the caret is in to GridCraft, which is where a spreadsheet
+    /// Hands the table the caret is in to SheetsWaraq, which is where a spreadsheet
     /// belongs: OneNote's Table tab ends with Convert to Excel Spreadsheet, and this is
     /// the same door with the open spreadsheet behind it.
-    fn hand_table_to_gridcraft(&mut self) {
-        let Some(exe) = self.gridcraft.clone() else {
-            self.say(crate::tl_id!("ui.gridcraft_is_not_installed"));
+    fn hand_table_to_sheetswaraq(&mut self) {
+        let Some(exe) = self.sheetswaraq.clone() else {
+            self.say(crate::tl_id!("ui.sheetswaraq_is_not_installed"));
             return;
         };
         let Some(ed) = self.editor.as_ref() else { return };
         let Some(at) = ed.caret.as_ref().map(|c| c.block) else { return };
         let Some(block) = ed.blocks.get(at) else { return };
         let name = format!("table-{}", at + 1);
-        match crate::gridcraft::hand_over(&exe, &ed.dir, &name, block) {
+        match crate::sheetswaraq::hand_over(&exe, &ed.dir, &name, block) {
             Ok(file) => {
                 let name = file.file_name().unwrap_or_default().to_string_lossy().to_string();
-                let said = crate::i18n::format_message_id("ui.name_is_open_in_gridcraft", &[("name", &name)]);
+                let said = crate::i18n::format_message_id("ui.name_is_open_in_sheetswaraq", &[("name", &name)]);
                 self.say(&said);
             }
-            Err(e) => self.complain(&crate::i18n::format_message_id("ui.cannot_open_the_table_in_gridcraft_error", &[("error", &e.to_string())])),
+            Err(e) => self.complain(&crate::i18n::format_message_id("ui.cannot_open_the_table_in_sheetswaraq_error", &[("error", &e.to_string())])),
         }
     }
 
@@ -10257,11 +10257,11 @@ impl NoteCraftApp {
         self.save_block_marks(marks);
     }
 
-    /// An empty spreadsheet beside the page, opened in GridCraft and linked from the page
+    /// An empty spreadsheet beside the page, opened in SheetsWaraq and linked from the page
     /// so it can be found again.
-    fn new_gridcraft(&mut self) {
-        let Some(exe) = self.gridcraft.clone() else {
-            self.say(crate::tl_id!("ui.gridcraft_is_not_installed"));
+    fn new_sheetswaraq(&mut self) {
+        let Some(exe) = self.sheetswaraq.clone() else {
+            self.say(crate::tl_id!("ui.sheetswaraq_is_not_installed"));
             return;
         };
         let Some(ed) = self.editor.as_ref() else { return };
@@ -10281,10 +10281,10 @@ impl NoteCraftApp {
         match std::process::Command::new(exe).arg(&file).spawn() {
             Ok(_) => {
                 self.insert_in_page(&format!("[{name}]({name})"));
-                let said = crate::i18n::format_message_id("ui.name_is_open_in_gridcraft", &[("name", &name)]);
+                let said = crate::i18n::format_message_id("ui.name_is_open_in_sheetswaraq", &[("name", &name)]);
                 self.say(&said);
             }
-            Err(e) => self.complain(&crate::i18n::format_message_id("ui.cannot_open_gridcraft_error", &[("error", &e.to_string())])),
+            Err(e) => self.complain(&crate::i18n::format_message_id("ui.cannot_open_sheetswaraq_error", &[("error", &e.to_string())])),
         }
     }
 
@@ -10347,7 +10347,7 @@ impl NoteCraftApp {
     /// one before when it was last); a page left with nothing gets an empty line to type on.
     /// Table widths, cell marks and justified paragraphs after it move up with their blocks.
     fn delete_table(&mut self) {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let Some(ed) = self.editor.as_mut() else { return };
         let at = ed.caret.as_ref().filter(|c| c.cell.is_some()).map(|c| c.block);
         let Some(at) = at.filter(|&at| matches!(ed.blocks.get(at), Some(Block::Table { .. }))) else {
@@ -10442,14 +10442,14 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.click_in_the_table_first"));
             return;
         };
-        if !ed.writable || !matches!(ed.blocks.get(at), Some(notecraft_formats::Block::Table { .. })) {
+        if !ed.writable || !matches!(ed.blocks.get(at), Some(notewaraq_formats::Block::Table { .. })) {
             return;
         }
         let (a, b) = ed.columns.whole_block(at, a, b);
         let mut columns = ed.columns.clone();
         match columns.merge(at, a, b) {
             Ok(_) => {}
-            Err(notecraft_model::tablecols::MergeRefusal::OneCell) => {
+            Err(notewaraq_model::tablecols::MergeRefusal::OneCell) => {
                 self.say(crate::tl_id!("ui.pick_two_or_more_cells_to_merge"));
                 return;
             }
@@ -10505,7 +10505,7 @@ impl NoteCraftApp {
     }
 
     /// The open page's blocks, as the editor holds them.
-    pub fn editor_blocks(&self) -> Vec<notecraft_formats::Block> {
+    pub fn editor_blocks(&self) -> Vec<notewaraq_formats::Block> {
         self.editor.as_ref().map(|e| e.blocks.clone()).unwrap_or_default()
     }
 
@@ -10563,7 +10563,7 @@ impl NoteCraftApp {
     /// original file stays, so Undo puts the page back on it. A picture given a size of its own
     /// keeps it, with width and height swapped by a quarter turn.
     fn turn_picture(&mut self, src: &str, how: crate::turn::Turn) {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let Some(ed) = self.editor.as_ref() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -10588,7 +10588,7 @@ impl NoteCraftApp {
                 return;
             }
         };
-        let link = match notecraft_store::assets::attach_bytes(&dir, &crate::turn::turned_name(src, how, ext), &turned) {
+        let link = match notewaraq_store::assets::attach_bytes(&dir, &crate::turn::turned_name(src, how, ext), &turned) {
             Ok(link) => link,
             Err(e) => {
                 self.complain(&crate::i18n::format_message_id("ui.cannot_save_the_pasted_picture_error", &[("error", &e.to_string())]));
@@ -10619,7 +10619,7 @@ impl NoteCraftApp {
         }
         if !found {
             // Nothing pointed at it after all: the copy is not left lying in the folder.
-            let _ = notecraft_store::assets::remove(&dir, link.trim_start_matches("assets/"));
+            let _ = notewaraq_store::assets::remove(&dir, link.trim_start_matches("assets/"));
             return;
         }
         if let Some(caret) = ed.caret.as_mut()
@@ -10631,7 +10631,7 @@ impl NoteCraftApp {
         ed.rebuild_body();
         Self::mark_dirty_from_blocks(ed);
         Self::remember_edit(ed);
-        ed.attachments = notecraft_store::assets::list(&dir);
+        ed.attachments = notewaraq_store::assets::list(&dir);
         let inked = self.pad.as_ref().is_some_and(|p| !p.is_empty());
         self.say(match (how.swaps_sides(), inked) {
             (true, false) => crate::tl_id!("ui.rotated_the_picture"),
@@ -10655,7 +10655,7 @@ impl NoteCraftApp {
             Some(source) => {
                 let mut pages: Vec<String> = Vec::new();
                 for block in &ed.blocks {
-                    if let notecraft_formats::Block::Image { src: page, .. } = block
+                    if let notewaraq_formats::Block::Image { src: page, .. } = block
                         && crate::picture_text::printout_source(page) == Some(source)
                         && !pages.contains(page)
                     {
@@ -10696,7 +10696,7 @@ impl NoteCraftApp {
             self.complain(crate::tl_id!("ui.print_save_first"));
             return;
         }
-        let remembered = self.session.settings.get(PRINT_PAPER_KEY).and_then(|p| notecraft_model::paper::Paper::parse(&p));
+        let remembered = self.session.settings.get(PRINT_PAPER_KEY).and_then(|p| notewaraq_model::paper::Paper::parse(&p));
         let printer = self.session.settings.get(PRINT_PRINTER_KEY).filter(|name| !name.is_empty());
         self.print = Some(crate::print::Dialog::new(&dir, remembered, printer));
     }
@@ -10816,13 +10816,13 @@ impl NoteCraftApp {
     /// or with `math` the reviewed TeX as one equation, and throws the handwriting away, as one
     /// step: Undo puts the ink back and takes the text out. Returns whether it did.
     fn insert_ink_text(&mut self, text: &str, bounds: [f32; 4], math: bool) -> bool {
-        let blocks: Vec<notecraft_formats::Block> = if math {
-            crate::ink_text::equation(text).map(|tex| notecraft_formats::Block::MathBlock(tex, Vec::new())).into_iter().collect()
+        let blocks: Vec<notewaraq_formats::Block> = if math {
+            crate::ink_text::equation(text).map(|tex| notewaraq_formats::Block::MathBlock(tex, Vec::new())).into_iter().collect()
         } else {
             crate::ink_text::paragraphs(text)
                 .into_iter()
                 .map(|line| {
-                    notecraft_formats::Block::Paragraph(vec![notecraft_formats::markdown::Span { text: line, ..Default::default() }], Vec::new())
+                    notewaraq_formats::Block::Paragraph(vec![notewaraq_formats::markdown::Span { text: line, ..Default::default() }], Vec::new())
                 })
                 .collect()
         };
@@ -10855,12 +10855,12 @@ impl NoteCraftApp {
             ed.justified.clone(),
         );
         // The boxes count every block, so the new box's blocks are its own (see `container::fit`).
-        ed.boxes = notecraft_model::container::fit(&ed.boxes, ed.blocks.len(), 600.0);
+        ed.boxes = notewaraq_model::container::fit(&ed.boxes, ed.blocks.len(), 600.0);
         let count = blocks.len();
         ed.blocks.extend(blocks);
         let (x, y) = crate::containers::box_for_words_at(bounds[0], bounds[1]);
         let width = (bounds[2] - bounds[0]) + 2.0 * crate::containers::PAD;
-        ed.boxes.push(notecraft_model::Container::new(x, y, width, count));
+        ed.boxes.push(notewaraq_model::Container::new(x, y, width, count));
         ed.arranged = true;
         ed.caret = None;
         // Serialize the final reference state and its shifted layout in the same page write.
@@ -10886,7 +10886,7 @@ impl NoteCraftApp {
         let saved = (|| {
             #[cfg(not(target_arch = "wasm32"))]
             {
-                let (_, file) = notecraft_store::tree::page_file(&page).ok_or(std::io::ErrorKind::NotFound)?;
+                let (_, file) = notewaraq_store::tree::page_file(&page).ok_or(std::io::ErrorKind::NotFound)?;
                 std::fs::OpenOptions::new().write(true).open(file)?.sync_all()?;
                 // Persist the page's atomic rename as well as its contents.
                 #[cfg(unix)]
@@ -11075,14 +11075,14 @@ impl NoteCraftApp {
             && matches!(
                 ed.blocks.get(caret.block),
                 Some(
-                    notecraft_formats::Block::Heading { .. }
-                        | notecraft_formats::Block::Paragraph(_, _)
-                        | notecraft_formats::Block::Quote(_, _)
-                        | notecraft_formats::Block::Item { .. }
+                    notewaraq_formats::Block::Heading { .. }
+                        | notewaraq_formats::Block::Paragraph(_, _)
+                        | notewaraq_formats::Block::Quote(_, _)
+                        | notewaraq_formats::Block::Item { .. }
                 )
             )
         {
-            let mut marker = "NoteCraftCaretProbe".to_string();
+            let mut marker = "NoteWaraqCaretProbe".to_string();
             while caret.text.contains(&marker) {
                 marker.push('X');
             }
@@ -11119,11 +11119,11 @@ impl NoteCraftApp {
                 "strike" => pending.strike = !pending.strike,
                 "underline" => pending.underline = !pending.underline,
                 "subscript" => {
-                    let script = notecraft_formats::markdown::Script::Subscript;
+                    let script = notewaraq_formats::markdown::Script::Subscript;
                     pending.script = (pending.script != Some(script)).then_some(script);
                 }
                 "superscript" => {
-                    let script = notecraft_formats::markdown::Script::Superscript;
+                    let script = notewaraq_formats::markdown::Script::Superscript;
                     pending.script = (pending.script != Some(script)).then_some(script);
                 }
                 _ => {}
@@ -11213,7 +11213,7 @@ impl NoteCraftApp {
         if let Some((i, colour)) = crate::inkpad::take_eyedropped(ctx)
             && let Some(nib) = self.rack.get(i).copied()
         {
-            self.edit_rack(ribbon::RackEdit::Set(i, notecraft_ink::rack::Nib::new(nib.tool, colour, nib.tenths)));
+            self.edit_rack(ribbon::RackEdit::Set(i, notewaraq_ink::rack::Nib::new(nib.tool, colour, nib.tenths)));
             self.say(crate::i18n::format_message_id("ui.the_pen_takes_colour", &[("colour", &colour.hex())]));
             return;
         }
@@ -11284,10 +11284,10 @@ impl NoteCraftApp {
             || !matches!(
                 ed.blocks.get(caret.block),
                 Some(
-                    notecraft_formats::Block::Heading { .. }
-                        | notecraft_formats::Block::Paragraph(_, _)
-                        | notecraft_formats::Block::Quote(_, _)
-                        | notecraft_formats::Block::Item { .. }
+                    notewaraq_formats::Block::Heading { .. }
+                        | notewaraq_formats::Block::Paragraph(_, _)
+                        | notewaraq_formats::Block::Quote(_, _)
+                        | notewaraq_formats::Block::Item { .. }
                 )
             )
         {
@@ -11343,10 +11343,10 @@ impl NoteCraftApp {
                     && let Some(block) = ed.blocks.get(at)
                     && matches!(
                         block,
-                        notecraft_formats::Block::Heading { .. }
-                            | notecraft_formats::Block::Paragraph(_, _)
-                            | notecraft_formats::Block::Quote(_, _)
-                            | notecraft_formats::Block::Item { .. }
+                        notewaraq_formats::Block::Heading { .. }
+                            | notewaraq_formats::Block::Paragraph(_, _)
+                            | notewaraq_formats::Block::Quote(_, _)
+                            | notewaraq_formats::Block::Item { .. }
                     )
                     && let Some(caret) = ed.caret.as_mut()
                 {
@@ -11381,7 +11381,7 @@ impl NoteCraftApp {
     }
 
     fn apply_font_family(&mut self, family: &str) {
-        if !notecraft_formats::markdown::valid_font_family(family) {
+        if !notewaraq_formats::markdown::valid_font_family(family) {
             log::warn!("ribbon requested an invalid font family");
             return;
         }
@@ -11405,10 +11405,10 @@ impl NoteCraftApp {
             && matches!(
                 ed.blocks.get(caret.block),
                 Some(
-                    notecraft_formats::Block::Heading { .. }
-                        | notecraft_formats::Block::Paragraph(_, _)
-                        | notecraft_formats::Block::Quote(_, _)
-                        | notecraft_formats::Block::Item { .. }
+                    notewaraq_formats::Block::Heading { .. }
+                        | notewaraq_formats::Block::Paragraph(_, _)
+                        | notewaraq_formats::Block::Quote(_, _)
+                        | notewaraq_formats::Block::Item { .. }
                 )
             )
         {
@@ -11438,10 +11438,10 @@ impl NoteCraftApp {
         Self::remember_step(ed);
         let spans = match ed.blocks.get_mut(block) {
             Some(
-                notecraft_formats::Block::Heading { spans, .. }
-                | notecraft_formats::Block::Paragraph(spans, _)
-                | notecraft_formats::Block::Quote(spans, _)
-                | notecraft_formats::Block::Item { spans, .. },
+                notewaraq_formats::Block::Heading { spans, .. }
+                | notewaraq_formats::Block::Paragraph(spans, _)
+                | notewaraq_formats::Block::Quote(spans, _)
+                | notewaraq_formats::Block::Item { spans, .. },
             ) => spans,
             _ => {
                 self.status = crate::tl_id!("ui.inline_mark_whole_line").into();
@@ -11524,10 +11524,10 @@ impl NoteCraftApp {
                 || !matches!(
                     ed.blocks.get(caret.block),
                     Some(
-                        notecraft_formats::Block::Heading { .. }
-                            | notecraft_formats::Block::Paragraph(_, _)
-                            | notecraft_formats::Block::Quote(_, _)
-                            | notecraft_formats::Block::Item { .. }
+                        notewaraq_formats::Block::Heading { .. }
+                            | notewaraq_formats::Block::Paragraph(_, _)
+                            | notewaraq_formats::Block::Quote(_, _)
+                            | notewaraq_formats::Block::Item { .. }
                     )
                 )
             {
@@ -11561,10 +11561,10 @@ impl NoteCraftApp {
         let (lo, hi) = (caret.selection.0.min(caret.selection.1), caret.selection.0.max(caret.selection.1));
         let spans = match ed.blocks.get_mut(caret.block) {
             Some(
-                notecraft_formats::Block::Heading { spans, .. }
-                | notecraft_formats::Block::Paragraph(spans, _)
-                | notecraft_formats::Block::Quote(spans, _)
-                | notecraft_formats::Block::Item { spans, .. },
+                notewaraq_formats::Block::Heading { spans, .. }
+                | notewaraq_formats::Block::Paragraph(spans, _)
+                | notewaraq_formats::Block::Quote(spans, _)
+                | notewaraq_formats::Block::Item { spans, .. },
             ) if lo == 0 && hi == len => Some(spans),
             _ => None,
         };
@@ -11599,7 +11599,7 @@ impl NoteCraftApp {
     /// The keys Windows users expect for paragraph direction. Alt+Shift remains available
     /// to Windows for switching the active input language.
     fn direction_keys(&mut self, ctx: &Context) {
-        use notecraft_model::Dir;
+        use notewaraq_model::Dir;
         let ctrl_shift = Modifiers { ctrl: true, shift: true, command: true, ..Modifiers::NONE };
         let pressed = |m: Modifiers, k: Key| ctx.input_mut(|i| i.consume_key(m, k));
         if pressed(ctrl_shift, Key::R) {
@@ -11612,16 +11612,16 @@ impl NoteCraftApp {
         // gives to Center, is Search here as it is in OneNote, so Center is on the menu only.
         if self.editor.as_ref().is_some_and(|e| e.caret.is_some() || e.across.is_some()) {
             if pressed(Modifiers::COMMAND, Key::L) {
-                self.apply_align(notecraft_model::justify::Align::Left);
+                self.apply_align(notewaraq_model::justify::Align::Left);
             }
             if pressed(Modifiers::COMMAND, Key::R) {
-                self.apply_align(notecraft_model::justify::Align::Right);
+                self.apply_align(notewaraq_model::justify::Align::Right);
             }
         }
     }
 
     /// Which way the line the caret is in reads. `None` lets its own words decide.
-    fn apply_direction(&mut self, dir: Option<notecraft_model::Dir>) {
+    fn apply_direction(&mut self, dir: Option<notewaraq_model::Dir>) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some(at) = ed.caret.as_ref().map(|c| c.block) else {
             self.status = crate::tl_id!("ui.click_in_the_page_first_then_use_the_ribbon").into();
@@ -11653,7 +11653,7 @@ impl NoteCraftApp {
     /// and the width of its table columns, so it goes into the page's file and not into the
     /// window. The words are not touched: the stretching happens when the paragraph is
     /// drawn, so the file another program reads is the sentences the writer typed.
-    fn apply_justify(&mut self, strength: notecraft_model::justify::Strength) {
+    fn apply_justify(&mut self, strength: notewaraq_model::justify::Strength) {
         let Some(ed) = self.editor.as_ref() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -11663,7 +11663,7 @@ impl NoteCraftApp {
             self.status_is_error = false;
             return;
         };
-        if !matches!(ed.blocks.get(at), Some(notecraft_formats::Block::Paragraph(_, _))) {
+        if !matches!(ed.blocks.get(at), Some(notewaraq_formats::Block::Paragraph(_, _))) {
             self.say(crate::tl_id!("ui.justification_goes_on_a_paragraph_of_text"));
             return;
         }
@@ -11676,7 +11676,7 @@ impl NoteCraftApp {
     }
 
     /// Sets the paragraphs the caret or the selection is in against `align` (issue #258).
-    fn apply_align(&mut self, align: notecraft_model::justify::Align) {
+    fn apply_align(&mut self, align: notewaraq_model::justify::Align) {
         let Some(ed) = self.editor.as_ref() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -11696,8 +11696,8 @@ impl NoteCraftApp {
     /// Aligns the paragraphs and headings among `blocks`, or, when every one of them already
     /// has that alignment, gives them back the alignment their words have. One undo step, and
     /// written into the page's own file with the rest of its paragraph layout.
-    fn align_blocks(&mut self, blocks: &[usize], align: notecraft_model::justify::Align) {
-        use notecraft_formats::Block;
+    fn align_blocks(&mut self, blocks: &[usize], align: notewaraq_model::justify::Align) {
+        use notewaraq_formats::Block;
         let Some(ed) = self.editor.as_mut() else { return };
         let text: Vec<usize> =
             blocks.iter().copied().filter(|i| matches!(ed.blocks.get(*i), Some(Block::Paragraph(_, _) | Block::Heading { .. }))).collect();
@@ -11708,7 +11708,7 @@ impl NoteCraftApp {
         let all = text.iter().all(|i| ed.justified.align_of(*i) == Some(align));
         let mut marked = ed.justified.clone();
         for i in &text {
-            marked.set_mark(*i, (!all).then_some(notecraft_model::justify::Mark::Align(align)));
+            marked.set_mark(*i, (!all).then_some(notewaraq_model::justify::Mark::Align(align)));
         }
         if marked == ed.justified {
             return;
@@ -11730,16 +11730,16 @@ impl NoteCraftApp {
         self.save_block_marks((false, true));
         self.say(match (all, align) {
             (true, _) => crate::tl_id!("ui.the_paragraph_follows_its_words_again"),
-            (false, notecraft_model::justify::Align::Left) => crate::tl_id!("ui.aligned_left"),
-            (false, notecraft_model::justify::Align::Center) => crate::tl_id!("ui.centred"),
-            (false, notecraft_model::justify::Align::Right) => crate::tl_id!("ui.aligned_right"),
+            (false, notewaraq_model::justify::Align::Left) => crate::tl_id!("ui.aligned_left"),
+            (false, notewaraq_model::justify::Align::Center) => crate::tl_id!("ui.centred"),
+            (false, notewaraq_model::justify::Align::Right) => crate::tl_id!("ui.aligned_right"),
         });
     }
 
     /// Opens the Paragraph Spacing dialog for the paragraphs the caret or the selection is in,
     /// showing the value they share, or leaving a field empty where they differ (issue #275).
     fn open_paragraph_spacing(&mut self) {
-        use notecraft_formats::Block;
+        use notewaraq_formats::Block;
         let Some(ed) = self.editor.as_ref() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -11761,8 +11761,8 @@ impl NoteCraftApp {
             self.say(crate::tl_id!("ui.spacing_goes_on_text"));
             return;
         }
-        let each: Vec<notecraft_model::justify::Spacing> = text.iter().map(|i| ed.justified.spacing_of(*i).unwrap_or_default()).collect();
-        let shared = |part: fn(&notecraft_model::justify::Spacing) -> u16| -> String {
+        let each: Vec<notewaraq_model::justify::Spacing> = text.iter().map(|i| ed.justified.spacing_of(*i).unwrap_or_default()).collect();
+        let shared = |part: fn(&notewaraq_model::justify::Spacing) -> u16| -> String {
             let first = each.first().map(part).unwrap_or(0);
             if each.iter().map(part).all(|v| v == first) { first.to_string() } else { String::new() }
         };
@@ -11779,7 +11779,7 @@ impl NoteCraftApp {
     /// a part left as `None` keeps what each already has. One undo step, written into the page's own
     /// file with the rest of its paragraph layout (issue #275).
     fn apply_spacing(&mut self, blocks: &[usize], change: [Option<u16>; 3]) {
-        use notecraft_model::justify::Spacing;
+        use notewaraq_model::justify::Spacing;
         let Some(ed) = self.editor.as_mut() else { return };
         let mut marked = ed.justified.clone();
         for i in blocks {
@@ -11820,26 +11820,26 @@ impl NoteCraftApp {
     }
 
     /// Writes which paragraphs are justified into the page's own file, and says what `want` now is.
-    fn write_justified(&mut self, marked: notecraft_model::justify::Justified, want: Option<notecraft_model::justify::Strength>) {
+    fn write_justified(&mut self, marked: notewaraq_model::justify::Justified, want: Option<notewaraq_model::justify::Strength>) {
         let Some(ed) = self.editor.as_ref() else { return };
         let path = path_str(&ed.dir);
-        let line = notecraft_model::justify::write(&marked);
+        let line = notewaraq_model::justify::write(&marked);
         self.save_now();
         if self.run("page.justify", &params(&[("path", &path), ("blocks", &line)])).is_some() {
             if let Some(ed) = self.editor.as_mut() {
                 ed.justified = marked;
             }
             self.say(match want {
-                Some(notecraft_model::justify::Strength::Low) => crate::tl_id!("ui.this_paragraph_fills_the_column_stretched_lightly"),
-                Some(notecraft_model::justify::Strength::Medium) => crate::tl_id!("ui.this_paragraph_fills_the_column"),
-                Some(notecraft_model::justify::Strength::High) => crate::tl_id!("ui.this_paragraph_fills_the_column_stretched_hard"),
+                Some(notewaraq_model::justify::Strength::Low) => crate::tl_id!("ui.this_paragraph_fills_the_column_stretched_lightly"),
+                Some(notewaraq_model::justify::Strength::Medium) => crate::tl_id!("ui.this_paragraph_fills_the_column"),
+                Some(notewaraq_model::justify::Strength::High) => crate::tl_id!("ui.this_paragraph_fills_the_column_stretched_hard"),
                 None => crate::tl_id!("ui.this_paragraph_is_ragged_again"),
             });
         }
     }
 
     /// Which way the whole page reads. It is written into the page's own file.
-    fn apply_page_direction(&mut self, dir: Option<notecraft_model::Dir>) {
+    fn apply_page_direction(&mut self, dir: Option<notewaraq_model::Dir>) {
         let Some(ed) = self.editor.as_ref() else {
             self.say(crate::tl_id!("ui.open_a_page_first"));
             return;
@@ -11860,7 +11860,7 @@ impl NoteCraftApp {
     }
 
     /// Which way the selection, or what is typed next, reads: an isolated run.
-    fn apply_embedding(&mut self, dir: notecraft_model::Dir) {
+    fn apply_embedding(&mut self, dir: notewaraq_model::Dir) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some(caret) = ed.caret.as_mut() else {
             self.status = crate::tl_id!("ui.click_in_the_page_first_then_use_the_ribbon").into();
@@ -11905,7 +11905,7 @@ impl NoteCraftApp {
         let first_line = line_at(low);
         let last_line = if low == high { first_line } else { line_at(high.saturating_sub(1)) };
         let selected_line_count = last_line.saturating_sub(first_line) + 1;
-        let in_code = matches!(ed.blocks.get(at), Some(notecraft_formats::markdown::Block::Code { .. }));
+        let in_code = matches!(ed.blocks.get(at), Some(notewaraq_formats::markdown::Block::Code { .. }));
         let code = in_code && !matches!(kind, "codeblock" | "codenumbers");
         log::info!(
             "ui_action: action=block_kind.apply kind={kind} target={} selection={selection_shape} chars={low}..{high} caret_line={caret_line} lines={first_line}..={last_line} selected_lines={selected_line_count} outcome=attempted",
@@ -11946,7 +11946,7 @@ impl NoteCraftApp {
     }
 
     /// Puts a tag on the line the caret is in, or takes it off again.
-    fn apply_tag(&mut self, tag: notecraft_model::Tag) {
+    fn apply_tag(&mut self, tag: notewaraq_model::Tag) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some(at) = ed.caret.as_ref().map(|c| c.block) else {
             self.status = crate::tl_id!("ui.click_in_the_page_first_then_use_the_ribbon").into();
@@ -12132,7 +12132,7 @@ impl NoteCraftApp {
         pageedit::needs_our_caret(&caret.text)
             && !matches!(
                 ed.blocks.get(caret.block),
-                Some(notecraft_formats::markdown::Block::Code { .. }) | Some(notecraft_formats::markdown::Block::MathBlock(_, _))
+                Some(notewaraq_formats::markdown::Block::Code { .. }) | Some(notewaraq_formats::markdown::Block::MathBlock(_, _))
             )
     }
 
@@ -12151,7 +12151,7 @@ impl NoteCraftApp {
         let Some(ed) = self.editor.as_mut() else { return false };
         let title = ed.title.clone();
         let first_body = (0..ed.blocks.len()).find(|&i| !pageedit::is_title_echo(&ed.blocks, i, &title)).unwrap_or(0);
-        let whole = |blocks: &[notecraft_formats::Block], range: std::ops::Range<usize>| -> Option<pageedit::Across> {
+        let whole = |blocks: &[notewaraq_formats::Block], range: std::ops::Range<usize>| -> Option<pageedit::Across> {
             let start = range.start.max(first_body);
             let last = range.end.checked_sub(1)?;
             (start <= last).then(|| pageedit::Across { from: (start, 0), to: (last, blocks.get(last).map_or(0, |b| pageedit::block_text(b).len())) })
@@ -12161,8 +12161,8 @@ impl NoteCraftApp {
             if ed.boxes.len() < 2 {
                 return None;
             }
-            let (index, _) = notecraft_model::container::place(&ed.boxes, at)?;
-            whole(&ed.blocks, notecraft_model::container::blocks_of(&ed.boxes, index))
+            let (index, _) = notewaraq_model::container::place(&ed.boxes, at)?;
+            whole(&ed.blocks, notewaraq_model::container::blocks_of(&ed.boxes, index))
         };
         let same = |a: Option<pageedit::Across>, b: Option<pageedit::Across>| match (a, b) {
             (Some(a), Some(b)) => a.ends() == b.ends(),
@@ -12220,8 +12220,8 @@ impl NoteCraftApp {
                 return;
             }
             let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
-            self.pending_copy = Some(notecraft_formats::render::blocks_to_text(&copied));
-            self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
+            self.pending_copy = Some(notewaraq_formats::render::blocks_to_text(&copied));
+            self.pending_copy_html = Some(notewaraq_formats::render::blocks_to_html(&copied));
             if which == "cut" {
                 // The page before the cut is a step of its own, widths and justification with
                 // it, so Undo puts them back with the paragraphs.
@@ -12254,8 +12254,8 @@ impl NoteCraftApp {
             return;
         }
         let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
-        self.pending_copy = Some(notecraft_formats::render::blocks_to_text(&copied));
-        self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
+        self.pending_copy = Some(notewaraq_formats::render::blocks_to_text(&copied));
+        self.pending_copy_html = Some(notewaraq_formats::render::blocks_to_html(&copied));
         if which == "cut" {
             let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
             caret.text = text;
@@ -12563,7 +12563,7 @@ impl NoteCraftApp {
     fn open_recycle_bin(&mut self, notebook: PathBuf, selected: Option<String>) {
         let p = params(&[("notebook", &path_str(&notebook))]);
         let Some(Output::Recycled(items)) = self.run("recycle.list", &p) else { return };
-        let name = notecraft_store::tree::read_node(&notebook).map(|n| n.title).unwrap_or_default();
+        let name = notewaraq_store::tree::read_node(&notebook).map(|n| n.title).unwrap_or_default();
         let places = items.iter().map(|item| recycled_place(&notebook, &item.original)).collect();
         let selected = selected.filter(|id| items.iter().any(|i| &i.id == id)).or_else(|| items.first().map(|i| i.id.clone()));
         self.dialog = Some(Dialog::RecycleBin { notebook, name, items, places, selected });
@@ -12645,7 +12645,7 @@ impl NoteCraftApp {
         if self.search_sort == SearchSort::Best {
             return;
         }
-        let mut rows: Vec<(notecraft_store::search::Ranked, String)> = self.hits.drain(..).zip(self.hit_trails.drain(..)).collect();
+        let mut rows: Vec<(notewaraq_store::search::Ranked, String)> = self.hits.drain(..).zip(self.hit_trails.drain(..)).collect();
         match self.search_sort {
             SearchSort::Best => {}
             SearchSort::Title => rows.sort_by(|(a, at), (b, bt)| {
@@ -12654,7 +12654,7 @@ impl NoteCraftApp {
             // When each was changed, as Recent Edits reads it: the stamp the page keeps, which a
             // sync tool copying the folder does not move, else its file's time.
             SearchSort::Changed => {
-                rows.sort_by_cached_key(|(hit, _)| std::cmp::Reverse(notecraft_store::recent::changed_at(&hit.path).unwrap_or(i64::MIN)))
+                rows.sort_by_cached_key(|(hit, _)| std::cmp::Reverse(notewaraq_store::recent::changed_at(&hit.path).unwrap_or(i64::MIN)))
             }
         }
         (self.hits, self.hit_trails) = rows.into_iter().unzip();
@@ -12663,12 +12663,12 @@ impl NoteCraftApp {
     /// Whether search looks in the words said in recordings (issue #550). Off until it is turned
     /// on, as OneNote's Audio Search is.
     pub fn audio_search_on(&self) -> bool {
-        self.session.settings.get(notecraft_store::spoken::SETTING).as_deref().map(str::trim) == Some("true")
+        self.session.settings.get(notewaraq_store::spoken::SETTING).as_deref().map(str::trim) == Some("true")
     }
 
     /// Turns searching spoken words on or off, and searches again.
     pub fn set_audio_search(&mut self, on: bool) {
-        let _ = self.session.settings.set(notecraft_store::spoken::SETTING, if on { "true" } else { "false" });
+        let _ = self.session.settings.set(notewaraq_store::spoken::SETTING, if on { "true" } else { "false" });
         if !self.search.trim().is_empty() {
             self.refresh_search();
         }
@@ -12676,7 +12676,7 @@ impl NoteCraftApp {
 
     /// A spoken-words result chosen (issue #550): its page opens with the caret on the line said,
     /// and the window says which recording it is in and when.
-    pub fn open_spoken_result(&mut self, ctx: &Context, clip: &notecraft_store::spoken::Clip) {
+    pub fn open_spoken_result(&mut self, ctx: &Context, clip: &notewaraq_store::spoken::Clip) {
         self.dismiss_search();
         self.open_path(&path_str(&clip.page));
         if self.editor.as_ref().is_some_and(|ed| ed.dir == clip.page) {
@@ -12685,7 +12685,7 @@ impl NoteCraftApp {
         let recording = clip.recording.rsplit('/').next().unwrap_or(&clip.recording);
         self.say(crate::i18n::format_message_id(
             "ui.spoken_result_opened",
-            &[("recording", recording), ("time", &notecraft_store::spoken::clock(clip.start_ms))],
+            &[("recording", recording), ("time", &notewaraq_store::spoken::clock(clip.start_ms))],
         ));
     }
 
@@ -12697,7 +12697,7 @@ impl NoteCraftApp {
             "clips": self.spoken.clips.iter().map(|c| json!({
                 "title": c.title,
                 "recording": c.recording,
-                "start": notecraft_store::spoken::clock(c.start_ms),
+                "start": notewaraq_store::spoken::clock(c.start_ms),
                 "block": c.block,
                 "text": c.text,
             })).collect::<Vec<_>>(),
@@ -12713,7 +12713,7 @@ impl NoteCraftApp {
         let same = |a: &Path, b: &Path| a == b || std::fs::canonicalize(a).ok().is_some_and(|a| std::fs::canonicalize(b).ok().as_ref() == Some(&a));
         if self.search_scope == SearchScope::Page
             && self.editor.as_ref().is_some_and(|ed| same(&ed.dir, path))
-            && hit.as_ref().is_none_or(|hit| hit.source == notecraft_store::search::Source::Page)
+            && hit.as_ref().is_none_or(|hit| hit.source == notewaraq_store::search::Source::Page)
         {
             self.dismiss_search();
             self.start_page_find(ctx, &words);
@@ -12726,8 +12726,8 @@ impl NoteCraftApp {
     /// when the page shows the picture, and one on the page's handwriting outlines the lines of
     /// ink and brings them into view (issue #549); any other has the words searched for found
     /// again in the page once it is open, and the caret put on them (issue #529).
-    fn open_hit(&mut self, ctx: &Context, path: &Path, hit: Option<&notecraft_store::search::Ranked>, words: &str) {
-        use notecraft_store::search::Source;
+    fn open_hit(&mut self, ctx: &Context, path: &Path, hit: Option<&notewaraq_store::search::Ranked>, words: &str) {
+        use notewaraq_store::search::Source;
         let in_ink = hit.filter(|hit| hit.source == Source::Handwriting && !hit.boxes.is_empty()).and_then(|hit| {
             Some(crate::inkpad::FoundInInk {
                 file: hit.picture.clone()?,
@@ -12747,7 +12747,7 @@ impl NoteCraftApp {
             Some(crate::preview::PictureHighlight { page_dir: path.to_path_buf(), src: format!("assets/{name}"), pixels, boxes: hit.boxes.clone() })
         });
         crate::preview::set_picture_highlight(ctx, highlight);
-        let in_words = hit.is_none_or(|hit| hit.source == notecraft_store::search::Source::Page);
+        let in_words = hit.is_none_or(|hit| hit.source == notewaraq_store::search::Source::Page);
         self.find_on_open = (in_words && !words.is_empty()).then(|| (path.to_path_buf(), words.to_string()));
         if self.backstage.is_some() {
             self.close_backstage();
@@ -12845,7 +12845,7 @@ impl NoteCraftApp {
     fn go_to_block(&mut self, ctx: &Context, at: usize) {
         let Some(ed) = self.editor.as_mut() else { return };
         let Some(block) = ed.blocks.get(at) else { return };
-        if matches!(block, notecraft_formats::Block::Image { .. }) {
+        if matches!(block, notewaraq_formats::Block::Image { .. }) {
             ed.caret = None;
             crate::containers::select_object(ctx, &ed.dir, at, "image");
         } else if pageedit::is_writable(block) {
@@ -13209,7 +13209,7 @@ impl NoteCraftApp {
             return;
         }
         let mut chosen: Option<PathBuf> = None;
-        let mut chosen_clip: Option<notecraft_store::spoken::Clip> = None;
+        let mut chosen_clip: Option<notewaraq_store::spoken::Clip> = None;
         let audio_on = self.audio_search_on();
         let mut audio = audio_on;
         let mut scope = self.search_scope;
@@ -13301,12 +13301,12 @@ impl NoteCraftApp {
                         ui.weak(crate::tl_id!("ui.spoken_words_heading"));
                         for clip in spoken.clips.iter().take(8) {
                             let recording = clip.recording.rsplit('/').next().unwrap_or(&clip.recording);
-                            let line = format!("\u{25B6} {}  {}  \u{2014} {}", notecraft_store::spoken::clock(clip.start_ms), clip.text, clip.title);
+                            let line = format!("\u{25B6} {}  {}  \u{2014} {}", notewaraq_store::spoken::clock(clip.start_ms), clip.text, clip.title);
                             if ui
                                 .add(egui::Button::new(egui::RichText::new(line).color(tokens.text)).frame(false).truncate())
                                 .on_hover_text(crate::i18n::format_message_id(
                                     "ui.spoken_result_tip",
-                                    &[("recording", recording), ("time", &notecraft_store::spoken::clock(clip.start_ms))],
+                                    &[("recording", recording), ("time", &notewaraq_store::spoken::clock(clip.start_ms))],
                                 ))
                                 .clicked()
                             {
@@ -13436,7 +13436,7 @@ impl NoteCraftApp {
 
     /// Reads the templates again: the built-in ones and those kept in the notebooks folder.
     fn refresh_templates(&mut self) {
-        let found = notecraft_store::page_templates::list(self.session.root());
+        let found = notewaraq_store::page_templates::list(self.session.root());
         if let Some(pane) = self.templates_pane.as_mut() {
             pane.templates = found;
         }
@@ -13473,7 +13473,7 @@ impl NoteCraftApp {
 
     fn templates_panel(&mut self, ui: &mut Ui) {
         let section = self.current_section(self.session.tree()).map(|n| n.path.clone());
-        let mut section_choice: Option<Option<notecraft_store::page_templates::Template>> = None;
+        let mut section_choice: Option<Option<notewaraq_store::page_templates::Template>> = None;
         let Some(pane) = self.templates_pane.as_mut() else { return };
         let tokens = self.tokens;
         let has_page = self.editor.is_some();
@@ -13512,9 +13512,9 @@ impl NoteCraftApp {
             // template) need about 230 points, so the list gives them that room.
             let list_height = (ui.available_height() - 230.0).max(120.0);
             egui::ScrollArea::vertical().id_salt("page-templates-list").max_height(list_height).auto_shrink([false, true]).show(ui, |ui| {
-                for category in notecraft_store::page_templates::Category::ALL {
+                for category in notewaraq_store::page_templates::Category::ALL {
                     let mut items = pane.templates.iter().filter(|t| t.category == category).peekable();
-                    let mine = category == notecraft_store::page_templates::Category::Mine;
+                    let mine = category == notewaraq_store::page_templates::Category::Mine;
                     if items.peek().is_none() && !mine {
                         continue;
                     }
@@ -13542,15 +13542,15 @@ impl NoteCraftApp {
                             // A saved template's thumbnail is its own page: its words, paper and colour.
                             let (body, paper_name, picture, page_colour): (String, Option<String>, Option<&str>, Option<egui::Color32>) =
                                 match &template.source {
-                                    notecraft_store::page_templates::Source::BuiltIn(b) => {
+                                    notewaraq_store::page_templates::Source::BuiltIn(b) => {
                                         (b.body.to_string(), b.paper.map(str::to_string), b.background, b.colour.and_then(crate::textcolour::parse))
                                     }
-                                    notecraft_store::page_templates::Source::Saved(dir) => match notecraft_store::page::load_page(dir) {
+                                    notewaraq_store::page_templates::Source::Saved(dir) => match notewaraq_store::page::load_page(dir) {
                                         Ok(page) => {
-                                            let (paper, colour) = notecraft_store::page::appearance(dir).unwrap_or((None, None));
-                                            let html = page.format == notecraft_model::PageFormat::Html;
+                                            let (paper, colour) = notewaraq_store::page::appearance(dir).unwrap_or((None, None));
+                                            let html = page.format == notewaraq_model::PageFormat::Html;
                                             let page_colour = colour.as_deref().and_then(crate::textcolour::parse).or_else(|| {
-                                                colour.as_deref().and_then(notecraft_model::NodeColor::parse).map(|c| {
+                                                colour.as_deref().and_then(notewaraq_model::NodeColor::parse).map(|c| {
                                                     let (r, g, b) = c.rgb(false);
                                                     egui::Color32::from_rgb(r, g, b)
                                                 })
@@ -13594,7 +13594,7 @@ impl NoteCraftApp {
             if let Some(section) = &section {
                 ui.separator();
                 ui.label(crate::tl_id!("ui.always_use_a_template"));
-                let current = notecraft_store::ops::default_template(section);
+                let current = notewaraq_store::ops::default_template(section);
                 let current_template = current.as_ref().and_then(|id| pane.templates.iter().find(|t| t.id == *id));
                 let shown = match (&current, current_template) {
                     (None, _) => crate::tl_id!("ui.no_default_template").to_string(),
@@ -13816,7 +13816,7 @@ impl NoteCraftApp {
     /// pages it lists are not changed. The page is written in the section's own format, as
     /// any new page there is.
     fn create_tags_summary_page(&mut self) {
-        use notecraft_formats::{Block, Span};
+        use notewaraq_formats::{Block, Span};
         let Some(pane) = self.tags_pane.as_ref().filter(|p| !p.found.is_empty()) else { return };
         let Some(section) = self.current_section(self.session.tree()).map(|n| n.path.clone()) else {
             self.say(crate::tl_id!("ui.open_a_section_for_the_summary_page"));
@@ -13837,15 +13837,15 @@ impl NoteCraftApp {
                 // A To Do is a task item, its box ticked or not; any other tag is the marker in
                 // front of the words, as on the page it came from.
                 let words =
-                    if line.tag == notecraft_model::Tag::ToDo { line.text.clone() } else { notecraft_model::Tag::set(&line.text, Some(line.tag)) };
+                    if line.tag == notewaraq_model::Tag::ToDo { line.text.clone() } else { notewaraq_model::Tag::set(&line.text, Some(line.tag)) };
                 let mut spans = vec![plain(words)];
-                if let Some(uri) = notecraft_store::links::page_uri(&roots, &line.path) {
+                if let Some(uri) = notewaraq_store::links::page_uri(&roots, &line.path) {
                     let place = if line.section.is_empty() { line.page.clone() } else { format!("{} > {}", line.section, line.page) };
                     spans.push(plain(" (".into()));
                     spans.push(Span { text: place, link: Some(uri), ..Default::default() });
                     spans.push(plain(")".into()));
                 }
-                let task = if line.tag == notecraft_model::Tag::ToDo { line.done.or(Some(false)) } else { None };
+                let task = if line.tag == notewaraq_model::Tag::ToDo { line.done.or(Some(false)) } else { None };
                 summary.push(Block::Item { ordered: false, number: 0, task, depth: 0, spans, emoji: Vec::new(), style: None });
             }
         }
@@ -13994,7 +13994,7 @@ impl NoteCraftApp {
     /// The page's head is read only while the menu is open.
     fn lock_menu_row(&self, ui: &mut Ui, acts: &mut Vec<Act>) {
         let Some(ed) = self.editor.as_ref() else { return };
-        let locked = notecraft_store::page::read_only(&ed.dir).unwrap_or(false);
+        let locked = notewaraq_store::page::read_only(&ed.dir).unwrap_or(false);
         // It acts on the page open in the editor, not on the blank space it was opened from, so it
         // names that page (issue #380).
         let title = if ed.title.trim().is_empty() { crate::tl_id!("ui.untitled_page").to_owned() } else { ed.title.trim().to_owned() };
@@ -14116,7 +14116,7 @@ impl NoteCraftApp {
         // Asked every frame the side panel is drawn, so it reads the tree the window holds,
         // not the folders: read from disk it was the page and every folder above it, a frame,
         // which on a synced folder held each frame up.
-        fn kind_in(nodes: &[notecraft_store::tree::Node], path: &Path) -> Option<NodeKind> {
+        fn kind_in(nodes: &[notewaraq_store::tree::Node], path: &Path) -> Option<NodeKind> {
             let node = nodes.iter().find(|n| path.starts_with(&n.path))?;
             if node.path == path { Some(node.info.kind) } else { kind_in(&node.children, path) }
         }
@@ -14253,7 +14253,7 @@ impl NoteCraftApp {
         }
         let section = self.current_section(self.session.tree()).map(|n| (n.path.clone(), n.info.title.clone(), n.children.clone(), n.info.color));
         // A locked section has no pages to list or add to (issue #523).
-        let locked = self.current_section(self.session.tree()).is_some_and(|n| n.info.protected == Some(notecraft_store::protect::State::Locked));
+        let locked = self.current_section(self.session.tree()).is_some_and(|n| n.info.protected == Some(notewaraq_store::protect::State::Locked));
         // In the tabs layout the pages can be on the right of the page instead (issue #534): a
         // panel of its own name, so each side keeps the width it was dragged to.
         let panel = match (self.tabs_layout && self.pages_right, narrow) {
@@ -14473,7 +14473,7 @@ impl NoteCraftApp {
             // A locked section shows a box for its password where its pages would be (issue #523).
             if self.editor.is_none()
                 && let Some((section, title)) = &empty_section
-                && notecraft_store::protect::state(section) == Some(notecraft_store::protect::State::Locked)
+                && notewaraq_store::protect::state(section) == Some(notewaraq_store::protect::State::Locked)
             {
                 let (section, title) = (section.clone(), title.clone());
                 self.locked_section_panel(ui, &section, &title);
@@ -14499,9 +14499,9 @@ impl NoteCraftApp {
             if self.editor.is_none() {
                 ui.vertical_centered(|ui| {
                     ui.add_space(ui.available_height() * 0.22);
-                    ui.add(egui::Image::from_bytes("bytes://notecraft-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(128.0, 128.0)));
+                    ui.add(egui::Image::from_bytes("bytes://notewaraq-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(128.0, 128.0)));
                     ui.add_space(8.0);
-                    ui.heading(crate::tl_id!("ui.notecraft"));
+                    ui.heading(crate::tl_id!("ui.notewaraq"));
                     ui.label(crate::tl_id!("ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start"));
                     ui.add_space(4.0);
                     let folder = self.shown(self.session.root());
@@ -15034,7 +15034,7 @@ impl NoteCraftApp {
                                     if let Some(b) = ed.boxes.get_mut(i)
                                         && *d != egui::Vec2::ZERO
                                     {
-                                        *b = notecraft_model::container::Container::new(b.x + d.x, b.y + d.y, b.width, b.blocks);
+                                        *b = notewaraq_model::container::Container::new(b.x + d.x, b.y + d.y, b.width, b.blocks);
                                         moved.boxes = true;
                                     }
                                 }
@@ -15067,7 +15067,7 @@ impl NoteCraftApp {
                                     let by = if by < 0.0 && highest.is_finite() { by.max(-highest) } else { by };
                                     for i in &below {
                                         if let Some(b) = ed.boxes.get_mut(*i) {
-                                            *b = notecraft_model::container::Container::new(b.x, b.y + by, b.width, b.blocks);
+                                            *b = notewaraq_model::container::Container::new(b.x, b.y + by, b.width, b.blocks);
                                         }
                                     }
                                     if !below.is_empty() && by != 0.0 {
@@ -15094,7 +15094,7 @@ impl NoteCraftApp {
                             {
                                 for i in crate::containers::selected_boxes(ui.ctx(), &ed.dir) {
                                     if let Some(c) = ed.boxes.get_mut(i) {
-                                        *c = notecraft_model::container::Container::new(c.x + dx, c.y + dy, c.width, c.blocks);
+                                        *c = notewaraq_model::container::Container::new(c.x + dx, c.y + dy, c.width, c.blocks);
                                         moved.boxes = true;
                                         pad.box_move_press = ui.input(|i| i.pointer.press_start_time().map(f64::to_bits));
                                     }
@@ -15202,7 +15202,7 @@ impl NoteCraftApp {
                                 egui::RichText::new(if ed.locked {
                                     crate::tl_id!("ui.page_is_read_only")
                                 } else {
-                                    crate::tl_id!("ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92")
+                                    crate::tl_id!("ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92")
                                 })
                                     .small()
                                     .color(tokens.muted),
@@ -15335,12 +15335,12 @@ impl NoteCraftApp {
             // so they go into the page's own file beside them.
             if cols_moved {
                 let path = path_str(&ed.dir);
-                let line = notecraft_model::tablecols::write(&ed.columns);
+                let line = notewaraq_model::tablecols::write(&ed.columns);
                 save_cols = Some((path, line));
             }
             if justified_moved {
                 let path = path_str(&ed.dir);
-                let line = notecraft_model::justify::write(&ed.justified);
+                let line = notewaraq_model::justify::write(&ed.justified);
                 save_justified = Some((path, line));
             }
         }
@@ -15748,12 +15748,12 @@ impl NoteCraftApp {
                 let panel = self.tokens.panel;
                 let dark = (u32::from(panel.r()) + u32::from(panel.g()) + u32::from(panel.b())) < 384;
                 let (banner_uri, banner_bytes) = if dark {
-                    ("bytes://notecraft-wizard-banner-dark", crate::BANNER_DARK_PNG)
+                    ("bytes://notewaraq-wizard-banner-dark", crate::BANNER_DARK_PNG)
                 } else {
-                    ("bytes://notecraft-wizard-banner-light", crate::BANNER_LIGHT_PNG)
+                    ("bytes://notewaraq-wizard-banner-light", crate::BANNER_LIGHT_PNG)
                 };
                 let title = match *step {
-                    0 => crate::tl_id!("ui.welcome_to_notecraft"),
+                    0 => crate::tl_id!("ui.welcome_to_notewaraq"),
                     1 => crate::tl_id!("ui.local_collection_level"),
                     2 => crate::tl_id!("ui.welcome_format_title"),
                     3 => crate::tl_id!("ui.welcome_notebook_prompt_title"),
@@ -15968,7 +15968,7 @@ impl NoteCraftApp {
                     .show(ctx, |ui| {
                         modal_title(ui, &self.tokens, crate::tl_id!("ui.reset_app_preferences"));
                         ui.set_min_width(460.0);
-                        ui.label(crate::tl_id!("ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults"));
+                        ui.label(crate::tl_id!("ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults"));
                         ui.add_space(6.0);
                         ui.colored_label(self.tokens.warn, crate::tl_id!("ui.this_does_not_delete_notebooks_or_pages_it_cannot_be_undone"));
                         ui.add_space(14.0);
@@ -16016,10 +16016,10 @@ impl NoteCraftApp {
                         modal_title(ui, &self.tokens, crate::tl_id!("ui.attachment_icon_missing"));
                         ui.set_min_width(520.0);
                         let message =
-                            crate::i18n::format_message_id("ui.notecraft_found_an_attachment_without_its_generated_icon_name", &[("name", name)]);
+                            crate::i18n::format_message_id("ui.notewaraq_found_an_attachment_without_its_generated_icon_name", &[("name", name)]);
                         ui.label(egui::RichText::new(message).strong());
                         ui.add_space(6.0);
-                        ui.label(crate::tl_id!("ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a"));
+                        ui.label(crate::tl_id!("ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a"));
                         ui.add_space(8.0);
                         ui.checkbox(&mut suppress, crate::tl_id!("ui.do_not_warn_about_similar_missing_icons_again_this_session"));
                         ui.add_space(12.0);
@@ -16034,12 +16034,12 @@ impl NoteCraftApp {
                     });
                 if repair {
                     self.icon_recovery_suppressed = suppress;
-                    match notecraft_store::assets::ensure_icon(page, name).and_then(|()| {
+                    match notewaraq_store::assets::ensure_icon(page, name).and_then(|()| {
                         let icon_exists = attachment_icon_exists(page, name);
                         if !icon_exists {
-                            return Err(notecraft_store::StoreError::invalid("the icon generator produced no sidecar file"));
+                            return Err(notewaraq_store::StoreError::invalid("the icon generator produced no sidecar file"));
                         }
-                        self.repair_attachment_reference(page, name).map_err(notecraft_store::StoreError::invalid).map(|_| ())
+                        self.repair_attachment_reference(page, name).map_err(notewaraq_store::StoreError::invalid).map(|_| ())
                     }) {
                         Ok(()) => {
                             log::info!("repaired missing attachment icon and reference: page={:?} attachment={name:?}", page);
@@ -16079,10 +16079,10 @@ impl NoteCraftApp {
                         modal_title(ui, &self.tokens, crate::tl_id!("ui.attachment_not_linked"));
                         ui.set_min_width(520.0);
                         let message =
-                            crate::i18n::format_message_id("ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257", &[("name", name)]);
+                            crate::i18n::format_message_id("ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257", &[("name", name)]);
                         ui.label(egui::RichText::new(message).strong());
                         ui.add_space(6.0);
-                        ui.label(crate::tl_id!("ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716"));
+                        ui.label(crate::tl_id!("ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716"));
                         ui.add_space(8.0);
                         ui.checkbox(&mut suppress, crate::tl_id!("ui.do_not_warn_about_similar_attachment_issues_again_this_session"));
                         ui.add_space(12.0);
@@ -16172,7 +16172,7 @@ impl NoteCraftApp {
                 let (dir, file) = (dir.clone(), files.first().cloned().unwrap_or_default());
                 let name = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 let left = files.len().saturating_sub(1);
-                let kind = notecraft_store::assets::media_kind(&name);
+                let kind = notewaraq_store::assets::media_kind(&name);
                 let mut chosen: Option<FileChoice> = None;
                 let title = if left > 0 {
                     crate::i18n::format_message_id("ui.add_name_left_more", &[("name", &name), ("left", &left.to_string())])
@@ -16193,10 +16193,10 @@ impl NoteCraftApp {
                         );
                         ui.add_space(6.0);
                         let copy_label = match kind {
-                            notecraft_store::assets::MediaKind::Image => crate::tl_id!("ui.insert_the_picture"),
-                            notecraft_store::assets::MediaKind::Video => crate::tl_id!("ui.insert_the_video"),
-                            notecraft_store::assets::MediaKind::Audio => crate::tl_id!("ui.insert_the_recording"),
-                            notecraft_store::assets::MediaKind::Other => crate::tl_id!("ui.attach_the_file"),
+                            notewaraq_store::assets::MediaKind::Image => crate::tl_id!("ui.insert_the_picture"),
+                            notewaraq_store::assets::MediaKind::Video => crate::tl_id!("ui.insert_the_video"),
+                            notewaraq_store::assets::MediaKind::Audio => crate::tl_id!("ui.insert_the_recording"),
+                            notewaraq_store::assets::MediaKind::Other => crate::tl_id!("ui.attach_the_file"),
                         };
                         if modal_button(ui, &self.tokens, copy_label, true).clicked() {
                             log::debug!("file attach choice clicked: choice=copy name={name:?}");
@@ -16394,13 +16394,13 @@ impl NoteCraftApp {
                             ui.horizontal(|ui| {
                                 let (y, m, d) = date;
                                 ui.label(crate::tl_id!("ui.page_date_day"));
-                                let most = notecraft_model::time::days_in_month(*y, *m);
+                                let most = notewaraq_model::time::days_in_month(*y, *m);
                                 ui.add(egui::DragValue::new(d).range(1..=most));
                                 ui.label(crate::tl_id!("ui.page_date_month"));
                                 ui.add(egui::DragValue::new(m).range(1..=12));
                                 ui.label(crate::tl_id!("ui.page_date_year"));
                                 ui.add(egui::DragValue::new(y).range(1..=9999));
-                                *d = (*d).min(notecraft_model::time::days_in_month(*y, *m));
+                                *d = (*d).min(notewaraq_model::time::days_in_month(*y, *m));
                             });
                         });
                         ui.add_space(4.0);
@@ -16414,8 +16414,8 @@ impl NoteCraftApp {
                                 ui.add(egui::DragValue::new(m).range(0..=59));
                             });
                         });
-                        let stamp = notecraft_model::time::Stamp { date: show_date.then_some(*date), time: show_time.then_some(*time) };
-                        let shown = notecraft_model::time::format_stamp(stamp);
+                        let stamp = notewaraq_model::time::Stamp { date: show_date.then_some(*date), time: show_time.then_some(*time) };
+                        let shown = notewaraq_model::time::format_stamp(stamp);
                         ui.add_space(6.0);
                         ui.label(
                             egui::RichText::new(if shown.is_empty() { crate::tl_id!("ui.page_date_none").to_string() } else { shown })
@@ -16457,7 +16457,7 @@ impl NoteCraftApp {
                             for (place, name, depth) in &places {
                                 ui.horizontal(|ui| {
                                     ui.add_space(*depth as f32 * 16.0);
-                                    let section = notecraft_store::tree::read_node(place).is_some_and(|n| n.kind == NodeKind::Section);
+                                    let section = notewaraq_store::tree::read_node(place).is_some_and(|n| n.kind == NodeKind::Section);
                                     if section {
                                         if ui.selectable_label(dest.as_deref() == Some(place.as_path()), name).clicked() {
                                             *dest = Some(place.clone());
@@ -16490,7 +16490,7 @@ impl NoteCraftApp {
                 // Several pages: none of them is a place to go to.
                 let places: Vec<(PathBuf, String, usize)> = places.into_iter().filter(|(p, _, _)| !with.iter().any(|w| p.starts_with(w))).collect();
                 let here = path.parent().map(Path::to_path_buf);
-                let fits = |p: &Path| notecraft_store::tree::read_node(p).is_some_and(|n| n.kind.may_contain().contains(kind));
+                let fits = |p: &Path| notewaraq_store::tree::read_node(p).is_some_and(|n| n.kind.may_contain().contains(kind));
                 let mut chosen: Option<bool> = None;
                 egui::Window::new(crate::tl_id!("ui.move_or_copy"))
                     .collapsible(false)
@@ -16506,7 +16506,7 @@ impl NoteCraftApp {
                             .iter()
                             .find(|(p, _, _)| here.as_deref() == Some(p.as_path()))
                             .map(|(_, name, _)| name.clone())
-                            .or_else(|| here.as_deref().and_then(notecraft_store::tree::read_node).map(|n| n.title))
+                            .or_else(|| here.as_deref().and_then(notewaraq_store::tree::read_node).map(|n| n.title))
                             .unwrap_or_default();
                         ui.label(
                             egui::RichText::new(crate::i18n::format_message_id("ui.it_is_in_place_now", &[("place", now.as_str())]))
@@ -16648,7 +16648,7 @@ impl NoteCraftApp {
                                 };
                                 let line =
                                     if trail.is_empty() { format!("{title} \u{b7} {what}") } else { format!("{title} \u{b7} {what} \u{b7} {trail}") };
-                                let link = notecraft_store::links::page_uri(&roots, path);
+                                let link = notewaraq_store::links::page_uri(&roots, path);
                                 let chosen_now = link.as_deref().is_some_and(|l| l == address.trim());
                                 if ui.add_enabled(link.is_some(), egui::Button::selectable(chosen_now, line).truncate()).clicked()
                                     && let Some(link) = link
@@ -16689,8 +16689,8 @@ impl NoteCraftApp {
                     } else if let Some(block) = block {
                         self.replace_in_caret_line(block, cell, range, &replacement);
                     } else {
-                        let spans = notecraft_formats::markdown::parse_inline(&replacement);
-                        self.insert_blocks_after_caret(vec![notecraft_formats::Block::Paragraph(spans, Vec::new())]);
+                        let spans = notewaraq_formats::markdown::parse_inline(&replacement);
+                        self.insert_blocks_after_caret(vec![notewaraq_formats::Block::Paragraph(spans, Vec::new())]);
                     }
                     keep = false;
                 }
@@ -16981,7 +16981,7 @@ impl NoteCraftApp {
                         });
                         if !valid {
                             let limits =
-                                crate::i18n::format_message_id("ui.spacing_limits", &[("max", &notecraft_model::justify::MAX_POINTS.to_string())]);
+                                crate::i18n::format_message_id("ui.spacing_limits", &[("max", &notewaraq_model::justify::MAX_POINTS.to_string())]);
                             ui.colored_label(self.tokens.warn, limits);
                         }
                         ui.add_space(8.0);
@@ -17050,7 +17050,7 @@ impl NoteCraftApp {
                     let page = page.clone();
                     if self.run("page.detach", &params(&[("path", &path_str(&page)), ("name", name)])).is_some() {
                         if let Some(ed) = self.editor.as_mut() {
-                            ed.attachments = notecraft_store::assets::list(&page);
+                            ed.attachments = notewaraq_store::assets::list(&page);
                         }
                         self.say(crate::tl_id!("ui.the_file_is_gone"));
                         // The page may have named the drawing it no longer has.
@@ -17089,7 +17089,7 @@ impl NoteCraftApp {
                     let path = path.clone();
                     let was_open = self.editor.as_ref().and_then(|editor| notebook_for(&editor.dir)).is_some_and(|notebook| notebook == path);
                     log::info!("DeleteNotebook dialog: deleting {:?}", path);
-                    match notecraft_store::ops::remove_tree(&path) {
+                    match notewaraq_store::ops::remove_tree(&path) {
                         Ok(()) => {
                             log::info!("notebook deleted successfully: {:?}", path);
                             self.remove_recent_notebook(&path);
@@ -17114,7 +17114,7 @@ impl NoteCraftApp {
             }
             Dialog::Delete { path, title, count } => {
                 let mut go = false;
-                let is_notebook = notecraft_store::tree::read_node(path).is_some_and(|node| node.kind == NodeKind::Notebook);
+                let is_notebook = notewaraq_store::tree::read_node(path).is_some_and(|node| node.kind == NodeKind::Notebook);
                 // Issue #381: the same modal as the other confirmations. The page behind is
                 // dimmed and takes no clicks, Escape cancels, and the title says what will
                 // happen to this item: a section is moved to the recycle bin, not "deleted".
@@ -17147,7 +17147,7 @@ impl NoteCraftApp {
                                 *count as u64,
                                 &[("title", title)],
                             ));
-                            if notecraft_store::protect::section_of(path).is_some_and(|s| s != *path) {
+                            if notewaraq_store::protect::section_of(path).is_some_and(|s| s != *path) {
                                 ui.colored_label(self.tokens.warn, crate::tl_id!("ui.deleted_for_good_in_a_protected_section"));
                             } else {
                                 ui.label(egui::RichText::new(crate::tl_id!("ui.you_can_restore_it_from_history")).color(self.tokens.muted));
@@ -17181,7 +17181,7 @@ impl NoteCraftApp {
                     if is_notebook {
                         let path = path.clone();
                         log::info!("deleting notebook: {:?}", path);
-                        match notecraft_store::ops::remove_tree(&path) {
+                        match notewaraq_store::ops::remove_tree(&path) {
                             Ok(()) => {
                                 log::info!("notebook deleted successfully: {:?}", path);
                                 self.remove_recent_notebook(&path);
@@ -17232,8 +17232,8 @@ impl NoteCraftApp {
             }
             Dialog::MeetingDetails(choice) => {
                 let t = self.tokens;
-                let offset = notecraft_model::time::local_offset();
-                let mut insert: Option<(notecraft_formats::ics::Event, notecraft_formats::ics::Occurrence)> = None;
+                let offset = notewaraq_model::time::local_offset();
+                let mut insert: Option<(notewaraq_formats::ics::Event, notewaraq_formats::ics::Occurrence)> = None;
                 let mut other_file = false;
                 egui::Window::new(crate::tl_id!("ui.meeting_details_title"))
                     .collapsible(false)
@@ -17254,14 +17254,14 @@ impl NoteCraftApp {
                                     choice.picked = None;
                                 }
                                 if ui.button(crate::tl_id!("ui.today")).clicked() {
-                                    choice.day = (notecraft_model::time::now_secs() + i64::from(offset)).div_euclid(86_400);
+                                    choice.day = (notewaraq_model::time::now_secs() + i64::from(offset)).div_euclid(86_400);
                                     choice.picked = None;
                                 }
                                 if ui.button(crate::tl_id!("ui.next_day")).clicked() {
                                     choice.day += 1;
                                     choice.picked = None;
                                 }
-                                let day = crate::meeting::when_text(&notecraft_formats::ics::When::Day(choice.day), 0);
+                                let day = crate::meeting::when_text(&notewaraq_formats::ics::When::Day(choice.day), 0);
                                 ui.label(egui::RichText::new(day).strong().color(t.strong));
                             });
                             ui.add_space(4.0);
@@ -17357,7 +17357,7 @@ impl NoteCraftApp {
                     .anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0))
                     .show(ctx, |ui| {
                         ui.set_min_width(520.0);
-                        let (named, unknown) = notecraft_store::authors::names(pages);
+                        let (named, unknown) = notewaraq_store::authors::names(pages);
                         match chosen.clone() {
                             None => {
                                 ui.label(egui::RichText::new(crate::tl_id!("ui.find_by_author_hint")).color(t.text));
@@ -17388,9 +17388,9 @@ impl NoteCraftApp {
                                 ui.label(egui::RichText::new(heading).strong().color(t.strong));
                                 ui.separator();
                                 egui::ScrollArea::vertical().max_height(380.0).auto_shrink([false, true]).show(ui, |ui| {
-                                    for p in notecraft_store::authors::by(pages, who.as_deref()) {
-                                        let when = notecraft_store::recent::stamp(&p.page)
-                                            .and_then(|at| notecraft_model::time::long_from_iso(&notecraft_model::time::iso_from_secs(at)));
+                                    for p in notewaraq_store::authors::by(pages, who.as_deref()) {
+                                        let when = notewaraq_store::recent::stamp(&p.page)
+                                            .and_then(|at| notewaraq_model::time::long_from_iso(&notewaraq_model::time::iso_from_secs(at)));
                                         if result_row(ui, &t, &p.title, &p.notebook, &p.section, when.as_deref(), None) {
                                             go = Some(p.page.clone());
                                         }
@@ -17454,7 +17454,7 @@ impl NoteCraftApp {
                         });
                         ui.separator();
                         let needle = filter.trim().to_lowercase();
-                        let shown: Vec<&notecraft_store::recent::Edited> = items
+                        let shown: Vec<&notewaraq_store::recent::Edited> = items
                             .iter()
                             .filter(|e| {
                                 needle.is_empty()
@@ -17468,7 +17468,7 @@ impl NoteCraftApp {
                         }
                         egui::ScrollArea::vertical().max_height(380.0).auto_shrink([false, true]).show(ui, |ui| {
                             for e in shown {
-                                let when = notecraft_model::time::long_from_iso(&notecraft_model::time::iso_from_secs(e.at)).unwrap_or_default();
+                                let when = notewaraq_model::time::long_from_iso(&notewaraq_model::time::iso_from_secs(e.at)).unwrap_or_default();
                                 let note = (!e.stamped)
                                     .then_some(crate::tl_id!("ui.this_page_keeps_no_time_of_its_own_this_is_when_its_file_was_last_changed"));
                                 if result_row(ui, &t, &e.title, &e.notebook, &e.section, Some(&when), note) {
@@ -17495,7 +17495,7 @@ impl NoteCraftApp {
                 // above it in a narrow window. Selecting a row is how a version is looked at;
                 // Restore acts on the selected version only; Return to page or Escape leaves the
                 // page as it was.
-                let can_restore = notecraft_store::page::read_only(page).is_ok_and(|locked| !locked);
+                let can_restore = notewaraq_store::page::read_only(page).is_ok_and(|locked| !locked);
                 let mut restore: Option<String> = None;
                 // `Some(None)` selects the current page, `Some(Some(i))` saved version `i`.
                 let mut select: Option<Option<usize>> = None;
@@ -17541,7 +17541,7 @@ impl NoteCraftApp {
                         ui.set_width(width);
                         ui.horizontal(|ui| {
                             ui.label(egui::RichText::new(crate::tl_id!("ui.page_versions_2")).strong().size(18.0).color(t.strong));
-                            let title = notecraft_store::tree::read_node(page).map(|n| n.title).unwrap_or_default();
+                            let title = notewaraq_store::tree::read_node(page).map(|n| n.title).unwrap_or_default();
                             if !title.is_empty() {
                                 ui.label(egui::RichText::new(title).color(t.muted));
                             }
@@ -17597,7 +17597,7 @@ impl NoteCraftApp {
                                     if versions.is_empty() {
                                         ui.add_space(6.0);
                                         ui.label(
-                                            egui::RichText::new(crate::tl_id!("ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad"))
+                                            egui::RichText::new(crate::tl_id!("ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad"))
                                                 .small()
                                                 .color(t.muted),
                                         );
@@ -17678,7 +17678,7 @@ impl NoteCraftApp {
                                                         page,
                                                         &t,
                                                         None,
-                                                        &notecraft_model::justify::Justified::default(),
+                                                        &notewaraq_model::justify::Justified::default(),
                                                     );
                                                 }
                                             });
@@ -17720,7 +17720,7 @@ impl NoteCraftApp {
                         if let Some(version) = versions.get(n) {
                             // Compared with the page as it stands, unsaved words included.
                             let now = self.editor.as_ref().filter(|e| e.dir == *page).map(|e| e.body.clone());
-                            let now = now.or_else(|| notecraft_store::page::load_page(page).ok().map(|p| p.body)).unwrap_or_default();
+                            let now = now.or_else(|| notewaraq_store::page::load_page(page).ok().map(|p| p.body)).unwrap_or_default();
                             let comparing = preview.as_ref().is_some_and(|p| p.comparing);
                             match crate::versions::open(page, &version.id, &version.created, &now) {
                                 Ok(mut p) => {
@@ -18144,10 +18144,10 @@ impl NoteCraftApp {
         self
     }
 
-    /// Says where GridCraft is, or that it is not installed, instead of looking for it on this
+    /// Says where SheetsWaraq is, or that it is not installed, instead of looking for it on this
     /// machine. Tests use this so a table's spreadsheet buttons do not depend on the machine.
-    pub fn with_gridcraft(mut self, exe: Option<std::path::PathBuf>) -> Self {
-        self.gridcraft = exe;
+    pub fn with_sheetswaraq(mut self, exe: Option<std::path::PathBuf>) -> Self {
+        self.sheetswaraq = exe;
         self
     }
 
@@ -18196,10 +18196,10 @@ impl NoteCraftApp {
         let flag = |k: &str| p.get(k).and_then(Value::as_bool).unwrap_or(false);
         let text = |k: &str| p.get(k).and_then(Value::as_str);
         match method {
-            "engine.commands" => Ok(notecraft_engine::commands_json()),
+            "engine.commands" => Ok(notewaraq_engine::commands_json()),
             "engine.execute" => {
                 let id = text("command").ok_or("missing command")?;
-                let mut params = notecraft_engine::params_from_json(p.get("params"));
+                let mut params = notewaraq_engine::params_from_json(p.get("params"));
                 if id == "export.prepare" && !params.contains_key("body") && !params.contains_key("snapshot_path") {
                     if let Some(path) = params.get("path")
                         && let Ok(node) = self.session.resolve(path)
@@ -18223,7 +18223,7 @@ impl NoteCraftApp {
                 if self.editor.as_ref().is_some_and(|ed| !ed.dir.exists()) {
                     self.editor = None;
                 }
-                Ok(notecraft_engine::output_json(&out))
+                Ok(notewaraq_engine::output_json(&out))
             }
             "ui.inspect" => Ok(self.inspect(ctx)),
             "ui.window.reload" => Ok(json!({"reloaded": self.reload_conflicted_page()})),
@@ -18394,7 +18394,7 @@ impl NoteCraftApp {
                 e.blocks
                     .iter()
                     .filter_map(|b| match b {
-                        notecraft_formats::markdown::Block::Code { lang, text, .. } if lang == "mermaid" => Some(text.clone()),
+                        notewaraq_formats::markdown::Block::Code { lang, text, .. } if lang == "mermaid" => Some(text.clone()),
                         _ => None,
                     })
                     .collect()
@@ -18402,10 +18402,10 @@ impl NoteCraftApp {
             .unwrap_or_default();
         let in_page_counts = crate::diagramview::counts(ctx, &in_page, &self.tokens);
         let mut rows = Vec::new();
-        fn walk(app: &NoteCraftApp, n: &Node, depth: usize, rows: &mut Vec<Value>) {
+        fn walk(app: &NoteWaraqApp, n: &Node, depth: usize, rows: &mut Vec<Value>) {
             let open = app.open.contains(&n.path);
             rows.push(json!({
-                "path": notecraft_store::tree::display_path(n.path.strip_prefix(app.session.root()).unwrap_or(&n.path)).replace('\\', "/"),
+                "path": notewaraq_store::tree::display_path(n.path.strip_prefix(app.session.root()).unwrap_or(&n.path)).replace('\\', "/"),
                 "title": n.info.title,
                 "kind": n.info.kind.id(),
                 "format": n.info.format.map(|f| f.id()),
@@ -18459,10 +18459,10 @@ impl NoteCraftApp {
                     "title": h.title,
                     "trail": trail,
                     "source": match h.source {
-                        notecraft_store::search::Source::Page => "page",
-                        notecraft_store::search::Source::Alt => "alt",
-                        notecraft_store::search::Source::Picture => "picture",
-                        notecraft_store::search::Source::Handwriting => "handwriting",
+                        notewaraq_store::search::Source::Page => "page",
+                        notewaraq_store::search::Source::Alt => "alt",
+                        notewaraq_store::search::Source::Picture => "picture",
+                        notewaraq_store::search::Source::Handwriting => "handwriting",
                     },
                 })).collect::<Vec<_>>(),
             },
@@ -18516,16 +18516,16 @@ impl NoteCraftApp {
             },
             // The paper behind the pages, as the View tab's gallery sets it.
             "paper": self.paper_now().id(),
-            "paperSize": self.editor.as_ref().and_then(|e| e.paper_size).map_or_else(|| "auto".to_string(), notecraft_model::paper::Paper::write),
-            "ruleColour": self.editor.as_ref().and_then(|e| e.rule_colour).map(notecraft_model::NodeColor::id),
-            "pageColour": self.editor.as_ref().and_then(|e| e.colour).map(notecraft_model::NodeColor::id),
+            "paperSize": self.editor.as_ref().and_then(|e| e.paper_size).map_or_else(|| "auto".to_string(), notewaraq_model::paper::Paper::write),
+            "ruleColour": self.editor.as_ref().and_then(|e| e.rule_colour).map(notewaraq_model::NodeColor::id),
+            "pageColour": self.editor.as_ref().and_then(|e| e.colour).map(notewaraq_model::NodeColor::id),
             // The pen the Draw tab is set to, and the drawing it writes in.
             "ink": {
                 "pointer": self.pointer.id(),
                 "tool": self.pen().tool.id(),
                 "colour": self.pen().colour.hex(),
                 "width": self.pen().width,
-                "rack": notecraft_ink::rack::write(&self.rack),
+                "rack": notewaraq_ink::rack::write(&self.rack),
                 "nib": self.nib,
                 "sensitivity": self.sensitivity,
                 "holding": self.pad.as_ref().map_or(0, crate::inkpad::Pad::holding),
@@ -18568,8 +18568,8 @@ impl NoteCraftApp {
             // pressure at all, and `hardest` is the hardest press since the window opened.
             "pen": {"seen": self.stylus.sample().pen, "pressure": self.stylus.sample().pressure, "hardest": self.stylus.seen().0, "readings": self.stylus.seen().1},
             "defaultFormat": self.session.settings.global_format().0.id(),
-            // Where GridCraft is, when a table can be handed to it.
-            "gridcraft": self.gridcraft.as_ref().map(|p| p.to_string_lossy()),
+            // Where SheetsWaraq is, when a table can be handed to it.
+            "sheetswaraq": self.sheetswaraq.as_ref().map(|p| p.to_string_lossy()),
             // The code view: whether it is open, which of the page's files is picked, and
             // how much of that file is in hand.
             "codeView": {
@@ -18720,7 +18720,7 @@ impl NoteCraftApp {
         if watched.page {
             crate::fscache::forget_all();
             if let Some(ed) = self.editor.as_mut() {
-                ed.attachments = notecraft_store::assets::list(&ed.dir);
+                ed.attachments = notewaraq_store::assets::list(&ed.dir);
             }
         }
         // Another window's writes are looked for before anything typed or clicked here is acted
@@ -19085,8 +19085,8 @@ impl NoteCraftApp {
     }
 }
 
-fn table_from_gridcraft_csv(text: &str) -> Option<(notecraft_formats::markdown::Block, usize, usize)> {
-    let table = notecraft_formats::csv::to_table(text)?;
+fn table_from_sheetswaraq_csv(text: &str) -> Option<(notewaraq_formats::markdown::Block, usize, usize)> {
+    let table = notewaraq_formats::csv::to_table(text)?;
     let (rows, columns) = pageedit::table_size(&table).unwrap_or((0, 0));
     Some((table, rows, columns))
 }
@@ -19480,12 +19480,12 @@ mod alert_tests {
 
     #[test]
     fn portable_control_snapshots_unsaved_text_without_saving_the_source() {
-        let t = notecraft_store::testing::TempDir::new("portable-control");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("portable-control");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("books"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, Some(crate::LOGO_PNG)).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, Some(crate::LOGO_PNG)).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         let before = std::fs::read(sample.html_page.join("index.html")).expect("source");
         let editor = app.editor.as_mut().expect("editor");
@@ -19511,15 +19511,15 @@ mod alert_tests {
 
     #[test]
     fn opening_a_notebook_folder_displays_its_page_instead_of_the_previous_notebook() {
-        let t = notecraft_store::testing::TempDir::new("open-folder-content");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("open-folder-content");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let away = notecraft_store::ops::create_notebook(t.path(), "Away", Some(PageFormat::Html), &settings).expect("away notebook");
-        let section = notecraft_store::ops::create_node(&away, "Section", NodeKind::Section, None, &settings).expect("section");
-        let page = notecraft_store::ops::create_node(&section, "Away page", NodeKind::Page, None, &settings).expect("away page");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let away = notewaraq_store::ops::create_notebook(t.path(), "Away", Some(PageFormat::Html), &settings).expect("away notebook");
+        let section = notewaraq_store::ops::create_node(&away, "Section", NodeKind::Section, None, &settings).expect("section");
+        let page = notewaraq_store::ops::create_node(&section, "Away page", NodeKind::Page, None, &settings).expect("away page");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.md_page.to_string_lossy());
         assert!(app.editor.is_some());
         app.open_notebooks_from_folder(away);
@@ -19540,14 +19540,14 @@ mod alert_tests {
 
     #[test]
     fn opening_an_empty_notebook_folder_clears_the_previous_page() {
-        let t = notecraft_store::testing::TempDir::new("open-empty-folder-content");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("open-empty-folder-content");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let empty = t.path().join("Empty");
         std::fs::create_dir(&empty).expect("empty folder");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.md_page.to_string_lossy());
         assert!(app.editor.is_some());
         app.open_notebooks_from_folder(empty);
@@ -19562,9 +19562,9 @@ mod alert_tests {
     }
 
     #[test]
-    fn gridcraft_csv_read_back_preserves_quoted_cells_and_adds_columns() {
+    fn sheetswaraq_csv_read_back_preserves_quoted_cells_and_adds_columns() {
         let (table, rows, columns) =
-            table_from_gridcraft_csv("Item,Cost,Note\n\"Tea, green\",3.50,\"she said \"\"best\"\"\"\nPaper,12,\n").expect("CSV table");
+            table_from_sheetswaraq_csv("Item,Cost,Note\n\"Tea, green\",3.50,\"she said \"\"best\"\"\"\nPaper,12,\n").expect("CSV table");
         assert_eq!((rows, columns), (3, 3));
         let body = pageedit::to_body(PageFormat::Cmgfm, &[table]);
         assert!(body.contains("Tea, green"));
@@ -19573,38 +19573,38 @@ mod alert_tests {
 
     #[test]
     fn maximum_sensitivity_reaches_four_times_the_neutral_pen_width() {
-        assert_eq!(NoteCraftApp::sensitivity_width(0), 1.0);
-        assert_eq!(NoteCraftApp::sensitivity_width(50), 1.0);
-        assert_eq!(NoteCraftApp::sensitivity_width(100), 4.0);
+        assert_eq!(NoteWaraqApp::sensitivity_width(0), 1.0);
+        assert_eq!(NoteWaraqApp::sensitivity_width(50), 1.0);
+        assert_eq!(NoteWaraqApp::sensitivity_width(100), 4.0);
     }
 
     #[test]
     fn wheel_canvas_pan_ignores_ctrl_and_write_mode_but_keeps_horizontal_shift_scroll() {
-        assert_eq!(NoteCraftApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::NONE, false), egui::Vec2::ZERO);
-        assert_eq!(NoteCraftApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::NONE, true), egui::vec2(0.0, 42.0));
-        assert_eq!(NoteCraftApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::SHIFT, false), egui::vec2(42.0, 0.0));
-        assert_eq!(NoteCraftApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::CTRL, true), egui::Vec2::ZERO);
+        assert_eq!(NoteWaraqApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::NONE, false), egui::Vec2::ZERO);
+        assert_eq!(NoteWaraqApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::NONE, true), egui::vec2(0.0, 42.0));
+        assert_eq!(NoteWaraqApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::SHIFT, false), egui::vec2(42.0, 0.0));
+        assert_eq!(NoteWaraqApp::wheel_canvas_pan_delta(vec2(0.0, 42.0), Modifiers::CTRL, true), egui::Vec2::ZERO);
     }
 
     #[test]
     fn select_scroll_recovers_draw_pan_before_passing_the_rest_to_the_page() {
         let mut pan = -90.0;
-        assert_eq!(NoteCraftApp::recover_select_pan(&mut pan, -20.0), -20.0);
+        assert_eq!(NoteWaraqApp::recover_select_pan(&mut pan, -20.0), -20.0);
         assert_eq!(pan, -90.0);
-        assert_eq!(NoteCraftApp::recover_select_pan(&mut pan, 40.0), 0.0);
+        assert_eq!(NoteWaraqApp::recover_select_pan(&mut pan, 40.0), 0.0);
         assert_eq!(pan, -50.0);
-        assert_eq!(NoteCraftApp::recover_select_pan(&mut pan, 75.0), 25.0);
+        assert_eq!(NoteWaraqApp::recover_select_pan(&mut pan, 75.0), 25.0);
         assert_eq!(pan, 0.0);
-        assert_eq!(NoteCraftApp::recover_select_pan(&mut pan, 13.0), 13.0);
+        assert_eq!(NoteWaraqApp::recover_select_pan(&mut pan, 13.0), 13.0);
         let mut pan = 45.0;
-        assert_eq!(NoteCraftApp::recover_select_pan(&mut pan, -65.0), -20.0);
+        assert_eq!(NoteWaraqApp::recover_select_pan(&mut pan, -65.0), -20.0);
         assert_eq!(pan, 0.0);
     }
 
     #[test]
     fn fresh_preferences_start_with_neutral_sensitivity() {
-        let t = notecraft_store::testing::TempDir::new("default-sensitivity");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("default-sensitivity");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         assert_eq!(settings.get(SENSITIVITY_KEY), None);
         assert_eq!(settings.get(SENSITIVITY_KEY).and_then(|v| v.parse::<u8>().ok()).unwrap_or(DEFAULT_SENSITIVITY), 50);
         settings.set(SENSITIVITY_KEY, "100").expect("set");
@@ -19615,11 +19615,11 @@ mod alert_tests {
 
     #[test]
     fn an_alert_queues_behind_an_open_one_and_a_muted_key_is_never_queued() {
-        let t = notecraft_store::testing::TempDir::new("alerts");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("alerts");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         app.alert("first", "Title", "one");
         assert!(matches!(&app.dialog, Some(Dialog::Alert { key, .. }) if key == "first"), "the first alert opens");
@@ -19638,12 +19638,12 @@ mod alert_tests {
 
     #[test]
     fn a_permanently_muted_alert_is_not_opened() {
-        let t = notecraft_store::testing::TempDir::new("alerts-never");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("alerts-never");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         settings.set("pressure_unavailable_never", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         app.alert("pressure_unavailable", "Pressure", "not available");
         assert!(app.dialog.is_none(), "a permanent mute suppresses the dialog");
@@ -19652,11 +19652,11 @@ mod alert_tests {
 
     #[test]
     fn privacy_welcome_dialog_shows_on_first_launch() {
-        let t = notecraft_store::testing::TempDir::new("privacy-first-launch");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("privacy-first-launch");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         // Do NOT set privacy_welcome_seen - simulate first launch
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let app = NoteCraftApp::new(session);
+        let app = NoteWaraqApp::new(session);
 
         // Dialog should be shown because privacy_welcome_seen is not in settings
         assert!(matches!(app.dialog, Some(Dialog::FirstUseWizard { .. })), "PrivacyWelcome dialog should show on first launch");
@@ -19664,11 +19664,11 @@ mod alert_tests {
 
     #[test]
     fn privacy_welcome_dialog_does_not_show_after_dismissed() {
-        let t = notecraft_store::testing::TempDir::new("privacy-dismissed");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("privacy-dismissed");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let app = NoteCraftApp::new(session);
+        let app = NoteWaraqApp::new(session);
 
         // Dialog should not be shown because privacy_welcome_seen is set
         assert!(app.dialog.is_none(), "PrivacyWelcome dialog should not show after being dismissed");
@@ -19676,11 +19676,11 @@ mod alert_tests {
 
     #[test]
     fn choosing_a_notebooks_folder_moves_to_it_now() {
-        let t = notecraft_store::testing::TempDir::new("notebooks-folder-choice");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("notebooks-folder-choice");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         let chosen = t.path().join("chosen");
 
         app.apply_notebooks_root_choice(Some(&chosen));
@@ -19694,11 +19694,11 @@ mod alert_tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn new_version_leaves_the_first_use_state_alone() {
-        let t = notecraft_store::testing::TempDir::new("new-version-first-use");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("new-version-first-use");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         app.simulate_new_version(SIMULATED_NEW_VERSION);
 
@@ -19709,11 +19709,11 @@ mod alert_tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn simulated_new_version_shows_an_update_without_downloading() {
-        let t = notecraft_store::testing::TempDir::new("simulated-new-version");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("simulated-new-version");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         app.simulate_new_version(SIMULATED_NEW_VERSION);
 
@@ -19726,13 +19726,13 @@ mod alert_tests {
 
     #[test]
     fn after_a_change_the_window_lists_the_notebooks_in_the_new_folder() {
-        let t = notecraft_store::testing::TempDir::new("notebooks-folder-list");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("notebooks-folder-list");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         let chosen = t.path().join("chosen");
-        notecraft_store::ops::create_notebook(&chosen, "Research", None, &settings).expect("a notebook in the chosen folder");
+        notewaraq_store::ops::create_notebook(&chosen, "Research", None, &settings).expect("a notebook in the chosen folder");
 
         app.apply_notebooks_root_choice(Some(&chosen));
 
@@ -19744,32 +19744,32 @@ mod alert_tests {
 
     #[test]
     fn the_wizard_opens_once_after_install_and_not_for_later_versions() {
-        let t = notecraft_store::testing::TempDir::new("welcome-wizard-once");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("welcome-wizard-once");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let upgraded = Session::new(&t.path().join("notebooks"), settings.clone()).expect("upgraded session");
-        let upgraded = NoteCraftApp::new(upgraded).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+        let upgraded = NoteWaraqApp::new(upgraded).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(upgraded.dialog.is_none(), "an existing user is not shown the wizard again for a later version");
 
         // A fresh install opens the wizard at the welcome page; finishing it saves every answer.
-        let fresh = notecraft_store::Settings::at(t.path().join("fresh.toml"));
+        let fresh = notewaraq_store::Settings::at(t.path().join("fresh.toml"));
         let session = Session::new(&t.path().join("fresh-notebooks"), fresh.clone()).expect("fresh session");
-        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+        let mut app = NoteWaraqApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(matches!(app.dialog, Some(Dialog::FirstUseWizard { step: 0, .. })), "a fresh install starts at the welcome page");
         assert!(app.finish_first_use_wizard("none", PageFormat::Html, false).is_ok());
         assert_eq!(fresh.get("privacy_welcome_seen").as_deref(), Some("true"));
 
         let again = Session::new(&t.path().join("fresh-notebooks"), fresh).expect("reopened session");
-        let again = NoteCraftApp::new(again).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+        let again = NoteWaraqApp::new(again).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
         assert!(again.dialog.is_none(), "a finished wizard does not open again");
     }
 
     #[test]
     fn welcome_notebook_prompt_waits_until_the_privacy_dialog_closes() {
-        let t = notecraft_store::testing::TempDir::new("welcome-prompt-after-privacy");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("welcome-prompt-after-privacy");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let app = NoteCraftApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+        let app = NoteWaraqApp::new(session).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
 
         assert!(matches!(app.dialog, Some(Dialog::FirstUseWizard { step: 0, .. })), "the wizard opens at the logging step");
         assert!(app.queued_alerts.is_empty(), "the wizard is one window, so nothing waits behind it");
@@ -19777,23 +19777,23 @@ mod alert_tests {
 
     #[test]
     fn an_incomplete_first_use_wizard_is_not_marked_finished() {
-        let t = notecraft_store::testing::TempDir::new("welcome-wizard-incomplete");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("welcome-wizard-incomplete");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         assert!(app.finish_first_use_wizard("none", PageFormat::Cmgfm, true).is_err(), "missing bundled content is reported");
         assert_eq!(settings.get("privacy_welcome_seen"), None, "a failed Finish must not acknowledge incomplete setup");
         let restarted = Session::new(&t.path().join("notebooks"), settings).expect("restart");
-        assert!(matches!(NoteCraftApp::new(restarted).dialog, Some(Dialog::FirstUseWizard { .. })), "setup remains available on restart");
+        assert!(matches!(NoteWaraqApp::new(restarted).dialog, Some(Dialog::FirstUseWizard { .. })), "setup remains available on restart");
     }
 
     #[test]
     fn failed_welcome_notebook_generation_keeps_the_prompt_and_does_not_record_a_choice() {
-        let t = notecraft_store::testing::TempDir::new("welcome-prompt-failure");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("welcome-prompt-failure");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(|_, _| Err("copy failed".to_string()));
+        let mut app = NoteWaraqApp::new(session).with_welcome_notebook_setup(|_, _| Err("copy failed".to_string()));
 
         assert!(app.finish_first_use_wizard("none", PageFormat::Cmgfm, true).is_err());
 
@@ -19802,13 +19802,13 @@ mod alert_tests {
 
     #[test]
     fn the_wizard_installs_the_edition_for_the_chosen_format() {
-        let t = notecraft_store::testing::TempDir::new("welcome-wizard-format");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("welcome-wizard-format");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
         let installed_format = std::rc::Rc::new(std::cell::RefCell::new(String::new()));
         let recorder = installed_format.clone();
-        let mut app = NoteCraftApp::new(session).with_welcome_notebook_setup(move |root, format| {
+        let mut app = NoteWaraqApp::new(session).with_welcome_notebook_setup(move |root, format| {
             *recorder.borrow_mut() = format.to_string();
             let installed = root.join("welcome-to-notewaraq");
             std::fs::create_dir_all(installed.join("00-start/welcome")).map_err(|error| error.to_string())?;
@@ -19824,14 +19824,14 @@ mod alert_tests {
     /// `--first-use` writes `privacy_welcome_seen = ""` and keeps every other setting.
     #[test]
     fn first_use_flag_value_opens_setup_with_the_saved_choices() {
-        let t = notecraft_store::testing::TempDir::new("privacy-first-use-flag");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("privacy-first-use-flag");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "").expect("settings");
         settings.set("theme_mode", "dark").expect("settings");
         settings.set("telemetry_level", "warning").expect("save logging choice");
         settings.set_default_format(PageFormat::Cmgfm).expect("save format choice");
         let session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let app = NoteCraftApp::new(session);
+        let app = NoteWaraqApp::new(session);
         assert!(
             matches!(app.dialog, Some(Dialog::FirstUseWizard { step: 0, ref level, format: PageFormat::Cmgfm, .. }) if level == "warning"),
             "the reopened wizard starts with the saved logging level and format"
@@ -19841,25 +19841,25 @@ mod alert_tests {
 
     #[test]
     fn privacy_welcome_dialog_reappears_after_settings_file_deleted() {
-        let t = notecraft_store::testing::TempDir::new("privacy-reset");
+        let t = notewaraq_store::testing::TempDir::new("privacy-reset");
         let settings_path = t.path().join("settings.toml");
-        let settings = notecraft_store::Settings::at(settings_path.clone());
+        let settings = notewaraq_store::Settings::at(settings_path.clone());
         // Simulate persistent settings file with privacy_welcome_seen already set
         settings.set("privacy_welcome_seen", "true").expect("settings");
         settings.set("other_setting", "value").expect("settings");
 
         // Verify setting exists and dialog doesn't show
         let session1 = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let app1 = NoteCraftApp::new(session1);
+        let app1 = NoteWaraqApp::new(session1);
         assert!(app1.dialog.is_none(), "Dialog should not show when privacy_welcome_seen is set");
 
         // Removing the settings file resets all preferences.
         let _ = std::fs::remove_file(&settings_path);
 
         // Create new settings from deleted file (triggers fresh initialization)
-        let settings2 = notecraft_store::Settings::at(settings_path);
+        let settings2 = notewaraq_store::Settings::at(settings_path);
         let session2 = Session::new(&t.path().join("notebooks"), settings2).expect("session");
-        let app2 = NoteCraftApp::new(session2);
+        let app2 = NoteWaraqApp::new(session2);
 
         // Dialog should reappear because settings file is gone
         assert!(matches!(app2.dialog, Some(Dialog::FirstUseWizard { .. })), "PrivacyWelcome dialog should reappear when settings file is deleted");
@@ -19867,13 +19867,13 @@ mod alert_tests {
 
     #[test]
     fn delete_dialog_shows_for_notebook() {
-        let t = notecraft_store::testing::TempDir::new("delete-dialog-notebook");
+        let t = notewaraq_store::testing::TempDir::new("delete-dialog-notebook");
         let nb_path = t.path().join("test-notebook");
         std::fs::create_dir_all(&nb_path).expect("create notebook dir");
 
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(t.path(), settings).expect("session");
-        let _app = NoteCraftApp::new(session);
+        let _app = NoteWaraqApp::new(session);
 
         // Simulate triggering delete notebook dialog
         let dialog = Dialog::Delete { path: nb_path.clone(), title: "Test Notebook".to_string(), count: 0 };
@@ -19884,10 +19884,10 @@ mod alert_tests {
 
     #[test]
     fn delete_error_message_shown_on_deletion_failure() {
-        let t = notecraft_store::testing::TempDir::new("delete-error-feedback");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("delete-error-feedback");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(t.path(), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         // Simulate a failed delete operation by setting error status
         app.status = "The notebook could not be deleted: Permission denied".to_string();
@@ -19900,10 +19900,10 @@ mod alert_tests {
 
     #[test]
     fn delete_notebook_clears_editor_state() {
-        let t = notecraft_store::testing::TempDir::new("delete-clear-state");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("delete-clear-state");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(t.path(), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         // Verify initial state is empty
         assert!(app.editor.is_none(), "editor should start empty");
@@ -19921,10 +19921,10 @@ mod alert_tests {
 
     #[test]
     fn node_delete_error_shows_user_feedback() {
-        let t = notecraft_store::testing::TempDir::new("node-delete-error");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("node-delete-error");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let session = Session::new(t.path(), settings).expect("session");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
 
         // Simulate node.delete command failure
         app.status = "Could not delete: the operation failed".to_string();
@@ -19939,7 +19939,7 @@ mod alert_tests {
     /// usable icon and must not be reported as missing.
     #[test]
     fn an_svg_fallback_icon_is_accepted_everywhere() {
-        let t = notecraft_store::testing::TempDir::new("svg-fallback-icon");
+        let t = notewaraq_store::testing::TempDir::new("svg-fallback-icon");
         let page = t.path().to_path_buf();
         let assets = page.join("assets");
         std::fs::create_dir_all(&assets).expect("assets");
@@ -19957,12 +19957,12 @@ mod alert_tests {
 
     #[test]
     fn a_printout_added_in_its_own_container_can_be_undone_and_redone() {
-        let t = notecraft_store::testing::TempDir::new("printout-undo");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("printout-undo");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.md_page.to_string_lossy());
         let (blocks, boxes) = app.editor.as_ref().map(|e| (e.blocks.len(), e.boxes.len())).expect("a page is open");
 
@@ -19988,11 +19988,11 @@ mod alert_tests {
     }
 
     fn undo_after_a_printout_insert(html: bool) {
-        let t = notecraft_store::testing::TempDir::new("printout-undo-frames");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("printout-undo-frames");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let pdf = t.path().join("sheet.pdf");
         let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
         std::fs::write(
@@ -20000,17 +20000,17 @@ mod alert_tests {
             "%PDF-1.4\n1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<<>>>>\nendobj\n4 0 obj\n<</Length 33>>\nstream\n0.8 0.1 0.1 rg 20 20 100 100 re f\nendstream\nendobj\nxref\n0 5\n0000000000 65535 f \n0000000009 00000 n \n0000000054 00000 n \n0000000105 00000 n \n0000000199 00000 n \ntrailer\n<</Root 1 0 R/Size 5>>\nstartxref\n280\n%%EOF\n",
         )
         .expect("pdf");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1200.0, 760.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
         let shape =
-            |h: &egui_kittest::Harness<'_, NoteCraftApp>| h.state().editor.as_ref().map(|e| (e.blocks.clone(), e.boxes.clone())).expect("editor");
+            |h: &egui_kittest::Harness<'_, NoteWaraqApp>| h.state().editor.as_ref().map(|e| (e.blocks.clone(), e.boxes.clone())).expect("editor");
         let before = shape(&h);
         let dir = page.clone();
         add_printout(&mut h, &dir, &pdf);
@@ -20032,12 +20032,12 @@ mod alert_tests {
     fn printout_harness(
         html: bool,
         name: &str,
-    ) -> (notecraft_store::testing::TempDir, PathBuf, PathBuf, egui_kittest::Harness<'static, NoteCraftApp>) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    ) -> (notewaraq_store::testing::TempDir, PathBuf, PathBuf, egui_kittest::Harness<'static, NoteWaraqApp>) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let pdf = t.path().join("sheet.pdf");
         let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
         std::fs::write(
@@ -20045,12 +20045,12 @@ mod alert_tests {
             "%PDF-1.4\n1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<<>>>>\nendobj\n4 0 obj\n<</Length 33>>\nstream\n0.8 0.1 0.1 rg 20 20 100 100 re f\nendstream\nendobj\nxref\n0 5\n0000000000 65535 f \n0000000009 00000 n \n0000000054 00000 n \n0000000105 00000 n \n0000000199 00000 n \ntrailer\n<</Root 1 0 R/Size 5>>\nstartxref\n280\n%%EOF\n",
         )
         .expect("pdf");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1200.0, 760.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
@@ -20061,7 +20061,7 @@ mod alert_tests {
     /// the window's thread, which takes a few seconds on a slow CI runner: the tests waited five
     /// and then read the page whether or not it had finished, and failed now and then on macOS
     /// with the printout simply not there yet.
-    fn wait_for_printouts(h: &mut egui_kittest::Harness<'_, NoteCraftApp>) {
+    fn wait_for_printouts(h: &mut egui_kittest::Harness<'_, NoteWaraqApp>) {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
         while h.state().printouts_pending() > 0 && std::time::Instant::now() < deadline {
             h.step();
@@ -20072,7 +20072,7 @@ mod alert_tests {
     }
 
     /// Asks for a printout of `pdf` in `page` and waits for it: it is made in the background.
-    fn add_printout(h: &mut egui_kittest::Harness<'_, NoteCraftApp>, page: &Path, pdf: &Path) {
+    fn add_printout(h: &mut egui_kittest::Harness<'_, NoteWaraqApp>, page: &Path, pdf: &Path) {
         h.state_mut().add_file(page, pdf, FileChoice::Printout);
         wait_for_printouts(h);
         for _ in 0..3 {
@@ -20095,7 +20095,7 @@ mod alert_tests {
         let ed = h.state().editor.as_ref().expect("editor");
         assert!(ed.blocks.len() > before, "the printout went in once it was ready");
         assert!(
-            ed.blocks.iter().any(|b| matches!(b, notecraft_formats::Block::Image { src, .. } if src.contains(".printout-001.png"))),
+            ed.blocks.iter().any(|b| matches!(b, notewaraq_formats::Block::Image { src, .. } if src.contains(".printout-001.png"))),
             "its page is a picture in the page"
         );
     }
@@ -20135,23 +20135,23 @@ mod alert_tests {
             let (_t, page, pdf, mut h) = printout_harness(html, "printout-pages");
             std::fs::write(&pdf, pdf_of(3)).expect("a three-page pdf");
             let parent = page.parent().expect("section").to_path_buf();
-            let before = notecraft_store::tree::child_dirs(&parent);
+            let before = notewaraq_store::tree::child_dirs(&parent);
             let at = before.iter().position(|p| *p == page).expect("the page among its pages");
             h.state_mut().add_file(&page, &pdf, FileChoice::PrintoutPages);
             wait_for_printouts(&mut h);
             for _ in 0..3 {
                 h.step();
             }
-            let after = notecraft_store::tree::child_dirs(&parent);
+            let after = notewaraq_store::tree::child_dirs(&parent);
             assert_eq!(after.len(), before.len() + 3, "three new pages: {after:?} ({})", h.state().status);
-            let made: Vec<String> = after[at + 1..at + 4].iter().filter_map(|p| notecraft_store::tree::read_node(p)).map(|n| n.title).collect();
+            let made: Vec<String> = after[at + 1..at + 4].iter().filter_map(|p| notewaraq_store::tree::read_node(p)).map(|n| n.title).collect();
             assert_eq!(made, ["sheet.pdf, page 1 of 3", "sheet.pdf, page 2 of 3", "sheet.pdf, page 3 of 3"], "right after the page, in order");
             for (n, new) in after[at + 1..at + 4].iter().enumerate() {
-                let body = notecraft_store::page::load_page(new).expect("new page").body;
+                let body = notewaraq_store::page::load_page(new).expect("new page").body;
                 assert!(body.contains(&format!("From sheet.pdf, page {} of 3", n + 1)), "{body}");
-                let blocks = notecraft_formats::boxes::read(if html { PageFormat::Html } else { PageFormat::Cmgfm }, &body).0;
+                let blocks = notewaraq_formats::boxes::read(if html { PageFormat::Html } else { PageFormat::Cmgfm }, &body).0;
                 let src = blocks.iter().find_map(|b| match b {
-                    notecraft_formats::Block::Image { src, .. } => Some(src.clone()),
+                    notewaraq_formats::Block::Image { src, .. } => Some(src.clone()),
                     _ => None,
                 });
                 let src = src.unwrap_or_else(|| panic!("a picture on page {}: {body}", n + 1));
@@ -20159,22 +20159,22 @@ mod alert_tests {
             }
             let ed = h.state().editor.as_ref().expect("the page asked on is open");
             assert!(ed.body.contains("sheet.pdf"), "the document is attached");
-            assert_eq!(ed.body.matches("notecraft:").count(), 3, "a link to each new page:\n{}", ed.body);
+            assert_eq!(ed.body.matches("notewaraq:").count(), 3, "a link to each new page:\n{}", ed.body);
             let roots = vec![h.state().session.root().to_path_buf()];
             let links: Vec<String> = ed
                 .blocks
                 .iter()
                 .filter_map(|b| match b {
-                    notecraft_formats::Block::Paragraph(spans, _) => {
-                        spans.iter().find_map(|s| s.link.clone()).filter(|l| l.starts_with("notecraft:"))
+                    notewaraq_formats::Block::Paragraph(spans, _) => {
+                        spans.iter().find_map(|s| s.link.clone()).filter(|l| l.starts_with("notewaraq:"))
                     }
                     _ => None,
                 })
                 .collect();
-            let want: Vec<String> = after[at + 1..at + 4].iter().filter_map(|p| notecraft_store::links::page_uri(&roots, p)).collect();
+            let want: Vec<String> = after[at + 1..at + 4].iter().filter_map(|p| notewaraq_store::links::page_uri(&roots, p)).collect();
             assert_eq!(links, want, "each link reads back as the page it names");
             assert!(!ed.body.contains(".printout-"), "no pictures on the page asked on:\n{}", ed.body);
-            let left: Vec<String> = notecraft_store::assets::list(&page).into_iter().map(|(n, _)| n).filter(|n| n.contains(".printout-")).collect();
+            let left: Vec<String> = notewaraq_store::assets::list(&page).into_iter().map(|(n, _)| n).filter(|n| n.contains(".printout-")).collect();
             assert!(left.is_empty(), "the pictures left its folder: {left:?}");
         }
     }
@@ -20197,10 +20197,10 @@ mod alert_tests {
         h.state_mut().open_path(&other.to_string_lossy());
         wait_for_printouts(&mut h);
         assert_eq!(h.state().editor.as_ref().map(|e| e.dir.clone()), Some(other.clone()), "the other page is the one open");
-        let file = notecraft_store::tree::page_file(&page).expect("the first page's file").1;
+        let file = notewaraq_store::tree::page_file(&page).expect("the first page's file").1;
         let text = std::fs::read_to_string(file).expect("read");
         assert!(text.contains(".printout-001.png"), "the printout is in the page it was asked for:\n{text}");
-        let other_file = notecraft_store::tree::page_file(&other).expect("the other page's file").1;
+        let other_file = notewaraq_store::tree::page_file(&other).expect("the other page's file").1;
         assert!(!std::fs::read_to_string(other_file).expect("read").contains(".printout-001.png"), "and not in the other one");
     }
 
@@ -20214,11 +20214,11 @@ mod alert_tests {
     /// on drawing frame after frame with nothing happening.
     #[test]
     fn coming_back_further_down_than_the_page_reaches_leaves_the_window_still() {
-        let t = notecraft_store::testing::TempDir::new("reopen-past-the-end");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("reopen-past-the-end");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let lines: String = (1..=60).map(|n| format!("<p>line {n}</p>")).collect();
         let page = sample.html_page.to_string_lossy().into_owned();
         session.run("page.save", &params(&[("path", &page), ("body", &lines)])).expect("a page");
@@ -20227,7 +20227,7 @@ mod alert_tests {
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1200.0, 760.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), NoteCraftApp::new(session));
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), NoteWaraqApp::new(session));
         // Step until the window stops asking for frames. A fixed frame count assumed the window
         // settles within it, which a slow runner does not guarantee (issue #429). The cap still
         // catches a window that never settles.
@@ -20247,11 +20247,11 @@ mod alert_tests {
 
     #[test]
     fn the_window_opens_where_it_was_left() {
-        let t = notecraft_store::testing::TempDir::new("reopen-where-left");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("reopen-where-left");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("session");
-        notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         // A notebook elsewhere, opened beside the others, with a long page in it.
         let away = t.path().join("away");
         std::fs::create_dir_all(&away).expect("dir");
@@ -20262,13 +20262,13 @@ mod alert_tests {
         let lines: String = (1..=120).map(|n| format!("<p>line {n}</p>")).collect();
         session.run("page.save", &params(&[("path", &page.to_string_lossy()), ("body", &lines)])).expect("a long page");
 
-        let harness = |app: NoteCraftApp| {
+        let harness = |app: NoteWaraqApp| {
             egui_kittest::Harness::builder()
                 .with_size(vec2(1200.0, 760.0))
                 .with_accessibility_check(false)
-                .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app)
+                .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app)
         };
-        let mut h = harness(NoteCraftApp::new(session));
+        let mut h = harness(NoteWaraqApp::new(session));
         for _ in 0..5 {
             h.step();
         }
@@ -20300,7 +20300,7 @@ mod alert_tests {
 
         // And opens again, on the same settings.
         let session = Session::new(&t.path().join("notebooks"), settings.clone()).expect("again");
-        let mut h = harness(NoteCraftApp::new(session));
+        let mut h = harness(NoteWaraqApp::new(session));
         for _ in 0..10 {
             h.step();
         }
@@ -20358,11 +20358,11 @@ mod alert_tests {
             let line = {
                 let ed = h.state_mut().editor.as_mut().expect("editor");
                 if ed.boxes.is_empty() {
-                    ed.boxes = vec![notecraft_model::container::Container::new(0.0, 0.0, 600.0, ed.blocks.len())];
+                    ed.boxes = vec![notewaraq_model::container::Container::new(0.0, 0.0, 600.0, ed.blocks.len())];
                 }
                 let line = ed.blocks.len();
-                ed.blocks.push(notecraft_formats::Block::Paragraph(Vec::new(), Vec::new()));
-                ed.boxes = notecraft_model::container::append(&ed.boxes, line, 1, 300.0, 0.0, 0.0);
+                ed.blocks.push(notewaraq_formats::Block::Paragraph(Vec::new(), Vec::new()));
+                ed.boxes = notewaraq_model::container::append(&ed.boxes, line, 1, 300.0, 0.0, 0.0);
                 let index = ed.boxes.len() - 1;
                 (ed.boxes[index].x, ed.boxes[index].y) = (400.0, 2000.0);
                 ed.arranged = true;
@@ -20402,17 +20402,17 @@ mod alert_tests {
         let (_t, page, _pdf, mut h) = printout_harness(true, "autosave-background");
         h.state_mut().saver = crate::saver::Saver::with_writer(|dir, body| {
             std::thread::sleep(std::time::Duration::from_millis(400));
-            notecraft_store::page::save_body(dir, body).map_err(|e| e.to_string())
+            notewaraq_store::page::save_body(dir, body).map_err(|e| e.to_string())
         });
         {
             let ed = h.state_mut().editor.as_mut().expect("editor");
-            let (added, _) = notecraft_formats::boxes::read(ed.format, "Written in the background\n");
+            let (added, _) = notewaraq_formats::boxes::read(ed.format, "Written in the background\n");
             let at = ed.blocks.len();
             ed.blocks.extend(added.iter().cloned());
             if ed.boxes.is_empty() {
                 ed.arranged = false;
             } else {
-                ed.boxes = notecraft_model::container::append(&ed.boxes, at, added.len(), 300.0, 0.0, 0.0);
+                ed.boxes = notewaraq_model::container::append(&ed.boxes, at, added.len(), 300.0, 0.0, 0.0);
             }
             ed.rebuild_body();
             ed.dirty_since = Some(Instant::now() - AUTOSAVE_AFTER - std::time::Duration::from_millis(10));
@@ -20422,7 +20422,7 @@ mod alert_tests {
         assert!(frame.elapsed() < std::time::Duration::from_millis(250), "the frame the autosave fired in took {:?}", frame.elapsed());
         assert!(h.state().is_dirty(), "until it is written the page counts as unsaved");
         h.state_mut().save_now();
-        let file = notecraft_store::tree::page_file(&page).expect("the page's file").1;
+        let file = notewaraq_store::tree::page_file(&page).expect("the page's file").1;
         let text = std::fs::read_to_string(file).expect("read");
         assert!(text.contains("Written in the background"), "the words reached the file:\n{text}");
         assert!(!h.state().is_dirty(), "and the page is saved");
@@ -20437,10 +20437,10 @@ mod alert_tests {
             // A box with a line in it, moved to the right of the page's words, with the caret in it.
             let (index, line) = {
                 let ed = h.state_mut().editor.as_mut().expect("editor");
-                let (added, _) = notecraft_formats::boxes::read(ed.format, "Beside the words\n");
+                let (added, _) = notewaraq_formats::boxes::read(ed.format, "Beside the words\n");
                 let line = ed.blocks.len();
                 ed.blocks.extend(added.iter().cloned());
-                ed.boxes = notecraft_model::container::append(&ed.boxes, line, added.len(), 300.0, 0.0, 0.0);
+                ed.boxes = notewaraq_model::container::append(&ed.boxes, line, added.len(), 300.0, 0.0, 0.0);
                 let index = ed.boxes.len() - 1;
                 (ed.boxes[index].x, ed.boxes[index].y) = (900.0, 40.0);
                 ed.arranged = true;
@@ -20457,7 +20457,7 @@ mod alert_tests {
                 });
                 // Made here rather than by clicks and typing, so it is remembered here too, the
                 // way the window remembers a box the writer made.
-                NoteCraftApp::remember_step(ed);
+                NoteWaraqApp::remember_step(ed);
                 (index, line)
             };
             for _ in 0..3 {
@@ -20476,10 +20476,10 @@ mod alert_tests {
             let sheet = before[0].width;
             assert!(sheet > 300.0, "html={html}: the page's first box is wider than the narrow one: {before:?}");
             assert_eq!(moved.width, sheet, "html={html}: the box is widened to the sheet for the printout");
-            let range = notecraft_model::container::blocks_of(&ed.boxes, index);
+            let range = notewaraq_model::container::blocks_of(&ed.boxes, index);
             assert_eq!(range.start, line, "html={html}: the box's own line is still first");
             assert!(
-                ed.blocks[range].iter().any(|b| matches!(b, notecraft_formats::Block::Image { .. })),
+                ed.blocks[range].iter().any(|b| matches!(b, notewaraq_formats::Block::Image { .. })),
                 "html={html}: the printout's pages are in that box"
             );
             h.state_mut().undo();
@@ -20501,19 +20501,19 @@ mod keep_boxes_tests {
 
     /// A sample page split into two boxes, the second moved to the right, with the caret on
     /// its last line.
-    fn two_boxes(html: bool, name: &str) -> (notecraft_store::testing::TempDir, PathBuf, egui_kittest::Harness<'static, NoteCraftApp>) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    fn two_boxes(html: bool, name: &str) -> (notewaraq_store::testing::TempDir, PathBuf, egui_kittest::Harness<'static, NoteWaraqApp>) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
@@ -20522,7 +20522,7 @@ mod keep_boxes_tests {
             let n = ed.blocks.len();
             assert!(n >= 4, "the sample page has blocks to split");
             let first = n / 2;
-            ed.boxes = vec![notecraft_model::Container::new(0.0, 0.0, 600.0, first), notecraft_model::Container::new(900.0, 40.0, 300.0, n - first)];
+            ed.boxes = vec![notewaraq_model::Container::new(0.0, 0.0, 600.0, first), notewaraq_model::Container::new(900.0, 40.0, 300.0, n - first)];
             ed.arranged = true;
             let last = n - 1;
             ed.caret = ed.blocks.get(last).map(|b| pageedit::Caret {
@@ -20536,7 +20536,7 @@ mod keep_boxes_tests {
                 inline: None,
             });
             ed.rebuild_body();
-            NoteCraftApp::remember_step(ed);
+            NoteWaraqApp::remember_step(ed);
         }
         for _ in 0..3 {
             h.step();
@@ -20545,13 +20545,13 @@ mod keep_boxes_tests {
     }
 
     /// How many blocks the right-hand box holds now.
-    fn right_box(h: &egui_kittest::Harness<'static, NoteCraftApp>) -> usize {
+    fn right_box(h: &egui_kittest::Harness<'static, NoteWaraqApp>) -> usize {
         h.state().editor.as_ref().map(|e| e.boxes[1].blocks).expect("editor")
     }
 
     /// The arrangement after an insert: still two boxes, the right one where it was, every block
     /// counted, and the right box holding at least `grew` more blocks than the `was` it held.
-    fn assert_kept(h: &mut egui_kittest::Harness<'static, NoteCraftApp>, what: &str, was: usize, grew: usize) {
+    fn assert_kept(h: &mut egui_kittest::Harness<'static, NoteWaraqApp>, what: &str, was: usize, grew: usize) {
         for _ in 0..5 {
             h.step();
         }
@@ -20642,7 +20642,7 @@ mod keep_boxes_tests {
         // A local edit makes the window dirty; then the page changes on disk underneath it.
         h.state_mut().ribbon_act(ribbon::Act::Insert("space"));
         h.run_steps(1);
-        let (_format, file) = notecraft_store::tree::page_file(&page).expect("the page has a file");
+        let (_format, file) = notewaraq_store::tree::page_file(&page).expect("the page has a file");
         let mut text = std::fs::read_to_string(&file).expect("read the page");
         text.push_str("\n<p>changed elsewhere</p>\n");
         std::fs::write(&file, text).expect("write the page");
@@ -20755,7 +20755,7 @@ mod keep_boxes_tests {
         for html in [false, true] {
             let (_t, page, mut h) = two_boxes(html, "keep-boxes-ink");
             let was = right_box(&h);
-            let svg = notecraft_ink::svg::write(&notecraft_ink::Drawing::default(), notecraft_ink::svg::Flavour::Editable);
+            let svg = notewaraq_ink::svg::write(&notewaraq_ink::Drawing::default(), notewaraq_ink::svg::Flavour::Editable);
             std::fs::write(page.join("ink.svg"), svg).expect("ink");
             h.state_mut().sync_ink_reference();
             assert_kept(&mut h, &format!("html={html} ink"), was, 1);
@@ -20814,41 +20814,41 @@ mod keep_boxes_tests {
 #[cfg(test)]
 mod literal_formatting_tests {
     use super::*;
-    use notecraft_formats::{Block, Span};
+    use notewaraq_formats::{Block, Span};
 
     #[test]
     fn clear_formatting_keeps_literal_punctuation_through_save_and_reopen() {
-        let temp = notecraft_store::testing::TempDir::new("clear-literal-formatting");
-        let settings = notecraft_store::Settings::at(temp.path().join("settings.toml"));
+        let temp = notewaraq_store::testing::TempDir::new("clear-literal-formatting");
+        let settings = notewaraq_store::Settings::at(temp.path().join("settings.toml"));
         let mut session = Session::new(temp.path(), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let text = r"*literal* $5 or $6 [x](y) C:\Users\name";
         let original = vec![Block::Paragraph(vec![Span { text: text.into(), bold: true, ..Default::default() }], Vec::new())];
-        let body = notecraft_formats::blocks_to_html(&original);
+        let body = notewaraq_formats::blocks_to_html(&original);
         session.run("page.save", &params(&[("path", &sample.html_page.to_string_lossy()), ("body", &body)])).expect("save");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_page(&sample.html_page);
         let editor = app.editor.as_mut().expect("opened page");
         editor.caret = Some(pageedit::Caret { text: pageedit::caret_text(&editor.blocks[0]), ..Default::default() });
         app.clear_formatting();
         app.save_now();
-        let page = notecraft_store::page::load_page(&sample.html_page).expect("reopen");
-        let blocks = notecraft_formats::boxes::read(page.format, &page.body).0;
+        let page = notewaraq_store::page::load_page(&sample.html_page).expect("reopen");
+        let blocks = notewaraq_formats::boxes::read(page.format, &page.body).0;
         assert_eq!(blocks, vec![Block::Paragraph(vec![Span { text: text.into(), ..Default::default() }], Vec::new())]);
     }
 
-    fn opened_literal_page(blocks: &[Block], format: notecraft_model::PageFormat) -> (notecraft_store::testing::TempDir, NoteCraftApp, PathBuf) {
-        let temp = notecraft_store::testing::TempDir::new("literal-command-regression");
-        let settings = notecraft_store::Settings::at(temp.path().join("settings.toml"));
+    fn opened_literal_page(blocks: &[Block], format: notewaraq_model::PageFormat) -> (notewaraq_store::testing::TempDir, NoteWaraqApp, PathBuf) {
+        let temp = notewaraq_store::testing::TempDir::new("literal-command-regression");
+        let settings = notewaraq_store::Settings::at(temp.path().join("settings.toml"));
         let mut session = Session::new(temp.path(), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let path = match format {
-            notecraft_model::PageFormat::Html => sample.html_page,
-            notecraft_model::PageFormat::Cmgfm => sample.md_page,
+            notewaraq_model::PageFormat::Html => sample.html_page,
+            notewaraq_model::PageFormat::Cmgfm => sample.md_page,
         };
-        let body = notecraft_formats::boxes::write(format, blocks, None);
+        let body = notewaraq_formats::boxes::write(format, blocks, None);
         session.run("page.save", &params(&[("path", &path.to_string_lossy()), ("body", &body)])).expect("save");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_page(&path);
         (temp, app, path)
     }
@@ -20856,13 +20856,13 @@ mod literal_formatting_tests {
     #[test]
     fn reopening_refreshes_handwriting_only_after_pending_ink_is_saved() {
         for block_save in [false, true] {
-            let (temp, mut app, path) = opened_literal_page(&[], notecraft_model::PageFormat::Cmgfm);
+            let (temp, mut app, path) = opened_literal_page(&[], notewaraq_model::PageFormat::Cmgfm);
             let ink = path.join("ink.svg");
-            let mut drawing = notecraft_ink::Drawing::new(600.0, 800.0);
-            let mut stroke = notecraft_ink::Stroke::new(notecraft_ink::Tool::Highlighter, notecraft_ink::Rgb::BLACK, 8.0);
-            stroke.dabs = vec![notecraft_ink::Dab::new(100.0, 50.0, 1.0), notecraft_ink::Dab::new(180.0, 50.0, 1.0)];
+            let mut drawing = notewaraq_ink::Drawing::new(600.0, 800.0);
+            let mut stroke = notewaraq_ink::Stroke::new(notewaraq_ink::Tool::Highlighter, notewaraq_ink::Rgb::BLACK, 8.0);
+            stroke.dabs = vec![notewaraq_ink::Dab::new(100.0, 50.0, 1.0), notewaraq_ink::Dab::new(180.0, 50.0, 1.0)];
             drawing.strokes.push(stroke);
-            std::fs::write(&ink, notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("original ink");
+            std::fs::write(&ink, notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("original ink");
             app.open_page(&path);
             assert!(app.pad.as_mut().expect("pad").shift_below(0.0, 30.0), "move the stroke without saving");
             let before = std::fs::read(&ink).expect("before reopening");
@@ -20879,14 +20879,14 @@ mod literal_formatting_tests {
                 assert!(!reading.exists(), "do not read stale ink when a conflict prevents saving");
             } else {
                 assert_ne!(before, after, "opening flushed the pending ink");
-                assert!(notecraft_ocr::saved_at(&reading, &notecraft_ocr::fingerprint(&after)).is_some(), "OCR read the new drawing");
+                assert!(notewaraq_ocr::saved_at(&reading, &notewaraq_ocr::fingerprint(&after)).is_some(), "OCR read the new drawing");
             }
         }
     }
 
     #[test]
     fn clearing_cell_formatting_then_leaving_preserves_the_cell_text() {
-        for format in notecraft_model::PageFormat::ALL {
+        for format in notewaraq_model::PageFormat::ALL {
             let text = "*literal* $5 or $6";
             let original = vec![Block::Table {
                 head: vec![
@@ -20905,8 +20905,8 @@ mod literal_formatting_tests {
             ed.caret.as_mut().expect("caret").write(&mut ed.blocks[0]);
             assert_eq!(pageedit::cell_text(&ed.blocks[0], (0, 0)).as_deref(), Some(text));
             app.save_now();
-            let page = notecraft_store::page::load_page(&path).expect("reopen");
-            let blocks = notecraft_formats::boxes::read(format, &page.body).0;
+            let page = notewaraq_store::page::load_page(&path).expect("reopen");
+            let blocks = notewaraq_formats::boxes::read(format, &page.body).0;
             let Block::Table { head, .. } = &blocks[0] else { panic!("table") };
             assert_eq!(head[0], vec![Span { text: text.into(), ..Default::default() }]);
             let Block::Table { head: before, .. } = &original[0] else { panic!("table") };
@@ -20916,7 +20916,7 @@ mod literal_formatting_tests {
 
     #[test]
     fn copy_and_cut_keep_one_line_literal_text_and_rich_styles() {
-        for format in notecraft_model::PageFormat::ALL {
+        for format in notewaraq_model::PageFormat::ALL {
             let text = "*literal* $5 or $6";
             let original = vec![Block::Paragraph(vec![Span { text: text.into(), bold: true, ..Default::default() }], Vec::new())];
             let (_temp, mut app, _path) = opened_literal_page(&original, format);
@@ -20926,7 +20926,7 @@ mod literal_formatting_tests {
             app.clipboard("copy");
             assert_eq!(app.pending_copy.as_deref(), Some(text));
             assert_eq!(
-                notecraft_formats::markdown::parse(&notecraft_formats::html::to_markdown(app.pending_copy_html.as_deref().expect("html"))),
+                notewaraq_formats::markdown::parse(&notewaraq_formats::html::to_markdown(app.pending_copy_html.as_deref().expect("html"))),
                 original
             );
             assert_eq!(app.editor.as_ref().expect("editor").blocks, original);
@@ -20942,13 +20942,13 @@ mod literal_formatting_tests {
             Block::Paragraph(vec![Span { text: "*left*".into(), ..Default::default() }], Vec::new()),
             Block::Paragraph(vec![Span { text: "$5 or $6".into(), ..Default::default() }], Vec::new()),
         ];
-        let (_temp, mut app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
+        let (_temp, mut app, _path) = opened_literal_page(&blocks, notewaraq_model::PageFormat::Html);
         let ed = app.editor.as_mut().expect("editor");
         ed.across = Some(pageedit::Across { from: (0, 0), to: (1, pageedit::block_text(&ed.blocks[1]).len()) });
         app.clipboard("copy");
         assert_eq!(app.pending_copy.as_deref(), Some("*left*\n$5 or $6"));
         assert_eq!(
-            notecraft_formats::markdown::parse(&notecraft_formats::html::to_markdown(app.pending_copy_html.as_deref().expect("html"))),
+            notewaraq_formats::markdown::parse(&notewaraq_formats::html::to_markdown(app.pending_copy_html.as_deref().expect("html"))),
             blocks
         );
     }
@@ -20962,42 +20962,42 @@ mod structural_undo_tests {
     use super::*;
 
     /// A page with a line of words and a table under it, open in the window.
-    fn page_with_table(html: bool, name: &str) -> (notecraft_store::testing::TempDir, egui_kittest::Harness<'static, NoteCraftApp>) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    fn page_with_table(html: bool, name: &str) -> (notewaraq_store::testing::TempDir, egui_kittest::Harness<'static, NoteWaraqApp>) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
         let body = if html {
             "<p>Alpha</p><table><tr><th>A</th><th>B</th></tr><tr><td>one</td><td>two</td></tr></table>"
         } else {
             "Alpha\n\n| A | B |\n|---|---|\n| one | two |\n"
         };
-        notecraft_store::page::save_body(&page, body).expect("fixture");
-        let mut app = NoteCraftApp::new(session);
+        notewaraq_store::page::save_body(&page, body).expect("fixture");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
         (t, h)
     }
 
-    fn settle(h: &mut egui_kittest::Harness<'static, NoteCraftApp>) {
+    fn settle(h: &mut egui_kittest::Harness<'static, NoteWaraqApp>) {
         for _ in 0..5 {
             h.step();
         }
     }
 
-    fn blocks(h: &egui_kittest::Harness<'static, NoteCraftApp>) -> Vec<notecraft_formats::Block> {
+    fn blocks(h: &egui_kittest::Harness<'static, NoteWaraqApp>) -> Vec<notewaraq_formats::Block> {
         h.state().editor.as_ref().map(|e| e.blocks.clone()).expect("editor")
     }
 
-    fn put_caret(h: &mut egui_kittest::Harness<'static, NoteCraftApp>, block: usize, cell: Option<(usize, usize)>) {
+    fn put_caret(h: &mut egui_kittest::Harness<'static, NoteWaraqApp>, block: usize, cell: Option<(usize, usize)>) {
         let ed = h.state_mut().editor.as_mut().expect("editor");
         let text = match cell {
             Some(c) => pageedit::cell_text(&ed.blocks[block], c).unwrap_or_default(),
@@ -21008,7 +21008,7 @@ mod structural_undo_tests {
 
     /// Does `act`, checks it changed the page, then that one Undo puts the page back and one
     /// Redo does it again.
-    fn assert_undoable(h: &mut egui_kittest::Harness<'static, NoteCraftApp>, what: &str, act: ribbon::Act) {
+    fn assert_undoable(h: &mut egui_kittest::Harness<'static, NoteWaraqApp>, what: &str, act: ribbon::Act) {
         let before = blocks(h);
         h.state_mut().ribbon_act(act);
         settle(h);
@@ -21045,7 +21045,7 @@ mod structural_undo_tests {
                 ("delete column", E::DeleteColumn),
             ] {
                 let (_t, mut h) = page_with_table(html, "undo-table-edit");
-                let table = blocks(&h).iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
+                let table = blocks(&h).iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
                 put_caret(&mut h, table, Some((1, 0)));
                 assert_undoable(&mut h, &format!("html={html} {name}"), ribbon::Act::Table(edit));
             }
@@ -21056,7 +21056,7 @@ mod structural_undo_tests {
     /// formats, and the page saves and reopens without it. The caret lands on a real line.
     #[test]
     fn delete_table_takes_the_whole_table_out_and_can_be_undone() {
-        use notecraft_formats::Block;
+        use notewaraq_formats::Block;
         for html in [false, true] {
             let (_t, mut h) = page_with_table(html, "delete-table");
             let table = blocks(&h).iter().position(|b| matches!(b, Block::Table { .. })).expect("a table");
@@ -21082,7 +21082,7 @@ mod structural_undo_tests {
     /// outside a table changes nothing.
     #[test]
     fn delete_table_on_a_table_only_page_and_outside_a_table() {
-        use notecraft_formats::Block;
+        use notewaraq_formats::Block;
         let (_t, mut h) = page_with_table(false, "delete-only-table");
         put_caret(&mut h, 0, None);
         let before = blocks(&h);
@@ -21107,7 +21107,7 @@ mod structural_undo_tests {
     #[test]
     fn a_table_change_after_writing_in_its_cell_is_a_step_of_its_own() {
         let (_t, mut h) = page_with_table(false, "undo-table-after-typing");
-        let table = blocks(&h).iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
+        let table = blocks(&h).iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
         put_caret(&mut h, table, Some((1, 0)));
         settle(&mut h);
         h.state_mut().insert_in_page("X");
@@ -21126,7 +21126,7 @@ mod structural_undo_tests {
     /// merged cell when the page is saved and opened again.
     #[test]
     fn merge_and_split_cells_keep_the_words_and_can_be_undone() {
-        use notecraft_formats::Block;
+        use notewaraq_formats::Block;
         for html in [false, true] {
             let (_t, mut h) = page_with_table(html, "merge-cells");
             let table = blocks(&h).iter().position(|b| matches!(b, Block::Table { .. })).expect("a table");
@@ -21145,7 +21145,7 @@ mod structural_undo_tests {
             assert_eq!(ed.caret.as_ref().and_then(|c| c.cell), Some((1, 0)), "html={html}: the caret is in the merged cell");
             h.state_mut().save_page_now();
             let dir = h.state().editor.as_ref().map(|e| e.dir.clone()).expect("dir");
-            let kept = notecraft_store::page::table_columns(&dir).expect("columns");
+            let kept = notewaraq_store::page::table_columns(&dir).expect("columns");
             let file = std::fs::read_to_string(if html { dir.join("index.html") } else { dir.join("index.md") }).unwrap_or_default();
             assert_eq!(kept.spans(table), &[((1, 0), (1, 2))], "html={html}: saved with the page; status {:?}\n{file}", h.state().status());
 
@@ -21188,7 +21188,7 @@ mod structural_undo_tests {
     #[test]
     fn merge_cells_needs_two_cells() {
         let (_t, mut h) = page_with_table(false, "merge-one-cell");
-        let table = blocks(&h).iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
+        let table = blocks(&h).iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
         put_caret(&mut h, table, Some((1, 0)));
         let before = blocks(&h);
         let could_undo = h.state().editor.as_ref().expect("editor").history.can_undo();
@@ -21209,28 +21209,28 @@ mod structural_undo_tests {
 #[cfg(test)]
 mod table_width_tests {
     use super::*;
-    use notecraft_model::tablecols;
+    use notewaraq_model::tablecols;
 
-    type H = egui_kittest::Harness<'static, NoteCraftApp>;
+    type H = egui_kittest::Harness<'static, NoteWaraqApp>;
 
     /// An HTML page with a line and a table under it whose two columns were dragged to 210 and
     /// 290, open in the window.
-    fn page(name: &str) -> (notecraft_store::testing::TempDir, PathBuf, H) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    fn page(name: &str) -> (notewaraq_store::testing::TempDir, PathBuf, H) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
         let page = sample.html_page.clone();
-        notecraft_store::page::save_body(&page, "<p>Alpha</p><table><tr><th>Wide</th><th>Narrow</th></tr><tr><td>A</td><td>B</td></tr></table>")
+        notewaraq_store::page::save_body(&page, "<p>Alpha</p><table><tr><th>Wide</th><th>Narrow</th></tr><tr><td>A</td><td>B</td></tr></table>")
             .expect("fixture");
-        notecraft_store::page::set_table_columns(&page, &tablecols::parse("1:210,290")).expect("widths");
-        let mut app = NoteCraftApp::new(session);
+        notewaraq_store::page::set_table_columns(&page, &tablecols::parse("1:210,290")).expect("widths");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         settle(&mut h);
         assert_eq!(widths(&h).of(1), Some([210.0, 290.0].as_slice()), "the page opened with its widths");
         (t, page, h)
@@ -21260,14 +21260,14 @@ mod table_width_tests {
         settle(&mut h);
         let want = [pageedit::COLUMN_W, 210.0, 290.0];
         assert_eq!(widths(&h).of(1), Some(want.as_slice()), "Wide and Narrow keep their widths, the new column the usual one");
-        let saved = notecraft_store::page::table_columns(&page).expect("saved widths");
+        let saved = notewaraq_store::page::table_columns(&page).expect("saved widths");
         assert_eq!(saved.of(1), Some(want.as_slice()), "and the page's file says so");
 
         // Undo puts the widths back with the column, and Redo brings both again.
         h.state_mut().undo();
         settle(&mut h);
         assert_eq!(widths(&h).of(1), Some([210.0, 290.0].as_slice()), "undo puts the widths back");
-        assert_eq!(notecraft_store::page::table_columns(&page).expect("saved").of(1), Some([210.0, 290.0].as_slice()));
+        assert_eq!(notewaraq_store::page::table_columns(&page).expect("saved").of(1), Some([210.0, 290.0].as_slice()));
         h.state_mut().redo();
         settle(&mut h);
         assert_eq!(widths(&h).of(1), Some(want.as_slice()), "redo brings them again");
@@ -21325,12 +21325,12 @@ mod table_width_tests {
         h.key_press(egui::Key::Enter);
         settle(&mut h);
         let ed = h.state().editor.as_ref().expect("editor");
-        assert!(matches!(ed.blocks.get(2), Some(notecraft_formats::Block::Table { .. })), "the table moved down a block: {:?}", ed.blocks);
+        assert!(matches!(ed.blocks.get(2), Some(notewaraq_formats::Block::Table { .. })), "the table moved down a block: {:?}", ed.blocks);
         assert_eq!(widths(&h).of(2), Some([210.0, 290.0].as_slice()), "its widths moved with it");
         assert_eq!(widths(&h).of(1), None, "and the new line has none");
         settle(&mut h);
         h.state_mut().save();
-        let saved = notecraft_store::page::table_columns(&page).expect("saved widths");
+        let saved = notewaraq_store::page::table_columns(&page).expect("saved widths");
         assert_eq!(saved.of(2), Some([210.0, 290.0].as_slice()), "the page's file follows: {saved:?}");
     }
 }
@@ -21341,7 +21341,7 @@ mod table_width_tests {
 mod table_sort_tests {
     use super::*;
 
-    type H = egui_kittest::Harness<'static, NoteCraftApp>;
+    type H = egui_kittest::Harness<'static, NoteWaraqApp>;
 
     fn settle(h: &mut H) {
         for _ in 0..5 {
@@ -21351,7 +21351,7 @@ mod table_sort_tests {
 
     fn names(h: &H) -> Vec<String> {
         let ed = h.state().editor.as_ref().expect("editor");
-        let Some(notecraft_formats::Block::Table { rows, .. }) = ed.blocks.iter().find(|b| matches!(b, notecraft_formats::Block::Table { .. }))
+        let Some(notewaraq_formats::Block::Table { rows, .. }) = ed.blocks.iter().find(|b| matches!(b, notewaraq_formats::Block::Table { .. }))
         else {
             panic!("a table");
         };
@@ -21361,28 +21361,28 @@ mod table_sort_tests {
     #[test]
     fn sort_from_the_ribbon_saves_and_undoes() {
         for html in [false, true] {
-            let t = notecraft_store::testing::TempDir::new("table-sort");
-            let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+            let t = notewaraq_store::testing::TempDir::new("table-sort");
+            let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
             settings.set("privacy_welcome_seen", "true").expect("settings");
             let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-            let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+            let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
             let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
             let body = if html {
                 "<table><tr><th>Fruit</th><th>Count</th></tr><tr><td>pear</td><td>3</td></tr><tr><td><b>apple</b></td><td>10</td></tr><tr><td>fig</td><td>2</td></tr></table>"
             } else {
                 "| Fruit | Count |\n|---|---|\n| pear | 3 |\n| **apple** | 10 |\n| fig | 2 |\n"
             };
-            notecraft_store::page::save_body(&page, body).expect("fixture");
-            let mut app = NoteCraftApp::new(session);
+            notewaraq_store::page::save_body(&page, body).expect("fixture");
+            let mut app = NoteWaraqApp::new(session);
             app.open_path(&page.to_string_lossy());
             let mut h = egui_kittest::Harness::builder()
                 .with_size(vec2(1400.0, 800.0))
                 .with_accessibility_check(false)
-                .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+                .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
             settle(&mut h);
             {
                 let ed = h.state_mut().editor.as_mut().expect("editor");
-                let at = ed.blocks.iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
+                let at = ed.blocks.iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
                 let text = pageedit::cell_text(&ed.blocks[at], (1, 0)).unwrap_or_default();
                 ed.caret = Some(pageedit::Caret {
                     block: at,
@@ -21400,7 +21400,7 @@ mod table_sort_tests {
             settle(&mut h);
             assert_eq!(names(&h), ["apple", "fig", "pear"], "html={html}: sorted by the caret's column");
             h.state_mut().save();
-            let saved = notecraft_store::page::load_page(&page).expect("load").body;
+            let saved = notewaraq_store::page::load_page(&page).expect("load").body;
             let (a, f, p) = (saved.find("apple").expect("apple"), saved.find("fig").expect("fig"), saved.find("pear").expect("pear"));
             assert!(a < f && f < p, "html={html}: the file has the new order:\n{saved}");
             assert!(saved.contains(if html { "<b>apple</b>" } else { "**apple**" }), "html={html}: and the formatting:\n{saved}");
@@ -21477,7 +21477,7 @@ mod picture_turn_tests {
     use super::*;
     use crate::turn::Turn;
 
-    type H = egui_kittest::Harness<'static, NoteCraftApp>;
+    type H = egui_kittest::Harness<'static, NoteWaraqApp>;
 
     fn settle(h: &mut H) {
         for _ in 0..5 {
@@ -21490,7 +21490,7 @@ mod picture_turn_tests {
         ed.blocks
             .iter()
             .find_map(|b| match b {
-                notecraft_formats::Block::Image { src, width, height, .. } => Some((src.clone(), *width, *height)),
+                notewaraq_formats::Block::Image { src, width, height, .. } => Some((src.clone(), *width, *height)),
                 _ => None,
             })
             .expect("a picture")
@@ -21504,31 +21504,31 @@ mod picture_turn_tests {
     #[test]
     fn a_picture_is_turned_into_a_new_file_and_undo_puts_the_old_one_back() {
         for html in [true, false] {
-            let t = notecraft_store::testing::TempDir::new("picture-turn");
-            let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+            let t = notewaraq_store::testing::TempDir::new("picture-turn");
+            let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
             settings.set("privacy_welcome_seen", "true").expect("settings");
             let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-            let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
+            let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
             let page = if html { sample.html_page.clone() } else { sample.md_page.clone() };
             let mut png = std::io::Cursor::new(Vec::new());
             image::DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(30, 20, image::Rgba([0, 120, 255, 255])))
                 .write_to(&mut png, image::ImageFormat::Png)
                 .expect("png");
-            let src = notecraft_store::assets::attach_bytes(&page, "pic.png", &png.into_inner()).expect("attach");
+            let src = notewaraq_store::assets::attach_bytes(&page, "pic.png", &png.into_inner()).expect("attach");
             let body = if html { format!("<p>Alpha</p><p><img src=\"{src}\" alt=\"Pic\"></p>") } else { format!("Alpha\n\n![Pic]({src})\n") };
-            notecraft_store::page::save_body(&page, &body).expect("fixture");
-            let mut app = NoteCraftApp::new(session);
+            notewaraq_store::page::save_body(&page, &body).expect("fixture");
+            let mut app = NoteWaraqApp::new(session);
             app.open_path(&page.to_string_lossy());
             let mut h: H = egui_kittest::Harness::builder()
                 .with_size(vec2(1400.0, 800.0))
                 .with_accessibility_check(false)
-                .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+                .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
             settle(&mut h);
             {
                 // A size of its own, as a resize gives it, to see it swapped.
                 let ed = h.state_mut().editor.as_mut().expect("editor");
                 for b in &mut ed.blocks {
-                    if let notecraft_formats::Block::Image { width, height, .. } = b {
+                    if let notewaraq_formats::Block::Image { width, height, .. } = b {
                         *width = Some(60.0);
                         *height = Some(40.0);
                     }
@@ -21545,7 +21545,7 @@ mod picture_turn_tests {
             assert_eq!(size_of(&page, &turned), (20, 30), "html={html}: the copy is turned");
             assert_eq!(size_of(&page, &src), (30, 20), "html={html}: and the original is untouched");
             h.state_mut().save_page_now();
-            assert!(notecraft_store::page::load_page(&page).expect("load").body.contains("pic-rotated.png"), "html={html}: saved");
+            assert!(notewaraq_store::page::load_page(&page).expect("load").body.contains("pic-rotated.png"), "html={html}: saved");
 
             h.state_mut().undo();
             settle(&mut h);
@@ -21573,8 +21573,8 @@ mod recent_range_tests {
     /// back from it, today included.
     #[test]
     fn ranges_begin_at_the_users_midnight() {
-        let now = notecraft_model::time::secs_from_iso("2026-11-15T20:30:00Z").expect("now");
-        let at = |iso: &str| notecraft_model::time::secs_from_iso(iso);
+        let now = notewaraq_model::time::secs_from_iso("2026-11-15T20:30:00Z").expect("now");
+        let at = |iso: &str| notewaraq_model::time::secs_from_iso(iso);
         assert_eq!(RecentRange::Today.since(now, 0), at("2026-11-15T00:00:00Z"));
         // Denver, seven hours behind: its midnight is 07:00 UTC.
         assert_eq!(RecentRange::Today.since(now, -7 * 3600), at("2026-11-15T07:00:00Z"));
@@ -21587,7 +21587,7 @@ mod recent_range_tests {
 #[cfg(test)]
 mod band_title_tests {
     use super::{Node, NodeKind, band_title_centre, search_trail};
-    use notecraft_store::tree::NodeInfo;
+    use notewaraq_store::tree::NodeInfo;
     use std::path::{Path, PathBuf};
 
     fn node(kind: NodeKind, path: &str, title: &str, children: Vec<Node>) -> Node {
@@ -21644,22 +21644,22 @@ mod band_title_tests {
 mod canvas_pan_tests {
     use super::*;
 
-    type H = egui_kittest::Harness<'static, NoteCraftApp>;
+    type H = egui_kittest::Harness<'static, NoteWaraqApp>;
 
     /// The sample notebook with its HTML page open and a pen in hand, which pans the canvas.
-    fn drawing(name: &str) -> (notecraft_store::testing::TempDir, notecraft_engine::sample::Sample, H) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    fn drawing(name: &str) -> (notewaraq_store::testing::TempDir, notewaraq_engine::sample::Sample, H) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         app.pointer = ribbon::Pointer::Draw;
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         settle(&mut h);
         (t, sample, h)
     }
@@ -21733,9 +21733,9 @@ mod canvas_pan_tests {
         let (_t, _sample, mut h) = drawing("pan-to-ink-above");
         {
             let pad = h.state_mut().pad.as_mut().expect("a pad for the page");
-            let mut stroke = notecraft_ink::Stroke::new(notecraft_ink::Tool::Pen, notecraft_ink::Rgb(0, 0, 0), 2.0);
-            stroke.add(notecraft_ink::Dab::new(100.0, -400.0, 1.0));
-            stroke.add(notecraft_ink::Dab::new(140.0, -380.0, 1.0));
+            let mut stroke = notewaraq_ink::Stroke::new(notewaraq_ink::Tool::Pen, notewaraq_ink::Rgb(0, 0, 0), 2.0);
+            stroke.add(notewaraq_ink::Dab::new(100.0, -400.0, 1.0));
+            stroke.add(notewaraq_ink::Dab::new(140.0, -380.0, 1.0));
             pad.drawing.add(stroke);
         }
         settle(&mut h);
@@ -21787,20 +21787,20 @@ mod canvas_pan_tests {
 mod page_open_tests {
     use super::*;
 
-    type H = egui_kittest::Harness<'static, NoteCraftApp>;
+    type H = egui_kittest::Harness<'static, NoteWaraqApp>;
 
-    fn window(name: &str) -> (notecraft_store::testing::TempDir, notecraft_engine::sample::Sample, H) {
-        let t = notecraft_store::testing::TempDir::new(name);
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+    fn window(name: &str) -> (notewaraq_store::testing::TempDir, notewaraq_engine::sample::Sample, H) {
+        let t = notewaraq_store::testing::TempDir::new(name);
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
@@ -21970,16 +21970,16 @@ mod page_open_tests {
 
     #[test]
     fn ink_conversion_moves_saved_table_and_paragraph_layout_with_their_blocks() {
-        use notecraft_ink::{Dab, Rgb, Stroke, Tool};
-        use notecraft_model::{justify, tablecols};
+        use notewaraq_ink::{Dab, Rgb, Stroke, Tool};
+        use notewaraq_model::{justify, tablecols};
 
         let (_t, sample, mut h) = window("ink-text-table-layout");
         let page = &sample.md_page;
-        notecraft_store::page::save_body(page, "![Ink](ink.svg)\n\n| A | B |\n| --- | --- |\n| C | D |\n\nParagraph\n").expect("page");
-        notecraft_store::page::set_table_columns(page, &tablecols::parse("1:210,290")).expect("table widths");
+        notewaraq_store::page::save_body(page, "![Ink](ink.svg)\n\n| A | B |\n| --- | --- |\n| C | D |\n\nParagraph\n").expect("page");
+        notewaraq_store::page::set_table_columns(page, &tablecols::parse("1:210,290")).expect("table widths");
         let mut marked = justify::Justified::default();
         marked.set_align(2, Some(justify::Align::Center));
-        notecraft_store::page::set_justified(page, &marked).expect("paragraph layout");
+        notewaraq_store::page::set_justified(page, &marked).expect("paragraph layout");
         let mut pad = crate::inkpad::Pad::of_page(page);
         let mut stroke = Stroke::new(Tool::Pen, Rgb(0, 0, 0), 4.0);
         stroke.dabs.extend([Dab::new(120.0, 40.0, 0.5), Dab::new(150.0, 40.0, 0.5)]);
@@ -21987,19 +21987,19 @@ mod page_open_tests {
         pad.save().expect("ink file");
 
         h.state_mut().open_page(page);
-        let assert_layout = |app: &NoteCraftApp, table: usize, paragraph: usize| {
+        let assert_layout = |app: &NoteWaraqApp, table: usize, paragraph: usize| {
             let ed = app.editor.as_ref().expect("editor");
-            assert!(matches!(ed.blocks[table], notecraft_formats::Block::Table { .. }), "the table is at {table}");
+            assert!(matches!(ed.blocks[table], notewaraq_formats::Block::Table { .. }), "the table is at {table}");
             assert_eq!(ed.columns.of(table), Some([210.0, 290.0].as_slice()), "table widths move with the table");
             assert_eq!(ed.justified.align_of(paragraph), Some(justify::Align::Center), "alignment moves with the paragraph");
-            assert_eq!(notecraft_store::page::table_columns(page).expect("saved widths").of(table), ed.columns.of(table));
-            assert_eq!(notecraft_store::page::justified(page).expect("saved alignment").align_of(paragraph), ed.justified.align_of(paragraph));
+            assert_eq!(notewaraq_store::page::table_columns(page).expect("saved widths").of(table), ed.columns.of(table));
+            assert_eq!(notewaraq_store::page::justified(page).expect("saved alignment").align_of(paragraph), ed.justified.align_of(paragraph));
         };
         assert_layout(h.state(), 1, 2);
         let pad = h.state_mut().pad.as_mut().expect("page ink");
         pad.hold_touching((100.0, 20.0, 170.0, 60.0));
         let bounds = pad.held_bounds().expect("ink selected");
-        let (_, file) = notecraft_store::tree::page_file(page).expect("page file");
+        let (_, file) = notewaraq_store::tree::page_file(page).expect("page file");
         let blocked_write = file.with_extension("tmp-write");
         std::fs::create_dir(&blocked_write).expect("block the page save");
         let original_ink = std::fs::read(page.join("ink.svg")).expect("original ink");
@@ -22010,7 +22010,7 @@ mod page_open_tests {
         assert_layout(h.state(), 1, 2);
         std::fs::remove_dir(&blocked_write).expect("allow the page save");
         assert!(h.state_mut().insert_ink_text("Reviewed handwriting", bounds, false));
-        let saved = notecraft_store::page::load_page(page).expect("read page before the next frame");
+        let saved = notewaraq_store::page::load_page(page).expect("read page before the next frame");
         assert!(saved.body.contains("Reviewed handwriting"), "replacement text reaches the page before the ink is removed");
         assert!(!saved.body.contains("ink.svg"), "the saved body and shifted layout must agree before the next frame");
         assert!(!page.join("ink.svg").exists(), "successful conversion removes the original ink");
@@ -22036,8 +22036,8 @@ mod page_open_tests {
     #[test]
     fn the_new_page_font_and_size_come_from_the_options() {
         let (_t, sample, mut h) = window("new-page-options");
-        let t = notecraft_store::testing::TempDir::new("new-page-options-settings");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("new-page-options-settings");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         assert_eq!(page_prefs_in(&settings).body_size, 14, "the default size is 14 points");
         assert_eq!(page_prefs_in(&settings).body_font, backstage::BodyFont::NotoSans, "the default font is Noto Sans");
         settings.set(BODY_FONT_KEY, "interface").expect("font");
@@ -22156,18 +22156,18 @@ mod tabs_layout_tests {
     /// crawled. The tabs come from the tree the window already holds.
     #[test]
     fn the_section_tabs_do_not_read_the_notebooks_from_disk_each_frame() {
-        let t = notecraft_store::testing::TempDir::new("tabs-layout-reads");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("tabs-layout-reads");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
         let mut session = Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         app.tabs_layout = true;
         let mut h = egui_kittest::Harness::builder()
             .with_size(vec2(1400.0, 800.0))
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         for _ in 0..5 {
             h.step();
         }
@@ -22283,7 +22283,7 @@ mod tabs_layout_tests {
 #[cfg(test)]
 mod search_hit_tests {
     use super::find_words_in_blocks;
-    use notecraft_formats::{Block, Span};
+    use notewaraq_formats::{Block, Span};
 
     fn para(text: &str) -> Block {
         Block::Paragraph(vec![Span { text: text.into(), ..Default::default() }], Vec::new())
@@ -22309,7 +22309,7 @@ mod search_hit_tests {
     }
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Live captions for `ui.inspect`; null where there are none (the web and Android).
     fn live_captions_inspect(&self) -> Value {
         #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]

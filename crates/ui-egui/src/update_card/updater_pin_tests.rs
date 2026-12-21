@@ -4,24 +4,24 @@ use std::sync::Arc;
 
 use super::tests::{newer, settle};
 use super::*;
-use craft_update::suite::PHOTOCRAFT;
+use waraq_update::suite::PHOTOWARAQ;
 
-/// A version-choice file holding `track` for PhotoCraft.
-fn pins_with(track: craft_update::pins::VersionTrack) -> tempfile::TempDir {
+/// A version-choice file holding `track` for PhotoWaraq.
+fn pins_with(track: waraq_update::pins::VersionTrack) -> tempfile::TempDir {
     let dir = tempfile::tempdir().unwrap();
     let mut pins = Pins::default();
-    pins.set(PHOTOCRAFT.id, &track);
+    pins.set(PHOTOWARAQ.id, &track);
     pins.save(&dir.path().join("versions.json")).unwrap();
     dir
 }
 
 #[test]
 fn a_pinned_app_is_not_prompted_and_the_network_is_not_asked() {
-    use craft_update::pins::VersionTrack;
+    use waraq_update::pins::VersionTrack;
     let ctx = egui::Context::default();
     for track in [VersionTrack::Pinned("v0.13.0".into()), VersionTrack::Nightly] {
         let dir = pins_with(track.clone());
-        let mut u = Updater::new(&PHOTOCRAFT, "0.13.0")
+        let mut u = Updater::new(&PHOTOWARAQ, "0.13.0")
             .with_source(Arc::new(|| std::panic::panic_any("the network must not be asked")))
             .with_pins_path(dir.path().join("versions.json"));
         u.check_at_start(&ctx);
@@ -40,9 +40,9 @@ fn a_pinned_app_is_not_prompted_and_the_network_is_not_asked() {
 #[test]
 fn unpinning_in_the_launcher_brings_updates_back_on_the_next_check() {
     let ctx = egui::Context::default();
-    let dir = pins_with(craft_update::pins::VersionTrack::Pinned("v0.13.0".into()));
+    let dir = pins_with(waraq_update::pins::VersionTrack::Pinned("v0.13.0".into()));
     let path = dir.path().join("versions.json");
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
     u.check_now(&ctx);
     settle(&mut u, &ctx);
     assert!(!u.prompt_open());
@@ -58,8 +58,8 @@ fn an_unreadable_choice_from_a_newer_launcher_also_holds_updates() {
     let ctx = egui::Context::default();
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("versions.json");
-    std::fs::write(&path, r#"{"apps":{"photocraft":{"Beta":1}}}"#).unwrap();
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
+    std::fs::write(&path, r#"{"apps":{"photowaraq":{"Beta":1}}}"#).unwrap();
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
     u.check_at_start(&ctx);
     settle(&mut u, &ctx);
     assert!(!u.prompt_open());
@@ -72,9 +72,9 @@ fn another_apps_pin_does_not_hold_this_one() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("versions.json");
     let mut pins = Pins::default();
-    pins.set("pdfcraft", &craft_update::pins::VersionTrack::Pinned("v0.2.0".into()));
+    pins.set("pdfwaraq", &waraq_update::pins::VersionTrack::Pinned("v0.2.0".into()));
     pins.save(&path).unwrap();
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
     u.check_at_start(&ctx);
     settle(&mut u, &ctx);
     assert!(u.prompt_open());
@@ -85,11 +85,11 @@ fn a_prompt_opened_before_the_pin_cannot_install_the_stable_release() {
     let ctx = egui::Context::default();
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("versions.json");
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
     u.offer(newer());
     assert!(u.prompt_open());
     let mut pins = Pins::default();
-    pins.set(PHOTOCRAFT.id, &craft_update::pins::VersionTrack::Pinned("v0.13.0".into()));
+    pins.set(PHOTOWARAQ.id, &waraq_update::pins::VersionTrack::Pinned("v0.13.0".into()));
     pins.save(&path).unwrap();
     u.request_install(&ctx, true);
     assert!(u.install.is_none(), "nothing installs once the launcher pinned the app");
@@ -101,10 +101,10 @@ fn a_check_after_the_pin_closes_a_prompt_opened_before_it() {
     let ctx = egui::Context::default();
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("versions.json");
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(Arc::new(|| Ok(Some(newer())))).with_pins_path(&path);
     u.offer(newer());
     let mut pins = Pins::default();
-    pins.set(PHOTOCRAFT.id, &craft_update::pins::VersionTrack::Nightly);
+    pins.set(PHOTOWARAQ.id, &waraq_update::pins::VersionTrack::Nightly);
     pins.save(&path).unwrap();
     u.check_now(&ctx);
     settle(&mut u, &ctx);
@@ -114,9 +114,9 @@ fn a_check_after_the_pin_closes_a_prompt_opened_before_it() {
 
 #[test]
 fn a_running_install_keeps_its_prompt_when_the_app_is_pinned() {
-    let dir = pins_with(craft_update::pins::VersionTrack::Pinned("v0.13.0".into()));
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_pins_path(dir.path().join("versions.json"));
-    u.prompt = Some(StartupPrompt::new(&PHOTOCRAFT, newer(), "0.13.0"));
+    let dir = pins_with(waraq_update::pins::VersionTrack::Pinned("v0.13.0".into()));
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_pins_path(dir.path().join("versions.json"));
+    u.prompt = Some(StartupPrompt::new(&PHOTOWARAQ, newer(), "0.13.0"));
     let (_tx, rx) = channel();
     u.install = Some((rx, newer()));
     assert!(u.read_choice());
@@ -132,11 +132,11 @@ fn a_pin_made_while_the_check_runs_still_holds_its_answer() {
     // The check itself pins the app before answering, as the launcher could mid-check.
     let source: CheckSource = Arc::new(move || {
         let mut pins = Pins::default();
-        pins.set(PHOTOCRAFT.id, &craft_update::pins::VersionTrack::Pinned("v0.13.0".into()));
+        pins.set(PHOTOWARAQ.id, &waraq_update::pins::VersionTrack::Pinned("v0.13.0".into()));
         pins.save(&during)?;
         Ok(Some(newer()))
     });
-    let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(source).with_pins_path(&path);
+    let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(source).with_pins_path(&path);
     u.check_now(&ctx);
     settle(&mut u, &ctx);
     assert!(!u.prompt_open());
@@ -153,14 +153,14 @@ fn every_answer_after_a_pin_made_mid_check_reports_the_launchers_choice() {
         let during = path.clone();
         let source: CheckSource = Arc::new(move || {
             let mut pins = Pins::default();
-            pins.set(PHOTOCRAFT.id, &craft_update::pins::VersionTrack::Nightly);
+            pins.set(PHOTOWARAQ.id, &waraq_update::pins::VersionTrack::Nightly);
             pins.save(&during)?;
             answer.clone()
         });
-        let mut u = Updater::new(&PHOTOCRAFT, "0.13.0").with_source(source).with_pins_path(&path);
+        let mut u = Updater::new(&PHOTOWARAQ, "0.13.0").with_source(source).with_pins_path(&path);
         u.check_now(&ctx);
         settle(&mut u, &ctx);
         assert_eq!(u.status(), &Status::Managed);
-        assert_eq!(u.managed(), Some(&Choice::Managed(craft_update::pins::VersionTrack::Nightly)));
+        assert_eq!(u.managed(), Some(&Choice::Managed(waraq_update::pins::VersionTrack::Nightly)));
     }
 }

@@ -7,20 +7,20 @@
 //! behind the Code button.
 //!
 //! The document is the blocks. After every change they are written back to the page's own
-//! format (`notecraft_formats::render`), so the file on disk stays HTML or Markdown.
+//! format (`notewaraq_formats::render`), so the file on disk stays HTML or Markdown.
 
 use crate::pagetext;
 use crate::preview;
 use crate::theme::Tokens;
 use egui::text::{CCursor, CharIndex, LayoutJob};
 use egui::{Key, Sense, Ui, vec2};
-use notecraft_formats::markdown::{Block, Span, parse_inline};
+use notewaraq_formats::markdown::{Block, Span, parse_inline};
 use unicode_segmentation::GraphemeCursor;
 mod inline_edit;
 pub use inline_edit::InlineEdit;
 
 fn spans_to_editor(spans: &[Span]) -> String {
-    notecraft_formats::render::editable_spans(spans).0
+    notewaraq_formats::render::editable_spans(spans).0
 }
 
 fn spans_of(block: &Block) -> Option<&[Span]> {
@@ -30,18 +30,18 @@ fn spans_of(block: &Block) -> Option<&[Span]> {
     }
 }
 
-use notecraft_model::Tag;
+use notewaraq_model::Tag;
 
 /// Where the caret was drawn this frame: its rectangle, line rectangle, pass and block.
 #[cfg(feature = "voice")]
 pub fn caret_anchor_id() -> egui::Id {
-    egui::Id::new("notecraft-caret-anchor")
+    egui::Id::new("notewaraq-caret-anchor")
 }
 
 /// The room under the page and pass: where appended dictation will appear.
 #[cfg(feature = "voice")]
 pub fn page_end_anchor_id() -> egui::Id {
-    egui::Id::new("notecraft-page-end-anchor")
+    egui::Id::new("notewaraq-page-end-anchor")
 }
 
 #[cfg(feature = "voice")]
@@ -259,7 +259,7 @@ pub fn char_at(
     t: &Tokens,
     width: f32,
     offset: egui::Vec2,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
 ) -> usize {
     let mut job = pagetext::inline_job_with_fonts(ui.ctx(), text, size, strong, t, width.max(1.0), page);
     // The lines of a paragraph that was given a least height (issue #275), so the click is
@@ -278,7 +278,7 @@ fn char_at_spans(
     t: &Tokens,
     width: f32,
     offset: egui::Vec2,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
 ) -> usize {
     // The tag marker is drawn beside the line, not inside the measured words.
     let spans = preview::tagged(spans).map(|(_, stripped)| stripped).unwrap_or_else(|| spans.to_vec());
@@ -310,7 +310,7 @@ fn char_at_laid(ui: &Ui, job: LayoutJob, text: &str, offset: egui::Vec2) -> usiz
 /// The characters are invisible and are part of the text, so the run keeps its direction in
 /// any other editor too. What NoteWaraq cannot do yet is draw a mixed line in the right
 /// order; that needs the bidi algorithm (`docs/gaps.md`).
-pub fn isolate(text: &str, selection: (usize, usize), dir: notecraft_model::Dir) -> (String, (usize, usize)) {
+pub fn isolate(text: &str, selection: (usize, usize), dir: notewaraq_model::Dir) -> (String, (usize, usize)) {
     const PDI: char = '\u{2069}';
     const RLI: char = '\u{2067}';
     const LRI: char = '\u{2066}';
@@ -351,7 +351,7 @@ pub enum InlineFormat {
 /// Formats text in a visible-character range without splitting atomic images or maths.
 /// Returns false when no formattable text was selected or nothing changed.
 pub fn format_span_range(spans: &mut Vec<Span>, range: std::ops::Range<usize>, format: InlineFormat) -> bool {
-    use notecraft_formats::markdown::Script;
+    use notewaraq_formats::markdown::Script;
     if range.start >= range.end {
         return false;
     }
@@ -482,7 +482,7 @@ pub struct Marks {
 impl Marks {
     /// The marks of one run of words.
     pub fn of(span: &Span) -> Self {
-        use notecraft_formats::markdown::Script;
+        use notewaraq_formats::markdown::Script;
         Self {
             bold: span.bold,
             italic: span.italic,
@@ -727,7 +727,7 @@ pub fn format_source_selection(text: &str, selection: (usize, usize), format: In
 /// spans, not on the text, so words that are partly marked already come out right (`a **b** c`
 /// becomes `**a b c**`, not `**a **b** c**`). Returns false when the range has no words to mark.
 pub fn toggle_mark(blocks: &mut [Block], range: std::ops::Range<usize>, mark: &str) -> bool {
-    use notecraft_formats::markdown::Script;
+    use notewaraq_formats::markdown::Script;
     if !matches!(mark, "bold" | "italic" | "strike" | "underline" | "subscript" | "superscript" | "code") {
         log::warn!("unknown inline mark requested: {mark}");
         return false;
@@ -1099,8 +1099,8 @@ pub fn set_kind(blocks: &mut [Block], at: usize, kind: &str) -> bool {
     if let (Block::Code { lang, text, emoji }, "codeblock" | "codenumbers") = (block, kind)
         && block_kind(block) != kind
     {
-        let language = notecraft_formats::markdown::code_lang(lang).1.to_string();
-        let lang = if kind == "codenumbers" { format!("{}{language}", notecraft_formats::markdown::NUMBERED) } else { language };
+        let language = notewaraq_formats::markdown::code_lang(lang).1.to_string();
+        let lang = if kind == "codenumbers" { format!("{}{language}", notewaraq_formats::markdown::NUMBERED) } else { language };
         let text = text.clone();
         let emoji = emoji.clone();
         if let Some(b) = blocks.get_mut(at) {
@@ -1122,12 +1122,12 @@ pub fn set_kind(blocks: &mut [Block], at: usize, kind: &str) -> bool {
         "quote" => Block::Quote(spans, Vec::new()),
         // Code blocks number their lines by default (owner, 2026-11-11).
         "codeblock" => Block::Code {
-            lang: notecraft_formats::markdown::NUMBERED.to_string(),
+            lang: notewaraq_formats::markdown::NUMBERED.to_string(),
             text: spans.iter().map(|s| s.text.as_str()).collect(),
             emoji: Vec::new(),
         },
         "codenumbers" => Block::Code {
-            lang: notecraft_formats::markdown::NUMBERED.to_string(),
+            lang: notewaraq_formats::markdown::NUMBERED.to_string(),
             text: spans.iter().map(|s| s.text.as_str()).collect(),
             emoji: Vec::new(),
         },
@@ -1155,7 +1155,7 @@ pub fn set_kind(blocks: &mut [Block], at: usize, kind: &str) -> bool {
 }
 
 /// Puts a tag on the line the caret is in, or takes it off. To Do is a task list item;
-/// every other tag is a marker word at the start of the line ([`notecraft_model::Tag`]).
+/// every other tag is a marker word at the start of the line ([`notewaraq_model::Tag`]).
 /// Asking for the tag that is already there removes it, the way OneNote toggles a tag.
 pub fn set_tag(blocks: &mut [Block], at: usize, tag: Tag) -> bool {
     let Some(block) = blocks.get(at) else { return false };
@@ -1190,21 +1190,21 @@ pub fn set_tag(blocks: &mut [Block], at: usize, tag: Tag) -> bool {
 
 /// Which way the paragraph in block `at` reads: a mark at its start, or `None` to let the
 /// words decide again. False if there is no such block or it holds no words.
-pub fn set_direction(blocks: &mut [Block], at: usize, dir: Option<notecraft_model::Dir>) -> bool {
+pub fn set_direction(blocks: &mut [Block], at: usize, dir: Option<notewaraq_model::Dir>) -> bool {
     set_direction_over(blocks, at..=at, dir)
 }
 
 /// The same over a run of blocks, which is what selecting several paragraphs and asking for
 /// a direction means: there is no direction of its own on a block or an outline, it simply
 /// goes on every paragraph inside the selection. One place to store it, one rule to read it.
-pub fn set_direction_over(blocks: &mut [Block], range: std::ops::RangeInclusive<usize>, dir: Option<notecraft_model::Dir>) -> bool {
+pub fn set_direction_over(blocks: &mut [Block], range: std::ops::RangeInclusive<usize>, dir: Option<notewaraq_model::Dir>) -> bool {
     let mut done = false;
     for at in range {
         let Some(block) = blocks.get(at) else { continue };
         if !is_writable(block) {
             continue;
         }
-        let text = notecraft_model::text::set_direction(&block_text(block), dir);
+        let text = notewaraq_model::text::set_direction(&block_text(block), dir);
         if let Some(b) = blocks.get_mut(at) {
             set_block_text(b, &text);
             done = true;
@@ -1378,7 +1378,7 @@ fn stamp_place_id(ctx: &egui::Context) -> egui::Id {
 /// would be taken off the page, read as neither).
 fn note_stamp(ui: &mut Ui, blocks: &[Block], i: usize, top: f32) {
     let readable = || match blocks.get(i) {
-        Some(Block::Paragraph(spans, _)) => notecraft_model::time::parse_stamp(&spans.iter().map(|s| s.text.as_str()).collect::<String>()).is_some(),
+        Some(Block::Paragraph(spans, _)) => notewaraq_model::time::parse_stamp(&spans.iter().map(|s| s.text.as_str()).collect::<String>()).is_some(),
         _ => false,
     };
     if is_page_stamp(blocks, i) && readable() {
@@ -1409,7 +1409,7 @@ pub fn is_page_stamp(blocks: &[Block], i: usize) -> bool {
         Some(Block::Paragraph(spans, _)) => {
             let words: String = spans.iter().map(|s| s.text.as_str()).collect();
             // With its time left off, or its date, it is still the stamp (issue #541).
-            notecraft_model::time::is_long_date(&words) || notecraft_model::time::parse_stamp(&words).is_some()
+            notewaraq_model::time::is_long_date(&words) || notewaraq_model::time::parse_stamp(&words).is_some()
         }
         _ => false,
     }
@@ -1457,7 +1457,7 @@ pub fn block_kind(block: &Block) -> &'static str {
         Block::Heading { level: 5, .. } => "h5",
         Block::Heading { .. } => "h6",
         Block::Quote(_, _) => "quote",
-        Block::Code { lang, .. } if notecraft_formats::markdown::code_lang(lang).0 => "codenumbers",
+        Block::Code { lang, .. } if notewaraq_formats::markdown::code_lang(lang).0 => "codenumbers",
         Block::Code { .. } => "codeblock",
         Block::Item { task: Some(_), .. } => "todo",
         Block::Item { ordered: true, .. } => "number",
@@ -1563,7 +1563,7 @@ const GRAB: f32 = 4.0;
 /// The colour a shaded table cell is drawn in (issue #169): a wash of its named colour over the
 /// page, strong enough to tell cells apart and pale enough that the words keep their contrast,
 /// in a light theme and a dark one.
-pub fn cell_shade(t: &Tokens, colour: notecraft_model::NodeColor) -> egui::Color32 {
+pub fn cell_shade(t: &Tokens, colour: notewaraq_model::NodeColor) -> egui::Color32 {
     let dark = t.editor.r() < 128;
     let (r, g, b) = colour.rgb(dark);
     crate::theme::mix(t.editor, egui::Color32::from_rgb(r, g, b), if dark { 0.30 } else { 0.24 })
@@ -1577,8 +1577,8 @@ pub fn show_table_read(
     block: &Block,
     i: usize,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
-    cols: &notecraft_model::tablecols::Widths,
+    page: Option<notewaraq_model::Dir>,
+    cols: &notewaraq_model::tablecols::Widths,
     zoom: f32,
 ) {
     let mut cols = cols.clone();
@@ -1594,8 +1594,8 @@ fn table(
     i: usize,
     caret: &mut Option<Caret>,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
-    cols: &mut notecraft_model::tablecols::Widths,
+    page: Option<notewaraq_model::Dir>,
+    cols: &mut notewaraq_model::tablecols::Widths,
     changed: &mut Changed,
     zoom: f32,
     live: bool,
@@ -1658,7 +1658,7 @@ fn table(
             cols.of(i)
                 .and_then(|w| w.get(c).copied())
                 .unwrap_or(COLUMN_W)
-                .clamp(notecraft_model::tablecols::MIN_WIDTH, notecraft_model::tablecols::MAX_WIDTH)
+                .clamp(notewaraq_model::tablecols::MIN_WIDTH, notewaraq_model::tablecols::MAX_WIDTH)
         })
         .collect();
     let screen_widths: Vec<f32> = widths.iter().map(|w| w * zoom).collect();
@@ -1696,9 +1696,9 @@ fn table(
                     // The cell's own alignment, if it was given one (issue #170). Only its words
                     // move: the column keeps its width and the table its place.
                     let halign = match cols.align(i, cell) {
-                        Some(notecraft_model::tablecols::Align::Center) => egui::Align::Center,
-                        Some(notecraft_model::tablecols::Align::Right) => egui::Align::RIGHT,
-                        Some(notecraft_model::tablecols::Align::Left) | None => egui::Align::LEFT,
+                        Some(notewaraq_model::tablecols::Align::Center) => egui::Align::Center,
+                        Some(notewaraq_model::tablecols::Align::Right) => egui::Align::RIGHT,
+                        Some(notewaraq_model::tablecols::Align::Left) | None => egui::Align::LEFT,
                     };
                     ui.allocate_ui_with_layout(vec2(w, 0.0), egui::Layout::top_down(egui::Align::LEFT), |ui| {
                         ui.set_min_width(w);
@@ -2601,9 +2601,9 @@ pub fn show(
     caret: &mut Option<Caret>,
     page_dir: &std::path::Path,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
-    cols: &mut notecraft_model::tablecols::Widths,
-    justified: &notecraft_model::justify::Justified,
+    page: Option<notewaraq_model::Dir>,
+    cols: &mut notewaraq_model::tablecols::Widths,
+    justified: &notewaraq_model::justify::Justified,
     across: &mut Option<Across>,
     shown_title: &str,
 ) -> Changed {
@@ -2655,11 +2655,11 @@ pub fn show_blocks(
     caret: &mut Option<Caret>,
     page_dir: &std::path::Path,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     range: std::ops::Range<usize>,
-    cols: &mut notecraft_model::tablecols::Widths,
-    // Which blocks are stretched to reach the column; see `notecraft_model::justify`.
-    justified: &notecraft_model::justify::Justified,
+    cols: &mut notewaraq_model::tablecols::Widths,
+    // Which blocks are stretched to reach the column; see `notewaraq_model::justify`.
+    justified: &notewaraq_model::justify::Justified,
     // A selection that runs across more than one block, grown here as the drag moves.
     across: &mut Option<Across>,
     // The title the window is already showing, so the body does not repeat it.
@@ -2800,7 +2800,7 @@ pub fn show_blocks(
             changed.mark = formatting_key(ui, id);
             // A line that reads right to left is written from the right: its bullet, box or
             // tag mark sits on the right, and the words hang from that edge.
-            let natural = if notecraft_model::direction_in(&c.text, page).is_rtl() { egui::Align::RIGHT } else { egui::Align::LEFT };
+            let natural = if notewaraq_model::direction_in(&c.text, page).is_rtl() { egui::Align::RIGHT } else { egui::Align::LEFT };
             let row = if natural == egui::Align::RIGHT {
                 egui::Layout::right_to_left(egui::Align::Min)
             } else {
@@ -2933,9 +2933,9 @@ pub fn show_blocks(
                             .show(ui, |ui| {
                                 ui.set_width(ui.available_width());
                                 if let Block::Code { lang, .. } = &block
-                                    && !notecraft_formats::markdown::code_lang(lang).1.is_empty()
+                                    && !notewaraq_formats::markdown::code_lang(lang).1.is_empty()
                                 {
-                                    ui.label(egui::RichText::new(notecraft_formats::markdown::code_lang(lang).1).size(12.0 * zoom).color(t.muted));
+                                    ui.label(egui::RichText::new(notewaraq_formats::markdown::code_lang(lang).1).size(12.0 * zoom).color(t.muted));
                                 }
                                 let at = (i, c.text.clone(), c.selection);
                                 steady_blink(ui, (at.0, &at.1, at.2), |ui| {
@@ -3841,7 +3841,7 @@ pub fn paste_at(blocks: &mut Vec<Block>, caret: &mut Option<Caret>, at: usize, n
 /// tables, pictures) and inline emphasis (bold, italic, underline, strikethrough, sub- and
 /// superscript, code, maths, links) stay.
 pub fn merge_formatting(mut blocks: Vec<Block>) -> Vec<Block> {
-    let plain = |spans: &mut Vec<notecraft_formats::markdown::Span>| {
+    let plain = |spans: &mut Vec<notewaraq_formats::markdown::Span>| {
         for span in spans.iter_mut() {
             span.font_size = None;
             span.font_family = None;
@@ -3864,7 +3864,7 @@ pub fn pasted_blocks(p: Pasted) -> Vec<Block> {
         Pasted::Inline => Vec::new(),
         // The same path an HTML page takes when it is opened, so a pasted table keeps its
         // cells and a pasted sentence keeps its bold and its links.
-        Pasted::Markup(html) => notecraft_formats::markdown::parse(&notecraft_formats::html::to_markdown(&html)),
+        Pasted::Markup(html) => notewaraq_formats::markdown::parse(&notewaraq_formats::html::to_markdown(&html)),
         Pasted::Paragraphs(lines) => lines.into_iter().map(|l| Block::Paragraph(parse_inline(&l), Vec::new())).collect(),
         Pasted::Table(mut rows) => {
             if rows.is_empty() {
@@ -3880,7 +3880,7 @@ pub fn pasted_blocks(p: Pasted) -> Vec<Block> {
 /// True for a line egui cannot put a caret in: anything with right-to-left letters, where
 /// egui counts glyphs as characters and the caret lands in the wrong place.
 pub fn needs_our_caret(text: &str) -> bool {
-    text.chars().any(|c| notecraft_model::direction(c.encode_utf8(&mut [0u8; 4])) == notecraft_model::Dir::Rtl)
+    text.chars().any(|c| notewaraq_model::direction(c.encode_utf8(&mut [0u8; 4])) == notewaraq_model::Dir::Rtl)
 }
 
 /// A character offset turned into a byte offset in `text`, and back.
@@ -3949,7 +3949,7 @@ pub struct Wrote {
 /// a click asks parley which character is under the pointer, and the arrow keys step the
 /// way the eye moves, not the way the bytes run. `page` is the page's direction, which the
 /// line reads in when it has no mark of its own, the same as when it is not being written in.
-pub fn write_rtl(ui: &mut Ui, c: &mut Caret, size: f32, t: &Tokens, id: egui::Id, page: Option<notecraft_model::Dir>) -> Wrote {
+pub fn write_rtl(ui: &mut Ui, c: &mut Caret, size: f32, t: &Tokens, id: egui::Id, page: Option<notewaraq_model::Dir>) -> Wrote {
     let width = ui.available_width().max(32.0);
     let inline = c.inline.clone().unwrap_or_default();
     let job = preview::edit_job(ui, inline.spans(), size, t.text, t, page, width);
@@ -4186,7 +4186,7 @@ fn apply_keeping_widths(
     blocks: &mut Vec<Block>,
     caret: &mut Option<Caret>,
     changed: &mut Changed,
-    cols: &mut notecraft_model::tablecols::Widths,
+    cols: &mut notewaraq_model::tablecols::Widths,
 ) {
     let before = blocks.len();
     // Which block the action takes out, if it does (`Some` for certain; the bool says it
@@ -4570,7 +4570,7 @@ pub(crate) fn char_under(
     resp: &egui::Response,
     pos: egui::Pos2,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     zoom: f32,
 ) -> usize {
     if let Some(at) = char_under_drawn(ui, block, resp, pos, t, page, zoom) {
@@ -4601,7 +4601,7 @@ pub(crate) fn mixed_text_char_under(
     words: egui::Rect,
     at: egui::Pos2,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     zoom: f32,
 ) -> usize {
     let spans = preview::tagged(spans).map(|(_, stripped)| stripped).unwrap_or_else(|| spans.to_vec());
@@ -4664,7 +4664,7 @@ fn char_under_drawn(
     resp: &egui::Response,
     pos: egui::Pos2,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     zoom: f32,
 ) -> Option<usize> {
     let spans = match block {
@@ -4737,7 +4737,7 @@ fn over_marks(spans: &[Span], drawn: usize) -> usize {
 /// The link the character `at` of `block` sits in, if any, for a block egui laid out. Code
 /// and equations hold no links. A block the bidi painter drew is not mapped this way (see
 /// `link_under`).
-fn link_in(block: &Block, at: usize, page: Option<notecraft_model::Dir>) -> Option<String> {
+fn link_in(block: &Block, at: usize, page: Option<notewaraq_model::Dir>) -> Option<String> {
     if matches!(block, Block::Code { .. } | Block::MathBlock(_, _)) {
         return None;
     }
@@ -4757,7 +4757,7 @@ pub fn link_under(
     resp: &egui::Response,
     pos: egui::Pos2,
     t: &Tokens,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     zoom: f32,
 ) -> Option<String> {
     if !is_writable(block) {
@@ -4808,7 +4808,7 @@ fn lead(ui: &mut Ui, block: &Block, t: &Tokens) -> Option<bool> {
                     }
                 }
                 None => {
-                    let mark = notecraft_formats::list_style::marker(*ordered, *number, style.as_deref());
+                    let mark = notewaraq_formats::list_style::marker(*ordered, *number, style.as_deref());
                     ui.label(egui::RichText::new(mark).color(t.muted));
                 }
             }
@@ -4823,25 +4823,25 @@ fn lead(ui: &mut Ui, block: &Block, t: &Tokens) -> Option<bool> {
 }
 
 /// The blocks written back in the page's own format.
-pub fn to_body(format: notecraft_model::PageFormat, blocks: &[Block]) -> String {
+pub fn to_body(format: notewaraq_model::PageFormat, blocks: &[Block]) -> String {
     match format {
-        notecraft_model::PageFormat::Html => notecraft_formats::render::blocks_to_html(blocks),
-        notecraft_model::PageFormat::Cmgfm => notecraft_formats::render::blocks_to_markdown(blocks),
+        notewaraq_model::PageFormat::Html => notewaraq_formats::render::blocks_to_html(blocks),
+        notewaraq_model::PageFormat::Cmgfm => notewaraq_formats::render::blocks_to_markdown(blocks),
     }
 }
 
 /// Whether a page can be written on as blocks: its own text must survive the trip through
 /// them. A page NoteWaraq wrote always does; one with markup the block model does not know
 /// would lose that markup, so it stays read-only and the source pane is offered instead.
-pub fn round_trips(format: notecraft_model::PageFormat, body: &str) -> bool {
+pub fn round_trips(format: notewaraq_model::PageFormat, body: &str) -> bool {
     // Markup the block model cannot hold would be dropped on the way back out.
-    if format == notecraft_model::PageFormat::Html && notecraft_formats::html::unsupported_tag(body).is_some() {
+    if format == notewaraq_model::PageFormat::Html && notewaraq_formats::html::unsupported_tag(body).is_some() {
         return false;
     }
     // The boxes are part of the text, so they have to come back as they went in.
-    let (blocks, boxes) = notecraft_formats::boxes::read(format, body);
-    let written = notecraft_formats::boxes::write(format, &blocks, boxes.as_deref());
-    notecraft_formats::boxes::read(format, &written) == (blocks, boxes)
+    let (blocks, boxes) = notewaraq_formats::boxes::read(format, body);
+    let written = notewaraq_formats::boxes::write(format, &blocks, boxes.as_deref());
+    notewaraq_formats::boxes::read(format, &written) == (blocks, boxes)
 }
 
 #[cfg(test)]
@@ -4892,10 +4892,10 @@ mod tests {
     }
 
     use super::*;
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
 
     fn blocks(md: &str) -> Vec<Block> {
-        notecraft_formats::markdown::parse(md)
+        notewaraq_formats::markdown::parse(md)
     }
 
     /// Issue #540: an address typed in brackets or quotes is linked without them, and a picture
@@ -4948,12 +4948,12 @@ mod tests {
         assert_eq!(link_markup("the plan", " https://example.test/a b "), "[the plan](https://example.test/a%20b)");
         assert_eq!(link_markup("", "https://example.test"), "[https://example.test](https://example.test)", "no words: the address shows");
         assert_eq!(link_markup("a [b] c", "x(1)"), "[a b c](x%281%29)");
-        let spans = notecraft_formats::markdown::parse(&link_markup("go [now]", "../other page/")).remove(0);
+        let spans = notewaraq_formats::markdown::parse(&link_markup("go [now]", "../other page/")).remove(0);
         let Block::Paragraph(spans, _) = spans else { panic!("a paragraph") };
         assert_eq!(spans.len(), 1, "one link: {spans:?}");
         assert_eq!(spans[0].link.as_deref(), Some("../other%20page/"));
 
-        for ok in ["https://example.test", "mailto:a@example.test", "../page/", "notecraft:/book/s/p?id=1"] {
+        for ok in ["https://example.test", "mailto:a@example.test", "../page/", "notewaraq:/book/s/p?id=1"] {
             assert!(linkable_address(ok), "{ok}");
         }
         for bad in ["", "  ", "javascript:alert(1)", "JavaScript:x", "data:text/html,x", "vbscript:x", "a\nb"] {
@@ -5081,7 +5081,7 @@ mod tests {
         });
         paste_at(&mut doc, &mut caret, 0, blocks("*new*"));
         assert_eq!(doc.len(), 1);
-        assert_eq!(notecraft_formats::render::blocks_to_html(&doc).trim(), "<p>left <i>new</i> right</p>");
+        assert_eq!(notewaraq_formats::render::blocks_to_html(&doc).trim(), "<p>left <i>new</i> right</p>");
         assert_eq!(caret.unwrap().selection, (8, 8));
     }
 
@@ -5135,7 +5135,7 @@ mod tests {
         let (script, _) = format_source_selection(&family, selection, InlineFormat::Superscript).expect("script");
         let spans = parse_inline(&script);
         assert_eq!(
-            spans.iter().filter(|s| s.script == Some(notecraft_formats::markdown::Script::Superscript)).map(|s| s.text.as_str()).collect::<String>(),
+            spans.iter().filter(|s| s.script == Some(notewaraq_formats::markdown::Script::Superscript)).map(|s| s.text.as_str()).collect::<String>(),
             "رحب"
         );
         assert!(spans.iter().filter(|s| s.script.is_some()).all(|s| s.bold && s.font_family.as_deref() == Some("Noto Sans")), "{script}");
@@ -5156,7 +5156,7 @@ mod tests {
 
     #[test]
     fn formatting_mixed_runs_and_scripts_uses_one_consistent_toggle() {
-        use notecraft_formats::markdown::Script;
+        use notewaraq_formats::markdown::Script;
         let mut spans = parse_inline("<u>a</u>b<sub>c</sub>");
         assert!(format_span_range(&mut spans, 0..3, InlineFormat::Underline));
         assert!(spans.iter().all(|s| s.underline));
@@ -5399,13 +5399,13 @@ mod tests {
 
     #[test]
     fn a_direction_over_several_paragraphs_goes_on_each_of_them() {
-        use notecraft_model::Dir;
+        use notewaraq_model::Dir;
         let mut bs = blocks("one\n\ntwo\n\nthree\n");
         assert_eq!(bs.len(), 3);
         // Selecting a block of the page and asking for right to left marks every paragraph
         // in it, because a paragraph is the only thing that carries a direction.
         assert!(set_direction_over(&mut bs, 0..=1, Some(Dir::Rtl)));
-        let marked: Vec<bool> = bs.iter().map(|b| notecraft_model::direction(&block_text(b)).is_rtl()).collect();
+        let marked: Vec<bool> = bs.iter().map(|b| notewaraq_model::direction(&block_text(b)).is_rtl()).collect();
         assert_eq!(marked, vec![true, true, false], "the third was not in the selection");
 
         // Asking for auto over the same run takes them all off again.
@@ -5700,9 +5700,9 @@ A note to self.
     /// Every page NoteWaraq itself writes can be written on. If one of these fails, the
     /// user sees a page that is read-only for no good reason.
     #[test]
-    fn the_pages_notecraft_writes_can_be_written_on() {
+    fn the_pages_notewaraq_writes_can_be_written_on() {
         for body in
-            [notecraft_engine::sample::HTML_BODY, "<h1>Untitled page</h1>\n<p class=\"page-date\"><i>Saturday, 17 October 2026, 18:29</i></p>\n"]
+            [notewaraq_engine::sample::HTML_BODY, "<h1>Untitled page</h1>\n<p class=\"page-date\"><i>Saturday, 17 October 2026, 18:29</i></p>\n"]
         {
             let before = preview::blocks_for(PageFormat::Html, body);
             let after = preview::blocks_for(PageFormat::Html, &to_body(PageFormat::Html, &before));
@@ -5714,7 +5714,7 @@ A note to self.
                 after.len()
             );
         }
-        assert!(round_trips(PageFormat::Cmgfm, notecraft_engine::sample::MD_BODY));
+        assert!(round_trips(PageFormat::Cmgfm, notewaraq_engine::sample::MD_BODY));
     }
 
     #[test]
@@ -5917,7 +5917,7 @@ A note to self.
     fn a_new_code_block_numbers_its_lines_by_default() {
         let mut b = blocks("plain words\n");
         assert!(set_kind(&mut b, 0, "codeblock"));
-        assert!(matches!(&b[0], Block::Code { lang, .. } if lang == notecraft_formats::markdown::NUMBERED), "{:?}", b[0]);
+        assert!(matches!(&b[0], Block::Code { lang, .. } if lang == notewaraq_formats::markdown::NUMBERED), "{:?}", b[0]);
         assert_eq!(block_kind(&b[0]), "codenumbers");
     }
 
@@ -6084,7 +6084,7 @@ A note to self.
     /// Bold, italic and the rest are toggles, and words that are partly marked already do not break them.
     #[test]
     fn a_mark_is_a_toggle_over_words_that_are_partly_marked() {
-        let md = |b: &[Block]| notecraft_formats::render::blocks_to_markdown(b).trim().to_string();
+        let md = |b: &[Block]| notewaraq_formats::render::blocks_to_markdown(b).trim().to_string();
         for (mark, open) in [("bold", "**"), ("italic", "*"), ("strike", "~~")] {
             // Partly marked: it goes on all of it, once, and the same button takes it off again.
             let mut b = blocks(
@@ -6157,7 +6157,7 @@ code
 
     #[test]
     fn underline_and_scripts_toggle_across_mixed_blocks_without_changing_other_marks() {
-        use notecraft_formats::markdown::Script;
+        use notewaraq_formats::markdown::Script;
         for (mark, script) in [("underline", None), ("subscript", Some(Script::Subscript)), ("superscript", Some(Script::Superscript))] {
             let mut blocks = blocks("plain **bold**\n\n*italic*\n");
             let original = blocks.clone();
@@ -6298,8 +6298,8 @@ code
     #[test]
     fn blocks_that_were_copied_come_back_whole_and_other_text_is_read_as_text() {
         let original =
-            notecraft_formats::markdown::parse("# Copy me\n\n*the date*\n\n[a link](https://example.org)\n\n```mermaid\ngraph TD;\n  A-->B;\n```\n");
-        let markdown = notecraft_formats::render::blocks_to_markdown(&original);
+            notewaraq_formats::markdown::parse("# Copy me\n\n*the date*\n\n[a link](https://example.org)\n\n```mermaid\ngraph TD;\n  A-->B;\n```\n");
+        let markdown = notewaraq_formats::render::blocks_to_markdown(&original);
         remember_copied(&markdown, &original);
         // What comes back is the blocks, not lines of words with their marks showing.
         assert_eq!(blocks_to_paste(&markdown), original);
@@ -6316,7 +6316,7 @@ code
 
     #[test]
     fn pasting_blocks_takes_the_place_of_an_empty_line_and_goes_after_a_full_one() {
-        let new = notecraft_formats::markdown::parse("# Title\n\nbody\n");
+        let new = notewaraq_formats::markdown::parse("# Title\n\nbody\n");
         let mut blocks = vec![Block::Paragraph(Vec::new(), Vec::new())];
         let mut caret = None;
         paste_at(&mut blocks, &mut caret, 0, new.clone());
@@ -6324,7 +6324,7 @@ code
         assert!(matches!(blocks[0], Block::Heading { .. }));
         assert_eq!(caret.as_ref().map(|c| c.block), Some(1), "the caret is after the last of them");
 
-        let mut blocks = notecraft_formats::markdown::parse("words\n");
+        let mut blocks = notewaraq_formats::markdown::parse("words\n");
         let mut caret = None;
         paste_at(&mut blocks, &mut caret, 0, new);
         assert_eq!(blocks.len(), 3, "after the line that has words");

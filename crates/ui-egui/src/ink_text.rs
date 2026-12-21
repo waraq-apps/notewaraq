@@ -1,15 +1,15 @@
 //! Ink to Text and Ink to Math (issues #271, #272): the handwriting picked up on a page, drawn as
-//! a picture (see `notecraft_engine::ink_picture`) for the recogniser Copy Text from Picture uses,
+//! a picture (see `notewaraq_engine::ink_picture`) for the recogniser Copy Text from Picture uses,
 //! and the text read made ready for the page.
 
 use std::path::PathBuf;
 
-pub(crate) use notecraft_engine::ink_picture::{bounds, is_writing};
-use notecraft_ink::Stroke;
+pub(crate) use notewaraq_engine::ink_picture::{bounds, is_writing};
+use notewaraq_ink::Stroke;
 
 /// The writing among `strokes` drawn black on white, or `None` when there is no writing.
 pub fn picture(strokes: &[Stroke]) -> Option<image::GrayImage> {
-    notecraft_engine::ink_picture::draw(strokes).map(|drawn| drawn.image)
+    notewaraq_engine::ink_picture::draw(strokes).map(|drawn| drawn.image)
 }
 
 /// Owns the scratch picture and recognition output for one review.
@@ -39,7 +39,7 @@ impl Drop for ReviewFolder {
 pub fn save_picture(picture: &image::GrayImage) -> Result<(ReviewFolder, PathBuf), String> {
     use std::sync::atomic::{AtomicUsize, Ordering};
     static NEXT: AtomicUsize = AtomicUsize::new(0);
-    let path = std::env::temp_dir().join(format!("notecraft-ink-to-text-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+    let path = std::env::temp_dir().join(format!("notewaraq-ink-to-text-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
     let folder = ReviewFolder::create(path).map_err(|e| e.to_string())?;
     let path = folder.0.join("handwriting.png");
     picture.save(&path).map_err(|e| e.to_string())?;

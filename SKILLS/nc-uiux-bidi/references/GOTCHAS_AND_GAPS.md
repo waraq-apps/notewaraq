@@ -3,7 +3,7 @@
 **Date:** 2026-10-31  
 **Status:** Living reference - organized by topic, growing as teams discover issues  
 **Purpose:** Capture non-obvious bidi issues that teams building multilingual apps need to know  
-**Shared by:** NoteCraft, Wordcraft, and other ArtCraft apps
+**Shared by:** NoteWaraq, Wordwaraq, and other ArtWaraq apps
 
 ---
 
@@ -20,7 +20,7 @@ This guide distinguishes between three types of RTL challenges:
 2. **Bugs** (if discovered)
    - Things that render/work wrong (not yet captured in this guide)
    - Regressions after code changes
-   - Example: Wordcraft issue #211 (status unknown, needs re-verification)
+   - Example: Wordwaraq issue #211 (status unknown, needs re-verification)
    - **Action:** Reproduce, report with minimal repro case, assign to developer
 
 3. **Missing Features** (5 files in `gaps/`)
@@ -118,7 +118,7 @@ When you find a bidi bug or gotcha:
 4. **Test it:**
    - HTML and CMGFM formats
    - All three desktop platforms (Windows, macOS, Linux)
-   - Cross-reference with other ArtCraft apps
+   - Cross-reference with other ArtWaraq apps
 5. **Link:** Reference the GitHub issue or PR
 
 Update this index (`GOTCHAS_AND_GAPS.md`) if you create new files.
@@ -135,4 +135,4 @@ Update this index (`GOTCHAS_AND_GAPS.md`) if you create new files.
 ---
 
 **Last updated:** 2026-10-31  
-**Contributed by:** NoteCraft, Wordcraft comparison
+**Contributed by:** NoteWaraq, Wordwaraq comparison

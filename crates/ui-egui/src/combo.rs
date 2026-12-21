@@ -159,7 +159,7 @@ pub fn show(ui: &mut Ui, text: Color32, spec: Spec<'_>) -> Outcome {
         None => value_box,
     };
     if spec.missing {
-        // An amber triangle inside the box's right edge, as WordCraft draws it.
+        // An amber triangle inside the box's right edge, as WordWaraq draws it.
         let c = egui::pos2(value_box.rect.right() - 8.0, value_box.rect.center().y);
         let points = vec![c + vec2(-5.0, 4.0), c + vec2(5.0, 4.0), c + vec2(0.0, -5.0)];
         ui.painter().add(Shape::convex_polygon(points, Color32::from_rgb(0xE0, 0x8A, 0x00), Stroke::NONE));

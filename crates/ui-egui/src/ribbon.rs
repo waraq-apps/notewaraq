@@ -1,5 +1,5 @@
 //! The ribbon: a tab strip and, under it, the groups of controls for the chosen tab, the way
-//! Office and OneNote arrange them. It follows the shape the sibling Craft apps use (a tab
+//! Office and OneNote arrange them. It follows the shape the sibling Waraq apps use (a tab
 //! strip, groups of buttons, a label under each group) without sharing their code.
 //!
 //! Every control here asks for an [`Act`]; the window carries it out. Nothing in this module
@@ -10,9 +10,9 @@ use crate::icons::{self, Icon};
 use crate::ribbon_icons::{self, Mark};
 use crate::theme::Tokens;
 use egui::{Align2, Color32, Rect, Sense, Ui, vec2};
-use notecraft_ink::rack::{self, Nib};
-use notecraft_ink::{Rgb, Tool};
-use notecraft_model::{PageFormat, Tag};
+use notewaraq_ink::rack::{self, Nib};
+use notewaraq_ink::{Rgb, Tool};
+use notewaraq_model::{PageFormat, Tag};
 
 /// The tabs, in order. "Source" only appears while the page source is shown, the way Office
 /// shows a tab for what is selected.
@@ -26,7 +26,7 @@ fn script_sections(ctx: &egui::Context, families: &[String]) -> std::sync::Arc<V
     let Some(Ok(catalog)) = crate::fonts::catalog_if_ready() else {
         return std::sync::Arc::new(Vec::new());
     };
-    let key = egui::Id::new("notecraft-font-sections");
+    let key = egui::Id::new("notewaraq-font-sections");
     // The cache holds the catalogue it was built from, so a newer catalogue is never mistaken for it.
     let cached = ctx.data(|d| d.get_temp::<(std::sync::Arc<crate::fonts::system::Catalog>, std::sync::Arc<Vec<(String, Vec<String>)>>)>(key));
     if let Some((built_from, sections)) = cached
@@ -61,18 +61,18 @@ fn script_sections(_ctx: &egui::Context, _families: &[String]) -> std::sync::Arc
 /// The families used lately, most recent first, shared by the ribbon and the floating toolbar. Kept
 /// for this session in egui memory.
 pub fn recent_families(ctx: &egui::Context) -> Vec<String> {
-    ctx.data(|d| d.get_temp(egui::Id::new("notecraft-recent-fonts"))).unwrap_or_default()
+    ctx.data(|d| d.get_temp(egui::Id::new("notewaraq-recent-fonts"))).unwrap_or_default()
 }
 
 /// Keeps the recent list in step with the saved one. The first call reads the saved list; after that
 /// a change to the list is saved. `load` reads the saved text and `save` writes it.
 pub fn sync_recent_fonts(ctx: &egui::Context, load: impl FnOnce() -> Option<String>, save: impl FnOnce(&str)) {
-    let seeded_id = egui::Id::new("notecraft-recent-fonts-seeded");
-    let stored_id = egui::Id::new("notecraft-recent-fonts-stored");
+    let seeded_id = egui::Id::new("notewaraq-recent-fonts-seeded");
+    let stored_id = egui::Id::new("notewaraq-recent-fonts-stored");
     if !ctx.data(|d| d.get_temp::<bool>(seeded_id)).unwrap_or(false) {
         ctx.data_mut(|d| d.insert_temp(seeded_id, true));
         let saved = crate::font_picker::parse_list(&load().unwrap_or_default());
-        ctx.data_mut(|d| d.insert_temp(egui::Id::new("notecraft-recent-fonts"), saved));
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new("notewaraq-recent-fonts"), saved));
     }
     let now = recent_families(ctx);
     let stored: Option<Vec<String>> = ctx.data(|d| d.get_temp(stored_id));
@@ -85,8 +85,8 @@ pub fn sync_recent_fonts(ctx: &egui::Context, load: impl FnOnce() -> Option<Stri
 /// Forgets the recent fonts, as the reset of local settings does. The saved list goes with the settings file.
 pub fn clear_recent_fonts(ctx: &egui::Context) {
     ctx.data_mut(|d| {
-        d.remove::<Vec<String>>(egui::Id::new("notecraft-recent-fonts"));
-        d.remove::<Vec<String>>(egui::Id::new("notecraft-recent-fonts-stored"));
+        d.remove::<Vec<String>>(egui::Id::new("notewaraq-recent-fonts"));
+        d.remove::<Vec<String>>(egui::Id::new("notewaraq-recent-fonts-stored"));
     });
 }
 
@@ -94,7 +94,7 @@ pub fn clear_recent_fonts(ctx: &egui::Context) {
 pub fn remember_family(ctx: &egui::Context, name: &str) {
     let mut recent = recent_families(ctx);
     crate::font_picker::remember(&mut recent, name);
-    ctx.data_mut(|d| d.insert_temp(egui::Id::new("notecraft-recent-fonts"), recent));
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("notewaraq-recent-fonts"), recent));
 }
 
 /// The translated heading of a script's section in the font list.
@@ -279,7 +279,7 @@ pub enum Act {
     /// The page's menu over its date and time, the stamp's block: change or hide them (#541).
     EditPageStamp(usize),
     /// Draw > Rotate: turn or mirror the ink picked up (issue #544).
-    TurnInk(notecraft_ink::pick::Turn),
+    TurnInk(notewaraq_ink::pick::Turn),
     /// The eraser's menu: which eraser it is (issue #545).
     InkEraser(crate::inkpad::Eraser),
     /// Copy Text from Picture (issue #274): the picture's source, and whether every page of the
@@ -343,18 +343,18 @@ pub enum Act {
     /// More or less indent on a list item.
     Indent(bool),
     /// Which way the line the caret is in reads. `None` lets the words decide again.
-    Direction(Option<notecraft_model::Dir>),
+    Direction(Option<notewaraq_model::Dir>),
     /// Stretch the paragraph the caret is in to fill the column, at this strength, or stop
     /// when it is already at that strength. An Arabic paragraph is stretched by kashida, a
     /// Latin one by its spaces.
-    Justify(notecraft_model::justify::Strength),
+    Justify(notewaraq_model::justify::Strength),
     /// Set the caret's paragraphs against the left, the middle or the right (issue #258), or
     /// give them back their own alignment when they already have that one.
-    Align(notecraft_model::justify::Align),
+    Align(notewaraq_model::justify::Align),
     /// Which way the whole page reads. `None` lets every line decide for itself.
-    PageDirection(Option<notecraft_model::Dir>),
+    PageDirection(Option<notewaraq_model::Dir>),
     /// Which way the selection, or what is typed next, reads: an isolated run inside the line.
-    Embedding(notecraft_model::Dir),
+    Embedding(notewaraq_model::Dir),
     /// Take the marks off the selection.
     ClearFormatting,
     /// Put a tag on the line the caret is in, or take it off again.
@@ -413,24 +413,24 @@ pub enum Act {
     /// Draw the lines round the cells of a table, or stop drawing them.
     TableBorders(bool),
     /// Align the words in the caret's cell, or in every picked cell (issue #170).
-    TableAlign(notecraft_model::tablecols::Align),
+    TableAlign(notewaraq_model::tablecols::Align),
     /// A colour behind the caret's cell, or behind every picked cell; `None` takes it away
     /// (issue #169).
-    TableShade(Option<notecraft_model::NodeColor>),
+    TableShade(Option<notewaraq_model::NodeColor>),
     /// The colour behind the open page. `None` is the theme's own paper.
-    PageColour(Option<notecraft_model::NodeColor>),
+    PageColour(Option<notewaraq_model::NodeColor>),
     /// View > Paper Size: the sheet the page is written for, as the page file writes it
-    /// ([`notecraft_model::paper::Paper::write`]), or `None` for Auto (issue #269).
+    /// ([`notewaraq_model::paper::Paper::write`]), or `None` for Auto (issue #269).
     PaperSize(Option<String>),
     /// Colour the open page's rule and grid lines, or `None` for the theme's own (issue #288).
-    RuleColour(Option<notecraft_model::NodeColor>),
+    RuleColour(Option<notewaraq_model::NodeColor>),
     /// Take back the last change to the page, or put it back.
-    /// Hand the table the caret is in to GridCraft.
-    ToGridCraft,
+    /// Hand the table the caret is in to SheetsWaraq.
+    ToSheetsWaraq,
     /// Read the spreadsheet back into the table it came from.
-    FromGridCraft,
-    /// Start a spreadsheet beside the page and open it in GridCraft.
-    NewGridCraft,
+    FromSheetsWaraq,
+    /// Start a spreadsheet beside the page and open it in SheetsWaraq.
+    NewSheetsWaraq,
     /// A table of this many rows by this many columns, from the size picker.
     InsertTable(usize, usize),
     /// Insert > Table > Insert Table...: the dialog for a size typed in.
@@ -475,7 +475,7 @@ pub enum Pointer {
     /// Pick ink up by drawing a loop round it.
     Lasso,
     /// Draw a regular shape: the drag gives the two corners it is drawn between.
-    Shape(notecraft_ink::shapes::Shape),
+    Shape(notewaraq_ink::shapes::Shape),
     /// Draw > Panning Hand: a drag with the main button (or one finger) moves the page, and
     /// nothing on it is drawn, picked or written in.
     Pan,
@@ -535,8 +535,8 @@ pub enum RuleLines {
     GridHuge,
     /// NoteWaraq's own two: the same paper with every fifth line drawn stronger, which is
     /// easier to count down and across than a plain grid.
-    CraftLines,
-    CraftGrid,
+    WaraqLines,
+    WaraqGrid,
 }
 
 impl RuleLines {
@@ -544,7 +544,7 @@ impl RuleLines {
     pub const RULED: [RuleLines; 4] = [RuleLines::Narrow, RuleLines::College, RuleLines::Standard, RuleLines::Wide];
     pub const GRIDS: [RuleLines; 4] = [RuleLines::GridSmall, RuleLines::GridMedium, RuleLines::GridLarge, RuleLines::GridHuge];
     /// NoteWaraq's own, offered under the other two.
-    pub const CRAFT: [RuleLines; 2] = [RuleLines::CraftLines, RuleLines::CraftGrid];
+    pub const WARAQ: [RuleLines; 2] = [RuleLines::WaraqLines, RuleLines::WaraqGrid];
 
     pub fn id(self) -> &'static str {
         match self {
@@ -557,8 +557,8 @@ impl RuleLines {
             RuleLines::GridMedium => "grid-medium",
             RuleLines::GridLarge => "grid-large",
             RuleLines::GridHuge => "grid-huge",
-            RuleLines::CraftLines => "lines",
-            RuleLines::CraftGrid => "grid",
+            RuleLines::WaraqLines => "lines",
+            RuleLines::WaraqGrid => "grid",
         }
     }
 
@@ -573,8 +573,8 @@ impl RuleLines {
             RuleLines::GridMedium => "Medium squares",
             RuleLines::GridLarge => "Large squares",
             RuleLines::GridHuge => "Very large squares",
-            RuleLines::CraftLines => "NoteWaraq ruled",
-            RuleLines::CraftGrid => "NoteWaraq squares",
+            RuleLines::WaraqLines => "NoteWaraq ruled",
+            RuleLines::WaraqGrid => "NoteWaraq squares",
         }
     }
 
@@ -596,8 +596,8 @@ impl RuleLines {
             RuleLines::GridMedium => "Medium",
             RuleLines::GridLarge => "Large",
             RuleLines::GridHuge => "Very large",
-            RuleLines::CraftLines => "Ruled",
-            RuleLines::CraftGrid => "Squares",
+            RuleLines::WaraqLines => "Ruled",
+            RuleLines::WaraqGrid => "Squares",
         }
     }
 
@@ -616,8 +616,8 @@ impl RuleLines {
             RuleLines::GridMedium => crate::tl_id!("ui.medium_squares"),
             RuleLines::GridLarge => crate::tl_id!("ui.large_squares"),
             RuleLines::GridHuge => crate::tl_id!("ui.very_large_squares"),
-            RuleLines::CraftLines => crate::tl_id!("ui.notecraft_ruled"),
-            RuleLines::CraftGrid => crate::tl_id!("ui.notecraft_squares"),
+            RuleLines::WaraqLines => crate::tl_id!("ui.notewaraq_ruled"),
+            RuleLines::WaraqGrid => crate::tl_id!("ui.notewaraq_squares"),
         }
     }
 
@@ -634,18 +634,18 @@ impl RuleLines {
             RuleLines::GridMedium => 18.0,
             RuleLines::GridLarge => 24.0,
             RuleLines::GridHuge => 32.0,
-            RuleLines::CraftLines | RuleLines::CraftGrid => 24.0,
+            RuleLines::WaraqLines | RuleLines::WaraqGrid => 24.0,
         }
     }
 
     /// True for the squared papers, which draw the upright lines as well.
     pub fn squares(self) -> bool {
-        matches!(self, RuleLines::GridSmall | RuleLines::GridMedium | RuleLines::GridLarge | RuleLines::GridHuge | RuleLines::CraftGrid)
+        matches!(self, RuleLines::GridSmall | RuleLines::GridMedium | RuleLines::GridLarge | RuleLines::GridHuge | RuleLines::WaraqGrid)
     }
 
     /// True where every fifth line is drawn stronger: NoteWaraq's own two papers.
     pub fn fives(self) -> bool {
-        matches!(self, RuleLines::CraftLines | RuleLines::CraftGrid)
+        matches!(self, RuleLines::WaraqLines | RuleLines::WaraqGrid)
     }
 
     pub fn on(self) -> bool {
@@ -658,7 +658,7 @@ impl RuleLines {
             return Some(RuleLines::None);
         }
         // "lines" and "grid" are NoteWaraq's own two, and the ids the first version wrote.
-        RuleLines::RULED.into_iter().chain(RuleLines::GRIDS).chain(RuleLines::CRAFT).find(|r| r.id() == want)
+        RuleLines::RULED.into_iter().chain(RuleLines::GRIDS).chain(RuleLines::WARAQ).find(|r| r.id() == want)
     }
 }
 
@@ -780,18 +780,18 @@ pub struct View<'a> {
     pub table_borders: bool,
     /// How the words in the caret's cell, or in every picked cell, are aligned; `None` when
     /// the picked cells differ.
-    pub table_align: Option<notecraft_model::tablecols::Align>,
+    pub table_align: Option<notewaraq_model::tablecols::Align>,
     /// The colour behind the caret's cell, or behind every picked cell: `Some(None)` for none,
     /// and `None` when the picked cells differ.
-    pub table_shade: Option<Option<notecraft_model::NodeColor>>,
-    /// True when GridCraft is installed, which is when a table can be handed to it.
-    pub gridcraft: bool,
+    pub table_shade: Option<Option<notewaraq_model::NodeColor>>,
+    /// True when SheetsWaraq is installed, which is when a table can be handed to it.
+    pub sheetswaraq: bool,
     /// The colour behind the open page, when it carries one of its own.
-    pub page_colour: Option<notecraft_model::NodeColor>,
+    pub page_colour: Option<notewaraq_model::NodeColor>,
     /// The colour of the open page's rule and grid lines, `None` for the theme's (issue #288).
-    pub rule_colour: Option<notecraft_model::NodeColor>,
+    pub rule_colour: Option<notewaraq_model::NodeColor>,
     /// The open page's sheet; `None` is Auto (issue #269).
-    pub paper_size: Option<notecraft_model::paper::Paper>,
+    pub paper_size: Option<notewaraq_model::paper::Paper>,
     /// Whether the page has anything to take back, and anything to put back.
     /// Whether the drawing has a stroke that Undo stroke took back, for Draw > Redo stroke.
     pub can_ink_redo: bool,
@@ -878,7 +878,7 @@ const GROUP_NAME_Y: f32 = 10.0;
 /// How far the tool in use sinks into the rack.
 const DROP: f32 = 4.0;
 
-pub use notecraft_engine::RibbonLayout as Layout;
+pub use notewaraq_engine::RibbonLayout as Layout;
 
 #[derive(Clone, Copy)]
 pub struct Display {
@@ -2027,7 +2027,7 @@ pub const STYLES: [(&str, &str); 12] = [
 ];
 
 /// OneNote's tag list. Every one of them works: To Do is a task item, the rest are a
-/// marker word at the start of the line (`notecraft_model::Tag`).
+/// marker word at the start of the line (`notewaraq_model::Tag`).
 pub fn tag_label(tag: Tag) -> String {
     let label = crate::tl!(tag.label());
     match tag.shortcut() {
@@ -2140,7 +2140,7 @@ fn update_font_boxes(ui: &Ui, view: &View<'_>) {
         {
             match crate::fonts::catalog_if_ready() {
                 Some(Ok(catalog)) => {
-                    (catalog.families().iter().filter(|name| notecraft_formats::markdown::valid_font_family(name)).cloned().collect(), None)
+                    (catalog.families().iter().filter(|name| notewaraq_formats::markdown::valid_font_family(name)).cloned().collect(), None)
                 }
                 Some(Err(error)) => {
                     log::warn!("Could not discover installed fonts: {error}");
@@ -2162,7 +2162,7 @@ fn update_font_boxes(ui: &Ui, view: &View<'_>) {
     let named_family = view.font_family.filter(|family| *family != crate::tl_id!("ui.default"));
     let family_missing = !families.is_empty() && crate::font_picker::is_missing(named_family.unwrap_or(""), &families);
     // Record a missing font once, when it first shows, not on every frame.
-    let missing_key = egui::Id::new("notecraft-missing-font-reported");
+    let missing_key = egui::Id::new("notewaraq-missing-font-reported");
     if family_missing {
         let shown = named_family.unwrap_or("");
         if ui.data(|d| d.get_temp::<String>(missing_key)).as_deref() != Some(shown) {
@@ -2216,7 +2216,7 @@ fn home_basic_text(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
                     width: 96.0,
                     items: &boxes.families,
                     empty_note: boxes.families_note.as_deref(),
-                    accept: &|typed| notecraft_formats::markdown::valid_font_family(typed),
+                    accept: &|typed| notewaraq_formats::markdown::valid_font_family(typed),
                     filter: true,
                     recent: &boxes.recent,
                     missing: boxes.family_missing,
@@ -2346,7 +2346,7 @@ fn page_setup_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                 )
                 .clicked()
                 {
-                    acts.push(Act::PageDirection(Some(notecraft_model::Dir::Ltr)));
+                    acts.push(Act::PageDirection(Some(notewaraq_model::Dir::Ltr)));
                 }
                 if small(
                     ui,
@@ -2359,7 +2359,7 @@ fn page_setup_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                 )
                 .clicked()
                 {
-                    acts.push(Act::PageDirection(Some(notecraft_model::Dir::Rtl)));
+                    acts.push(Act::PageDirection(Some(notewaraq_model::Dir::Rtl)));
                 }
                 if small(
                     ui,
@@ -2388,7 +2388,7 @@ fn page_setup_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                 )
                 .clicked()
                 {
-                    acts.push(Act::Direction(Some(notecraft_model::Dir::Ltr)));
+                    acts.push(Act::Direction(Some(notewaraq_model::Dir::Ltr)));
                 }
                 if small(
                     ui,
@@ -2401,7 +2401,7 @@ fn page_setup_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                 )
                 .clicked()
                 {
-                    acts.push(Act::Direction(Some(notecraft_model::Dir::Rtl)));
+                    acts.push(Act::Direction(Some(notewaraq_model::Dir::Rtl)));
                 }
                 if small(
                     ui,
@@ -2463,8 +2463,8 @@ fn paste_buttons(ui: &mut Ui, paste: egui::Response, options: egui::Response, t:
 
 /// View > Paper Size (issue #269): Auto or a sheet, which way it is turned, and its margins.
 /// Every change is an act at once, so the page shows it while the menu stays open.
-fn paper_size_menu(ui: &mut Ui, now: Option<notecraft_model::paper::Paper>, t: &Tokens, acts: &mut Vec<Act>) {
-    use notecraft_model::paper::{MAX_SIDE, MIN_SIDE, Paper, Size};
+fn paper_size_menu(ui: &mut Ui, now: Option<notewaraq_model::paper::Paper>, t: &Tokens, acts: &mut Vec<Act>) {
+    use notewaraq_model::paper::{MAX_SIDE, MIN_SIDE, Paper, Size};
     ui.set_min_width(250.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.size")).strong());
     if ui.selectable_label(now.is_none(), crate::tl_id!("ui.auto_the_page_grows_with_what_is_on_it")).clicked() {
@@ -2810,7 +2810,7 @@ fn sticker_gallery(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
 /// OneNote's alignment button: a menu of alignment, then the paragraph's direction under a
 /// separator, in that order. Left, centre and right are not built and say so; Justify is,
 /// and is the one of the four NoteWaraq has an answer for that no other note taking
-/// application does (see `notecraft_text::kashida`).
+/// application does (see `notewaraq_text::kashida`).
 fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = small(
         ui,
@@ -2836,9 +2836,9 @@ fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                     ui.set_min_width(200.0);
                     ui.spacing_mut().item_spacing = vec2(2.0, 1.0);
                     for (icon, label, align) in [
-                        (Icon::AlignLeft, crate::tl_id!("ui.align_left_ctrl_l"), notecraft_model::justify::Align::Left),
-                        (Icon::AlignCenter, crate::tl_id!("ui.center"), notecraft_model::justify::Align::Center),
-                        (Icon::AlignRight, crate::tl_id!("ui.align_right_ctrl_r"), notecraft_model::justify::Align::Right),
+                        (Icon::AlignLeft, crate::tl_id!("ui.align_left_ctrl_l"), notewaraq_model::justify::Align::Left),
+                        (Icon::AlignCenter, crate::tl_id!("ui.center"), notewaraq_model::justify::Align::Center),
+                        (Icon::AlignRight, crate::tl_id!("ui.align_right_ctrl_r"), notewaraq_model::justify::Align::Right),
                     ] {
                         if floating::menu_row(ui, Some(Glyph::Icon(icon)), label, t).clicked() {
                             acts.push(Act::Align(align));
@@ -2849,9 +2849,9 @@ fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                     // meets what they already know. They decide how many kashidas a line
                     // may take; `docs/rtl-in-word-and-onenote.md` has the comparison.
                     for (strength, icon, label) in [
-                        (notecraft_model::justify::Strength::Low, Icon::JustifyLow, "Justify Low"),
-                        (notecraft_model::justify::Strength::Medium, Icon::JustifyMedium, "Justify Medium"),
-                        (notecraft_model::justify::Strength::High, Icon::JustifyHigh, "Justify High"),
+                        (notewaraq_model::justify::Strength::Low, Icon::JustifyLow, "Justify Low"),
+                        (notewaraq_model::justify::Strength::Medium, Icon::JustifyMedium, "Justify Medium"),
+                        (notewaraq_model::justify::Strength::High, Icon::JustifyHigh, "Justify High"),
                     ] {
                         if floating::menu_row(ui, Some(Glyph::Icon(icon)), label, t).clicked() {
                             acts.push(Act::Justify(strength));
@@ -2865,11 +2865,11 @@ fn align_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                     }
                     ui.separator();
                     if direction_row(ui, Some(Icon::ParaLtr), crate::tl_id!("ui.left_to_right"), t).clicked() {
-                        acts.push(Act::Direction(Some(notecraft_model::Dir::Ltr)));
+                        acts.push(Act::Direction(Some(notewaraq_model::Dir::Ltr)));
                         picked = true;
                     }
                     if direction_row(ui, Some(Icon::ParaRtl), crate::tl_id!("ui.right_to_left"), t).clicked() {
-                        acts.push(Act::Direction(Some(notecraft_model::Dir::Rtl)));
+                        acts.push(Act::Direction(Some(notewaraq_model::Dir::Rtl)));
                         picked = true;
                     }
                     if direction_row(ui, Some(Icon::DirAuto), crate::tl_id!("ui.direction_from_the_words"), t).clicked() {
@@ -2923,11 +2923,11 @@ fn run_direction_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
                     ui.label(egui::RichText::new(crate::tl_id!("ui.selected_text_next_typing")).small().color(t.muted));
                     ui.separator();
                     if direction_row(ui, Some(Icon::CaretLtr), crate::tl_id!("ui.left_to_right"), t).clicked() {
-                        acts.push(Act::Embedding(notecraft_model::Dir::Ltr));
+                        acts.push(Act::Embedding(notewaraq_model::Dir::Ltr));
                         picked = true;
                     }
                     if direction_row(ui, Some(Icon::CaretRtl), crate::tl_id!("ui.right_to_left"), t).clicked() {
-                        acts.push(Act::Embedding(notecraft_model::Dir::Rtl));
+                        acts.push(Act::Embedding(notewaraq_model::Dir::Rtl));
                         picked = true;
                     }
                 });
@@ -3061,7 +3061,7 @@ pub fn paint_tag(painter: &egui::Painter, rect: Rect, tag: Tag, text: Color32, a
 }
 
 /// A custom tag's symbol in its colour; a plain dot when it has none.
-pub fn paint_symbol(painter: &egui::Painter, rect: Rect, symbol: &str, colour: notecraft_model::NodeColor) {
+pub fn paint_symbol(painter: &egui::Painter, rect: Rect, symbol: &str, colour: notewaraq_model::NodeColor) {
     let (r, g, b) = colour.rgb(painter.ctx().global_style().visuals.dark_mode);
     let colour = Color32::from_rgb(r, g, b);
     if symbol.is_empty() {
@@ -3153,7 +3153,7 @@ fn paint_list_icon(painter: &egui::Painter, rect: Rect, numbered: bool, colour: 
 /// A list button, the bullets or the numbering one (#543). Its glyph is the list kind, and its menu is
 /// the library of styles, built on the same split button and grid as the colour buttons.
 fn list_button(ui: &mut Ui, numbered: bool, t: &Tokens, acts: &mut Vec<Act>) {
-    use notecraft_formats::list_style::{BULLETS, NUMBERINGS, marker};
+    use notewaraq_formats::list_style::{BULLETS, NUMBERINGS, marker};
     let tip = if numbered { crate::tl_id!("ui.numbering") } else { crate::tl_id!("ui.bullets") };
     // The button is named as the ribbon names it, so it is found by that name.
     // The icon is drawn with the painter, as lines and text on whole pixels, so its edges stay sharp.
@@ -3385,17 +3385,17 @@ fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
         if big(ui, Icon::Attach, crate::tl_id!("ui.file_attachment_2"), crate::tl_id!("ui.a_file_copied_in_or_linked_where_it_is"), t).clicked() {
             acts.push(Act::AddFile);
         }
-        if view.gridcraft {
+        if view.sheetswaraq {
             if big(
                 ui,
                 Icon::Spreadsheet,
                 crate::tl_id!("ui.spreadsheet"),
-                crate::tl_id!("ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft"),
+                crate::tl_id!("ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq"),
                 t,
             )
             .clicked()
             {
-                acts.push(Act::NewGridCraft);
+                acts.push(Act::NewSheetsWaraq);
             }
         }
     });
@@ -3431,20 +3431,20 @@ fn insert_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     // Issue #374: three similar stamps as one compact stack rather than three large buttons, each
     // saying on its tip exactly what it puts on the page now.
     group(ui, crate::tl_id!("ui.time_stamp"), t, |ui| {
-        let now = notecraft_model::time::iso_now();
+        let now = notewaraq_model::time::iso_now();
         let tip = |what: &str, example: Option<String>| {
             crate::i18n::format_message_id("ui.stamp_tip_example", &[("what", crate::tl!(what)), ("example", &example.unwrap_or_default())])
         };
         rows(ui, |ui| {
-            let date_tip = tip(crate::tl_id!("ui.today_s_date"), notecraft_model::time::date_from_iso(&now));
+            let date_tip = tip(crate::tl_id!("ui.today_s_date"), notewaraq_model::time::date_from_iso(&now));
             if small_labeled_icon(ui, Icon::Calendar, crate::tl_id!("ui.date"), &date_tip, t).clicked() {
                 acts.push(Act::Insert("date"));
             }
-            let time_tip = tip(crate::tl_id!("ui.the_time_now"), notecraft_model::time::clock_from_iso(&now));
+            let time_tip = tip(crate::tl_id!("ui.the_time_now"), notewaraq_model::time::clock_from_iso(&now));
             if small_labeled_icon(ui, Icon::Clock, crate::tl_id!("ui.time"), &time_tip, t).clicked() {
                 acts.push(Act::Insert("time"));
             }
-            let both_tip = tip(crate::tl_id!("ui.both_as_the_page_s_own_stamp_is_written"), notecraft_model::time::long_from_iso(&now));
+            let both_tip = tip(crate::tl_id!("ui.both_as_the_page_s_own_stamp_is_written"), notewaraq_model::time::long_from_iso(&now));
             if small_labeled_icon(ui, Icon::Calendar, crate::tl_id!("ui.date_and_time"), &both_tip, t).clicked() {
                 acts.push(Act::Insert("datetime"));
             }
@@ -3514,7 +3514,7 @@ fn paper_swatch(ui: &mut Ui, r: RuleLines, here: bool, t: &Tokens) -> egui::Resp
 
 /// One page colour in the Format Background menu: a pale wash of it, as the page is
 /// drawn, with a ring round the one the page is using.
-fn colour_swatch(ui: &mut Ui, colour: Option<notecraft_model::NodeColor>, here: bool, t: &Tokens) -> egui::Response {
+fn colour_swatch(ui: &mut Ui, colour: Option<notewaraq_model::NodeColor>, here: bool, t: &Tokens) -> egui::Response {
     let side = 22.0;
     let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
     let dark = t.editor.r() < 128;
@@ -3532,7 +3532,7 @@ fn colour_swatch(ui: &mut Ui, colour: Option<notecraft_model::NodeColor>, here: 
     if colour.is_none() {
         painter.text(rect.center(), egui::Align2::CENTER_CENTER, "/", egui::FontId::proportional(13.0), t.muted);
     }
-    let name = colour.map(notecraft_model::NodeColor::label).unwrap_or(crate::tl_id!("ui.no_colour"));
+    let name = colour.map(notewaraq_model::NodeColor::label).unwrap_or(crate::tl_id!("ui.no_colour"));
     let enabled = ui.is_enabled();
     resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, enabled, here, name));
     resp.on_hover_text(name)
@@ -3545,7 +3545,7 @@ fn rule_colour_palette(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<
     ui.label(egui::RichText::new(crate::tl_id!("ui.rule_line_colour")).strong().color(t.text));
     ui.add_enabled_ui(view.has_page, |ui| {
         ui.horizontal(|ui| {
-            for colour in std::iter::once(None).chain(notecraft_model::NodeColor::ALL.into_iter().map(Some)) {
+            for colour in std::iter::once(None).chain(notewaraq_model::NodeColor::ALL.into_iter().map(Some)) {
                 let here = view.rule_colour == colour;
                 let side = 22.0;
                 let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
@@ -3586,7 +3586,7 @@ fn page_colour_palette(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<
             acts.push(Act::PageColour(None));
             picked = true;
         }
-        for c in notecraft_model::NodeColor::ALL {
+        for c in notewaraq_model::NodeColor::ALL {
             if colour_swatch(ui, Some(c), view.page_colour == Some(c), t).clicked() {
                 acts.push(Act::PageColour(Some(c)));
                 picked = true;
@@ -3629,7 +3629,7 @@ fn shading_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
                         acts.push(Act::TableShade(None));
                         picked = true;
                     }
-                    for c in notecraft_model::NodeColor::ALL {
+                    for c in notewaraq_model::NodeColor::ALL {
                         if shade_swatch(ui, Some(c), now == Some(Some(c)), t).clicked() {
                             acts.push(Act::TableShade(Some(c)));
                             picked = true;
@@ -3647,7 +3647,7 @@ fn shading_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 }
 
 /// One colour in the Shading palette, drawn as a cell shaded with it would be.
-fn shade_swatch(ui: &mut Ui, colour: Option<notecraft_model::NodeColor>, here: bool, t: &Tokens) -> egui::Response {
+fn shade_swatch(ui: &mut Ui, colour: Option<notewaraq_model::NodeColor>, here: bool, t: &Tokens) -> egui::Response {
     let side = 22.0;
     let (rect, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click());
     let fill = colour.map_or(t.editor, |c| crate::pageedit::cell_shade(t, c));
@@ -3658,7 +3658,7 @@ fn shade_swatch(ui: &mut Ui, colour: Option<notecraft_model::NodeColor>, here: b
     if colour.is_none() {
         painter.text(rect.center(), egui::Align2::CENTER_CENTER, "/", egui::FontId::proportional(13.0), t.muted);
     }
-    let name = colour.map(notecraft_model::NodeColor::label).unwrap_or(crate::tl_id!("ui.no_colour"));
+    let name = colour.map(notewaraq_model::NodeColor::label).unwrap_or(crate::tl_id!("ui.no_colour"));
     let enabled = ui.is_enabled();
     resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, enabled, here, name));
     resp.on_hover_text(name)
@@ -3668,7 +3668,7 @@ fn shade_swatch(ui: &mut Ui, colour: Option<notecraft_model::NodeColor>, here: b
 ///
 /// Running the pointer over the grid lights the cells up to it and names the size, and a
 /// click puts a table of that size on the page. OneNote's menu ends with a dialog and a
-/// new Excel spreadsheet; the dialog is not built, and the spreadsheet is GridCraft's.
+/// new Excel spreadsheet; the dialog is not built, and the spreadsheet is SheetsWaraq's.
 fn table_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     const MOST: usize = 8;
     const SIDE: f32 = 17.0;
@@ -3802,9 +3802,9 @@ fn table_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
                     acts.push(Act::InsertTableDialog);
                     picked = true;
                 }
-                if view.gridcraft {
-                    if floating::menu_row(ui, Some(Glyph::Icon(Icon::Spreadsheet)), crate::tl_id!("ui.new_gridcraft_spreadsheet"), t).clicked() {
-                        acts.push(Act::NewGridCraft);
+                if view.sheetswaraq {
+                    if floating::menu_row(ui, Some(Glyph::Icon(Icon::Spreadsheet)), crate::tl_id!("ui.new_sheetswaraq_spreadsheet"), t).clicked() {
+                        acts.push(Act::NewSheetsWaraq);
                         picked = true;
                     }
                 }
@@ -3912,7 +3912,7 @@ fn rule_lines_row(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>)
     );
     crate::floating::menu_popup(&resp).id(popup_id).show(|ui| {
         let mut picked = false;
-        for papers in [&[RuleLines::None][..], &RuleLines::RULED[..], &RuleLines::GRIDS[..], &RuleLines::CRAFT[..]] {
+        for papers in [&[RuleLines::None][..], &RuleLines::RULED[..], &RuleLines::GRIDS[..], &RuleLines::WARAQ[..]] {
             ui.horizontal(|ui| {
                 for r in papers {
                     if paper_swatch(ui, *r, view.rules == *r, t).clicked() {
@@ -3932,8 +3932,8 @@ fn rule_lines_row(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>)
 
 /// What a page's paper size is called on its row: Auto, the sheet and which way up, or a custom
 /// size in millimetres.
-pub fn paper_value(paper: Option<notecraft_model::paper::Paper>) -> String {
-    use notecraft_model::paper::Size;
+pub fn paper_value(paper: Option<notewaraq_model::paper::Paper>) -> String {
+    use notewaraq_model::paper::Size;
     match paper {
         None => crate::tl_id!("ui.auto").to_string(),
         Some(p) => match p.size {
@@ -4025,7 +4025,7 @@ fn rule_lines_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>
                     shelf(ui, "No lines", &[RuleLines::None], acts, &mut picked);
                     shelf(ui, "Rule lines", &RuleLines::RULED, acts, &mut picked);
                     shelf(ui, "Grid lines", &RuleLines::GRIDS, acts, &mut picked);
-                    shelf(ui, "NoteWaraq's own", &RuleLines::CRAFT, acts, &mut picked);
+                    shelf(ui, "NoteWaraq's own", &RuleLines::WARAQ, acts, &mut picked);
                     ui.add_space(1.0);
                     ui.label(
                         egui::RichText::new(crate::tl_id!("ui.every_fifth_line_is_slightly_stronger_for_easier_counting")).small().color(t.muted),
@@ -4138,7 +4138,7 @@ fn sensitivity(ui: &mut Ui, now: u8, pressure_available: bool, t: &Tokens, acts:
 /// picked up, as one group about its middle. Offered only while ink is held.
 fn rotate_ink_menu(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Act>) {
     let resp = big_menu(ui, Icon::Redo, crate::tl_id!("ui.rotate_ink"), crate::tl_id!("ui.rotate_ink_tip"), t);
-    use notecraft_ink::pick::Turn;
+    use notewaraq_ink::pick::Turn;
     crate::floating::menu_popup(&resp).show(|ui| {
         for (label, how, id) in [
             (crate::tl_id!("ui.rotate_right_90"), Turn::Right, "rotate_right"),
@@ -4393,7 +4393,7 @@ fn rack_spots(slot: Rect) -> (Rect, Rect) {
 /// broadest pen fills the strip: every size still draws wider than the one below it, and
 /// none spills out. `dark` is a
 /// dark ribbon, where black ink is drawn light, as a dark page draws it.
-fn rack_swatch(nib: Nib, band: Rect, dark: bool) -> notecraft_ink::Stroke {
+fn rack_swatch(nib: Nib, band: Rect, dark: bool) -> notewaraq_ink::Stroke {
     let w = nib.width();
     // The root is scaled so the broadest pen a rack can hold just fills the strip; capping it
     // instead drew every pen past about 28 pt alike.
@@ -4401,14 +4401,14 @@ fn rack_swatch(nib: Nib, band: Rect, dark: bool) -> notecraft_ink::Stroke {
     let widest = f32::from(rack::MAX_TENTHS) / 10.0;
     let shown = if w <= exact { w } else { exact + (room - exact) * ((w - exact) / (widest - exact)).sqrt().min(1.0) };
     // On a dark ribbon black ink is shown light, as a dark page shows it.
-    let mut stroke = notecraft_ink::Stroke::new(nib.tool, crate::inkpad::shown_colour(nib.colour, dark), shown);
+    let mut stroke = notewaraq_ink::Stroke::new(nib.tool, crate::inkpad::shown_colour(nib.colour, dark), shown);
     let (left, right) = (shown / 2.0 + 1.0, band.width() - shown / 2.0 - 1.0);
     let mid = band.height() / 2.0;
     // A slight wave, so it reads as a stroke and not a rule; the swing is kept inside the strip.
     let swing = ((band.height() - shown) / 2.0 - 0.5).clamp(0.0, 1.5);
     for k in 0..=6u8 {
         let at = f32::from(k) / 6.0;
-        stroke.dabs.push(notecraft_ink::Dab::new(left + (right - left) * at, mid - (at * std::f32::consts::TAU).sin() * swing, 1.0));
+        stroke.dabs.push(notewaraq_ink::Dab::new(left + (right - left) * at, mid - (at * std::f32::consts::TAU).sin() * swing, 1.0));
     }
     stroke
 }
@@ -4443,9 +4443,9 @@ fn modify_tool(ui: &mut Ui, id: egui::Id, under: Rect, i: usize, nib: Nib, rack_
                 // The stroke this tool makes, drawn by the code that draws the page's ink,
                 // so the sample cannot say one thing and the page another.
                 let (sample, _) = ui.allocate_exact_size(vec2(180.0, 26.0), Sense::hover());
-                let mut stroke = notecraft_ink::Stroke::new(nib.tool, nib.colour, nib.width());
+                let mut stroke = notewaraq_ink::Stroke::new(nib.tool, nib.colour, nib.width());
                 for (at, press) in [(0.04, 0.12), (0.3, 0.55), (0.62, 1.0), (0.96, 0.3)] {
-                    stroke.dabs.push(notecraft_ink::Dab::new(sample.width() * at, 13.0 + (at * 9.0).sin() * 3.0, press));
+                    stroke.dabs.push(notewaraq_ink::Dab::new(sample.width() * at, 13.0 + (at * 9.0).sin() * 3.0, press));
                 }
                 crate::inkpad::paint_stroke(&ui.painter_at(sample), sample.min, &stroke);
                 ui.separator();
@@ -4521,7 +4521,7 @@ fn modify_tool(ui: &mut Ui, id: egui::Id, under: Rect, i: usize, nib: Nib, rack_
                     if egui::color_picker::color_picker_color32(ui, &mut colour, egui::color_picker::Alpha::Opaque) {
                         acts.push(Act::InkRack(RackEdit::Set(
                             i,
-                            Nib::new(nib.tool, notecraft_ink::Rgb(colour.r(), colour.g(), colour.b()), nib.tenths),
+                            Nib::new(nib.tool, notewaraq_ink::Rgb(colour.r(), colour.g(), colour.b()), nib.tenths),
                         )));
                         more_colours = false;
                         done = true;
@@ -4839,7 +4839,7 @@ fn swatch_name(colour: Rgb) -> &'static str {
 /// A shape drawn here is ink like any other stroke, so the eraser, Select and Undo Stroke
 /// all work on it the day it is drawn.
 fn shapes_group(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
-    use notecraft_ink::shapes::Shape;
+    use notewaraq_ink::shapes::Shape;
     group(ui, crate::tl_id!("ui.shapes"), t, |ui| {
         let in_hand = |s: Shape| view.pointer == Pointer::Shape(s);
         let mut row = |ui: &mut Ui, shapes: &[Shape]| {
@@ -4859,7 +4859,7 @@ fn shapes_group(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
 }
 
 /// One shape on the Shapes row: the shape itself, drawn small, with its name beside it.
-fn shape_button(ui: &mut Ui, shape: notecraft_ink::shapes::Shape, here: bool, t: &Tokens) -> egui::Response {
+fn shape_button(ui: &mut Ui, shape: notewaraq_ink::shapes::Shape, here: bool, t: &Tokens) -> egui::Response {
     let (rect, resp) = ui.allocate_exact_size(vec2(86.0, 20.0), Sense::click());
     if here || resp.hovered() {
         ui.painter().rect_filled(rect, 3.0, if here { t.row_selected } else { t.row_hover });
@@ -4867,7 +4867,7 @@ fn shape_button(ui: &mut Ui, shape: notecraft_ink::shapes::Shape, here: bool, t:
     // The shape is traced with the same code that draws it on the page, so the button
     // cannot show one thing and the pen draw another.
     let box_ = egui::Rect::from_min_size(egui::pos2(rect.min.x + 4.0, rect.min.y + 4.0), vec2(12.0, 12.0));
-    let dabs = notecraft_ink::shapes::trace(shape, (box_.min.x, box_.min.y), (box_.max.x, box_.max.y), 1.0);
+    let dabs = notewaraq_ink::shapes::trace(shape, (box_.min.x, box_.min.y), (box_.max.x, box_.max.y), 1.0);
     let points: Vec<egui::Pos2> = dabs.iter().map(|d| egui::pos2(d.x, d.y)).collect();
     if points.len() >= 2 {
         ui.painter().add(egui::Shape::line(points, egui::Stroke::new(1.2, if here { t.accent } else { t.text })));
@@ -4950,7 +4950,7 @@ fn proofing_language_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut V
             return;
         };
         let automatic = match view.proofing_automatic {
-            Some(tag) => crate::i18n::format_message_id("ui.proofing_automatic_is", &[("language", &notecraft_proofing::display_name(tag))]),
+            Some(tag) => crate::i18n::format_message_id("ui.proofing_automatic_is", &[("language", &notewaraq_proofing::display_name(tag))]),
             None => crate::tl_id!("ui.proofing_automatic").to_string(),
         };
         if ui.radio(view.proofing_language.is_empty(), automatic).clicked() {
@@ -4959,7 +4959,7 @@ fn proofing_language_menu(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut V
         }
         for tag in languages {
             let chosen = view.proofing_language.eq_ignore_ascii_case(tag);
-            if ui.radio(chosen, notecraft_proofing::display_name(tag)).on_hover_text(tag.as_str()).clicked() {
+            if ui.radio(chosen, notewaraq_proofing::display_name(tag)).on_hover_text(tag.as_str()).clicked() {
                 acts.push(Act::ProofingLanguage(tag.clone()));
                 ui.close();
             }
@@ -5254,7 +5254,7 @@ fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     group(ui, crate::tl_id!("ui.alignment"), t, |ui| {
         // The words in the caret's cell, or in every cell picked (issue #170). The one lit is
         // how those cells are aligned now; none is lit when they differ.
-        use notecraft_model::tablecols::Align as A;
+        use notewaraq_model::tablecols::Align as A;
         for (align, icon, label, tip) in [
             (A::Left, Icon::DirLtr, crate::tl_id!("ui.table_align_left"), crate::tl_id!("ui.table_align_left_tip")),
             (A::Center, Icon::DirLtr, crate::tl_id!("ui.table_align_center"), crate::tl_id!("ui.table_align_center_tip")),
@@ -5280,19 +5280,19 @@ fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
     });
     group(ui, crate::tl_id!("ui.convert"), t, |ui| {
         // Where OneNote converts a table to an Excel spreadsheet, NoteWaraq hands it to
-        // GridCraft, the open spreadsheet from the same workshop. Greyed when GridCraft
+        // SheetsWaraq, the open spreadsheet from the same workshop. Greyed when SheetsWaraq
         // is not installed, because there is nowhere to hand it to.
-        if view.gridcraft {
+        if view.sheetswaraq {
             if big(
                 ui,
                 Icon::Spreadsheet,
-                crate::tl_id!("ui.convert_to_gridcraft_2"),
-                crate::tl_id!("ui.write_the_table_out_and_open_it_in_gridcraft"),
+                crate::tl_id!("ui.convert_to_sheetswaraq_2"),
+                crate::tl_id!("ui.write_the_table_out_and_open_it_in_sheetswaraq"),
                 t,
             )
             .clicked()
             {
-                acts.push(Act::ToGridCraft);
+                acts.push(Act::ToSheetsWaraq);
             }
             // The table went out as a file; this brings back what the spreadsheet made of
             // it. Nothing watches the file, because a page being edited should not change
@@ -5306,7 +5306,7 @@ fn table_tab(ui: &mut Ui, view: &View<'_>, t: &Tokens, acts: &mut Vec<Act>) {
             )
             .clicked()
             {
-                acts.push(Act::FromGridCraft);
+                acts.push(Act::FromSheetsWaraq);
             }
         }
     });
@@ -5591,7 +5591,7 @@ mod tests {
     #[test]
     fn a_pen_on_the_rack_shows_the_stroke_it_makes_thin_to_thick() {
         let band = Rect::from_min_size(egui::pos2(0.0, 0.0), vec2(21.0, RACK_SWATCH_H));
-        let black = notecraft_ink::Rgb(0, 0, 0);
+        let black = notewaraq_ink::Rgb(0, 0, 0);
         let mut last = 0.0;
         // Every size on the rack, then the broad ones a pen may be set to past it, up to the
         // largest: compared with their neighbours, so a cap anywhere shows as two alike.
@@ -5609,13 +5609,13 @@ mod tests {
         }
         // A fine pen is drawn at its own width, so the two thinnest still read as different pens.
         assert!((rack_swatch(Nib::new(Tool::Pen, black, 10), band, false).width - 1.0).abs() < 1e-4);
-        let marker = rack_swatch(Nib::new(Tool::Highlighter, notecraft_ink::Rgb(255, 230, 0), 140), band, false);
+        let marker = rack_swatch(Nib::new(Tool::Highlighter, notewaraq_ink::Rgb(255, 230, 0), 140), band, false);
         assert_eq!(marker.tool, Tool::Highlighter, "a highlighter swatch is drawn as a highlighter");
         // On a dark ribbon a black pen's stroke is drawn light, or it would not be seen at all.
         let on_dark = rack_swatch(Nib::new(Tool::Pen, black, 20), band, true);
         assert_eq!(on_dark.colour, crate::inkpad::shown_colour(black, true));
         assert_ne!(on_dark.colour, black);
-        let red = notecraft_ink::Rgb(220, 30, 30);
+        let red = notewaraq_ink::Rgb(220, 30, 30);
         assert_eq!(rack_swatch(Nib::new(Tool::Pen, red, 20), band, true).colour, red, "a real colour stays itself");
     }
 
@@ -5674,7 +5674,7 @@ mod tests {
     #[test]
     fn every_paper_has_a_name_an_id_and_a_spacing() {
         use std::collections::HashSet;
-        let all: Vec<RuleLines> = std::iter::once(RuleLines::None).chain(RuleLines::RULED).chain(RuleLines::GRIDS).chain(RuleLines::CRAFT).collect();
+        let all: Vec<RuleLines> = std::iter::once(RuleLines::None).chain(RuleLines::RULED).chain(RuleLines::GRIDS).chain(RuleLines::WARAQ).collect();
         assert_eq!(all.len(), 11, "none, four ruled, four grids, two of ours");
         let mut ids = HashSet::new();
         for r in &all {
@@ -5686,13 +5686,13 @@ mod tests {
         }
         // Only the squares draw upright lines, and only ours mark every fifth.
         assert!(RuleLines::GRIDS.iter().all(|r| r.squares()) && RuleLines::RULED.iter().all(|r| !r.squares()));
-        assert!(RuleLines::CraftGrid.squares() && !RuleLines::CraftLines.squares());
-        assert!(RuleLines::CRAFT.iter().all(|r| r.fives()));
+        assert!(RuleLines::WaraqGrid.squares() && !RuleLines::WaraqLines.squares());
+        assert!(RuleLines::WARAQ.iter().all(|r| r.fives()));
         assert!(RuleLines::RULED.iter().chain(RuleLines::GRIDS.iter()).all(|r| !r.fives()), "OneNote's papers are evenly weighted");
         // The ids the first version wrote are NoteWaraq's own two, so a settings file
         // written before the other papers existed keeps the paper it had.
-        assert_eq!(RuleLines::parse("lines"), Some(RuleLines::CraftLines));
-        assert_eq!(RuleLines::parse("grid"), Some(RuleLines::CraftGrid));
+        assert_eq!(RuleLines::parse("lines"), Some(RuleLines::WaraqLines));
+        assert_eq!(RuleLines::parse("grid"), Some(RuleLines::WaraqGrid));
         assert_eq!(RuleLines::parse("nonsense"), None);
     }
 

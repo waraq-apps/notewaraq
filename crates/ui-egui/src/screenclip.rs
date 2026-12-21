@@ -141,7 +141,7 @@ fn executable(path: &Path) -> bool {
 
 fn private_capture_dir(folder: &Path) -> std::io::Result<tempfile::TempDir> {
     let mut builder = tempfile::Builder::new();
-    builder.prefix("notecraft-clip-");
+    builder.prefix("notewaraq-clip-");
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -197,7 +197,7 @@ impl Capture {
         let stop = cancel.clone();
         let folder = folder.to_path_buf();
         let tool = tool.clone();
-        let spawned = std::thread::Builder::new().name("notecraft-screen-clip".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("notewaraq-screen-clip".into()).spawn(move || {
             let outcome = match private_capture_dir(&folder) {
                 Ok(dir) => run(&tool, &dir.path().join("capture.png"), &stop),
                 Err(error) => Outcome::Failed(error.to_string()),
@@ -345,7 +345,7 @@ pub fn scratch_folder() -> PathBuf {
 #[cfg(test)]
 mod tests {
     use super::{Capture, FILE, Outcome, Tool, linux_tools, read_picture};
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::testing::TempDir;
 
     #[cfg(unix)]
     #[test]

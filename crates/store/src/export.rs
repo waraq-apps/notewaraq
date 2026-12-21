@@ -3,8 +3,8 @@
 //! A scoped export keeps its notebook ancestry and includes local link dependencies.
 
 use crate::{Result, StoreError, links, tree};
-use notecraft_formats::{frontmatter, html};
-use notecraft_model::{NodeKind, PageFormat};
+use notewaraq_formats::{frontmatter, html};
+use notewaraq_model::{NodeKind, PageFormat};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::Read;
@@ -199,7 +199,7 @@ impl Prepared {
         } else if meta.is_dir() {
             for entry in fs::read_dir(path).map_err(|e| StoreError::io("read export", path, e))? {
                 let entry = entry.map_err(|e| StoreError::io("read export", path, e))?;
-                if ![".notecraft", ".git", ".hg", ".svn"].iter().any(|name| entry.file_name() == *name) {
+                if ![".notewaraq", ".git", ".hg", ".svn"].iter().any(|name| entry.file_name() == *name) {
                     self.add_tree(&entry.path(), depth + 1)?;
                 }
             }
@@ -239,7 +239,7 @@ impl Prepared {
             return Err(StoreError::invalid("an exported page is too large to reopen"));
         }
         let mut replacements = Vec::new();
-        for reference in notecraft_formats::references::in_text(format, &text) {
+        for reference in notewaraq_formats::references::in_text(format, &text) {
             let href = reference.target.as_str();
             if href.starts_with('#') || href.is_empty() {
                 continue;
@@ -261,7 +261,7 @@ impl Prepared {
                     }
                     let target = if target.exists() { canonical(&target)? } else { target };
                     if !target.starts_with(&self.notebook)
-                        || target.components().any(|c| [".notecraft", ".git", ".hg", ".svn"].iter().any(|name| c.as_os_str() == *name))
+                        || target.components().any(|c| [".notewaraq", ".git", ".hg", ".svn"].iter().any(|name| c.as_os_str() == *name))
                     {
                         return Err(StoreError::invalid("a local reference leaves the exportable notebook content"));
                     }
@@ -437,7 +437,7 @@ mod tests {
                 .expect("back link cycle");
             fs::write(a.join("assets/pic.png"), b"picture bytes").expect("pic");
             fs::write(a.join("assets/report.pdf"), b"attachment bytes").expect("attachment");
-            let ink = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notecraft.org/ns/ink\"><path d=\"M0 0 L1 1\"/></svg>";
+            let ink = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notewaraq.org/ns/ink\"><path d=\"M0 0 L1 1\"/></svg>";
             fs::write(a.join("ink.svg"), ink).expect("ink");
             let original = fs::read(a.join(format.file_name())).expect("original");
             let out = t.path().join("out");
@@ -445,7 +445,7 @@ mod tests {
             for scope in [&a, &section, &nb] {
                 let prepared = prepare(scope, None).expect("prepare");
                 assert_eq!(prepared.pages, 2);
-                assert!(prepared.files.iter().all(|f| !f.contains(".notecraft")));
+                assert!(prepared.files.iter().all(|f| !f.contains(".notewaraq")));
                 assert_eq!(prepared.formats, BTreeSet::from([format.id().to_string()]));
                 let exported = prepared.write(&out).expect("publish");
                 let first = exported.join("section/first");
@@ -453,8 +453,8 @@ mod tests {
                 assert_eq!(tree::read_node(&exported).expect("reopen notebook").kind, NodeKind::Notebook);
                 let copied = page::load_page(&first).expect("reopen page");
                 assert!(copied.body.contains("Bold"));
-                assert!(!copied.body.contains("notecraft:"));
-                let references = notecraft_formats::references::in_text(format, &copied.body);
+                assert!(!copied.body.contains("notewaraq:"));
+                let references = notewaraq_formats::references::in_text(format, &copied.body);
                 assert!(references.iter().any(|r| links::resolve(&exported, &first, &r.target) == links::Link::Node(second.clone())));
                 assert_eq!(fs::read(first.join("assets/report.pdf")).expect("pdf"), b"attachment bytes");
                 assert_eq!(fs::read_to_string(first.join("ink.svg")).expect("ink"), ink);
@@ -497,7 +497,7 @@ mod tests {
         let nb = ops::create_notebook(&t.path().join("books"), "Book", None, &settings).expect("book");
         let section = ops::create_node(&nb, "Section", NodeKind::Section, None, &settings).expect("section");
         let a = ops::create_node(&section, "Page", NodeKind::Page, None, &settings).expect("page");
-        for src in ["assets/missing.png", "../../../../secret.png", "file:///secret.png", ".notecraft/versions/private"] {
+        for src in ["assets/missing.png", "../../../../secret.png", "file:///secret.png", ".notewaraq/versions/private"] {
             page::save_body(&a, &format!("<img src=\"{src}\"> ")).expect("body");
             assert!(prepare(&a, None).is_err(), "{src}");
         }

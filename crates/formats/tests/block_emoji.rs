@@ -1,6 +1,6 @@
 //! The emoji a block header holds are part of the block, so both page formats must keep them.
 
-use notecraft_formats::{html, markdown, render};
+use notewaraq_formats::{html, markdown, render};
 
 fn emoji(list: &[&str]) -> Vec<String> {
     list.iter().map(|e| e.to_string()).collect()

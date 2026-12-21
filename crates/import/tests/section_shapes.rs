@@ -4,14 +4,14 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use notecraft_import::{Options, run};
-use notecraft_model::PageFormat;
-use notecraft_store::testing::TempDir;
+use notewaraq_import::{Options, run};
+use notewaraq_model::PageFormat;
+use notewaraq_store::testing::TempDir;
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/synthetic");
 const FORMATS: [PageFormat; 2] = [PageFormat::Html, PageFormat::Cmgfm];
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 struct Page {
     dir: PathBuf,
@@ -27,9 +27,9 @@ fn between<'a>(text: &'a str, open: &str, close: &str) -> &'a str {
 
 fn parse(dir: &Path, text: &str) -> Page {
     if text.contains("<title>") {
-        // HTML pages: the title in `<title>`, the order in a `notecraft:order` meta tag, the words in `<body>`.
+        // HTML pages: the title in `<title>`, the order in a `notewaraq:order` meta tag, the words in `<body>`.
         let title = between(text, "<title>", "</title>").trim().to_string();
-        let order = between(text, "name=\"notecraft:order\" content=\"", "\"").trim().parse().expect("HTML page has a notecraft:order meta tag");
+        let order = between(text, "name=\"notewaraq:order\" content=\"", "\"").trim().parse().expect("HTML page has a notewaraq:order meta tag");
         let body = text.split_once("<body>").map_or("", |(_, rest)| rest).trim().to_string();
         return Page { dir: dir.to_path_buf(), title, order, body };
     }
@@ -52,7 +52,7 @@ fn pages(root: &Path) -> Vec<Page> {
 fn collect(root: &Path, out: &mut Vec<Page>) {
     for entry in fs::read_dir(root).expect("read dir").flatten() {
         let path = entry.path();
-        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notecraft") {
+        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notewaraq") {
             continue;
         }
         if let Some(index) = ["index.md", "index.html"].iter().map(|f| path.join(f)).find(|p| p.exists()) {

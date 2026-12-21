@@ -3,7 +3,7 @@
 //! Deferred viewport callbacks capture only an ID. The non-Send editor, clipboard and
 //! platform handles stay on the event-loop thread. A hidden root remains the lifetime owner.
 
-use crate::NoteCraftApp;
+use crate::NoteWaraqApp;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -17,10 +17,10 @@ pub struct Request {
     pub docked: bool,
 }
 
-pub(crate) use notecraft_store::coordination::Revision;
+pub(crate) use notewaraq_store::coordination::Revision;
 
 struct Child {
-    app: NoteCraftApp,
+    app: NoteWaraqApp,
     closing: bool,
 }
 struct Window {
@@ -36,19 +36,19 @@ thread_local! {
 
 /// Owns the window identities; editor handles remain on the native event-loop thread.
 pub struct Host {
-    pub primary: NoteCraftApp,
+    pub primary: NoteWaraqApp,
     windows: Vec<Window>,
     next: u64,
     primary_closed: bool,
 }
 
 impl Host {
-    pub fn new(mut primary: NoteCraftApp) -> Self {
+    pub fn new(mut primary: NoteWaraqApp) -> Self {
         primary.prepare_native_view();
         Self { primary, windows: Vec::new(), next: 0, primary_closed: false }
     }
 
-    fn with_view<R>(&mut self, id: egui::ViewportId, f: impl FnOnce(&mut NoteCraftApp) -> R) -> Option<R> {
+    fn with_view<R>(&mut self, id: egui::ViewportId, f: impl FnOnce(&mut NoteWaraqApp) -> R) -> Option<R> {
         if id == egui::ViewportId::ROOT {
             return Some(f(&mut self.primary));
         }
@@ -71,10 +71,10 @@ impl Host {
     }
 
     pub fn take_events(&mut self, id: egui::ViewportId) -> Vec<egui::Event> {
-        self.with_view(id, NoteCraftApp::take_events).unwrap_or_default()
+        self.with_view(id, NoteWaraqApp::take_events).unwrap_or_default()
     }
 
-    fn add_window(&mut self, mut app: NoteCraftApp, quick: bool) {
+    fn add_window(&mut self, mut app: NoteWaraqApp, quick: bool) {
         app.prepare_native_view();
         self.next += 1;
         let id = egui::ViewportId::from_hash_of(("note-window", self.next));
@@ -274,12 +274,12 @@ mod tests {
     /// A managed child must save before the host disposes its native window.
     #[test]
     fn managed_close_saves_then_queues_without_a_backend_close_command() {
-        let t = notecraft_store::testing::TempDir::new("managed-window-close");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("managed-window-close");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
-        let mut session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let mut session = notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         app.set_body("<p>retained before closing</p>");
         let mut host = Host::new(app);
@@ -294,7 +294,7 @@ mod tests {
         output.textures_delta.clear();
         assert!(reply.recv().expect("reply").is_ok());
         assert!(host.primary.take_native_close(), "the host owns the queued close request");
-        assert!(notecraft_store::page::load_page(&sample.html_page).expect("saved page").body.contains("retained before closing"));
+        assert!(notewaraq_store::page::load_page(&sample.html_page).expect("saved page").body.contains("retained before closing"));
         assert!(
             !output.viewport_output.values().any(|v| v.commands.iter().any(|c| matches!(c, egui::ViewportCommand::Close))),
             "the host must dispose of immediate viewports after the callback"
@@ -304,12 +304,12 @@ mod tests {
     /// nothing unsaved, is answered with Close in the same pass and never with CancelClose.
     #[test]
     fn a_single_close_request_closes_a_saved_window() {
-        let t = notecraft_store::testing::TempDir::new("single-close");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("single-close");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
-        let mut session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let mut session = notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         app.set_body("<p>typed just before closing</p>");
         let mut host = Host::new(app);
@@ -321,19 +321,19 @@ mod tests {
         let commands: Vec<_> = output.viewport_output.values().flat_map(|v| v.commands.iter()).collect();
         assert!(commands.iter().any(|c| matches!(c, egui::ViewportCommand::Close)), "one request closes the window: {commands:?}");
         assert!(!commands.iter().any(|c| matches!(c, egui::ViewportCommand::CancelClose)), "and is never cancelled: {commands:?}");
-        assert!(notecraft_store::page::load_page(&sample.html_page).expect("saved page").body.contains("typed just before closing"));
+        assert!(notewaraq_store::page::load_page(&sample.html_page).expect("saved page").body.contains("typed just before closing"));
     }
 
     /// A close that has to wait for a save is not lost: the window asks again by itself, and
     /// closes on the pass after the save is done, with no second click.
     #[test]
     fn a_close_put_off_by_a_save_closes_by_itself_when_the_save_ends() {
-        let t = notecraft_store::testing::TempDir::new("close-after-save");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("close-after-save");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
-        let mut session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let sample = notecraft_engine::sample::create_sample(&mut session, None).expect("sample");
-        let mut app = NoteCraftApp::new(session);
+        let mut session = notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let sample = notewaraq_engine::sample::create_sample(&mut session, None).expect("sample");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&sample.html_page.to_string_lossy());
         // A title typed but not yet written keeps the window dirty through the first pass.
         app.set_body("<p>written while closing</p>");
@@ -361,11 +361,11 @@ mod tests {
 
     #[test]
     fn update_close_requests_every_window() {
-        let t = notecraft_store::testing::TempDir::new("update-window-close");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("update-window-close");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
-        let session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let primary = NoteCraftApp::new(session);
+        let session = notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let primary = NoteWaraqApp::new(session);
         let child = primary.child_window(&Request { path: primary.session().root().to_path_buf(), quick: true, docked: false }).expect("child");
         let mut host = Host::new(primary);
         host.add_window(child, true);
@@ -377,11 +377,11 @@ mod tests {
 
     #[test]
     fn a_hidden_root_requests_a_render_pass_for_its_children() {
-        let t = notecraft_store::testing::TempDir::new("hidden-window-render");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("hidden-window-render");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("settings");
-        let session = notecraft_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
-        let primary = NoteCraftApp::new(session);
+        let session = notewaraq_engine::Session::new(&t.path().join("notebooks"), settings).expect("session");
+        let primary = NoteWaraqApp::new(session);
         let child = primary.child_window(&Request { path: primary.session().root().to_path_buf(), quick: true, docked: false }).expect("child");
         let mut host = Host::new(primary);
         host.primary_closed = true;

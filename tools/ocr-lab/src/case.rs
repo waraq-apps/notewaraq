@@ -213,7 +213,7 @@ pub fn save_labels(picture: &Path, file: &LabelFile) -> Result<(), String> {
 }
 
 /// The axis-aligned bounds of an engine line's four corners, as `[x0, y0, x1, y1]`.
-pub fn bounds(quad: &[notecraft_ocr::Point; 4]) -> [f32; 4] {
+pub fn bounds(quad: &[notewaraq_ocr::Point; 4]) -> [f32; 4] {
     let xs = quad.iter().map(|p| p.x);
     let ys = quad.iter().map(|p| p.y);
     [xs.clone().fold(f32::MAX, f32::min), ys.clone().fold(f32::MAX, f32::min), xs.fold(f32::MIN, f32::max), ys.fold(f32::MIN, f32::max)]
@@ -250,7 +250,7 @@ pub struct Score {
     pub unmatched_engine_lines: usize,
 }
 
-pub fn score(labels: &[Label], lines: &[notecraft_ocr::Line]) -> Score {
+pub fn score(labels: &[Label], lines: &[notewaraq_ocr::Line]) -> Score {
     let boxes: Vec<[f32; 4]> = lines.iter().map(|l| bounds(&l.quad)).collect();
     let mut covered = vec![false; lines.len()];
     let mut found = 0;
@@ -277,7 +277,7 @@ pub fn score(labels: &[Label], lines: &[notecraft_ocr::Line]) -> Score {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_ocr::{Line, Point};
+    use notewaraq_ocr::{Line, Point};
 
     fn line(text: &str, x0: f32, y0: f32, x1: f32, y1: f32) -> Line {
         let quad = [Point { x: x0, y: y0 }, Point { x: x1, y: y0 }, Point { x: x1, y: y1 }, Point { x: x0, y: y1 }];

@@ -9,9 +9,9 @@ tags: []
 
 ## En preparación: enlaces que abren NoteWaraq
 
-Está previsto que NoteWaraq permita abrir una página concreta del cuaderno desde un navegador, correo, chat u otra aplicación. El sistema operativo usará el tipo de enlace `notecraft:` para iniciar NoteWaraq e indicarle qué página abrir. Según el sistema y el navegador, quizá tengas que confirmar que quieres abrir la aplicación.
+Está previsto que NoteWaraq permita abrir una página concreta del cuaderno desde un navegador, correo, chat u otra aplicación. El sistema operativo usará el tipo de enlace `notewaraq:` para iniciar NoteWaraq e indicarle qué página abrir. Según el sistema y el navegador, quizá tengas que confirmar que quieres abrir la aplicación.
 
-Esta función **aún no está disponible**. NoteWaraq todavía no registra `notecraft:` en el sistema operativo ni abre la página indicada al recibir un enlace externo. Copiar un enlace a una página de NoteWaraq no significa que hoy se pueda abrir desde un navegador.
+Esta función **aún no está disponible**. NoteWaraq todavía no registra `notewaraq:` en el sistema operativo ni abre la página indicada al recibir un enlace externo. Copiar un enlace a una página de NoteWaraq no significa que hoy se pueda abrir desde un navegador.
 
 ## Cómo está previsto registrar los enlaces
 

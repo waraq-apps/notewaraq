@@ -41,33 +41,33 @@ mod version;
 
 /// The layer of each workspace crate. A crate may depend only on crates in lower layers.
 const LAYERS: &[(&str, u8)] = &[
-    ("notecraft-model", 0),
-    ("craft-voice-core", 1),
-    ("craft-voice-runtime", 3),
-    // Copied from craft-libs; depends on no NoteWaraq crate (see crates/craft-update/README.md).
-    ("craft-update", 0),
-    ("notecraft-math", 1),
-    ("notecraft-diagram", 1),
-    ("notecraft-ink", 1),
-    ("notecraft-input-language", 1),
-    ("notecraft-onenote", 1),
-    ("notecraft-ocr", 1),
-    ("notecraft-search", 1),
-    ("notecraft-formats", 1),
-    ("notecraft-text", 1),
-    ("notecraft-proofing", 1),
-    ("notecraft-store", 2),
-    ("notecraft-import", 3),
-    ("notecraft-engine", 4),
-    ("notecraft-mcp", 5),
-    ("notecraft-ui-egui", 6),
-    ("notecraft-setup", 6),
-    ("notecraft", 7),
-    ("notecraft-web", 7),
-    ("notecraft-cli", 7),
-    ("notecraft-android", 7),
+    ("notewaraq-model", 0),
+    ("waraq-voice-core", 1),
+    ("waraq-voice-runtime", 3),
+    // Copied from waraq-libs; depends on no NoteWaraq crate (see crates/waraq-update/README.md).
+    ("waraq-update", 0),
+    ("notewaraq-math", 1),
+    ("notewaraq-diagram", 1),
+    ("notewaraq-ink", 1),
+    ("notewaraq-input-language", 1),
+    ("notewaraq-onenote", 1),
+    ("notewaraq-ocr", 1),
+    ("notewaraq-search", 1),
+    ("notewaraq-formats", 1),
+    ("notewaraq-text", 1),
+    ("notewaraq-proofing", 1),
+    ("notewaraq-store", 2),
+    ("notewaraq-import", 3),
+    ("notewaraq-engine", 4),
+    ("notewaraq-mcp", 5),
+    ("notewaraq-ui-egui", 6),
+    ("notewaraq-setup", 6),
+    ("notewaraq", 7),
+    ("notewaraq-web", 7),
+    ("notewaraq-cli", 7),
+    ("notewaraq-android", 7),
     ("xtask", 7),
-    ("notecraft-demo", 7),
+    ("notewaraq-demo", 7),
 ];
 
 /// Crates that nothing below the UI layer (6) may depend on.
@@ -366,7 +366,7 @@ fn text(root: &Path, fix: bool) -> Result<(), String> {
 /// runner (`crates/ui-egui/examples/ui_shot.rs`).
 fn screenshots(root: &Path) -> Result<(), String> {
     fs::create_dir_all(root.join("docs").join("images")).map_err(|e| e.to_string())?;
-    cargo(root, &["run", "-q", "-p", "notecraft-ui-egui", "--example", "ui_shot", "--", "scripts/readme-screens.jsonl"])
+    cargo(root, &["run", "-q", "-p", "notewaraq-ui-egui", "--example", "ui_shot", "--", "scripts/readme-screens.jsonl"])
 }
 
 /// Copies one checked-in demo format to the ignored test notebooks folder.
@@ -520,10 +520,10 @@ fn copy_directory(source: &Path, target: &Path) -> Result<(), String> {
 }
 
 fn run_test(root: &Path, recorder: &mut devx_timing::Recorder) -> Result<(), String> {
-    recorder.measure("workspace-tests", || cargo(root, &["test", "--workspace", "--exclude", "notecraft-ui-egui"]))?;
+    recorder.measure("workspace-tests", || cargo(root, &["test", "--workspace", "--exclude", "notewaraq-ui-egui"]))?;
     // Pixel assertions hold the shared renderer for their full test. Semantic UI tests need no
     // renderer and can run concurrently with each other and with the serialized pixel tests.
-    recorder.measure("ui-tests", || cargo(root, &["test", "-p", "notecraft-ui-egui"]))
+    recorder.measure("ui-tests", || cargo(root, &["test", "-p", "notewaraq-ui-egui"]))
 }
 
 fn run_ci(root: &Path) -> Result<(), String> {
@@ -563,21 +563,21 @@ fn run(task: &str, options: &[String]) -> Result<(), String> {
 }
 
 /// The OCR checks a developer can run in one command: the OCR lab's unit tests, and, when the
-/// models are set (NOTECRAFT_OCR_MODELS, the folder with the two ONNX files), a headless read of the
+/// models are set (NOTEWARAQ_OCR_MODELS, the folder with the two ONNX files), a headless read of the
 /// smoke fixtures. Without models the second part is skipped and says so.
 fn ocr_check(root: &Path, options: &[String]) -> Result<(), String> {
     if !options.is_empty() {
         return Err("usage: cargo xtask ocr-check".into());
     }
-    cargo(root, &["test", "-p", "notecraft-ocr-lab"])?;
-    let Some(models) = std::env::var_os("NOTECRAFT_OCR_MODELS") else {
-        println!("ocr-check: models not set (NOTECRAFT_OCR_MODELS); skipped the headless read of the smoke fixtures");
+    cargo(root, &["test", "-p", "notewaraq-ocr-lab"])?;
+    let Some(models) = std::env::var_os("NOTEWARAQ_OCR_MODELS") else {
+        println!("ocr-check: models not set (NOTEWARAQ_OCR_MODELS); skipped the headless read of the smoke fixtures");
         return Ok(());
     };
     let folder = root.join("crates").join("ocr").join("tests").join("fixtures").join("mvp-smoke");
     let folder = folder.to_string_lossy().into_owned();
     let models = models.to_string_lossy().into_owned();
-    cargo(root, &["run", "-q", "-p", "notecraft-ocr-lab", "--", "--check", "--folder", &folder, "--models", &models])
+    cargo(root, &["run", "-q", "-p", "notewaraq-ocr-lab", "--", "--check", "--folder", &folder, "--models", &models])
 }
 
 /// Output of a `git` command, or why it could not run.
@@ -679,14 +679,14 @@ fn run_task(root: &Path, task: &str, options: &[String]) -> Result<(), String> {
                     _ => return Err(usage.into()),
                 }
             }
-            cargo(root, &["run", "--quiet", "-p", "notecraft-demo", "--", "build", &selection])?;
+            cargo(root, &["run", "--quiet", "-p", "notewaraq-demo", "--", "build", &selection])?;
             // The scratch copy is replaced from docs/demo: the source is the one truth.
             for format in copy {
                 demo_copy(root, &[format, "--replace".into()])?;
             }
             Ok(())
         }
-        "demo-check" => cargo(root, &["run", "--quiet", "-p", "notecraft-demo", "--", "check"]),
+        "demo-check" => cargo(root, &["run", "--quiet", "-p", "notewaraq-demo", "--", "check"]),
         "demo-copy" => Err("demo-copy accepts options; use `cargo xtask demo-copy [html|cmgfm] [--replace]`".into()),
         other => Err(format!(
             "unknown task '{other}'. Tasks: ci fmt fmt-staged fmt-pushed clippy test i18n-audit layers assets docs text screenshots coverage check-branch pre-push commit-msg version demo demo-check demo-copy devx-time"
@@ -736,7 +736,7 @@ mod tests {
         fn new() -> Self {
             let path = create_test_tree(&std::env::temp_dir(), || {
                 let id = NEXT_TEST_TREE_ID.fetch_add(1, Ordering::Relaxed);
-                format!("notecraft-xtask-{}-{id}", std::process::id())
+                format!("notewaraq-xtask-{}-{id}", std::process::id())
             })
             .expect("create test tree");
             Self(path)
@@ -749,8 +749,8 @@ mod tests {
         }
     }
 
-    const MODEL: &str = "[package]\nname = \"notecraft-model\"\n\n[dependencies]\n";
-    const GOOD_STORE: &str = "[package]\nname = \"notecraft-store\"\n[dependencies]\nnotecraft-model = { workspace = true }\nnotecraft-formats = { workspace = true }\n[dev-dependencies]\negui_kittest = { workspace = true }\n";
+    const MODEL: &str = "[package]\nname = \"notewaraq-model\"\n\n[dependencies]\n";
+    const GOOD_STORE: &str = "[package]\nname = \"notewaraq-store\"\n[dependencies]\nnotewaraq-model = { workspace = true }\nnotewaraq-formats = { workspace = true }\n[dev-dependencies]\negui_kittest = { workspace = true }\n";
 
     #[test]
     fn test_tree_creation_retries_a_name_collision() {
@@ -860,24 +860,24 @@ mod tests {
 
     #[test]
     fn reads_package_and_dependencies() {
-        assert_eq!(package_name(MODEL).as_deref(), Some("notecraft-model"));
-        assert_eq!(dependencies(GOOD_STORE), vec!["notecraft-model", "notecraft-formats"], "dev-dependencies are not layer dependencies");
+        assert_eq!(package_name(MODEL).as_deref(), Some("notewaraq-model"));
+        assert_eq!(dependencies(GOOD_STORE), vec!["notewaraq-model", "notewaraq-formats"], "dev-dependencies are not layer dependencies");
     }
 
     #[test]
     fn an_upward_dependency_is_a_problem() {
-        let bad = "[package]\nname = \"notecraft-model\"\n[dependencies]\nnotecraft-store = { workspace = true }\n";
+        let bad = "[package]\nname = \"notewaraq-model\"\n[dependencies]\nnotewaraq-store = { workspace = true }\n";
         assert_eq!(layer_problems(bad).len(), 1);
-        let same = "[package]\nname = \"notecraft-store\"\n[dependencies]\nnotecraft-store = { workspace = true }\n";
+        let same = "[package]\nname = \"notewaraq-store\"\n[dependencies]\nnotewaraq-store = { workspace = true }\n";
         assert_eq!(layer_problems(same).len(), 1, "a crate may not depend on its own layer");
         assert!(layer_problems(GOOD_STORE).is_empty());
     }
 
     #[test]
     fn egui_below_the_ui_layer_is_a_problem() {
-        let bad = "[package]\nname = \"notecraft-engine\"\n[dependencies]\negui = { workspace = true }\n";
+        let bad = "[package]\nname = \"notewaraq-engine\"\n[dependencies]\negui = { workspace = true }\n";
         assert_eq!(layer_problems(bad).len(), 1);
-        let ok = "[package]\nname = \"notecraft-ui-egui\"\n[dependencies]\negui = { workspace = true }\nnotecraft-engine = { workspace = true }\n";
+        let ok = "[package]\nname = \"notewaraq-ui-egui\"\n[dependencies]\negui = { workspace = true }\nnotewaraq-engine = { workspace = true }\n";
         assert!(layer_problems(ok).is_empty());
     }
 

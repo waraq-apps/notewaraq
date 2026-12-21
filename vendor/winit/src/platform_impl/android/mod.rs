@@ -143,7 +143,7 @@ pub struct EventLoop<T: 'static> {
     cause: StartCause,
     ignore_volume_keys: bool,
     combining_accent: Option<char>,
-    // NoteCraft patch: the modifiers last reported, from the meta state of key events.
+    // NoteWaraq patch: the modifiers last reported, from the meta state of key events.
     modifiers: crate::keyboard::ModifiersState,
 }
 
@@ -387,7 +387,7 @@ impl<T: 'static> EventLoop<T> {
                     MotionAction::Up | MotionAction::PointerUp => Some(event::TouchPhase::Ended),
                     MotionAction::Move => Some(event::TouchPhase::Moved),
                     MotionAction::Cancel => Some(event::TouchPhase::Cancelled),
-                    // NoteCraft patch: with TalkBack on, a finger exploring the screen arrives as
+                    // NoteWaraq patch: with TalkBack on, a finger exploring the screen arrives as
                     // hover events. Left unhandled, Android passes them on to the activity's
                     // views, where the screen reader's view hears them; winit made nothing of
                     // them anyway.
@@ -412,7 +412,7 @@ impl<T: 'static> EventLoop<T> {
                             },
                         };
 
-                    // NoteCraft patch: Android cancels a contact it has judged to be a palm by
+                    // NoteWaraq patch: Android cancels a contact it has judged to be a palm by
                     // lifting it with FLAG_CANCELED (MotionEvent, API 33). The NDK headers this
                     // build uses do not name the flag, so its value is written out here.
                     const FLAG_CANCELED: u32 = 0x20;
@@ -456,7 +456,7 @@ impl<T: 'static> EventLoop<T> {
                         input_status = InputStatus::Unhandled
                     },
                     keycode => {
-                        // NoteCraft patch: the released crate never reports modifiers on
+                        // NoteWaraq patch: the released crate never reports modifiers on
                         // Android, so Ctrl+C, Ctrl+V and the other shortcuts from a hardware
                         // keyboard arrived as plain letters and typed them. Each key event
                         // carries the meta state, and a change is reported before the key.
@@ -1180,7 +1180,7 @@ impl VideoModeHandle {
     }
 }
 
-/// NoteCraft patch: what a contact on the glass is, as `Touch` says it.
+/// NoteWaraq patch: what a contact on the glass is, as `Touch` says it.
 ///
 /// The released crate gives every contact a force, the pressure Android reports, and a finger
 /// reports one too. Applications that read a force as a pen (as egui apps do: a pen on Windows
@@ -1209,7 +1209,7 @@ fn touch_phase_and_force(
 }
 
 #[cfg(test)]
-mod notecraft_touch_tests {
+mod notewaraq_touch_tests {
     use super::*;
 
     #[test]

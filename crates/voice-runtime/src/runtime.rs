@@ -3,7 +3,7 @@
 #[cfg(all(feature = "microphone", not(target_arch = "wasm32")))]
 use crate::audio::SAMPLE_RATE;
 use crate::{Cancellation, Transcriber, audio::PcmAudio};
-use craft_voice_core::Transcript;
+use waraq_voice_core::Transcript;
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
@@ -83,7 +83,7 @@ impl Runtime {
         let token = cancel.clone();
         let stop_flag = stop.clone();
         let worker = std::thread::Builder::new()
-            .name("craft-voice".into())
+            .name("waraq-voice".into())
             .spawn(move || {
                 if let Err(message) = work(token.clone(), stop_flag, tx.clone())
                     && !token.is_cancelled()
@@ -167,7 +167,7 @@ impl CaptureClock {
         if now.duration_since(self.last_audio) >= NO_AUDIO_LIMIT {
             return Err(NO_AUDIO.into());
         }
-        Ok(self.started.is_some_and(|at| now.duration_since(at) >= Duration::from_secs(craft_voice_core::MAX_SECONDS as u64)))
+        Ok(self.started.is_some_and(|at| now.duration_since(at) >= Duration::from_secs(waraq_voice_core::MAX_SECONDS as u64)))
     }
 }
 
@@ -204,7 +204,7 @@ fn record(
     let stopped = stop.clone();
     let events = tx.clone();
     let capture = std::thread::Builder::new()
-        .name("craft-microphone".into())
+        .name("waraq-microphone".into())
         .spawn(move || {
             let result = capture_audio(session, device, &token, &stopped, &events, &shared);
             finish_capture(&shared, &failure_signal, result);

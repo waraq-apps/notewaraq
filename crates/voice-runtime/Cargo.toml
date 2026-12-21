@@ -1,5 +1,5 @@
 [package]
-name = "craft-voice-runtime"
+name = "waraq-voice-runtime"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,7 +15,7 @@ default = []
 microphone = ["dep:cpal"]
 
 [dependencies]
-craft-voice-core = { workspace = true }
+waraq-voice-core = { workspace = true }
 serde_json = { workspace = true }
 tempfile = "3"
 

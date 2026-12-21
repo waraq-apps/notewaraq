@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-drawing
-description: Design, implement, and review NoteCraft handwriting, drawing tools, stylus pressure, ink selection, and OneNote-compatible drawing workflows.
+description: Design, implement, and review NoteWaraq handwriting, drawing tools, stylus pressure, ink selection, and OneNote-compatible drawing workflows.
 license: MIT
 metadata:
   version: "0.0.20261026"
@@ -11,12 +11,12 @@ metadata:
 
 ## Job to be done
 
-Implement and verify NoteCraft drawing workflows that preserve natural ink, pressure, selection, and platform behavior.
+Implement and verify NoteWaraq drawing workflows that preserve natural ink, pressure, selection, and platform behavior.
 
 Use this skill for the Draw tab, pen and highlighter tools, stylus input, pressure response,
 ink rendering, erasing, lasso selection, shapes, and drawing-mode interactions.
 
-The drawing experience is a product-defining part of NoteCraft. It must feel natural with a
+The drawing experience is a product-defining part of NoteWaraq. It must feel natural with a
 real pen while remaining useful with a mouse, touch, and platforms that do not expose tablet
 pressure. Do not reduce pressure support to a decorative feature or tune it from a single
 device. Preserve the user's readings, make the visible response understandable, and verify
@@ -28,11 +28,11 @@ The technical record for this skill lives in [references](./references/). Start 
 [OneNote ink and pressure](./references/onenote-ink-and-pressure.md) before changing pressure,
 pen thickness, or drawing-tool behavior. Read [Draw ribbon current state and target]
 (./references/draw-ribbon-current-state.md) before changing the Draw ribbon. It records the
-current NoteCraft layout, the OneNote target, and the visual/interaction gaps we are trying to
+current NoteWaraq layout, the OneNote target, and the visual/interaction gaps we are trying to
 close. These references link to Microsoft's public documentation and separate documented
 OneNote behavior from our clean-room design decisions.
 
-The skill owns the NoteCraft drawing behavior contract. For thickness scaling, pressure curves,
+The skill owns the NoteWaraq drawing behavior contract. For thickness scaling, pressure curves,
 and ink edge treatment, read [Ink scaling and edge treatment]
 (./references/ink-scaling-and-edge-treatment.md). Keep the public product summary in
 [`docs/ink-and-pressure.md`](../../docs/ink-and-pressure.md) synchronized with that reference;
@@ -47,7 +47,7 @@ When investigating a drawing issue:
 1. Read this skill and the relevant reference in `references/`.
 2. Read the current implementation in `crates/ink/` and `crates/ui-egui/src/inkpad.rs`.
 3. Check the platform input path, including `crates/ui-egui/src/stylus.rs` and the desktop app.
-4. Use `cargo run -p notecraft --example pen_check` to inspect pressure readings on hardware.
+4. Use `cargo run -p notewaraq --example pen_check` to inspect pressure readings on hardware.
 5. Add or update focused tests for the pressure curve and run the full repository gate.
 
 For visual pressure investigation, use the isolated [pressure canvas](./tools/pressure_canvas.ps1)

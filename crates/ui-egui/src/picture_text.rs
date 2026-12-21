@@ -3,7 +3,7 @@
 //! same review for handwriting drawn as a picture: there the text is inserted into the page in
 //! place of the ink, and it can be typed or corrected when recognition reads nothing.
 //!
-//! The text comes from [`notecraft_engine::picture_text`]: what was read when the page was
+//! The text comes from [`notewaraq_engine::picture_text`]: what was read when the page was
 //! opened, while the picture is unchanged, or else the picture read now with the models on this
 //! computer (the setting `ocr_models`). Nothing is uploaded, and the pictures are never changed.
 //! Reading runs off the window's thread; the dialog shows how far it has got, and says so plainly
@@ -11,7 +11,7 @@
 
 use crate::theme::Tokens;
 use egui::{Align2, Context, vec2};
-use notecraft_engine::PictureTextError;
+use notewaraq_engine::PictureTextError;
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, TryRecvError};
 
@@ -99,7 +99,7 @@ impl Dialog {
             Box::new(move || {
                 let mut texts = Vec::with_capacity(pictures.len());
                 for (i, picture) in pictures.iter().enumerate() {
-                    match notecraft_engine::picture_text(models.as_deref(), picture) {
+                    match notewaraq_engine::picture_text(models.as_deref(), picture) {
                         Ok(text) => texts.push(text),
                         Err(e) => {
                             let _ = tell.send(News::Done(Err(e)));
@@ -119,7 +119,7 @@ impl Dialog {
             }
         };
         let in_thread = std::sync::Arc::clone(&work);
-        if std::thread::Builder::new().name("notecraft-picture-text".into()).spawn(move || run(&in_thread)).is_err() {
+        if std::thread::Builder::new().name("notewaraq-picture-text".into()).spawn(move || run(&in_thread)).is_err() {
             run(&work);
         }
         let mut dialog = Dialog { scope, pictures, total, state: State::Reading { done: 0 }, news: Some(news), text: String::new(), copied: false };

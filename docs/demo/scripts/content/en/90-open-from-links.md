@@ -7,11 +7,11 @@ title: Open a page from a link
 ## Planned: links that open NoteWaraq
 
 NoteWaraq is planned to support links that open a specific notebook page from a browser, email,
-chat, or another application. The operating system will use the `notecraft:` link type to
+chat, or another application. The operating system will use the `notewaraq:` link type to
 launch NoteWaraq and pass it the page to open. Depending on your operating system and browser,
 you may be asked to confirm before the app opens.
 
-This feature is **not available yet**. NoteWaraq does not currently register `notecraft:` with
+This feature is **not available yet**. NoteWaraq does not currently register `notewaraq:` with
 your operating system or handle an external link by navigating to its page. Copying a
 NoteWaraq page link does not mean it can be opened from a browser today.
 

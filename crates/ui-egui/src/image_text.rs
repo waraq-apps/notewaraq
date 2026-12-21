@@ -36,7 +36,7 @@ pub fn saved_text_lines(picture: &Path) -> Option<Vec<String>> {
     let text = std::fs::read_to_string(ocr_json_path(picture)).ok()?;
     let value: serde_json::Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
     // Only a file of this format counts, the same test the search applies.
-    if value.get("schema")?.as_str()? != "notecraft.ocr" || value.get("version")?.as_u64()? != 1 {
+    if value.get("schema")?.as_str()? != "notewaraq.ocr" || value.get("version")?.as_u64()? != 1 {
         return None;
     }
     // A file with a line that has no text is incomplete: nothing is converted from it, rather than part of it.
@@ -136,7 +136,7 @@ mod tests {
         let picture = dir.join("p.png");
         std::fs::write(&picture, b"picture").expect("picture");
         let saved = serde_json::json!({
-            "schema": "notecraft.ocr", "version": 1,
+            "schema": "notewaraq.ocr", "version": 1,
             "picture": { "name": "p.png", "sha256": "x", "width": 4, "height": 4 },
             "produced": { "at": 0, "by": "test" }, "text": "Rye loaf 6.00\nFlat white",
             "lines": [

@@ -2,14 +2,14 @@
 
 ## What is stored where
 
-The target NoteCraft approach has three distinct parts:
+The target NoteWaraq approach has three distinct parts:
 
 1. **English source** is stored once in `i18n/en.tsv`, keyed by a stable UI ID. For example,
    `@id<TAB>ui.notebook.open<TAB>Open notebook` keeps the wording out of Rust.
 2. **Translation data** is stored in locale TSV catalogs under the same stable IDs. Shared terms
    may live in `common.tsv`; app-specific terms live in the app's catalog. Missing locale rows
    resolve to the English value for that ID.
-3. **Runtime behavior** comes from `craft-i18n`: locale matching, fallback, plural handling,
+3. **Runtime behavior** comes from `waraq-i18n`: locale matching, fallback, plural handling,
    catalog parsing, and language metadata. Apps embed the selected catalogs at build time. The
    adapter must support arbitrary UI-ID lookup and English-catalog fallback; the existing
    command-label `tid` fallback, which requires inline English, is not sufficient by itself.
@@ -92,17 +92,17 @@ use the catalog lookup instead.
 
 ## Integration phases
 
-The current NoteCraft pilot stores `i18n/<locale>.tsv` in this repository and directly embeds it
-in `crates/ui-egui/src/i18n.rs`. ArtCraft's pre-cutover convention permits app-local TSV catalogs.
-The aligned build path is to generate an embedded catalog table from a pinned `craft-i18n`
-checkout using `CRAFT_I18N_DIR`, when NoteCraft's build and release workflows can supply that
+The current NoteWaraq pilot stores `i18n/<locale>.tsv` in this repository and directly embeds it
+in `crates/ui-egui/src/i18n.rs`. ArtWaraq's pre-cutover convention permits app-local TSV catalogs.
+The aligned build path is to generate an embedded catalog table from a pinned `waraq-i18n`
+checkout using `WARAQ_I18N_DIR`, when NoteWaraq's build and release workflows can supply that
 checkout reproducibly. Development builds should remain English-capable without external catalog
 data; release builds should fail if required translations were not embedded. Desktop and WASM
 must use the same selected catalog set.
 
 Until an owner-approved cutover:
 
-- Keep NoteCraft catalog edits local.
+- Keep NoteWaraq catalog edits local.
 - Do not write to the shared catalog repository or the Storytold mirror.
 - Record the last synchronized state before any later catalog migration.
 - Test the exact runtime and catalog revisions used by the build.
@@ -119,7 +119,7 @@ line. A missing pseudo row must fall back to plain English. This makes pseudo re
 both extraction and pseudo-catalog coverage, while still not verifying Arabic translation quality
 or shaping.
 
-Follow WordCraft's approach rather than relying on a list of string literals alone:
+Follow WordWaraq's approach rather than relying on a list of string literals alone:
 
 1. Run the UI through selected reproducible states using `en-XA` and `ar-XB`. Every extracted
    lookup with a pseudo catalog row must be visibly marked; missing rows intentionally remain plain

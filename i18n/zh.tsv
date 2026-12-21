@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	Mermaid 图表，保留其源代码
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	新笔记本是 {folder} 中的一个文件夹，内含一个章节和一个页面。
 @id	ui.a_new_page_in_this_section	在此章节中新建页面
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	在页面旁新建电子表格，在 GridCraft 中打开
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	在页面旁新建电子表格，在 SheetsWaraq 中打开
 @id	ui.a_numbered_list	编号列表
 @id	ui.a_page_here	在此处新建页面
 @id	ui.a_row_above_the_caret_s	光标上方的一行
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	表格：选择其大小
 @id	ui.a_tag_goes_on_a_line_of_text	为一行文本添加标签
 @id	ui.a_to_do_box_on_this_line_ctrl_1	在此行添加待办框 (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq 导览，显示在独立页面上。首次启动时会添加到空的笔记本文件夹中；此操作会重新添加它，或如果它仍存在则打开它。
-@id	ui.about_notecraft	关于 NoteWaraq
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq 导览，显示在独立页面上。首次启动时会添加到空的笔记本文件夹中；此操作会重新添加它，或如果它仍存在则打开它。
+@id	ui.about_notewaraq	关于 NoteWaraq
 @id	ui.accent_accent	强调色：{accent}
 @id	ui.accept	接受
 @id	ui.add	添加
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	它们都位于 {folder} 中
 @id	ui.always_on_top	始终置顶
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	用 TeX 编写的公式：选择一个作为起点
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	应用偏好设置已重置。重启 NoteWaraq 以应用所有默认设置。
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	应用偏好设置已重置。重启 NoteWaraq 以应用所有默认设置。
 @id	ui.appearance	外观
 @id	ui.append_link	追加链接
 @id	ui.application_preferences	应用偏好设置
@@ -81,8 +81,8 @@
 @id	ui.bullets	项目符号
 @id	ui.cancel	取消
 @id	ui.cancel_import	取消导入
-@id	ui.cannot_open_gridcraft_error	无法打开 GridCraft：{error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	无法在 GridCraft 中打开表格：{error}
+@id	ui.cannot_open_sheetswaraq_error	无法打开 SheetsWaraq：{error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	无法在 SheetsWaraq 中打开表格：{error}
 @id	ui.cannot_read_the_picture_error	无法读取图片：{error}
 @id	ui.cannot_save_the_pasted_picture_error	无法保存粘贴的图片：{error}
 @id	ui.cannot_write_name_error	无法写入 {name}：{error}
@@ -99,7 +99,7 @@
 @id	ui.choose_a_section_to_see_its_pages	选择一个章节以查看其页面。
 @id	ui.choose_a_symbol_to_insert_at_the_caret	选择要在光标处插入的符号
 @id	ui.choose_how_to_insert_a_picture	选择插入图片的方式
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	选择 NoteWaraq 在本地记录的内容。不会自动上传任何数据。
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	选择 NoteWaraq 在本地记录的内容。不会自动上传任何数据。
 @id	ui.chosen_for_this_page	为此页面选择
 @id	ui.circle	圆形
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	清除所有本地遥测会话和导出的遥测 ZIP 文件？
@@ -133,7 +133,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	联系人
 @id	ui.convert	转换
-@id	ui.convert_to_gridcraft_2	转换为\nGridCraft
+@id	ui.convert_to_sheetswaraq_2	转换为\nSheetsWaraq
 @id	ui.copied	已复制
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	复制文件并为每个打印页面插入一张图片。
 @id	ui.copy	复制
@@ -258,7 +258,7 @@
 @id	ui.green	绿色
 @id	ui.green_2	绿色
 @id	ui.grey	灰色
-@id	ui.gridcraft_is_not_installed	未安装 GridCraft
+@id	ui.sheetswaraq_is_not_installed	未安装 SheetsWaraq
 @id	ui.help	帮助
 @id	ui.hide	隐藏
 @id	ui.hide_everything_but_the_page	隐藏除页面外的所有内容
@@ -338,7 +338,7 @@
 @id	ui.local_diagnostics	本地诊断
 @id	ui.local_diagnostics_and_usage	本地诊断和使用情况
 @id	ui.logging_folder_folder	日志文件夹：{folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	日志和遥测数据保留在此设备上。NoteWaraq 不会自动发送它们。
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	日志和遥测数据保留在此设备上。NoteWaraq 不会自动发送它们。
 @id	ui.magenta	洋红色
 @id	ui.make_subpage	设为子页面
 @id	ui.make_the_page_larger	放大页面
@@ -381,12 +381,12 @@
 @id	ui.name_2	名称
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} 尚未构建。请参阅路线图了解即将推出的功能。
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} 现在是此页面文件夹中的一个文件
-@id	ui.name_is_open_in_gridcraft	{name} 已在 GridCraft 中打开
+@id	ui.name_is_open_in_sheetswaraq	{name} 已在 SheetsWaraq 中打开
 @id	ui.name_not_used_by_the_page	{name}：未被页面使用
 @id	ui.narrow	窄
 @id	ui.narrow_ruled	窄行距
-@id	ui.new_gridcraft_spreadsheet	新建 GridCraft 电子表格
-@id	ui.new_gridcraft_spreadsheet_not_installed	新建 GridCraft 电子表格（未安装）
+@id	ui.new_sheetswaraq_spreadsheet	新建 SheetsWaraq 电子表格
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	新建 SheetsWaraq 电子表格（未安装）
 @id	ui.new_notebook	新建笔记本
 @id	ui.new_notebook_2	新建笔记本...
 @id	ui.new_page	新建页面
@@ -407,7 +407,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	暂无笔记本。请使用“新建笔记本”。
 @id	ui.no_pages_in_this_section_yet	此章节中暂无页面。
 @id	ui.no_pages_match	没有匹配的页面。
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	暂无保存的版本。NoteWaraq 会在页面更改时保留副本。
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	暂无保存的版本。NoteWaraq 会在页面更改时保留副本。
 @id	ui.none	无
 @id	ui.normal_view	Normal\nview
 @id	ui.not_built	未构建
@@ -434,11 +434,11 @@
 @id	ui.notebooks_folder_folder	笔记本文件夹：{folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	您打开的笔记本将显示在此处。
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq 发现了一个未被此页面引用的附件：
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq 发现了一个缺少生成图标的附件：
-@id	ui.notecraft_ruled	NoteWaraq 横线
-@id	ui.notecraft_squares	NoteWaraq 方格
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq 发现了一个未被此页面引用的附件：
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq 发现了一个缺少生成图标的附件：
+@id	ui.notewaraq_ruled	NoteWaraq 横线
+@id	ui.notewaraq_squares	NoteWaraq 方格
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	笔记作为普通文件夹。打开一个页面，或创建一个笔记本以开始。
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path} 处没有内容：链接指向的页面或文件不存在
 @id	ui.nothing_here_can_show_this_kind_of_file	此处没有任何内容可以显示此类型的文件。
@@ -558,7 +558,7 @@
 @id	ui.replay	重播
 @id	ui.reset_app_preferences	重置应用偏好设置
 @id	ui.reset_app_preferences_2	重置应用偏好设置…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	是否将 NoteWaraq 的已保存偏好设置重置为内置默认值？
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	是否将 NoteWaraq 的已保存偏好设置重置为内置默认值？
 @id	ui.reset_preferences	重置偏好设置
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	将主题、布局、功能区选项及其他已保存的 NoteWaraq 偏好设置重置为默认值。
 @id	ui.restore	恢复
@@ -641,7 +641,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	文本运行方向
-@id	ui.thank_you_for_trying_notecraft	感谢您试用 NoteWaraq！
+@id	ui.thank_you_for_trying_notewaraq	感谢您试用 NoteWaraq！
 @id	ui.that_file_has_nothing_in_it_to_put_back	该文件没有内容可以恢复
 @id	ui.that_file_is_not_in_this_page_s_folder	该文件不在当前页面的文件夹中
 @id	ui.that_is_not_something_a_page_can_hold	这不是页面可以容纳的内容
@@ -653,7 +653,7 @@
 @id	ui.the_file_could_not_be_opened_error	无法打开文件：{error}
 @id	ui.the_file_is_gone	文件已丢失
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	文件已从磁盘删除。撤销操作无法恢复文件。
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	文件是安全的。NoteWaraq 可以在页面末尾添加指向该文件的链接。
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	文件是安全的。NoteWaraq 可以在页面末尾添加指向该文件的链接。
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	文件未附加：附加命令返回了意外结果。
 @id	ui.the_folder_could_not_be_opened_error	无法打开文件夹：{error}
 @id	ui.the_format_is_set_when_the_page_is_created	格式在创建页面时设置
@@ -661,7 +661,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	最后一个工具保留在工具架上
 @id	ui.the_notebook_could_not_be_deleted_error	无法删除笔记本：{error}
 @id	ui.the_notebook_or_section_setting	笔记本或章节设置
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	原始文件仍然安全。NoteWaraq 可以重新生成其旁边的图标。
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	原始文件仍然安全。NoteWaraq 可以重新生成其旁边的图标。
 @id	ui.the_page_beside_the_notebooks	笔记本旁边的页面
 @id	ui.the_page_is_colour	页面为 {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	页面使用主题自身的颜色
@@ -690,7 +690,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	此文件将由关联应用程序打开。
 @id	ui.this_notebook_s_recycle_bin_is_empty	此笔记本的回收站为空。
 @id	ui.this_page	此页面
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	此页面包含 NoteWaraq 尚不支持编辑的标记，因此按原样显示。
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	此页面包含 NoteWaraq 尚不支持编辑的标记，因此按原样显示。
 @id	ui.this_page_reads_left_to_right	此页面从左到右阅读
 @id	ui.this_page_reads_right_to_left	此页面从右到左阅读
 @id	ui.this_paragraph_decides_from_its_own_first_letter	此段落根据其首字母决定方向
@@ -730,7 +730,7 @@
 @id	ui.undo_stroke	撤销\n笔画
 @id	ui.unread	未读
 @id	ui.updated_the_welcome_notebook	已更新欢迎笔记本
-@id	ui.use_notecraft_s_own_title_bar	使用 NoteWaraq 自带的标题栏
+@id	ui.use_notewaraq_s_own_title_bar	使用 NoteWaraq 自带的标题栏
 @id	ui.use_the_system_title_bar	使用系统标题栏
 @id	ui.version_version_alpha	版本 {version} (alpha)
 @id	ui.very_large	非常大
@@ -739,7 +739,7 @@
 @id	ui.views	视图
 @id	ui.warn	警告
 @id	ui.web_site_to_visit	要访问的网站
-@id	ui.welcome_to_notecraft	欢迎使用 NoteWaraq
+@id	ui.welcome_to_notewaraq	欢迎使用 NoteWaraq
 @id	ui.what_should_happen_to_this_file	此文件应如何处理？
 @id	ui.what_to_add	要添加的内容
 @id	ui.wide	宽
@@ -747,7 +747,7 @@
 @id	ui.window	窗口
 @id	ui.write_anywhere_on_the_page	在页面任意位置书写
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	重新绘制图形，不包含任何笔迹数据，以便发送
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	导出表格并在 GridCraft 中打开
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	导出表格并在 SheetsWaraq 中打开
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	黄色

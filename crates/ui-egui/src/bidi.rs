@@ -5,7 +5,7 @@
 //! applies the Unicode bidirectional algorithm (`crates/ui-egui/tests/arabic_layout.rs`
 //! measures it, and epaint's own source says "TODO: heed bidi characters").
 //!
-//! So the work is split. [`notecraft_text`] (parley) says what the runs of the line are, in
+//! So the work is split. [`notewaraq_text`] (parley) says what the runs of the line are, in
 //! what order they are drawn, and where the caret goes. egui still shapes, measures and
 //! draws each run, which is the part it does well. Nothing here draws a glyph itself.
 //!
@@ -17,13 +17,13 @@
 use crate::theme::Tokens;
 use egui::text::{LayoutJob, TextFormat};
 use egui::{Align, Align2, Color32, Pos2, Rect, Ui, Vec2, pos2, vec2};
-use notecraft_model::justify::Strength;
+use notewaraq_model::justify::Strength;
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 
 thread_local! {
     /// One text engine per thread: it holds the font collection, which is not cheap to build.
-    static TEXT: RefCell<notecraft_text::Text> = RefCell::new(notecraft_text::Text::new());
+    static TEXT: RefCell<notewaraq_text::Text> = RefCell::new(notewaraq_text::Text::new());
     /// The least height of a line in the paragraph being drawn or clicked on (issue #275).
     /// Zero asks for nothing. It is set by [`floor`] for as long as the paragraph is the one
     /// being worked on, so `runs`, the caret, the selection and the hit tests all lay it out
@@ -54,7 +54,7 @@ pub fn current_floor() -> f32 {
 }
 
 /// A line laid out the way the painter does it: with the least line height in force.
-fn laid_out(engine: &mut notecraft_text::Text, text: &str, size: f32, max_width: f32) -> notecraft_text::Laid {
+fn laid_out(engine: &mut notewaraq_text::Text, text: &str, size: f32, max_width: f32) -> notewaraq_text::Laid {
     engine.layout_floored(text, size, Some(max_width), current_floor())
 }
 
@@ -69,11 +69,11 @@ fn laid_out(engine: &mut notecraft_text::Text, text: &str, size: f32, max_width:
 ///    edge the line hangs from, not the order of the words in it.
 /// 3. The paragraph's base direction is right to left, from its own mark or from the page,
 ///    so the line hangs from the right edge even if its words are Latin.
-pub fn paints(text: &str, page: Option<notecraft_model::Dir>) -> bool {
+pub fn paints(text: &str, page: Option<notewaraq_model::Dir>) -> bool {
     if text.trim().is_empty() {
         return false;
     }
-    is_mixed(text) || notecraft_model::direction(text).is_rtl() || notecraft_model::direction_in(text, page).is_rtl()
+    is_mixed(text) || notewaraq_model::direction(text).is_rtl() || notewaraq_model::direction_in(text, page).is_rtl()
 }
 
 /// True when a line has strong characters of both directions in it, which is the only case
@@ -82,7 +82,7 @@ pub fn is_mixed(text: &str) -> bool {
     let mut other = false;
     let mut rtl = false;
     for c in text.chars() {
-        if notecraft_model::direction(c.encode_utf8(&mut [0u8; 4])) == notecraft_model::Dir::Rtl {
+        if notewaraq_model::direction(c.encode_utf8(&mut [0u8; 4])) == notewaraq_model::Dir::Rtl {
             rtl = true;
         } else if c.is_alphabetic() || c.is_ascii_digit() {
             // Western digits are the catch: they are not a direction of their own, but
@@ -121,7 +121,7 @@ pub struct Drawn {
 ///
 /// `page` is the page's direction, which decides the line's own when it has no mark (see
 /// [`based`]).
-pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> (Vec<Drawn>, Vec2) {
+pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> (Vec<Drawn>, Vec2) {
     let Some(split) = split(text, size, max_width, page) else { return (Vec::new(), Vec2::ZERO) };
     let space = space_width(ui, size);
     let mut out: Vec<Drawn> = Vec::new();
@@ -205,7 +205,7 @@ fn space_width(ui: &Ui, size: f32) -> f32 {
 
 /// What parley says about a line: its runs, in drawing order.
 struct Split {
-    lines: Vec<notecraft_text::Line>,
+    lines: Vec<notewaraq_text::Line>,
 }
 
 /// The line as parley is given it, and how many bytes were put in front of it for that.
@@ -216,14 +216,14 @@ struct Split {
 /// item `TODO: راجع هذه الصفحة` on a page set right to left was hung from the right edge
 /// and still laid out left to right inside it, so `TODO:` landed at the far end of the line
 /// instead of at its start. A direction mark in front settles it the way
-/// `notecraft_model::direction_in` says, which is what a paragraph's own mark already does.
+/// `notewaraq_model::direction_in` says, which is what a paragraph's own mark already does.
 /// Every byte parley hands back is moved back past the mark, so no caller ever sees it.
-fn based(text: &str, page: Option<notecraft_model::Dir>) -> (Cow<'_, str>, usize) {
-    let want = notecraft_model::direction_in(text, page);
-    if want == notecraft_model::direction(text) {
+fn based(text: &str, page: Option<notewaraq_model::Dir>) -> (Cow<'_, str>, usize) {
+    let want = notewaraq_model::direction_in(text, page);
+    if want == notewaraq_model::direction(text) {
         return (Cow::Borrowed(text), 0);
     }
-    let mark = if want.is_rtl() { notecraft_model::text::RLM } else { notecraft_model::text::LRM };
+    let mark = if want.is_rtl() { notewaraq_model::text::RLM } else { notewaraq_model::text::LRM };
     (Cow::Owned(format!("{mark}{text}")), mark.len_utf8())
 }
 
@@ -232,12 +232,12 @@ fn unmarked(range: std::ops::Range<usize>, shift: usize) -> std::ops::Range<usiz
     range.start.saturating_sub(shift)..range.end.saturating_sub(shift)
 }
 
-fn split(text: &str, size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> Option<Split> {
+fn split(text: &str, size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> Option<Split> {
     let (laid, shift) = based(text, page);
     TEXT.with(|t| {
         let mut engine = t.try_borrow_mut().ok()?;
         let layout = laid_out(&mut engine, &laid, size, max_width);
-        let mut lines = notecraft_text::lines(&layout);
+        let mut lines = notewaraq_text::lines(&layout);
         for line in &mut lines {
             line.text = unmarked(line.text.clone(), shift);
             for run in &mut line.runs {
@@ -281,7 +281,7 @@ pub fn paint_with(painter: &egui::Painter, origin: Pos2, drawn: &[Drawn]) {
 /// line is measured and then anchored the same way, so a label that needs none of this is
 /// drawn exactly as it was before. A line too long for the painter's clip is cut by it, as
 /// it was before.
-pub fn line_at(ui: &Ui, painter: &egui::Painter, at: Pos2, align: Align2, text: &str, size: f32, color: Color32, page: Option<notecraft_model::Dir>) {
+pub fn line_at(ui: &Ui, painter: &egui::Painter, at: Pos2, align: Align2, text: &str, size: f32, color: Color32, page: Option<notewaraq_model::Dir>) {
     let font = egui::FontId::proportional(size);
     if !paints(text, page) {
         painter.text(at, align, text, font, color);
@@ -305,7 +305,7 @@ pub fn line_at(ui: &Ui, painter: &egui::Painter, at: Pos2, align: Align2, text: 
 /// How wide `text` is when [`line_at`] draws it on one line at `size` points. Measured through
 /// the same runs `line_at` paints, so a title cut to a width is cut to the width it is drawn at
 /// (issue #371); plain text is measured as a label is.
-pub fn line_width(ui: &Ui, text: &str, size: f32, page: Option<notecraft_model::Dir>) -> f32 {
+pub fn line_width(ui: &Ui, text: &str, size: f32, page: Option<notewaraq_model::Dir>) -> f32 {
     let font = egui::FontId::proportional(size);
     if !paints(text, page) {
         return ui.fonts_mut(|f| f.layout_no_wrap(text.to_owned(), font, Color32::WHITE).rect.width());
@@ -347,10 +347,10 @@ pub fn show(
     pieces: &[Piece],
     size: f32,
     max_width: f32,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     justify: Option<Strength>,
     // The edge the paragraph was set against, if it was given one (issue #258).
-    align: Option<notecraft_model::justify::Align>,
+    align: Option<notewaraq_model::justify::Align>,
     selected: Option<Selected>,
 ) -> Rect {
     show_with_hit(ui, text, pieces, size, max_width, page, justify, align, selected, None).0
@@ -364,9 +364,9 @@ pub(crate) fn show_with_hit(
     pieces: &[Piece],
     size: f32,
     max_width: f32,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
     justify: Option<Strength>,
-    align: Option<notecraft_model::justify::Align>,
+    align: Option<notewaraq_model::justify::Align>,
     selected: Option<Selected>,
     tap: Option<egui::Pos2>,
 ) -> (Rect, Option<usize>) {
@@ -395,10 +395,10 @@ pub(crate) fn show_with_hit(
     // aligned otherwise, and a centred one sits in the middle of it.
     let spare = (rect.width() - used.x).max(0.0);
     let shift = match align {
-        Some(notecraft_model::justify::Align::Left) => 0.0,
-        Some(notecraft_model::justify::Align::Center) => spare / 2.0,
-        Some(notecraft_model::justify::Align::Right) => spare,
-        None if notecraft_model::direction_in(text, page).is_rtl() => spare,
+        Some(notewaraq_model::justify::Align::Left) => 0.0,
+        Some(notewaraq_model::justify::Align::Center) => spare / 2.0,
+        Some(notewaraq_model::justify::Align::Right) => spare,
+        None if notewaraq_model::direction_in(text, page).is_rtl() => spare,
         None => 0.0,
     };
     let origin = rect.min + vec2(shift, 0.0);
@@ -467,7 +467,7 @@ fn moved_to(text: &str, stretched: &str, at: usize) -> usize {
 /// A justified paragraph, ready to draw: its words with tatweels put into the joins, so
 /// every line but the last reaches the column.
 ///
-/// This is where `notecraft_text::kashida` meets the page. Only the drawing is stretched -
+/// This is where `notewaraq_text::kashida` meets the page. Only the drawing is stretched -
 /// the page file keeps the words as they were typed - so this runs on the way to the
 /// painter, every time the paragraph is drawn, which is why the answer is remembered
 /// below.
@@ -570,7 +570,7 @@ fn stretch_line(ui: &Ui, core: &str, size: f32, max_width: f32, strength: Streng
         }
         runs(ui, s, &pieces, size, f32::INFINITY, None).1.x
     };
-    notecraft_text::kashida::justify(core, max_width, strength, &mut width)
+    notewaraq_text::kashida::justify(core, max_width, strength, &mut width)
 }
 
 /// The same pieces against the stretched text: every range moved past the tatweels that
@@ -627,7 +627,7 @@ fn run_of(drawn: &[Drawn], at: usize) -> Option<&Drawn> {
 }
 
 /// Where the caret belongs on a line, in the drawn runs' own space.
-pub fn caret(ui: &Ui, text: &str, pieces: &[Piece], at: usize, size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> Option<Rect> {
+pub fn caret(ui: &Ui, text: &str, pieces: &[Piece], at: usize, size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> Option<Rect> {
     let (drawn, _) = runs(ui, text, pieces, size, max_width, page);
     caret_in(text, &drawn, at, size)
 }
@@ -648,7 +648,7 @@ pub fn selection(
     to: usize,
     size: f32,
     max_width: f32,
-    page: Option<notecraft_model::Dir>,
+    page: Option<notewaraq_model::Dir>,
 ) -> Vec<Rect> {
     let (drawn, _) = runs(ui, text, pieces, size, max_width, page);
     selection_in(text, &drawn, from, to, size, space_width(ui, size))
@@ -749,13 +749,13 @@ fn inside_a_letter(text: &str, at: usize) -> bool {
 ///
 /// A stop is a boundary between letters: the insides of a letter are left out, so a step
 /// never lands between a letter and the mark that hangs on it.
-pub fn step(text: &str, at: usize, right: bool, size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> usize {
+pub fn step(text: &str, at: usize, right: bool, size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> usize {
     let (laid, shift) = based(text, page);
     TEXT.with(|t| {
         let Ok(mut engine) = t.try_borrow_mut() else { return at };
         let layout = laid_out(&mut engine, &laid, size, max_width);
         let place = |b: usize| {
-            let r = notecraft_text::caret_rect(&layout, notecraft_text::Caret::at(b + shift), 1.0);
+            let r = notewaraq_text::caret_rect(&layout, notewaraq_text::Caret::at(b + shift), 1.0);
             (r.x0, r.y0)
         };
         let (here_x, here_y) = place(at);
@@ -789,8 +789,8 @@ pub fn step(text: &str, at: usize, right: bool, size: f32, max_width: f32, page:
         // where the next line begins. The marks are stepped past the same way as before.
         let mut now = at;
         for _ in 0..8 {
-            let caret = notecraft_text::Caret::at(now + shift);
-            let moved = if right { notecraft_text::step_right(&layout, caret) } else { notecraft_text::step_left(&layout, caret) };
+            let caret = notewaraq_text::Caret::at(now + shift);
+            let moved = if right { notewaraq_text::step_right(&layout, caret) } else { notewaraq_text::step_left(&layout, caret) };
             let next = moved.index().saturating_sub(shift);
             if next == now {
                 return now;
@@ -813,22 +813,22 @@ fn stops(text: &str) -> Vec<usize> {
 }
 
 /// The word under a point: what a double click takes.
-pub fn word_at(text: &str, at: Vec2, size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> std::ops::Range<usize> {
+pub fn word_at(text: &str, at: Vec2, size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> std::ops::Range<usize> {
     let (laid, shift) = based(text, page);
     TEXT.with(|t| {
         let Ok(mut engine) = t.try_borrow_mut() else { return 0..0 };
         let layout = laid_out(&mut engine, &laid, size, max_width);
-        unmarked(notecraft_text::word_at(&layout, at.x, at.y), shift)
+        unmarked(notewaraq_text::word_at(&layout, at.x, at.y), shift)
     })
 }
 
 /// The byte a click at `x`, `y` (from the top left of the line) lands on.
-pub fn hit(text: &str, at: Vec2, size: f32, max_width: f32, page: Option<notecraft_model::Dir>) -> usize {
+pub fn hit(text: &str, at: Vec2, size: f32, max_width: f32, page: Option<notewaraq_model::Dir>) -> usize {
     let (laid, shift) = based(text, page);
     TEXT.with(|t| {
         let Ok(mut engine) = t.try_borrow_mut() else { return 0 };
         let layout = laid_out(&mut engine, &laid, size, max_width);
-        let index = notecraft_text::caret_at(&layout, at.x, at.y).index().saturating_sub(shift);
+        let index = notewaraq_text::caret_at(&layout, at.x, at.y).index().saturating_sub(shift);
         // A click near a letter that carries a haraka can land between the two; the caret
         // belongs before the letter, not inside it.
         let mut now = index;
@@ -977,17 +977,17 @@ mod tests {
             assert!(ltr.first().is_some_and(|d| d.at.x.abs() < 1.0), "a left-to-right line starts at the left");
         });
         frame.textures_delta.clear();
-        assert!(paints("שלום עולם", Some(notecraft_model::Dir::Ltr)), "Hebrew words are ordered here whatever the page says");
+        assert!(paints("שלום עולם", Some(notewaraq_model::Dir::Ltr)), "Hebrew words are ordered here whatever the page says");
         assert!(paints("שלום עולם", None), "and on a page that says nothing");
-        assert!(paints("123", Some(notecraft_model::Dir::Rtl)), "a line with no letters follows the page");
-        assert!(!paints("123", Some(notecraft_model::Dir::Ltr)));
+        assert!(paints("123", Some(notewaraq_model::Dir::Rtl)), "a line with no letters follows the page");
+        assert!(!paints("123", Some(notewaraq_model::Dir::Ltr)));
         // A page that was given a direction gives it to its paragraphs, so English on a
         // right-to-left page hangs from the right edge and is drawn here rather than by
         // egui. Until the page direction was fixed this line said the opposite, because
         // the words beat the page and the page setting did nothing.
-        assert!(paints("Hello world", Some(notecraft_model::Dir::Rtl)), "a left-to-right line follows the page it is on");
+        assert!(paints("Hello world", Some(notewaraq_model::Dir::Rtl)), "a left-to-right line follows the page it is on");
         assert!(!paints("Hello world", None), "and on a page that says nothing it is egui's, as it always was");
-        assert!(!paints("Hello world", Some(notecraft_model::Dir::Ltr)));
+        assert!(!paints("Hello world", Some(notewaraq_model::Dir::Ltr)));
     }
 
     #[test]

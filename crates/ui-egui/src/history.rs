@@ -15,8 +15,8 @@
 //! no pause longer than [`PAUSE`], folds into the step before it, which is what Word and
 //! OneNote do: Ctrl+Z there takes back what was just written, not the last character.
 
-use notecraft_formats::Block;
-use notecraft_model::Container;
+use notewaraq_formats::Block;
+use notewaraq_model::Container;
 use std::time::Duration;
 // std's own Instant panics on wasm32-unknown-unknown, which has no clock; web_time is the
 // same type everywhere else and performance.now()/Date.now() there.
@@ -52,10 +52,10 @@ pub struct Step {
     pub caret: Option<crate::pageedit::Caret>,
     /// The table widths the page kept at this step, so undoing a column put into a table
     /// puts the widths back with it (issue #154). `None` where the step did not note them.
-    pub columns: Option<notecraft_model::tablecols::Widths>,
+    pub columns: Option<notewaraq_model::tablecols::Widths>,
     /// Which paragraphs were justified or aligned at this step (issue #258). `None` where the
     /// step did not note them.
-    pub justified: Option<notecraft_model::justify::Justified>,
+    pub justified: Option<notewaraq_model::justify::Justified>,
     pub kind: Kind,
     when: Instant,
 }
@@ -197,7 +197,7 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_formats::markdown::parse;
+    use notewaraq_formats::markdown::parse;
 
     fn step(text: &str, kind: Kind) -> Step {
         Step::new(text.to_string(), parse(text), Vec::new(), None, kind)

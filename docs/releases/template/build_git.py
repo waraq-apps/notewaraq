@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a reviewable first-parent Git change list for a NoteCraft release.
+"""Generate a reviewable first-parent Git change list for a NoteWaraq release.
 
 Copy this script into a versioned release folder, then run:
 

@@ -35,11 +35,11 @@ def write_site(root):
     demo.mkdir(parents=True)
     identity = json.dumps({"source_sha": SOURCE, "version": VERSION})
     (root / "release-identity.json").write_text(identity, encoding="utf-8")
-    (demo / "index.html").write_text('<script src="./notecraft-aa.wasm"></script>', encoding="utf-8")
-    (demo / "notecraft-aa.wasm").write_bytes(b"\0asm" + VERSION.encode())
+    (demo / "index.html").write_text('<script src="./notewaraq-aa.wasm"></script>', encoding="utf-8")
+    (demo / "notewaraq-aa.wasm").write_bytes(b"\0asm" + VERSION.encode())
     with zipfile.ZipFile(demo / "welcome-notebook.zip", "w") as archive:
         for name in NOTEBOOK_PAGES:
-            archive.writestr(zipfile.ZipInfo(name), f"Welcome to NoteCraft (Ver {VERSION})")
+            archive.writestr(zipfile.ZipInfo(name), f"Welcome to NoteWaraq (Ver {VERSION})")
 
 
 class ProductionVerification(unittest.TestCase):
@@ -57,13 +57,13 @@ class ProductionVerification(unittest.TestCase):
                 worker.start()
                 try:
                     base = f"http://127.0.0.1:{server.server_port}"
-                    verifier = verifier.replace("https://notecraft.cloud", base)
+                    verifier = verifier.replace("https://notewaraq.cloud", base)
                     verifier = verifier.replace("range(1, 13)", "range(1, 2)").replace("time.sleep(10)", "time.sleep(0)")
-                    env = dict(os.environ, GITHUB_WORKSPACE=str(workspace), NOTECRAFT_VERSION=VERSION, VERIFY_QUERY=SOURCE)
+                    env = dict(os.environ, GITHUB_WORKSPACE=str(workspace), NOTEWARAQ_VERSION=VERSION, VERIFY_QUERY=SOURCE)
                     self.verify(verifier, env)
                     changes = (
                         ("release-identity.json", json.dumps({"source_sha": "b" * 40, "version": VERSION}).encode(), "source commit"),
-                        ("demo/notecraft-aa.wasm", b"\0asm different bytes " + VERSION.encode(), "live WASM digest"),
+                        ("demo/notewaraq-aa.wasm", b"\0asm different bytes " + VERSION.encode(), "live WASM digest"),
                         ("demo/welcome-notebook.zip", b"different bytes", "notebook digest"),
                     )
                     for relative, replacement, error in changes:

@@ -1,4 +1,4 @@
-# NoteCraft v0.0.8
+# NoteWaraq v0.0.8
 
 **Status:** Release candidate / packaging verification
 **Base Branch:** `rc_0.0.8`
@@ -48,6 +48,6 @@ Full profiling/dashboard work is deferred to v0.0.9+.
 - `rc_perf.md` - Performance follow-up plan
 
 ## Links
-- **GitHub Issue #18:** https://github.com/AlienTechSoftware/notecraft/issues/18
+- **GitHub Issue #18:** https://github.com/AlienTechSoftware/notewaraq/issues/18
 - **Branch:** `main`
 - **Related:** v0.0.9, v0.0.10

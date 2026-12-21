@@ -1,16 +1,16 @@
 # Telemetry and session model
 
-NoteCraft has two unrelated types named Session.
+NoteWaraq has two unrelated types named Session.
 
 ## Engine notebook session
 
-`notecraft_engine::Session` is the live application model for an open notebook.
+`notewaraq_engine::Session` is the live application model for an open notebook.
 It owns notebook state, routes commands, and tracks mutations for undo/redo. It
 is not a telemetry record and should not be confused with a diagnostic session.
 
 ## Telemetry recording session
 
-`apps/notecraft/src/telemetry.rs` defines the local recording session. At startup,
+`apps/notewaraq/src/telemetry.rs` defines the local recording session. At startup,
 the desktop app creates one when the configured level is not `None`, stores its
 ID in the settings key `telemetry_session_id`, and records `app_start` with the
 application version when the level allows it.
@@ -64,11 +64,11 @@ process ID as a security boundary.
 
 The Options/About surfaces expose the current level, session ID, and telemetry
 folder. The displayed folder is the telemetry root; it is not the path to
-`notecraft.log`. The app log is a separate file beside the active settings file.
-For example, a development checkout normally has `local/notecraft.log` and
+`notewaraq.log`. The app log is a separate file beside the active settings file.
+For example, a development checkout normally has `local/notewaraq.log` and
 `local/telemetry/<session-id>/`, while an installed Windows app normally has
-`%APPDATA%\\NoteCraft\\notecraft.log` and
-`%APPDATA%\\NoteCraft\\telemetry/<session-id>/`.
+`%APPDATA%\\NoteWaraq\\notewaraq.log` and
+`%APPDATA%\\NoteWaraq\\telemetry/<session-id>/`.
 
 The Options surface also offers open-folder, export-current-session, and
 clear-telemetry actions. Verify the current UI and implementation before

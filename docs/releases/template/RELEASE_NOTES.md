@@ -1,13 +1,13 @@
-# NoteCraft v<VERSION> Release Notes
+# NoteWaraq v<VERSION> Release Notes
 
 ## Highlights
 
 - [Describe a user-visible release highlight.]
 - [Include only verified changes in this release.]
 
-## About NoteCraft
+## About NoteWaraq
 
-NoteCraft is an open-source, clean-room recreation of the OneNote notebook experience, built around
+NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience, built around
 local files. Keep your notes on your device and sync or back them up with the tools you choose.
 
 ## Release preview
@@ -23,8 +23,8 @@ Thank you to everyone who helped with this release.
 
 ## Online
 
-- [Project profile](https://notecraft.cloud/)
-- [GitHub repository](https://github.com/AlienTechSoftware/notecraft)
-- [Reddit community](https://www.reddit.com/r/notecraftai/)
-- [Playground](https://playground.daijro.dev/head/notecraft/)
+- [Project profile](https://notewaraq.cloud/)
+- [GitHub repository](https://github.com/AlienTechSoftware/notewaraq)
+- [Reddit community](https://www.reddit.com/r/notewaraqai/)
+- [Playground](https://playground.daijro.dev/head/notewaraq/)
 - [Discord](https://discord.com/channels/1359579021108842617/1559147620084088982)

@@ -110,7 +110,7 @@ fn tile(ui: &mut Ui, area: Rect, key: &str, bytes: Bytes, side: f32, down_only: 
     // (without it every tile shows the missing-image mark). A picture the user chose keeps its
     // own file name, which already has one.
     let uri =
-        if key.contains('.') { format!("bytes://notecraft-page-background/{key}") } else { format!("bytes://notecraft-page-background/{key}.svg") };
+        if key.contains('.') { format!("bytes://notewaraq-page-background/{key}") } else { format!("bytes://notewaraq-page-background/{key}.svg") };
     ui.scope_builder(UiBuilder::new().id_salt(("page-background", key, down_only)).max_rect(area), |ui| {
         ui.set_clip_rect(shown);
         let mut y = first_y;

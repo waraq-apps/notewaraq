@@ -1,7 +1,7 @@
-# Releasing NoteCraft
+# Releasing NoteWaraq
 
-NoteCraft is laid out like the Craft apps (WordCraft, PdfCraft) so a release could move into their
-pipeline later with little change. It is not part of ArtCraft, and nothing here uses an ArtCraft
+NoteWaraq is laid out like the Waraq apps (WordWaraq, PdfWaraq) so a release could move into their
+pipeline later with little change. It is not part of ArtWaraq, and nothing here uses an ArtWaraq
 name or mark.
 
 ## Nightly releases
@@ -30,8 +30,8 @@ One run:
    command line zip), and Android arm64 (APK; see Android signing below).
 6. Builds and verifies the website for the same tagged commit while Linux tests and packaging
    run. Once all three pass, the deploy job downloads the site's artifact, verifies its source
-   commit, version and checksum, and deploys it to notecraft.cloud. It checks the live `/demo/`
-   and both Welcome notebook formats. The built web app is kept as `notecraft-web-<version>.zip`.
+   commit, version and checksum, and deploys it to notewaraq.cloud. It checks the live `/demo/`
+   and both Welcome notebook formats. The built web app is kept as `notewaraq-web-<version>.zip`.
 7. Publishes GitHub Release `v<version>` as a regular release marked latest, with every file above and
    one `SHA256SUMS.txt`. The notes are a fixed alpha notice plus GitHub's list of merged pull
    requests.
@@ -39,7 +39,7 @@ One run:
 ### Run a release by hand
 
 - On GitHub: Actions, Nightly release, Run workflow, branch `main`, Run workflow.
-- From a terminal: `gh workflow run nightly-release.yml --repo AlienTechSoftware/notecraft --ref main`.
+- From a terminal: `gh workflow run nightly-release.yml --repo AlienTechSoftware/notewaraq --ref main`.
 - When nothing has merged since the last release the run stops early. Tick **force** (or add
   `-f force=true`) to release anyway, for example after a failed run.
 - A failed run leaves no tag if it failed before the tag push: the tag is pushed only
@@ -85,14 +85,14 @@ One run:
   on 2026-10-25, 0.0.7 on 2026-10-29, 0.0.8 on 2026-11-02, and 0.0.9 on 2026-11-06.
 - A nightly patch number can carry features, not only fixes. The patch rule below is for releases
   made by hand.
-- Plain semantic versioning: `MAJOR.MINOR.PATCH`, with an optional `-rc.1` style tag. The Craft
+- Plain semantic versioning: `MAJOR.MINOR.PATCH`, with an optional `-rc.1` style tag. The Waraq
   apps do the same, and they are all in the 0.x range today.
 - **Patch** (0.1.0 to 0.1.1): bug fixes only, or a rebuild after a packaging or workflow fix. No new
-  features, and never a change to the notebook folder format. The Craft apps' patch tags (WordCraft
-  0.6.1, PdfCraft 0.7.1, CADCraft 0.6.2) were rebuilds after a release workflow fix.
+  features, and never a change to the notebook folder format. The Waraq apps' patch tags (WordWaraq
+  0.6.1, PdfWaraq 0.7.1, CADWaraq 0.6.2) were rebuilds after a release workflow fix.
 - **Minor** (0.1.x to 0.2.0): new features or changed behaviour. In 0.x, anything that might break
   something goes here too. The patch number goes back to 0.
-- **Pre-release:** `0.2.0-rc.1`. Source of these rules: the Craft apps' tags and release guides.
+- **Pre-release:** `0.2.0-rc.1`. Source of these rules: the Waraq apps' tags and release guides.
   Their central release playbook was not available, so the rules above are the standard meaning of
   semantic versioning plus what the tags show.
 - Git tags and release names are `v<version>`, for example `v0.1.0`.
@@ -101,7 +101,7 @@ One run:
 - Nightly releases are regular GitHub releases marked latest. The manual draft workflow marks
   every 0.x and every pre-release version as a pre-release.
 - The maturity label is **alpha**, said in the README and in each release's notes. The sibling
-  Craft apps (WordCraft, PdfCraft, GridCraft) call themselves alpha in their READMEs and release
+  Waraq apps (WordWaraq, PdfWaraq, SheetsWaraq) call themselves alpha in their READMEs and release
   plain `v0.x` tags; none of them uses `-alpha` or `-beta` in a version, and neither do we. A
   `-rc.N` tag is for a build to test before a number is final. Beta is a word for later, when
   the owner says so, and it changes the README, not the version.
@@ -121,9 +121,9 @@ pick, such as a minor version.
 3. Run Actions, Release, Run workflow from `main` at that same commit and enter that Packaging run
    ID. The workflow rejects runs from another branch, commit, or workflow, and derives the release
    version from the checked-out workspace. If `main` advanced, rerun Packaging for the new commit.
-   The workflow drafts `NoteCraft v<version>`; it does not publish it.
+   The workflow drafts `NoteWaraq v<version>`; it does not publish it.
 4. Android is built by the same Packaging run (`android/build.sh`, checked by `android/test.sh`):
-   `notecraft-<version>-android-arm64.apk`. Check the run's summary for how it was signed (see
+   `notewaraq-<version>-android-arm64.apk`. Check the run's summary for how it was signed (see
    Android signing below), then install it on a clean emulator or device before publishing.
 5. The Release run deploys the website from the release commit once the draft is created.
    It publishes the browser app and the separately version-checked Welcome notebook archive from
@@ -137,7 +137,7 @@ pick, such as a minor version.
    clean target. Publish the draft only after the owner approves.
 
 The website and the packages are separate pipelines. Each bundles both
-generated Welcome formats. Desktop NoteCraft runs the first-use wizard once after installation or
+generated Welcome formats. Desktop NoteWaraq runs the first-use wizard once after installation or
 a preferences reset and creates the managed Welcome notebook only when the user chooses Yes. For
 0.0.9 the wizard is verified on Windows only; the website flow is deferred for it. The Android app
 unpacks both editions into its own storage and runs the same wizard (android/src/welcome.rs). The website uses a static archive transport. The generic engine sample stays
@@ -157,8 +157,8 @@ exist, and otherwise with a key made for that one build (with a warning in the r
 | `ANDROID_KEY_PASSWORD` | Optional: the key's password, when it differs from the keystore's |
 
 Make the key once, keep a copy offline, and never commit it. For example:
-`keytool -genkeypair -keystore notecraft-release.p12 -storetype PKCS12 -alias notecraft -keyalg RSA -keysize 4096 -validity 10000`,
-then `base64 -w0 notecraft-release.p12` for the secret. The nightly release notes say which kind
+`keytool -genkeypair -keystore notewaraq-release.p12 -storetype PKCS12 -alias notewaraq -keyalg RSA -keysize 4096 -validity 10000`,
+then `base64 -w0 notewaraq-release.p12` for the secret. The nightly release notes say which kind
 of key signed that night's APK. Until the secrets exist, each nightly APK has its own key: it
 installs, but cannot update another night's APK in place.
 
@@ -168,7 +168,7 @@ installs, but cannot update another night's APK in place.
   `docs/releases/<version>/RELEASE_NOTES.md`. After the draft exists, replace its body with those
   notes: `gh release edit v<version> --draft --notes-file <file>`.
 - Release notes are body content below the GitHub release title: do not add a duplicate H1 title
-  such as `# NoteCraft <version>` to `RELEASE_NOTES.md`.
+  such as `# NoteWaraq <version>` to `RELEASE_NOTES.md`.
 - Relative images are unreliable on a release page. Use absolute release-asset URLs for the
   artwork and animated GIF, upload both assets, and verify that both the image and GIF render
   before publishing. The release is not complete if either asset is only present in the checkout.
@@ -177,22 +177,22 @@ installs, but cannot update another night's APK in place.
 
 ### Clean-machine check
 
-Before publishing, install the MSI on a machine that has never run NoteCraft. Follow the
+Before publishing, install the MSI on a machine that has never run NoteWaraq. Follow the
 `packaging/installation artifacts.md` contract for the expected user notebook location. Launch
-NoteCraft and verify the first-use wizard appears: welcome page with the banner, logging, page format,
+NoteWaraq and verify the first-use wizard appears: welcome page with the banner, logging, page format,
 create the demo, then thank you. Choose Yes on the demo page and verify it creates
-`welcome-to-notecraft` in the chosen format before opening it. Place a sentinel user notebook beside
+`welcome-to-notewaraq` in the chosen format before opening it. Place a sentinel user notebook beside
 it and verify it is unchanged. Restart and confirm the wizard does not appear again. Reset the
 preferences and confirm it appears again. Confirm an upgrade does not show it.
 
 | File | What it is |
 |---|---|
-| `notecraft-<version>-windows-x64.msi` | Per-machine installer: Program Files, Start menu shortcut |
-| `notecraft-<version>-windows-x64-portable.zip` | App and CLI with the paired-format Welcome source |
+| `notewaraq-<version>-windows-x64.msi` | Per-machine installer: Program Files, Start menu shortcut |
+| `notewaraq-<version>-windows-x64-portable.zip` | App and CLI with the paired-format Welcome source |
 | `SHA256SUMS.txt` | SHA-256 of the two files above |
 
 Each file also gets a build provenance attestation. Check a download with
-`gh attestation verify <file> --repo AlienTechSoftware/notecraft`.
+`gh attestation verify <file> --repo AlienTechSoftware/notewaraq`.
 
 The manual Packaging workflow builds Windows x64, Linux x64, macOS Apple Silicon/Intel and
 Android arm64 artifacts. They are not official public releases until the separate Release workflow is run and
@@ -209,11 +209,11 @@ release's `SHA256SUMS.txt`), and puts it in place:
 
 | Install | File it downloads | What happens |
 |---|---|---|
-| Windows, in Program Files | `notecraft-<version>-windows-x64.msi` | NoteCraft closes, `msiexec /passive` upgrades it, NoteCraft starts again |
-| Windows, anywhere else | `notecraft-<version>-windows-x64-portable.zip` | NoteCraft closes, the zip is copied over its folder, NoteCraft starts again |
-| Linux AppImage | `notecraft-<version>-linux-<arch>.AppImage` | NoteCraft closes, the new AppImage replaces the old one and starts |
-| Linux deb or rpm (`/usr/bin`) | `notecraft-<version>-linux-<arch>.deb` / `.rpm` | handed to the system's software installer |
-| macOS app bundle | `NoteCraft-<version>-macos-<arch>.dmg` | NoteCraft closes, the bundle is replaced and starts; if it cannot be, the disk image opens |
+| Windows, in Program Files | `notewaraq-<version>-windows-x64.msi` | NoteWaraq closes, `msiexec /passive` upgrades it, NoteWaraq starts again |
+| Windows, anywhere else | `notewaraq-<version>-windows-x64-portable.zip` | NoteWaraq closes, the zip is copied over its folder, NoteWaraq starts again |
+| Linux AppImage | `notewaraq-<version>-linux-<arch>.AppImage` | NoteWaraq closes, the new AppImage replaces the old one and starts |
+| Linux deb or rpm (`/usr/bin`) | `notewaraq-<version>-linux-<arch>.deb` / `.rpm` | handed to the system's software installer |
+| macOS app bundle | `NoteWaraq-<version>-macos-<arch>.dmg` | NoteWaraq closes, the bundle is replaced and starts; if it cannot be, the disk image opens |
 | anything else (web, Android, a build) | none | the releases page is offered |
 
 The updater finds files by these name endings, so **renaming a release file breaks updates
@@ -230,7 +230,7 @@ the `release` environment of the repository, never in a file.
 ## Before the first public release
 
 - Decide on signing (SignPath Foundation is free for open source; check its conditions).
-- The MSI `UpgradeCode` in `packaging/windows/notecraft.wxs` is fixed once the first MSI is public.
+- The MSI `UpgradeCode` in `packaging/windows/notewaraq.wxs` is fixed once the first MSI is public.
   Changing it later stops new versions from replacing old ones.
 - The exes carry the app icon and version information (build.rs, winresource), and the packaging script checks both.
 - Smoke test the artifact: it starts with no console window, asks before refreshing the managed

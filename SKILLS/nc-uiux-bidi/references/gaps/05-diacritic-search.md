@@ -2,7 +2,7 @@
 
 **What:** Searching for `احمد` should find `أحمد` (same word, different diacritics/spelling).
 
-**Status:** NoteCraft GAP - "biggest everyday win for Arabic writers"
+**Status:** NoteWaraq GAP - "biggest everyday win for Arabic writers"
 
 ## Problem
 

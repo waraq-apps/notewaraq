@@ -3,7 +3,7 @@
 //! translation would show English in the Templates pane, so this is checked against the real
 //! catalog files and the real template list.
 
-use notecraft_store::page_templates::{BUILT_IN, Category};
+use notewaraq_store::page_templates::{BUILT_IN, Category};
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;

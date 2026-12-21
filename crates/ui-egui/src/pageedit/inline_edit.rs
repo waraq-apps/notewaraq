@@ -12,9 +12,9 @@
 
 use std::ops::Range;
 
-use notecraft_formats::markdown::{Block, Span, parse_inline};
-use notecraft_formats::render::editable_spans;
-use notecraft_model::Tag;
+use notewaraq_formats::markdown::{Block, Span, parse_inline};
+use notewaraq_formats::render::editable_spans;
+use notewaraq_model::Tag;
 
 use super::{FontSelection, INLINE_IMAGE_CHAR, InlineFormat, block_text, format_span_range, paint_span_range, spans_of, spans_to_editor};
 

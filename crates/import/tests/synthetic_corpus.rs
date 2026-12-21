@@ -2,11 +2,11 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use notecraft_import::{Options, run};
-use notecraft_model::PageFormat;
-use notecraft_onenote::testing::OneNote;
-use notecraft_store::testing::TempDir;
-use notecraft_store::tree::{child_dirs, read_node};
+use notewaraq_import::{Options, run};
+use notewaraq_model::PageFormat;
+use notewaraq_onenote::testing::OneNote;
+use notewaraq_store::testing::TempDir;
+use notewaraq_store::tree::{child_dirs, read_node};
 
 #[path = "support/synthetic_corpus.rs"]
 mod synthetic_corpus;
@@ -17,7 +17,7 @@ fn fixture(name: &str) -> PathBuf {
     Path::new(FIXTURES).join(name)
 }
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 fn one_files(root: &Path) -> Vec<String> {
     let mut files: Vec<_> = fs::read_dir(root)

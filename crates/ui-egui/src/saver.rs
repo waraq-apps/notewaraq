@@ -18,7 +18,7 @@ pub struct Saved {
     pub body: String,
     pub result: Result<String, String>,
     pub jobs: usize,
-    pub snapshot: Option<notecraft_store::coordination::Snapshot>,
+    pub snapshot: Option<notewaraq_store::coordination::Snapshot>,
 }
 
 type Writer = Box<dyn Fn(&Path, &str, Option<&str>) -> Result<String, String> + Send>;
@@ -47,8 +47,8 @@ impl Default for Saver {
         let mut saver = Self::with_job_writer(move |dir, body, expected| {
             let who = named.lock().ok().and_then(|n| n.clone());
             match expected {
-                Some(expected) => notecraft_store::page::save_body_checked_by(dir, body, expected, who.as_deref()),
-                None => notecraft_store::page::save_body_by(dir, body, who.as_deref()),
+                Some(expected) => notewaraq_store::page::save_body_checked_by(dir, body, expected, who.as_deref()),
+                None => notewaraq_store::page::save_body_by(dir, body, who.as_deref()),
             }
             .map_err(|e| e.to_string())
         });
@@ -62,7 +62,7 @@ impl Saver {
     pub fn with_writer(write: impl Fn(&Path, &str) -> Result<String, String> + Send + 'static) -> Self {
         Self::with_job_writer(move |dir, body, expected| {
             if let Some(expected) = expected {
-                let loaded = notecraft_store::page::load_page(dir).map_err(|e| e.to_string())?;
+                let loaded = notewaraq_store::page::load_page(dir).map_err(|e| e.to_string())?;
                 if loaded.body != expected {
                     return Err("The page changed before this save.".into());
                 }
@@ -76,7 +76,7 @@ impl Saver {
         let (jobs, inbox) = mpsc::channel::<Job>();
         let (outbox, done) = mpsc::channel::<Saved>();
         let worker = std::thread::Builder::new()
-            .name("notecraft-saver".into())
+            .name("notewaraq-saver".into())
             .spawn(move || {
                 while let Ok(first) = inbox.recv() {
                     // Everything asked for meanwhile: of each page, only the newest text is written.
@@ -96,10 +96,10 @@ impl Saver {
                         let (result, snapshot) = match expected {
                             Some((root, expected)) => {
                                 let attempt = (|| {
-                                    let writer = notecraft_store::coordination::writer(&root).map_err(|e| e.to_string())?;
+                                    let writer = notewaraq_store::coordination::writer(&root).map_err(|e| e.to_string())?;
                                     let _guard = writer.lock().map_err(|_| "the notebook writer is unavailable".to_string())?;
                                     let timestamp = write(&dir, &body, Some(&expected))?;
-                                    Ok::<_, String>((timestamp, notecraft_store::coordination::Snapshot::read(&dir).ok()))
+                                    Ok::<_, String>((timestamp, notewaraq_store::coordination::Snapshot::read(&dir).ok()))
                                 })();
                                 match attempt {
                                     Ok((timestamp, snapshot)) => (Ok(timestamp), snapshot),

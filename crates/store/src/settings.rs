@@ -2,7 +2,7 @@
 //! notebook, so notebooks carry no personal settings.
 
 use crate::error::{Result, StoreError};
-use notecraft_model::{PageFormat, kv};
+use notewaraq_model::{PageFormat, kv};
 use std::path::{Path, PathBuf};
 
 /// Where the format for a new page came from.
@@ -29,9 +29,9 @@ impl FormatSource {
     }
 }
 
-/// The default notebooks folder: `NOTECRAFT_NOTEBOOKS`, else `Documents/NoteWaraq` in the home folder.
+/// The default notebooks folder: `NOTEWARAQ_NOTEBOOKS`, else `Documents/NoteWaraq` in the home folder.
 pub fn default_notebooks_dir() -> PathBuf {
-    if let Some(p) = std::env::var_os("NOTECRAFT_NOTEBOOKS") {
+    if let Some(p) = std::env::var_os("NOTEWARAQ_NOTEBOOKS") {
         return PathBuf::from(p);
     }
     let home = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."));
@@ -72,15 +72,15 @@ pub struct Settings {
 }
 
 impl Settings {
-    /// Settings stored in `path` (used by tests and by `NOTECRAFT_SETTINGS`).
+    /// Settings stored in `path` (used by tests and by `NOTEWARAQ_SETTINGS`).
     pub fn at(path: impl Into<PathBuf>) -> Settings {
         Settings { path: path.into() }
     }
 
-    /// The usual place: `NOTECRAFT_SETTINGS`, else `%APPDATA%\NoteWaraq\settings.toml`,
-    /// else `$XDG_CONFIG_HOME/notecraft/settings.toml`, else `$HOME/.config/notecraft/settings.toml`.
+    /// The usual place: `NOTEWARAQ_SETTINGS`, else `%APPDATA%\NoteWaraq\settings.toml`,
+    /// else `$XDG_CONFIG_HOME/notewaraq/settings.toml`, else `$HOME/.config/notewaraq/settings.toml`.
     pub fn default_location() -> Settings {
-        if let Some(p) = std::env::var_os("NOTECRAFT_SETTINGS") {
+        if let Some(p) = std::env::var_os("NOTEWARAQ_SETTINGS") {
             return Settings::at(p);
         }
         // Development mode: prefer local folder next to executable/cwd
@@ -98,11 +98,11 @@ impl Settings {
         let path = if let Some(appdata) = std::env::var_os("APPDATA") {
             PathBuf::from(appdata).join("NoteWaraq").join("settings.toml")
         } else if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME") {
-            PathBuf::from(xdg).join("notecraft").join("settings.toml")
+            PathBuf::from(xdg).join("notewaraq").join("settings.toml")
         } else if let Some(home) = std::env::var_os("HOME") {
-            PathBuf::from(home).join(".config").join("notecraft").join("settings.toml")
+            PathBuf::from(home).join(".config").join("notewaraq").join("settings.toml")
         } else {
-            PathBuf::from("notecraft-settings.toml")
+            PathBuf::from("notewaraq-settings.toml")
         };
         Settings::at(path)
     }
@@ -157,14 +157,14 @@ impl Settings {
 
     /// The tags the person defined (issue #259), in their order. `None` when none were ever
     /// saved, so a caller can tell "never set" from "all removed".
-    pub fn custom_tags(&self) -> Option<Vec<notecraft_model::CustomTag>> {
-        self.get("custom_tags").map(|v| notecraft_model::CustomTag::decode_list(&v))
+    pub fn custom_tags(&self) -> Option<Vec<notewaraq_model::CustomTag>> {
+        self.get("custom_tags").map(|v| notewaraq_model::CustomTag::decode_list(&v))
     }
 
     /// Saves the person's tags and makes them the ones every page is read with.
-    pub fn set_custom_tags(&self, list: &[notecraft_model::CustomTag]) -> Result<()> {
-        notecraft_model::tag::set_custom(list);
-        self.set("custom_tags", &notecraft_model::CustomTag::encode_list(list))
+    pub fn set_custom_tags(&self, list: &[notewaraq_model::CustomTag]) -> Result<()> {
+        notewaraq_model::tag::set_custom(list);
+        self.set("custom_tags", &notewaraq_model::CustomTag::encode_list(list))
     }
 
     /// The format used for new pages when nothing nearer says otherwise.

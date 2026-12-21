@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-i18n
-description: Design, implement, audit, and verify NoteCraft interface localization using the shared ArtCraft craft-i18n runtime and catalog conventions.
+description: Design, implement, audit, and verify NoteWaraq interface localization using the shared ArtWaraq waraq-i18n runtime and catalog conventions.
 license: MIT
 metadata:
   version: "0.0.20261105"
@@ -9,12 +9,12 @@ metadata:
 
 # nc-uiux-i18n
 
-Use this skill whenever NoteCraft adds or changes interface text, localization catalogs,
+Use this skill whenever NoteWaraq adds or changes interface text, localization catalogs,
 language selection, locale matching, translation coverage, or localization verification.
 
 ## Goal
 
-Every string presented by NoteCraft's interface must be translatable. This includes visible
+Every string presented by NoteWaraq's interface must be translatable. This includes visible
 labels and messages, tooltips, accessible names, validation feedback, status text, dialog copy,
 and errors shown to a user. A translated label must keep the same behavior and meaning as its
 English source.
@@ -32,9 +32,9 @@ change the underlying command result.
 
 ## Approved design
 
-- Reuse `craft-i18n` from the ArtCraft `craft-libs` repository. Do not build a parallel locale
-  matcher, plural engine, or runtime translation table in NoteCraft.
-- NoteCraft's approved minimum Rust version for this dependency is 1.95. The current dependency
+- Reuse `waraq-i18n` from the ArtWaraq `waraq-libs` repository. Do not build a parallel locale
+  matcher, plural engine, or runtime translation table in NoteWaraq.
+- NoteWaraq's approved minimum Rust version for this dependency is 1.95. The current dependency
   pin is recorded in the workspace `Cargo.toml`; verify it before changing it.
 - **Strong recommendation: make the English catalog the sole source of UI wording.** Put every
   user-facing English string in `i18n/en.tsv`, keyed by a stable, descriptive ID. UI code should
@@ -45,7 +45,7 @@ change the underlying command result.
   lets the two drift. Keep document content, logs, machine-readable results, and other explicitly
   excluded data outside the UI catalog. Machine-code symbols may be cataloged separately as
   English-invariant values under `SYMBOL_NAME_ID`, as described below.
-- Keep catalogs as UTF-8 TSV and use the shared `craft-i18n` runtime. The current NoteCraft pilot
+- Keep catalogs as UTF-8 TSV and use the shared `waraq-i18n` runtime. The current NoteWaraq pilot
   implements stable-ID lookup with a build-time generated mapping from `i18n/en.tsv`
   (`crates/ui-egui/build.rs`). The shared runtime's `tid` path still takes an English fallback
   label, so the adapter supplies that value from the generated catalog mapping rather than
@@ -66,12 +66,12 @@ change the underlying command result.
   `SYMBOL_NAME_ID.mcp.tool.search_pages`) and store the exact identifier as the English value. Do not
   send these values through locale translation or change their spelling, casing, or punctuation.
   Keep runtime protocol behavior independent of the selected UI language.
-- Keep NoteCraft-specific translations in the NoteCraft repository during the pre-cutover phase.
+- Keep NoteWaraq-specific translations in the NoteWaraq repository during the pre-cutover phase.
   The current pilot is `i18n/<locale>.tsv`, embedded by `crates/ui-egui/src/i18n.rs`. Do not write
-  to the shared `craft-i18n` repository or `.repos/storytold` mirror unless the owner explicitly
+  to the shared `waraq-i18n` repository or `.repos/storytold` mirror unless the owner explicitly
   authorizes that external contribution.
-- The current pilot uses a static `include_str!` catalog list. This is not the final ArtCraft
-  build integration. Before replacing it, follow the pinned `craft-i18n` integration guidance:
+- The current pilot uses a static `include_str!` catalog list. This is not the final ArtWaraq
+  build integration. Before replacing it, follow the pinned `waraq-i18n` integration guidance:
   build-time catalog embedding, reproducible catalog revision, optional English-only development
   builds, and an explicit release check when release infrastructure can provide the catalog.
 - Interface language is an app preference, independent of page language, proofing/input language,
@@ -79,7 +79,7 @@ change the underlying command result.
   to English. Offer only languages with embedded translations and supported UI behavior.
 - Missing translations fall back to English. Never claim a locale is complete based only on its
   picker entry or catalog file.
-- An RTL translation does not mean the NoteCraft window is RTL-ready. Whole-window mirroring and
+- An RTL translation does not mean the NoteWaraq window is RTL-ready. Whole-window mirroring and
   RTL interaction acceptance remain governed by `work/rtl-and-caret-bar.md` and `nc-uiux-bidi`.
 
 The current code and the sibling reference paths are listed in
@@ -109,9 +109,9 @@ machine-readable result. Keep the source unchanged where users or integrations d
 
 ## Workflow
 
-1. **Read the current state.** Check the branch and working tree. Read the NoteCraft i18n adapter,
+1. **Read the current state.** Check the branch and working tree. Read the NoteWaraq i18n adapter,
    the owning UI module, its tests, the relevant design skill, and the implementation map. Inspect
-   the exact pinned `craft-i18n` API and the ArtCraft sibling integration references; do not rely
+   the exact pinned `waraq-i18n` API and the ArtWaraq sibling integration references; do not rely
    on memory when the pin may have changed.
 2. **Define the surface and acceptance criteria.** Name the screens, dialogs, states, and dynamic
    messages in scope. A complete extraction batch must cover painted text, accessibility text,
@@ -127,12 +127,12 @@ machine-readable result. Keep the source unchanged where users or integrations d
    protocol values outside UI translation. If the pinned runtime or adapter lacks the needed ID
    lookup, first add and test a supported adapter/build-time path that reads the English catalog;
    do not silently fall back to sentence-key literals.
-5. **Add catalog rows.** Put NoteCraft's localized rows in `i18n/<locale>.tsv` while this checkout
+5. **Add catalog rows.** Put NoteWaraq's localized rows in `i18n/<locale>.tsv` while this checkout
    is pre-cutover. Follow exact TSV escaping, context, placeholder, and plural rules. Keep language
    names in their own language with `@id<TAB>language.name<TAB>...`. Do not add empty or speculative
    translations.
 6. **Audit actual rendered states.** Static search finds candidates but cannot prove coverage.
-   Follow WordCraft's pseudo-language audit pattern: draw representative app states with marked
+   Follow WordWaraq's pseudo-language audit pattern: draw representative app states with marked
    pseudo text, collect rendered text, and fail on interface wording that appears unmarked. Cover
    menus, dialogs, tooltips, accessibility text, and error states; explicitly whitelist document
    text and other non-interface values. Keep the audit deterministic and report exclusions with
@@ -172,7 +172,7 @@ Use deliberately artificial pseudo-locales as selectable UI locales and coverage
 real translations such as French. The app treats their tags and catalogs through the ordinary
 locale flow, while their text remains an audit aid rather than a natural-language translation.
 
-Use these canonical BCP 47 tags for NoteCraft pseudo-locale modes:
+Use these canonical BCP 47 tags for NoteWaraq pseudo-locale modes:
 
 - `en-XA`: left-to-right pseudo-localization. Keep the English source unchanged and wrap it in
   unmistakable markers, for example `Options` becomes `$$$Options@@@`.
@@ -188,7 +188,7 @@ readiness; use the real RTL acceptance criteria in `work/rtl-and-caret-bar.md` a
 as well.
 
 - Treat `en-XA` and `ar-XB` as catalog-backed locales in `i18n/en-XA.tsv` and
-  `i18n/ar-XB.tsv`, loaded through the same `craft-i18n` path as real languages. Do not generate
+  `i18n/ar-XB.tsv`, loaded through the same `waraq-i18n` path as real languages. Do not generate
   markers automatically at lookup time: that masks missing pseudo catalog rows and makes the
   coverage check deceptive.
 - Copy each extracted stable UI ID and its English wording from `en.tsv` into both pseudo
@@ -260,4 +260,4 @@ The required reports must show:
 - The translated UI is legible and usable at matching viewport, theme, and scale.
 
 See [`references/catalog-and-audit.md`](references/catalog-and-audit.md) for the catalog format,
-ArtCraft data flow, and extraction/audit distinctions.
+ArtWaraq data flow, and extraction/audit distinctions.

@@ -29,7 +29,7 @@ If you hardcode left margin for both, RTL text wraps incorrectly.
 
 ## Solution
 
-**NoteCraft:** Uses parley, which handles this correctly.
+**NoteWaraq:** Uses parley, which handles this correctly.
 
 **Implementation approach:**
 ```rust
@@ -42,7 +42,7 @@ let margin = match page_direction {
 layout.fit_width(available_width - margin);
 ```
 
-**Wordcraft:** Documented in layout-parity as working correctly.
+**Wordwaraq:** Documented in layout-parity as working correctly.
 
 ## Testing Checklist
 
@@ -57,5 +57,5 @@ layout.fit_width(available_width - margin);
 ## References
 
 - parley layout engine: https://github.com/linebender/parley
-- NoteCraft: `crates/ui-egui/src/bidi.rs` (layout handling)
-- Wordcraft: `crates/layout/src/` (line breaking)
+- NoteWaraq: `crates/ui-egui/src/bidi.rs` (layout handling)
+- Wordwaraq: `crates/layout/src/` (line breaking)

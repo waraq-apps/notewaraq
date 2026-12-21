@@ -2,10 +2,10 @@
 //! insertion point, the setup screen, and the reviewed editor transaction.
 
 use super::*;
-use craft_voice_core::State;
-use craft_voice_runtime::audio::PcmAudio;
-use craft_voice_runtime::{Cancellation, Runtime, RuntimeEvent, Transcriber, WhisperConfig};
-use notecraft_engine::{InvocationOrigin, VoiceEffect, VoiceUpdate};
+use waraq_voice_core::State;
+use waraq_voice_runtime::audio::PcmAudio;
+use waraq_voice_runtime::{Cancellation, Runtime, RuntimeEvent, Transcriber, WhisperConfig};
+use notewaraq_engine::{InvocationOrigin, VoiceEffect, VoiceUpdate};
 use std::hash::{Hash, Hasher};
 use std::io::Read;
 
@@ -79,7 +79,7 @@ struct MicTest {
 }
 
 impl VoiceUi {
-    pub fn new(settings: &notecraft_store::Settings) -> Self {
+    pub fn new(settings: &notewaraq_store::Settings) -> Self {
         Self {
             editor_epoch: 0,
             ticket_counter: 0,
@@ -162,7 +162,7 @@ fn explain(message: &str) -> (String, Fix) {
     ]) {
         let fix = if MIC_SETTINGS { Fix::MicSettings } else { Fix::Setup };
         return (
-            crate::i18n::format_message_id("voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8", &[("system", system_name())]),
+            crate::i18n::format_message_id("voice.notewaraq_can_t_hear_your_microphone_check_that_it_5f82d9f8", &[("system", system_name())]),
             fix,
         );
     }
@@ -215,8 +215,8 @@ fn open_microphone_settings() -> Result<(), String> {
 struct Listen;
 
 impl Transcriber for Listen {
-    fn capabilities(&self) -> craft_voice_core::Capabilities {
-        craft_voice_core::Capabilities::default()
+    fn capabilities(&self) -> waraq_voice_core::Capabilities {
+        waraq_voice_core::Capabilities::default()
     }
     fn prepare(&mut self, _: &Cancellation) -> Result<(), String> {
         Ok(())
@@ -255,13 +255,13 @@ fn clock(seconds: f32) -> String {
 }
 
 /// Adds literal transcript paragraphs and keeps container block counts in step.
-fn add_paragraphs(blocks: &mut Vec<notecraft_formats::Block>, boxes: &mut [notecraft_model::Container], at: usize, lines: &[&str]) {
+fn add_paragraphs(blocks: &mut Vec<notewaraq_formats::Block>, boxes: &mut [notewaraq_model::Container], at: usize, lines: &[&str]) {
     let at = at.min(blocks.len());
     let before = blocks.len();
     for (k, line) in lines.iter().enumerate() {
         blocks.insert(
             at + k,
-            notecraft_formats::Block::Paragraph(vec![notecraft_formats::Span { text: (*line).into(), ..Default::default() }], Vec::new()),
+            notewaraq_formats::Block::Paragraph(vec![notewaraq_formats::Span { text: (*line).into(), ..Default::default() }], Vec::new()),
         );
     }
     if !boxes.is_empty() && boxes.iter().map(|c| c.blocks).sum::<usize>() == before {
@@ -281,8 +281,8 @@ fn add_paragraphs(blocks: &mut Vec<notecraft_formats::Block>, boxes: &mut [notec
 }
 
 /// Adjacent spans with the same marks are one semantic run, regardless of parser chunking.
-fn normalized(blocks: &[notecraft_formats::Block]) -> Vec<notecraft_formats::Block> {
-    use notecraft_formats::{Block, Span};
+fn normalized(blocks: &[notewaraq_formats::Block]) -> Vec<notewaraq_formats::Block> {
+    use notewaraq_formats::{Block, Span};
     fn spans(spans: &mut Vec<Span>) {
         let mut joined: Vec<Span> = Vec::new();
         for span in std::mem::take(spans) {
@@ -320,14 +320,14 @@ fn normalized(blocks: &[notecraft_formats::Block]) -> Vec<notecraft_formats::Blo
 
 /// Parse an inert position token, then replace it inside the Span model so transcript
 /// punctuation cannot become markup. Serialization is checked before the edit is applied.
-fn insert_words(block: &mut notecraft_formats::Block, caret: &pageedit::Caret, words: &str) -> Result<pageedit::Caret, String> {
+fn insert_words(block: &mut notewaraq_formats::Block, caret: &pageedit::Caret, words: &str) -> Result<pageedit::Caret, String> {
     let mut stable = block.clone();
     pageedit::set_caret_text(&mut stable, &caret.text);
     if normalized(&[stable]) != normalized(std::slice::from_ref(block)) {
         return Err(crate::tl_id!("voice.this_cursor_position_cannot_preserve_the_existing_ccbd81ed").into());
     }
     let words = spaced(&caret.text, caret.selection, words);
-    let mut marker = "NoteCraftVoiceInsertionPoint".to_string();
+    let mut marker = "NoteWaraqVoiceInsertionPoint".to_string();
     while caret.text.contains(&marker) || words.contains(&marker) {
         marker.push('X');
     }
@@ -337,10 +337,10 @@ fn insert_words(block: &mut notecraft_formats::Block, caret: &pageedit::Caret, w
     let position = marked.find(&marker).ok_or(crate::tl_id!("voice.choose_a_cursor_position_in_the_paragraph_s_words_6538d9ab"))?;
     let at = marked[..position].chars().count() + words.chars().count();
     let spans = match block {
-        notecraft_formats::Block::Paragraph(s, _)
-        | notecraft_formats::Block::Heading { spans: s, .. }
-        | notecraft_formats::Block::Quote(s, _)
-        | notecraft_formats::Block::Item { spans: s, .. } => s,
+        notewaraq_formats::Block::Paragraph(s, _)
+        | notewaraq_formats::Block::Heading { spans: s, .. }
+        | notewaraq_formats::Block::Quote(s, _)
+        | notewaraq_formats::Block::Item { spans: s, .. } => s,
         _ => return Err(crate::tl_id!("voice.choose_a_paragraph_before_inserting_3f802b0c").into()),
     };
     let span = spans
@@ -378,8 +378,8 @@ fn page_file(ed: &Editor) -> PathBuf {
     ed.dir.join(if ed.format == PageFormat::Html { "index.html" } else { "index.md" })
 }
 
-fn validate_voice_block(block: &notecraft_formats::Block) -> Result<(), String> {
-    use notecraft_formats::Block;
+fn validate_voice_block(block: &notewaraq_formats::Block) -> Result<(), String> {
+    use notewaraq_formats::Block;
     let spans = match block {
         Block::Paragraph(spans, _) | Block::Heading { spans, .. } | Block::Quote(spans, _) | Block::Item { spans, .. } => spans,
         _ => return Err(crate::tl_id!("voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2").into()),
@@ -428,7 +428,7 @@ fn spaced(line: &str, selection: (usize, usize), text: &str) -> String {
     out
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Where dictated words would go now: the caret when it is somewhere words can go, the end
     /// of the page otherwise. Fails only when the page cannot take words at all.
     fn capture_voice_target(&mut self) -> Result<InsertionTicket, String> {
@@ -442,7 +442,7 @@ impl NoteCraftApp {
         // An autosave still being written changes the file; take it in before reading the file.
         self.take_saves(true);
         let ed = self.editor.as_ref().ok_or(crate::tl_id!("voice.the_page_closed_fc708395"))?;
-        let disk = notecraft_store::page::load_page(&ed.dir)
+        let disk = notewaraq_store::page::load_page(&ed.dir)
             .map_err(|_| crate::tl_id!("voice.cannot_read_the_page_from_disk_reload_it_then_dict_b17aa77a"))?;
         if self.page_conflict || disk.body != ed.saved_body {
             return Err(crate::tl_id!("voice.another_program_changed_this_page_reload_it_then_d_cc71cb4e").into());
@@ -454,7 +454,7 @@ impl NoteCraftApp {
         }
         let ed = self.editor.as_ref().ok_or(crate::tl_id!("voice.the_page_closed_fc708395"))?;
         if ed.dirty_since.is_some() {
-            return Err(crate::tl_id!("voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933").into());
+            return Err(crate::tl_id!("voice.notewaraq_couldn_t_save_the_page_so_it_won_t_add_d_5c189933").into());
         }
         let anchor = match &ed.caret {
             Some(caret)
@@ -523,7 +523,7 @@ impl NoteCraftApp {
     }
 
     fn apply_voice_text(&mut self, ticket: &InsertionTicket, text: &str) -> Result<(), String> {
-        if text.len() > craft_voice_core::MAX_TRANSCRIPT_BYTES {
+        if text.len() > waraq_voice_core::MAX_TRANSCRIPT_BYTES {
             return Err(crate::tl_id!("voice.the_words_are_longer_than_64_kib_shorten_them_befo_74a29916").into());
         }
         // Each line becomes a paragraph of its own.
@@ -585,8 +585,8 @@ impl NoteCraftApp {
             return Err(crate::tl_id!("voice.these_words_would_become_a_page_tag_edit_the_tag_m_bfed5fa8").into());
         }
         let arrangement = (ed.arranged && !boxes.is_empty()).then_some(boxes.as_slice());
-        let body = notecraft_formats::boxes::write(ed.format, &blocks, arrangement);
-        let (read_back, read_boxes) = notecraft_formats::boxes::read(ed.format, &body);
+        let body = notewaraq_formats::boxes::write(ed.format, &blocks, arrangement);
+        let (read_back, read_boxes) = notewaraq_formats::boxes::read(ed.format, &body);
         if normalized(&read_back) != normalized(&blocks) || read_boxes.as_deref() != arrangement {
             return Err(crate::tl_id!("voice.this_page_format_cannot_preserve_these_literal_wor_fc42673c").into());
         }
@@ -924,7 +924,7 @@ impl NoteCraftApp {
             let mut config = WhisperConfig::new(self.voice.executable.clone().into(), self.voice.model.clone().into(), root);
             config.language = self.voice.language.clone();
             // A second of silence: enough for the recognizer to load the model and answer.
-            let silence = PcmAudio::new(vec![0; craft_voice_runtime::audio::SAMPLE_RATE])?;
+            let silence = PcmAudio::new(vec![0; waraq_voice_runtime::audio::SAMPLE_RATE])?;
             Runtime::from_audio(RECOGNIZER_TEST, Box::new(config), silence)
         })();
         match started {
@@ -1050,7 +1050,7 @@ fn level_bar(ui: &mut Ui, level: f32, t: &Tokens) {
     resp.on_hover_text(crate::tl_id!("voice.microphone_level_7b9bf79a"));
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     pub(super) fn show_voice(&mut self, ctx: &Context) {
         self.dictation_bar(ctx);
         self.dictation_preview(ctx);
@@ -1254,7 +1254,7 @@ impl NoteCraftApp {
                                 egui::TextEdit::multiline(&mut self.voice.review)
                                     .desired_rows(3)
                                     .desired_width(f32::INFINITY)
-                                    .char_limit(craft_voice_core::MAX_TRANSCRIPT_BYTES),
+                                    .char_limit(waraq_voice_core::MAX_TRANSCRIPT_BYTES),
                             )
                             .labelled_by(label)
                             .changed();
@@ -1327,7 +1327,7 @@ impl NoteCraftApp {
     fn dictation_setup(&mut self, ctx: &Context) {
         if !self.voice.devices_listed {
             self.voice.devices_listed = true;
-            match craft_voice_runtime::microphone_devices() {
+            match waraq_voice_runtime::microphone_devices() {
                 Ok(names) => self.voice.devices = names,
                 Err(error) => self.voice.mic_result = Some(Err(explain(&error).0)),
             }
@@ -1412,7 +1412,7 @@ impl NoteCraftApp {
                                     }
                                 });
                             if ui.button(crate::tl_id!("voice.refresh_56e3badc")).clicked() {
-                                match craft_voice_runtime::microphone_devices() {
+                                match waraq_voice_runtime::microphone_devices() {
                                     Ok(names) => self.voice.devices = names,
                                     Err(e) => self.voice.mic_result = Some(Err(explain(&e).0)),
                                 }
@@ -1516,9 +1516,9 @@ impl NoteCraftApp {
 mod tests {
     use super::super::*;
     use super::{InvocationOrigin, State, VoiceUpdate};
-    use notecraft_store::{Settings, testing::TempDir};
+    use notewaraq_store::{Settings, testing::TempDir};
 
-    fn app(format: PageFormat) -> (TempDir, NoteCraftApp) {
+    fn app(format: PageFormat) -> (TempDir, NoteWaraqApp) {
         let t = TempDir::new("voice-insertion");
         let settings = Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("privacy preference");
@@ -1537,7 +1537,7 @@ mod tests {
                 ]),
             )
             .expect("page");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         let path = t.path().join("notebooks/voice/new-section-1/untitled-page");
         app.open_page(&path);
         let ed = app.editor.as_mut().expect("editor");
@@ -1554,13 +1554,13 @@ mod tests {
             app.apply_voice_text(&target, "Hola, mundo. مرحبا ").expect("insert");
             let after = app.editor.as_ref().expect("editor").blocks.clone();
             assert_eq!(after[1], before[1]);
-            let notecraft_formats::Block::Paragraph(spans, _) = &after[0] else { panic!("paragraph") };
+            let notewaraq_formats::Block::Paragraph(spans, _) = &after[0] else { panic!("paragraph") };
             assert!(spans.iter().any(|s| s.text.contains("Hola, mundo. مرحبا")));
             assert!(spans.iter().any(|s| s.text == "bold" && s.bold));
             app.save_now();
             let dir = app.editor.as_ref().expect("editor").dir.clone();
-            let page = notecraft_store::page::load_page(&dir).expect("saved");
-            let (persisted, _) = notecraft_formats::boxes::read(format, &page.body);
+            let page = notewaraq_store::page::load_page(&dir).expect("saved");
+            let (persisted, _) = notewaraq_formats::boxes::read(format, &page.body);
             assert_eq!(persisted, after);
             app.step_back(true);
             assert_eq!(app.editor.as_ref().expect("editor").blocks, before);
@@ -1614,20 +1614,20 @@ mod tests {
             for (words, before_caret) in [("$5", "prefix $5 "), ("*", "prefix * "), ("(a)", "prefix (a) ")] {
                 let (_t, mut app) = app(format);
                 let ed = app.editor.as_mut().expect("editor");
-                ed.blocks = vec![notecraft_formats::Block::Paragraph(
-                    vec![notecraft_formats::Span { text: "prefix suffix".into(), ..Default::default() }],
+                ed.blocks = vec![notewaraq_formats::Block::Paragraph(
+                    vec![notewaraq_formats::Span { text: "prefix suffix".into(), ..Default::default() }],
                     Vec::new(),
                 )];
                 ed.rebuild_body();
                 ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (7, 7), ..Default::default() });
-                NoteCraftApp::mark_dirty_from_blocks(ed);
+                NoteWaraqApp::mark_dirty_from_blocks(ed);
                 app.save_now();
                 let target = app.capture_voice_target().expect("target");
                 app.apply_voice_text(&target, words).expect("insert");
                 let ed = app.editor.as_ref().expect("editor");
                 let caret = ed.caret.as_ref().expect("caret");
                 let drawn: String = match &ed.blocks[0] {
-                    notecraft_formats::Block::Paragraph(spans, _) => spans.iter().map(|s| s.text.as_str()).collect(),
+                    notewaraq_formats::Block::Paragraph(spans, _) => spans.iter().map(|s| s.text.as_str()).collect(),
                     other => panic!("paragraph expected, got {other:?}"),
                 };
                 assert_eq!(drawn, format!("{before_caret}suffix"), "{format:?}: the words read as typed");
@@ -1675,7 +1675,7 @@ mod tests {
         app.session.run_with_origin("voice.start", &params(&[("target", &ticket.id)]), InvocationOrigin::LocalUi).expect("session");
         app.session.voice_update(VoiceUpdate::Ready(1)).expect("ready");
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "accepted draft", true))).expect("draft");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "accepted draft", true))).expect("draft");
         app.voice.target = Some(ticket);
         app.voice.review = "different unaccepted draft".into();
         app.voice.review_revision = 1;
@@ -1716,7 +1716,7 @@ mod tests {
                 app.session.run_with_origin("voice.start", &params(&[("target", &ticket.id)]), InvocationOrigin::LocalUi).expect("start");
                 app.session.voice_update(VoiceUpdate::Ready(1)).expect("ready");
                 app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-                app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, words, true))).expect("draft");
+                app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, words, true))).expect("draft");
                 app.voice.target = Some(ticket);
                 app.voice.review = words.into();
                 app.voice.review_revision = 1;
@@ -1731,8 +1731,8 @@ mod tests {
                     let ed = app.editor.as_ref().expect("editor");
                     let last = ed.blocks.last().expect("inserted paragraph");
                     assert_eq!(pageedit::block_text(last), words, "{format:?} {words:?} must go in exactly as said");
-                    let page = notecraft_store::page::load_page(&ed.dir).expect("saved");
-                    let (persisted, _) = notecraft_formats::boxes::read(format, &page.body);
+                    let page = notewaraq_store::page::load_page(&ed.dir).expect("saved");
+                    let (persisted, _) = notewaraq_formats::boxes::read(format, &page.body);
                     assert_eq!(persisted, ed.blocks, "{format:?} {words:?} must reopen as inserted");
                 }
             }
@@ -1746,9 +1746,9 @@ mod tests {
         app.session.run_with_origin("voice.start", &params(&[("target", &ticket.id)]), InvocationOrigin::LocalUi).expect("start");
         app.session.voice_update(VoiceUpdate::Ready(1)).expect("ready");
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "old accepted words", true))).expect("draft");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "old accepted words", true))).expect("draft");
         app.voice.target = Some(ticket);
-        app.voice.review = "é".repeat(craft_voice_core::MAX_TRANSCRIPT_BYTES / 2 + 1);
+        app.voice.review = "é".repeat(waraq_voice_core::MAX_TRANSCRIPT_BYTES / 2 + 1);
         let rejected = app.voice.review.clone();
         app.voice.review_revision = 1;
         let before = app.editor.as_ref().expect("editor").body.clone();
@@ -1767,17 +1767,17 @@ mod tests {
             for code in [true, false] {
                 let (_t, mut app) = app(format);
                 let ed = app.editor.as_mut().expect("editor");
-                ed.blocks = vec![notecraft_formats::Block::Paragraph(
+                ed.blocks = vec![notewaraq_formats::Block::Paragraph(
                     vec![
-                        notecraft_formats::Span { text: "before ".into(), ..Default::default() },
-                        notecraft_formats::Span { text: "abc".into(), code, math: !code, ..Default::default() },
-                        notecraft_formats::Span { text: " after".into(), ..Default::default() },
+                        notewaraq_formats::Span { text: "before ".into(), ..Default::default() },
+                        notewaraq_formats::Span { text: "abc".into(), code, math: !code, ..Default::default() },
+                        notewaraq_formats::Span { text: " after".into(), ..Default::default() },
                     ],
                     Vec::new(),
                 )];
                 ed.rebuild_body();
                 ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (10, 10), ..Default::default() });
-                NoteCraftApp::mark_dirty_from_blocks(ed);
+                NoteWaraqApp::mark_dirty_from_blocks(ed);
                 app.save_now();
                 let line = app.editor.as_ref().expect("editor").blocks[0].clone();
                 let target = app.capture_voice_target().expect("the end of the page takes the words");
@@ -1836,9 +1836,9 @@ mod tests {
             let ed = app.editor.as_mut().expect("editor");
             ed.caret.as_mut().expect("caret").selection = (0, 4);
             ed.arranged = true;
-            ed.boxes = vec![notecraft_model::Container::new(14.0, 22.0, 420.0, 2)];
+            ed.boxes = vec![notewaraq_model::Container::new(14.0, 22.0, 420.0, 2)];
             ed.rebuild_body();
-            NoteCraftApp::mark_dirty_from_blocks(ed);
+            NoteWaraqApp::mark_dirty_from_blocks(ed);
             let target = app.capture_voice_target().expect("target");
             let before_boxes = app.editor.as_ref().expect("editor").boxes.clone();
             app.apply_voice_text(&target, "Replace").expect("replace selection");
@@ -1852,7 +1852,7 @@ mod tests {
         }
     }
 
-    fn harness(app: NoteCraftApp, mode: Mode) -> egui_kittest::Harness<'static, NoteCraftApp> {
+    fn harness(app: NoteWaraqApp, mode: Mode) -> egui_kittest::Harness<'static, NoteWaraqApp> {
         let mut app = app;
         app.set_theme(Theme { mode, accent: Accent::Default });
         // The page's own editor has no accessible name yet, which is why the app's UI tests turn
@@ -1861,12 +1861,12 @@ mod tests {
             .with_size(vec2(1200.0, 800.0))
             .with_accessibility_check(false)
             .wgpu()
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app)
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app)
     }
 
-    fn review_picture(h: &mut egui_kittest::Harness<'static, NoteCraftApp>, name: &str) {
+    fn review_picture(h: &mut egui_kittest::Harness<'static, NoteWaraqApp>, name: &str) {
         let picture = h.render().expect("render");
-        if let Some(dir) = std::env::var_os("NOTECRAFT_UI_VISUAL_DIR") {
+        if let Some(dir) = std::env::var_os("NOTEWARAQ_UI_VISUAL_DIR") {
             let dir = PathBuf::from(dir);
             std::fs::create_dir_all(&dir).expect("visual folder");
             picture.save(dir.join(format!("{name}.png"))).expect("review image");
@@ -1899,7 +1899,7 @@ mod tests {
 
     /// Replays transcript data through the real engine to inspect UI states.
     /// This does not exercise microphone capture or speech recognition.
-    fn listening(app: &mut NoteCraftApp, words: &str) {
+    fn listening(app: &mut NoteWaraqApp, words: &str) {
         let target = app.capture_voice_target().expect("target");
         app.session.run_with_origin("voice.start", &params(&[("target", &target.id)]), InvocationOrigin::LocalUi).expect("start");
         app.voice.target = Some(target);
@@ -1908,7 +1908,7 @@ mod tests {
         app.voice.level = 0.3;
         app.voice.loudest = 0.3;
         if !words.is_empty() {
-            app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, words, false))).expect("preview");
+            app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, words, false))).expect("preview");
         }
     }
 
@@ -1942,7 +1942,7 @@ mod tests {
             h.state_mut().session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
             h.state_mut()
                 .session
-                .voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 2, "Remember to call the venue about the date.", true)))
+                .voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 2, "Remember to call the venue about the date.", true)))
                 .expect("final");
             for _ in 0..4 {
                 h.step();
@@ -1988,9 +1988,9 @@ mod tests {
                 ed.caret = None;
                 if boxed {
                     ed.arranged = true;
-                    ed.boxes = vec![notecraft_model::Container::new(10.0, 10.0, 300.0, 1), notecraft_model::Container::new(10.0, 200.0, 300.0, 1)];
+                    ed.boxes = vec![notewaraq_model::Container::new(10.0, 10.0, 300.0, 1), notewaraq_model::Container::new(10.0, 200.0, 300.0, 1)];
                     ed.rebuild_body();
-                    NoteCraftApp::mark_dirty_from_blocks(ed);
+                    NoteWaraqApp::mark_dirty_from_blocks(ed);
                 }
                 let before = app.editor.as_ref().expect("editor").blocks.clone();
                 let target = app.capture_voice_target().expect("target");
@@ -2004,8 +2004,8 @@ mod tests {
                     assert_eq!(ed.boxes.iter().map(|c| c.blocks).collect::<Vec<_>>(), vec![1, 2], "{format:?}: the last box grows");
                 }
                 app.save_now();
-                let page = notecraft_store::page::load_page(&app.editor.as_ref().expect("editor").dir).expect("saved");
-                let (blocks, boxes) = notecraft_formats::boxes::read(format, &page.body);
+                let page = notewaraq_store::page::load_page(&app.editor.as_ref().expect("editor").dir).expect("saved");
+                let (blocks, boxes) = notewaraq_formats::boxes::read(format, &page.body);
                 assert_eq!(pageedit::block_text(&blocks[before.len()]), "A new thought.", "{format:?} boxed={boxed}");
                 assert_eq!(boxes.is_some(), boxed);
             }
@@ -2039,14 +2039,14 @@ mod tests {
 
         listening(&mut app, "");
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "late words", true))).expect("final");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "late words", true))).expect("final");
         app.poll_voice(&egui::Context::default());
         // Typed into the page while the words waited, then moved the cursor to the next line.
         let ed = app.editor.as_mut().expect("editor");
         ed.caret = Some(pageedit::Caret { block: 0, text: "Typed meanwhile".into(), selection: (15, 15), ..Default::default() });
         pageedit::set_caret_text(&mut ed.blocks[0], "Typed meanwhile");
         ed.rebuild_body();
-        NoteCraftApp::mark_dirty_from_blocks(ed);
+        NoteWaraqApp::mark_dirty_from_blocks(ed);
         app.save_now();
         let ed = app.editor.as_mut().expect("editor");
         ed.caret = Some(pageedit::Caret { block: 1, text: pageedit::caret_text(&ed.blocks[1]), selection: (4, 4), ..Default::default() });
@@ -2064,14 +2064,14 @@ mod tests {
         app.voice.review_first = false;
         listening(&mut app, "");
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "Straight in", true))).expect("final");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "Straight in", true))).expect("final");
         app.poll_voice(&egui::Context::default());
         assert_eq!(app.session.voice().state(), State::Complete);
         assert!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]).starts_with("Straight in Keep"));
     }
 
     /// Opens a second page in the same section and returns its folder.
-    fn open_second_page(app: &mut NoteCraftApp) -> PathBuf {
+    fn open_second_page(app: &mut NoteWaraqApp) -> PathBuf {
         let created = app
             .session
             .run("node.create", &params(&[("parent", "voice/new-section-1"), ("kind", "page"), ("title", "Second page"), ("format", "cmgfm")]))
@@ -2091,24 +2091,24 @@ mod tests {
             app.voice.review_first = review_first;
             listening(&mut app, "");
             let first = app.editor.as_ref().expect("editor").dir.clone();
-            let first_body = notecraft_store::page::load_page(&first).expect("first").body;
+            let first_body = notewaraq_store::page::load_page(&first).expect("first").body;
             app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
             // The person opens another page before the final words arrive.
             let second = open_second_page(&mut app);
             app.session
-                .voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "meant for the first page", true)))
+                .voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "meant for the first page", true)))
                 .expect("final");
             app.poll_voice(&egui::Context::default());
             if review_first {
                 assert!(app.commit_voice().is_err(), "Insert on another page asks first");
             }
             assert_eq!(app.session.voice().state(), State::Review, "the words wait (review_first={review_first})");
-            assert_eq!(notecraft_store::page::load_page(&second).expect("second").body.trim(), "Other page words");
-            assert_eq!(notecraft_store::page::load_page(&first).expect("first").body, first_body);
+            assert_eq!(notewaraq_store::page::load_page(&second).expect("second").body.trim(), "Other page words");
+            assert_eq!(notewaraq_store::page::load_page(&first).expect("first").body, first_body);
             assert!(app.target_elsewhere().is_some_and(|title| !title.is_empty()), "the preview names the page the words were for");
             app.commit_on_this_page().expect("an explicit choice moves them");
             app.save_now();
-            assert!(notecraft_store::page::load_page(&second).expect("second").body.contains("meant for the first page"));
+            assert!(notewaraq_store::page::load_page(&second).expect("second").body.contains("meant for the first page"));
         }
     }
 
@@ -2192,7 +2192,7 @@ mod tests {
         let (_t, mut app) = app(PageFormat::Cmgfm);
         listening(&mut app, "");
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "Reviewed words", true))).expect("final");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "Reviewed words", true))).expect("final");
         app.poll_voice(&egui::Context::default());
         app.voice.error = Some("earlier insertion failure".into());
         app.commit_voice().expect("insert");
@@ -2237,7 +2237,7 @@ mod tests {
             pageedit::set_caret_text(&mut ed.blocks[0], "before **AFTER**");
             ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (7, 7), ..Default::default() });
             ed.rebuild_body();
-            NoteCraftApp::mark_dirty_from_blocks(ed);
+            NoteWaraqApp::mark_dirty_from_blocks(ed);
             let target = app.capture_voice_target().expect("target");
             let before = app.editor.as_ref().expect("editor").blocks.clone();
             assert!(app.apply_voice_text(&target, "one\ntwo").is_err(), "existing suffix must not appear between transcript lines");
@@ -2254,10 +2254,10 @@ mod tests {
         pageedit::set_caret_text(&mut ed.blocks[0], "Changed existing words");
         ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (0, 7), ..Default::default() });
         ed.rebuild_body();
-        NoteCraftApp::mark_dirty_from_blocks(ed);
+        NoteWaraqApp::mark_dirty_from_blocks(ed);
         let before = ed.body.clone();
         app.session.voice_update(VoiceUpdate::Stopped(1)).expect("stop");
-        app.session.voice_update(VoiceUpdate::Transcript(craft_voice_core::Transcript::new(1, 1, "final transcript", true))).expect("final");
+        app.session.voice_update(VoiceUpdate::Transcript(waraq_voice_core::Transcript::new(1, 1, "final transcript", true))).expect("final");
         app.poll_voice(&egui::Context::default());
         assert_eq!(app.session.voice().state(), State::Review, "changed targets need explicit Insert");
         assert_eq!(app.editor.as_ref().expect("editor").body, before, "new selections must not be silently replaced");
@@ -2283,21 +2283,21 @@ mod tests {
         for format in PageFormat::ALL {
             let (_t, mut app) = app(format);
             let ed = app.editor.as_mut().expect("editor");
-            ed.blocks.push(notecraft_formats::Block::Table {
-                head: vec![vec![notecraft_formats::Span { text: "Column".into(), ..Default::default() }]],
+            ed.blocks.push(notewaraq_formats::Block::Table {
+                head: vec![vec![notewaraq_formats::Span { text: "Column".into(), ..Default::default() }]],
                 rows: vec![],
                 emoji: Vec::new(),
             });
             ed.columns.set(2, 0, 244.0, &[160.0]);
-            ed.justified.set(1, Some(notecraft_model::justify::Strength::High));
+            ed.justified.set(1, Some(notewaraq_model::justify::Strength::High));
             ed.rebuild_body();
-            NoteCraftApp::mark_dirty_from_blocks(ed);
+            NoteWaraqApp::mark_dirty_from_blocks(ed);
             let dir = ed.dir.clone();
             let columns = ed.columns.clone();
             let justified = ed.justified.clone();
             app.save_now();
-            notecraft_store::page::set_table_columns(&dir, &columns).expect("save widths");
-            notecraft_store::page::set_justified(&dir, &justified).expect("save justification");
+            notewaraq_store::page::set_table_columns(&dir, &columns).expect("save widths");
+            notewaraq_store::page::set_justified(&dir, &justified).expect("save justification");
             app.open_page(&dir);
             let ed = app.editor.as_ref().expect("editor");
             let before = ed.body.clone();
@@ -2312,8 +2312,8 @@ mod tests {
             assert_eq!(ed.body, before);
             assert_eq!(ed.columns, columns);
             assert_eq!(ed.justified, justified);
-            assert_eq!(notecraft_store::page::table_columns(&dir).expect("widths"), columns);
-            assert_eq!(notecraft_store::page::justified(&dir).expect("justification"), justified);
+            assert_eq!(notewaraq_store::page::table_columns(&dir).expect("widths"), columns);
+            assert_eq!(notewaraq_store::page::justified(&dir).expect("justification"), justified);
             app.editor.as_mut().expect("editor").caret = None;
             let end = app.capture_voice_target().expect("append target");
             app.apply_voice_text(&end, "First appended line\nSecond appended line").expect("end append preserves all indexes");
@@ -2324,8 +2324,8 @@ mod tests {
             app.step_back(false);
             assert_eq!(app.editor.as_ref().expect("editor").body, after);
             app.save_now();
-            assert_eq!(notecraft_store::page::table_columns(&dir).expect("widths"), columns);
-            assert_eq!(notecraft_store::page::justified(&dir).expect("justification"), justified);
+            assert_eq!(notewaraq_store::page::table_columns(&dir).expect("widths"), columns);
+            assert_eq!(notewaraq_store::page::justified(&dir).expect("justification"), justified);
         }
     }
 

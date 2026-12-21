@@ -310,8 +310,8 @@ mod tests {
 
     #[test]
     fn open_without_a_window_names_the_page_and_how_to_show_it() {
-        let t = notecraft_store::testing::TempDir::new("mcp-open-headless");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("mcp-open-headless");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let mut b = crate::Headless::open(&t.path().join("nb"), settings).unwrap_or_else(|e| panic!("{e}"));
         call(&mut b, "new_notebook", &json!({"name": "Work"})).unwrap_or_else(|e| panic!("{e}"));
         let e = call(&mut b, "open", &json!({"path": "work"})).err().unwrap_or_default();

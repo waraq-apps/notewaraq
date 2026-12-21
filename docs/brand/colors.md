@@ -4,15 +4,15 @@
 
 | Colour | Hex | Used for |
 |---|---|---|
-| NoteCraft purple | `#884ACB` | NoteCraft logo, Try NoteCraft! badge, Discord `nc_admin` role |
+| NoteWaraq purple | `#884ACB` | NoteWaraq logo, Try NoteWaraq! badge, Discord `nc_admin` role |
 | AlienTech purple | `#643CEA` | AlienTech badge, alientech.software, Discord `nc_super_admin` role |
 | Light purple | `#B794E6` | Discord `nc_dev` role |
 
-NoteCraft purple was sampled from the NoteCraft logo. The Discord role
+NoteWaraq purple was sampled from the NoteWaraq logo. The Discord role
 colours shade down by tier: super-admin darkest, admin brand purple, dev
 lightest. The `nc_user` role has no colour.
 
-## Website (notecraft.cloud)
+## Website (notewaraq.cloud)
 
 The site's palette lives in `website/styles.css`. Its accents differ
 slightly from the logo purple; they were chosen for contrast on dark and

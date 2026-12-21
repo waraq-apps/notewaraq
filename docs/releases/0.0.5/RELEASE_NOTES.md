@@ -1,6 +1,6 @@
-# NoteCraft 0.0.5
+# NoteWaraq 0.0.5
 
-![NoteCraft 0.0.5 release notes](NC_0.0.5.jfif)
+![NoteWaraq 0.0.5 release notes](NC_0.0.5.jfif)
 
 ## Highlights
 

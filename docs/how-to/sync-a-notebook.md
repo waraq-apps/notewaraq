@@ -1,19 +1,19 @@
 # Sync a notebook
 
-NoteCraft has no sync of its own, and does not want any. A notebook is a folder of small files,
+NoteWaraq has no sync of its own, and does not want any. A notebook is a folder of small files,
 so put your notebooks folder where your sync tool already looks:
 
 ```sh
-notecraft --notebooks "C:\Users\you\OneDrive\Notes"
+notewaraq --notebooks "C:\Users\you\OneDrive\Notes"
 ```
 
 OneDrive, Dropbox, Google Drive, iCloud Drive, Syncthing, a network share or a git repository
-all work the same way, because none of them has to understand NoteCraft: they copy files.
+all work the same way, because none of them has to understand NoteWaraq: they copy files.
 
 ## Why the folder format is shaped the way it is
 
 Sync tools are happiest with many small files and no central index, and that is what a notebook
-is. The rules that keep them happy, all checked by `notecraft-cli check`:
+is. The rules that keep them happy, all checked by `notewaraq-cli check`:
 
 - **Short names.** A folder name is at most 64 characters and a path at most 255, so a deep
   notebook still fits in the limits a sync client imposes.
@@ -27,12 +27,12 @@ is. The rules that keep them happy, all checked by `notecraft-cli check`:
   `index-PC-NAME.md` beside your page, the checker reports it:
 
   ```sh
-  notecraft-cli check my-notebook
+  notewaraq-cli check my-notebook
   ```
 
 ## What is not handled
 
-- NoteCraft does not merge two versions of a page. If two machines change the same page, your
+- NoteWaraq does not merge two versions of a page. If two machines change the same page, your
   sync tool makes a conflict copy and the checker tells you where it is; you decide.
 - There is no page-level history. Use a synced folder that keeps versions, or put the notebooks
   folder in git.

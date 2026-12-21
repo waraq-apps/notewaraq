@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	Ein Mermaid-Diagramm, gespeichert als Quellcode
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	Ein neues Notizbuch ist ein Ordner in {folder} mit einem Abschnitt und einer Seite darin.
 @id	ui.a_new_page_in_this_section	Eine neue Seite in diesem Abschnitt
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	Ein neues Tabellenkalkulationsdokument neben der Seite, geöffnet in GridCraft
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	Ein neues Tabellenkalkulationsdokument neben der Seite, geöffnet in SheetsWaraq
 @id	ui.a_numbered_list	Eine nummerierte Liste
 @id	ui.a_page_here	Eine Seite hier
 @id	ui.a_row_above_the_caret_s	Eine Zeile über dem Einfügemarke
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	Eine Tabelle: Größe auswählen
 @id	ui.a_tag_goes_on_a_line_of_text	Ein Tag gilt für eine Textzeile
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Eine Checkbox auf dieser Zeile (Strg+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Eine Tour durch NoteWaraq, dargestellt auf eigenen Seiten. Sie wird beim ersten Start zu einem leeren Notizbuchordner hinzugefügt; dies fügt sie erneut hinzu oder öffnet sie, falls sie noch vorhanden ist.
-@id	ui.about_notecraft	Über NoteWaraq
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	Eine Tour durch NoteWaraq, dargestellt auf eigenen Seiten. Sie wird beim ersten Start zu einem leeren Notizbuchordner hinzugefügt; dies fügt sie erneut hinzu oder öffnet sie, falls sie noch vorhanden ist.
+@id	ui.about_notewaraq	Über NoteWaraq
 @id	ui.accent_accent	Akzent: {accent}
 @id	ui.accept	Akzeptieren
 @id	ui.add	Hinzufügen
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	Alle leben in {folder}
 @id	ui.always_on_top	Immer im Vordergrund
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	Eine Gleichung, geschrieben in TeX: Wählen Sie eine Vorlage zum Starten
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	App-Einstellungen zurückgesetzt. Starten Sie NoteWaraq neu, um alle Standardeinstellungen zu übernehmen.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	App-Einstellungen zurückgesetzt. Starten Sie NoteWaraq neu, um alle Standardeinstellungen zu übernehmen.
 @id	ui.appearance	Darstellung
 @id	ui.append_link	Link anhängen
 @id	ui.application_preferences	Anwendungseinstellungen
@@ -81,8 +81,8 @@
 @id	ui.bullets	Aufzählungszeichen
 @id	ui.cancel	Abbrechen
 @id	ui.cancel_import	Import abbrechen
-@id	ui.cannot_open_gridcraft_error	GridCraft kann nicht geöffnet werden: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	Die Tabelle kann in GridCraft nicht geöffnet werden: {error}
+@id	ui.cannot_open_sheetswaraq_error	SheetsWaraq kann nicht geöffnet werden: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	Die Tabelle kann in SheetsWaraq nicht geöffnet werden: {error}
 @id	ui.cannot_save_the_pasted_picture_error	Das eingefügte Bild kann nicht gespeichert werden: {error}
 @id	ui.cannot_write_name_error	{name} kann nicht geschrieben werden: {error}
 @id	ui.cannot_write_the_drawing_error	Die Zeichnung kann nicht geschrieben werden: {error}
@@ -98,7 +98,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Wählen Sie einen Abschnitt, um dessen Seiten zu sehen.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Wählen Sie ein Symbol zum Einfügen am Einfügemarke
 @id	ui.choose_how_to_insert_a_picture	Wählen Sie, wie ein Bild eingefügt werden soll
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Wählen Sie, was NoteWaraq lokal aufzeichnet. Es wird nichts automatisch hochgeladen.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	Wählen Sie, was NoteWaraq lokal aufzeichnet. Es wird nichts automatisch hochgeladen.
 @id	ui.chosen_for_this_page	für diese Seite gewählt
 @id	ui.circle	Kreis
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Alle lokalen Telemetrie-Sitzungen und exportierten Telemetrie-ZIP-Dateien löschen?
@@ -132,7 +132,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	Kontakt
 @id	ui.convert	Konvertieren
-@id	ui.convert_to_gridcraft_2	In \nGridCraft konvertieren
+@id	ui.convert_to_sheetswaraq_2	In \nSheetsWaraq konvertieren
 @id	ui.copied	Kopiert
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Kopiert die Datei und fügt für jede gedruckte Seite ein Bild ein.
 @id	ui.copy	Kopieren
@@ -257,7 +257,7 @@
 @id	ui.green	Grün
 @id	ui.green_2	grün
 @id	ui.grey	grau
-@id	ui.gridcraft_is_not_installed	GridCraft ist nicht installiert
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq ist nicht installiert
 @id	ui.help	Hilfe
 @id	ui.hide	Ausblenden
 @id	ui.hide_everything_but_the_page	Alles außer der Seite ausblenden
@@ -337,7 +337,7 @@
 @id	ui.local_diagnostics	Lokale Diagnose
 @id	ui.local_diagnostics_and_usage	Lokale Diagnose und Nutzung
 @id	ui.logging_folder_folder	Protokollierungsordner: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Protokolle und Telemetrie bleiben auf diesem Gerät. NoteWaraq sendet sie nicht automatisch.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	Protokolle und Telemetrie bleiben auf diesem Gerät. NoteWaraq sendet sie nicht automatisch.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Als Unterseite einrücken
 @id	ui.make_the_page_larger	Seite vergrößern
@@ -380,12 +380,12 @@
 @id	ui.name_2	Name
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} ist noch nicht implementiert. Siehe Roadmap für kommende Funktionen.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} ist nun eine Datei im Ordner dieser Seite
-@id	ui.name_is_open_in_gridcraft	{name} ist in GridCraft geöffnet
+@id	ui.name_is_open_in_sheetswaraq	{name} ist in SheetsWaraq geöffnet
 @id	ui.name_not_used_by_the_page	{name}: wird von der Seite nicht verwendet
 @id	ui.narrow	Schmal
 @id	ui.narrow_ruled	Schmalkariert
-@id	ui.new_gridcraft_spreadsheet	Neues GridCraft-Tabellenkalkül
-@id	ui.new_gridcraft_spreadsheet_not_installed	Neues GridCraft-Tabellenkalkül (nicht installiert)
+@id	ui.new_sheetswaraq_spreadsheet	Neues SheetsWaraq-Tabellenkalkül
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	Neues SheetsWaraq-Tabellenkalkül (nicht installiert)
 @id	ui.new_notebook	Neues Notizbuch
 @id	ui.new_notebook_2	Neues Notizbuch...
 @id	ui.new_page	Neue Seite
@@ -406,7 +406,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Noch keine Notizbücher. Verwenden Sie „Neues Notizbuch“.
 @id	ui.no_pages_in_this_section_yet	Noch keine Seiten in diesem Abschnitt.
 @id	ui.no_pages_match	Keine passenden Seiten gefunden.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Noch keine gespeicherten Versionen. NoteWaraq speichert eine Kopie, wenn sich die Seite ändert.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	Noch keine gespeicherten Versionen. NoteWaraq speichert eine Kopie, wenn sich die Seite ändert.
 @id	ui.none	Keine
 @id	ui.normal_view	Normaler\nAnzeigemodus
 @id	ui.not_built	Nicht implementiert
@@ -433,11 +433,11 @@
 @id	ui.notebooks_folder_folder	Notizbuch-Ordner: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Hier erscheinen die Notizbücher, die Sie öffnen.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq hat einen Anhang gefunden, der von dieser Seite nicht referenziert wird:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq hat einen Anhang ohne sein generiertes Symbol gefunden:
-@id	ui.notecraft_ruled	NoteWaraq-Liniert
-@id	ui.notecraft_squares	NoteWaraq-Quadrate
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq hat einen Anhang gefunden, der von dieser Seite nicht referenziert wird:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq hat einen Anhang ohne sein generiertes Symbol gefunden:
+@id	ui.notewaraq_ruled	NoteWaraq-Liniert
+@id	ui.notewaraq_squares	NoteWaraq-Quadrate
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notizen als einfache Ordner. Öffnen Sie eine Seite oder erstellen Sie ein Notizbuch, um zu beginnen.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Nichts unter {path}: Der Link verweist auf eine nicht vorhandene Seite oder Datei
 @id	ui.nothing_here_can_show_this_kind_of_file	Hier kann keine Datei dieses Typs angezeigt werden.
@@ -557,7 +557,7 @@
 @id	ui.replay	Wiedergeben
 @id	ui.reset_app_preferences	App-Einstellungen zurücksetzen
 @id	ui.reset_app_preferences_2	App-Einstellungen zurücksetzen…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Gespeicherte NoteWaraq-Einstellungen auf die Standardwerte zurücksetzen?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	Gespeicherte NoteWaraq-Einstellungen auf die Standardwerte zurücksetzen?
 @id	ui.reset_preferences	Einstellungen zurücksetzen
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Themen, Layout, Bandauswahl und andere gespeicherte NoteWaraq-Einstellungen auf die Standardwerte zurücksetzen.
 @id	ui.restore	Wiederherstellen
@@ -638,7 +638,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Laufrichtung des Textes
-@id	ui.thank_you_for_trying_notecraft	Danke, dass Sie NoteWaraq ausprobieren!
+@id	ui.thank_you_for_trying_notewaraq	Danke, dass Sie NoteWaraq ausprobieren!
 @id	ui.that_file_has_nothing_in_it_to_put_back	Diese Datei enthält nichts zum Wiederherstellen
 @id	ui.that_file_is_not_in_this_page_s_folder	Diese Datei befindet sich nicht im Ordner dieser Seite
 @id	ui.that_is_not_something_a_page_can_hold	Das ist etwas, das eine Seite nicht speichern kann
@@ -650,7 +650,7 @@
 @id	ui.the_file_could_not_be_opened_error	Die Datei konnte nicht geöffnet werden: {error}
 @id	ui.the_file_is_gone	Die Datei ist verschwunden
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Die Datei wurde von der Festplatte entfernt. Rückgängig macht eine Datei nicht wiederherstellbar.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Die Datei ist sicher. NoteWaraq kann am Ende der Seite einen Link dazu anhängen.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	Die Datei ist sicher. NoteWaraq kann am Ende der Seite einen Link dazu anhängen.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Die Datei wurde nicht angehängt: Der Anhangsbefehl hat ein unerwartetes Ergebnis zurückgegeben.
 @id	ui.the_folder_could_not_be_opened_error	Der Ordner konnte nicht geöffnet werden: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	Das Format wird bei der Seitenerstellung festgelegt
@@ -658,7 +658,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Das letzte Werkzeug bleibt am Gestell
 @id	ui.the_notebook_could_not_be_deleted_error	Das Notizbuch konnte nicht gelöscht werden: {error}
 @id	ui.the_notebook_or_section_setting	die Notizbuch- oder Abschnittseinstellung
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Die Originaldatei ist noch sicher. NoteWaraq kann das danebenliegende Symbol neu generieren.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	Die Originaldatei ist noch sicher. NoteWaraq kann das danebenliegende Symbol neu generieren.
 @id	ui.the_page_beside_the_notebooks	Die Seite neben den Notizbüchern
 @id	ui.the_page_is_colour	Die Seite ist {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	Die Seite hat die eigene Farbe des Themas
@@ -687,7 +687,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	Diese Datei wird von der zugehörigen Anwendung geöffnet.
 @id	ui.this_notebook_s_recycle_bin_is_empty	Der Papierkorb dieses Notizbuchs ist leer.
 @id	ui.this_page	Diese Seite
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Diese Seite enthält Markup, das NoteWaraq noch nicht bearbeitet, daher wird es so angezeigt, wie es gelesen wird.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	Diese Seite enthält Markup, das NoteWaraq noch nicht bearbeitet, daher wird es so angezeigt, wie es gelesen wird.
 @id	ui.this_page_reads_left_to_right	Diese Seite wird von links nach rechts gelesen
 @id	ui.this_page_reads_right_to_left	Diese Seite wird von rechts nach links gelesen
 @id	ui.this_paragraph_decides_from_its_own_first_letter	Dieser Absatz entscheidet anhand seines ersten Buchstabens
@@ -727,7 +727,7 @@
 @id	ui.undo_stroke	Rückgängig \nstrich
 @id	ui.unread	Ungelesen
 @id	ui.updated_the_welcome_notebook	Willkommens-Notizbuch aktualisiert
-@id	ui.use_notecraft_s_own_title_bar	NoteWaraq-eigene Titelleiste verwenden
+@id	ui.use_notewaraq_s_own_title_bar	NoteWaraq-eigene Titelleiste verwenden
 @id	ui.use_the_system_title_bar	System-Titelleiste verwenden
 @id	ui.version_version_alpha	Version {version} (Alpha)
 @id	ui.very_large	Sehr groß
@@ -736,7 +736,7 @@
 @id	ui.views	Ansichten
 @id	ui.warn	Warnen
 @id	ui.web_site_to_visit	Zu besuchende Website
-@id	ui.welcome_to_notecraft	Willkommen bei NoteWaraq
+@id	ui.welcome_to_notewaraq	Willkommen bei NoteWaraq
 @id	ui.what_should_happen_to_this_file	Was soll mit dieser Datei geschehen?
 @id	ui.what_to_add	Hinzuzufügendes
 @id	ui.wide	Breit
@@ -744,7 +744,7 @@
 @id	ui.window	Fenster
 @id	ui.write_anywhere_on_the_page	Überall auf der Seite schreiben
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	Die Zeichnung erneut ohne Stifteingaben schreiben, zum Versenden
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	Tabelle ausgeben und in GridCraft öffnen
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	Tabelle ausgeben und in SheetsWaraq öffnen
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	Gelb

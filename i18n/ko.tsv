@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	소스 그대로 유지되는 Mermaid 다이어그램
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	새 노트북은 {folder}의 폴더이며, 그 안에 섹션과 페이지가 하나씩 포함됩니다.
 @id	ui.a_new_page_in_this_section	이 섹션에 새 페이지
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	페이지 옆에 GridCraft에서 열리는 새 스프레드시트
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	페이지 옆에 SheetsWaraq에서 열리는 새 스프레드시트
 @id	ui.a_numbered_list	번호 매기기 목록
 @id	ui.a_page_here	여기에 페이지 추가
 @id	ui.a_row_above_the_caret_s	캐럿의 위쪽 행
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	테이블: 크기 선택
 @id	ui.a_tag_goes_on_a_line_of_text	텍스트 줄에 태그를 지정합니다
 @id	ui.a_to_do_box_on_this_line_ctrl_1	이 줄의 할 일 상자 (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq의 투어는 전용 페이지에 표시됩니다. 첫 시작 시 빈 노트북 폴더에 추가되며, 여기에서 다시 추가하거나 아직 여기에 있으면 엽니다.
-@id	ui.about_notecraft	NoteWaraq 정보
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq의 투어는 전용 페이지에 표시됩니다. 첫 시작 시 빈 노트북 폴더에 추가되며, 여기에서 다시 추가하거나 아직 여기에 있으면 엽니다.
+@id	ui.about_notewaraq	NoteWaraq 정보
 @id	ui.accent_accent	강조 색상: {accent}
 @id	ui.accept	수락
 @id	ui.add	추가
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	모두 {folder}에 저장됩니다
 @id	ui.always_on_top	항상 최상위
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	TeX로 작성된 수식: 시작할 항목 선택
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	앱 환경설정이 초기화되었습니다. 모든 기본값을 적용하려면 NoteWaraq를 다시 시작하세요.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	앱 환경설정이 초기화되었습니다. 모든 기본값을 적용하려면 NoteWaraq를 다시 시작하세요.
 @id	ui.appearance	외관
 @id	ui.append_link	링크 추가
 @id	ui.application_preferences	애플리케이션 환경설정
@@ -81,8 +81,8 @@
 @id	ui.bullets	글머리 기호
 @id	ui.cancel	취소
 @id	ui.cancel_import	가져오기 취소
-@id	ui.cannot_open_gridcraft_error	GridCraft를 열 수 없음: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	GridCraft에서 테이블을 열 수 없음: {error}
+@id	ui.cannot_open_sheetswaraq_error	SheetsWaraq를 열 수 없음: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	SheetsWaraq에서 테이블을 열 수 없음: {error}
 @id	ui.cannot_save_the_pasted_picture_error	붙여넣은 그림을 저장할 수 없음: {error}
 @id	ui.cannot_write_name_error	{name}를 쓸 수 없음: {error}
 @id	ui.cannot_write_the_drawing_error	그림을 쓸 수 없음: {error}
@@ -98,7 +98,7 @@
 @id	ui.choose_a_section_to_see_its_pages	페이지를 보려면 섹션을 선택하세요.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	캐럿에 삽입할 기호 선택
 @id	ui.choose_how_to_insert_a_picture	그림 삽입 방법 선택
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	NoteWaraq가 로컬로 기록할 내용을 선택하세요. 자동으로 업로드되는 데이터는 없습니다.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	NoteWaraq가 로컬로 기록할 내용을 선택하세요. 자동으로 업로드되는 데이터는 없습니다.
 @id	ui.chosen_for_this_page	이 페이지에 선택됨
 @id	ui.circle	원
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	모든 로컬 원격 측정 세션과 내보낸 원격 측정 ZIP 파일을 지우시겠습니까?
@@ -132,7 +132,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	연락처
 @id	ui.convert	변환
-@id	ui.convert_to_gridcraft_2	\nGridCraft로 변환
+@id	ui.convert_to_sheetswaraq_2	\nSheetsWaraq로 변환
 @id	ui.copied	복사됨
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	파일을 복사하고 인쇄된 페이지마다 하나의 이미지를 삽입합니다.
 @id	ui.copy	복사
@@ -257,7 +257,7 @@
 @id	ui.green	초록
 @id	ui.green_2	초록색
 @id	ui.grey	회색
-@id	ui.gridcraft_is_not_installed	GridCraft가 설치되지 않음
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq가 설치되지 않음
 @id	ui.help	도움말
 @id	ui.hide	숨기기
 @id	ui.hide_everything_but_the_page	페이지만 남기고 모두 숨기기
@@ -337,7 +337,7 @@
 @id	ui.local_diagnostics	로컬 진단
 @id	ui.local_diagnostics_and_usage	로컬 진단 및 사용량
 @id	ui.logging_folder_folder	로그 폴더: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	로그 및 원격 분석 데이터는 이 장치에만 유지됩니다. NoteWaraq는 자동으로 전송하지 않습니다.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	로그 및 원격 분석 데이터는 이 장치에만 유지됩니다. NoteWaraq는 자동으로 전송하지 않습니다.
 @id	ui.magenta	자홍색
 @id	ui.make_subpage	하위 페이지로 만들기
 @id	ui.make_the_page_larger	페이지 크기 키우기
@@ -380,12 +380,12 @@
 @id	ui.name_2	이름
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} 아직 빌드되지 않았습니다. 로드맵에서 예정된 기능을 확인하세요.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name}가 이 페이지 폴더의 파일로 저장되었습니다
-@id	ui.name_is_open_in_gridcraft	{name}가 GridCraft에서 열려 있습니다
+@id	ui.name_is_open_in_sheetswaraq	{name}가 SheetsWaraq에서 열려 있습니다
 @id	ui.name_not_used_by_the_page	{name}: 페이지에서 사용되지 않음
 @id	ui.narrow	좁게
 @id	ui.narrow_ruled	좁게 줄 있음
-@id	ui.new_gridcraft_spreadsheet	새 GridCraft 스프레드시트
-@id	ui.new_gridcraft_spreadsheet_not_installed	새 GridCraft 스프레드시트 (설치되지 않음)
+@id	ui.new_sheetswaraq_spreadsheet	새 SheetsWaraq 스프레드시트
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	새 SheetsWaraq 스프레드시트 (설치되지 않음)
 @id	ui.new_notebook	새 노트북
 @id	ui.new_notebook_2	새 노트북...
 @id	ui.new_page	새 페이지
@@ -406,7 +406,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	아직 노트북이 없습니다. "새 노트북"을 사용하세요.
 @id	ui.no_pages_in_this_section_yet	이 섹션에 아직 페이지가 없습니다.
 @id	ui.no_pages_match	일치하는 페이지가 없습니다.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	저장된 버전이 아직 없습니다. NoteWaraq는 페이지가 변경될 때마다 사본을 보관합니다.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	저장된 버전이 아직 없습니다. NoteWaraq는 페이지가 변경될 때마다 사본을 보관합니다.
 @id	ui.none	없음
 @id	ui.normal_view	일반 \n 보기
 @id	ui.not_built	빌드되지 않음
@@ -433,11 +433,11 @@
 @id	ui.notebooks_folder_folder	노트북 폴더: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	여기에 연 노트북이 표시됩니다.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq에서 이 페이지에서 참조되지 않는 첨부 파일을 발견했습니다:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq에서 생성된 아이콘이 없는 첨부 파일을 발견했습니다:
-@id	ui.notecraft_ruled	NoteWaraq 판정
-@id	ui.notecraft_squares	NoteWaraq 사각형
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq에서 이 페이지에서 참조되지 않는 첨부 파일을 발견했습니다:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq에서 생성된 아이콘이 없는 첨부 파일을 발견했습니다:
+@id	ui.notewaraq_ruled	NoteWaraq 판정
+@id	ui.notewaraq_squares	NoteWaraq 사각형
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	페이지를 열거나 노트북을 만들어 시작하세요. 노트는 일반 폴더로 저장됩니다.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path}에 없음: 링크가 존재하지 않는 페이지나 파일을 가리킵니다
 @id	ui.nothing_here_can_show_this_kind_of_file	이곳에서는 이 유형의 파일을 표시할 수 없습니다.
@@ -557,7 +557,7 @@
 @id	ui.replay	재생
 @id	ui.reset_app_preferences	앱 환경설정 초기화
 @id	ui.reset_app_preferences_2	앱 환경설정 초기화...
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteWaraq의 저장된 환경설정을 기본값으로 재설정하시겠습니까?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	NoteWaraq의 저장된 환경설정을 기본값으로 재설정하시겠습니까?
 @id	ui.reset_preferences	환경설정 초기화
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	테마, 레이아웃, 리본 선택 및 기타 저장된 NoteWaraq 환경설정을 기본값으로 재설정합니다.
 @id	ui.restore	복원
@@ -638,7 +638,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	텍스트 실행 방향
-@id	ui.thank_you_for_trying_notecraft	NoteWaraq를 사용해 주셔서 감사합니다!
+@id	ui.thank_you_for_trying_notewaraq	NoteWaraq를 사용해 주셔서 감사합니다!
 @id	ui.that_file_has_nothing_in_it_to_put_back	이 파일에는 되돌릴 내용이 없습니다
 @id	ui.that_file_is_not_in_this_page_s_folder	이 파일은 현재 페이지 폴더에 없습니다
 @id	ui.that_is_not_something_a_page_can_hold	페이지가 담을 수 없는 형식입니다
@@ -650,7 +650,7 @@
 @id	ui.the_file_could_not_be_opened_error	파일을 열 수 없습니다: {error}
 @id	ui.the_file_is_gone	파일이 사라졌습니다
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	파일이 디스크에서 제거되었습니다. 실행 취소로 파일을 복구할 수 없습니다.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	파일은 안전합니다. NoteWaraq가 페이지 끝에 링크를 추가할 수 있습니다.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	파일은 안전합니다. NoteWaraq가 페이지 끝에 링크를 추가할 수 있습니다.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	파일을 첨부하지 못했습니다: 첨부 명령이 예기치 않은 결과를 반환했습니다.
 @id	ui.the_folder_could_not_be_opened_error	폴더를 열 수 없습니다: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	형식은 페이지 생성 시 설정됩니다
@@ -658,7 +658,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	마지막 도구는 랙에 남아 있습니다
 @id	ui.the_notebook_could_not_be_deleted_error	노트북을 삭제할 수 없습니다: {error}
 @id	ui.the_notebook_or_section_setting	노트북 또는 섹션 설정
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	원본 파일은 여전히 안전합니다. NoteWaraq가 그 옆에 아이콘을 재생성할 수 있습니다.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	원본 파일은 여전히 안전합니다. NoteWaraq가 그 옆에 아이콘을 재생성할 수 있습니다.
 @id	ui.the_page_beside_the_notebooks	노트북 옆의 페이지
 @id	ui.the_page_is_colour	페이지는 {colour}입니다
 @id	ui.the_page_is_the_theme_s_own_colour	페이지는 테마의 고유 색상입니다
@@ -687,7 +687,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	이 파일은 연결된 응용 프로그램에서 열립니다.
 @id	ui.this_notebook_s_recycle_bin_is_empty	이 노트북의 휴지통이 비어 있습니다.
 @id	ui.this_page	이 페이지
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	이 페이지는 NoteWaraq가 아직 편집하지 않는 마크업을 포함하고 있으므로 읽는 대로 표시됩니다.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	이 페이지는 NoteWaraq가 아직 편집하지 않는 마크업을 포함하고 있으므로 읽는 대로 표시됩니다.
 @id	ui.this_page_reads_left_to_right	이 페이지는 왼쪽에서 오른쪽으로 읽힙니다
 @id	ui.this_page_reads_right_to_left	이 페이지는 오른쪽에서 왼쪽으로 읽힙니다
 @id	ui.this_paragraph_decides_from_its_own_first_letter	이 단락은 첫 글자를 기준으로 결정합니다
@@ -727,7 +727,7 @@
 @id	ui.undo_stroke	실행 취소 \n 스트로크
 @id	ui.unread	미독
 @id	ui.updated_the_welcome_notebook	환영 노트북 업데이트됨
-@id	ui.use_notecraft_s_own_title_bar	NoteWaraq 자체 제목 표시줄 사용
+@id	ui.use_notewaraq_s_own_title_bar	NoteWaraq 자체 제목 표시줄 사용
 @id	ui.use_the_system_title_bar	시스템 제목 표시줄 사용
 @id	ui.version_version_alpha	버전 {version} (알파)
 @id	ui.very_large	매우 큼
@@ -736,7 +736,7 @@
 @id	ui.views	보기
 @id	ui.warn	경고
 @id	ui.web_site_to_visit	방문할 웹사이트
-@id	ui.welcome_to_notecraft	NoteWaraq에 오신 것을 환영합니다
+@id	ui.welcome_to_notewaraq	NoteWaraq에 오신 것을 환영합니다
 @id	ui.what_should_happen_to_this_file	이 파일에 어떤 작업을 수행해야 하나요?
 @id	ui.what_to_add	추가할 항목
 @id	ui.wide	넓음
@@ -744,7 +744,7 @@
 @id	ui.window	창
 @id	ui.write_anywhere_on_the_page	페이지 어디에나 작성 가능
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	펜 읽기 없이 다시 그리기를 작성하여 전송
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	표를 내보내고 GridCraft에서 열기
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	표를 내보내고 SheetsWaraq에서 열기
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	노란색

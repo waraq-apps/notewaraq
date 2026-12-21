@@ -8,12 +8,12 @@
 //! so nothing is recorded that they did not choose. Starting docks the window as View > Dock to
 //! Desktop does. The session is off until it is started, and nothing is kept outside the page.
 
-use super::NoteCraftApp;
+use super::NoteWaraqApp;
 #[cfg(target_os = "android")]
 use crate::filepicker as rfd;
 use egui::{Context, Ui};
-use notecraft_model::linked::{Kind, Source};
-use notecraft_store::paragraphs::LinkedParagraph;
+use notewaraq_model::linked::{Kind, Source};
+use notewaraq_store::paragraphs::LinkedParagraph;
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
@@ -34,7 +34,7 @@ pub(super) struct LinkedNotes {
     listed: Option<(PathBuf, Option<crate::windows::Revision>, Vec<LinkedParagraph>)>,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Review > Linked Notes: shows or hides the pane.
     pub fn toggle_linked_notes(&mut self) {
         self.linked_notes.open = !self.linked_notes.open;
@@ -46,7 +46,7 @@ impl NoteCraftApp {
     }
 
     /// Starts a Linked Notes session with the source `text` names: a web address, a
-    /// `notecraft:` link to a page, or a file on this computer. The window docks to the side of
+    /// `notewaraq:` link to a page, or a file on this computer. The window docks to the side of
     /// the screen, as OneNote's does, unless it is docked already.
     pub fn start_linked_notes(&mut self, ctx: &Context, text: &str) -> Result<(), String> {
         let Some(source) = Source::from_text(text) else {
@@ -56,7 +56,7 @@ impl NoteCraftApp {
         };
         let problem = match source.kind {
             Kind::File if !Path::new(&source.target).is_file() => Some(crate::tl_id!("ui.linked_notes_no_such_file").to_string()),
-            Kind::Page if !matches!(self.resolve_source_page(&source.target), Some(notecraft_store::links::Link::Node(_))) => {
+            Kind::Page if !matches!(self.resolve_source_page(&source.target), Some(notewaraq_store::links::Link::Node(_))) => {
                 Some(crate::tl_id!("ui.linked_notes_no_such_page").to_string())
             }
             _ => None,
@@ -89,11 +89,11 @@ impl NoteCraftApp {
         self.linked_notes.base = None;
     }
 
-    fn resolve_source_page(&self, target: &str) -> Option<notecraft_store::links::Link> {
+    fn resolve_source_page(&self, target: &str) -> Option<notewaraq_store::links::Link> {
         let mut roots = vec![self.session.root().to_path_buf()];
         roots.extend(self.session.opened_elsewhere().iter().cloned());
         let here = self.editor.as_ref().map(|ed| ed.dir.clone()).unwrap_or_else(|| self.session.root().to_path_buf());
-        Some(notecraft_store::links::resolve_in(&roots, &here, target))
+        Some(notewaraq_store::links::resolve_in(&roots, &here, target))
     }
 
     /// While a session runs, the paragraphs written since the page was last tied are tied to its
@@ -112,7 +112,7 @@ impl NoteCraftApp {
                     return;
                 }
                 let old = body.clone();
-                match notecraft_store::paragraphs::link_written(&dir, &old, &source) {
+                match notewaraq_store::paragraphs::link_written(&dir, &old, &source) {
                     Ok(tied) => {
                         if tied > 0 {
                             // The links are in the page's head: the window's own write.
@@ -145,7 +145,7 @@ impl NoteCraftApp {
         {
             return list.clone();
         }
-        let list = notecraft_store::paragraphs::linked_paragraphs(&dir).unwrap_or_default();
+        let list = notewaraq_store::paragraphs::linked_paragraphs(&dir).unwrap_or_default();
         self.linked_notes.listed = Some((dir, stamp, list.clone()));
         list
     }
@@ -183,7 +183,7 @@ impl NoteCraftApp {
     pub fn unlink_paragraph(&mut self, block: usize) {
         let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone()) else { return };
         self.save_now();
-        match notecraft_store::paragraphs::unlink_paragraph(&dir, block) {
+        match notewaraq_store::paragraphs::unlink_paragraph(&dir, block) {
             Ok(_) => {
                 self.page_revision = crate::windows::Revision::read(&dir).ok();
                 self.linked_notes.listed = None;
@@ -194,7 +194,7 @@ impl NoteCraftApp {
 
     /// What `ui.inspect` reports.
     pub(super) fn linked_notes_state(&self) -> Value {
-        let paragraphs = self.editor.as_ref().and_then(|ed| notecraft_store::paragraphs::linked_paragraphs(&ed.dir).ok()).unwrap_or_default();
+        let paragraphs = self.editor.as_ref().and_then(|ed| notewaraq_store::paragraphs::linked_paragraphs(&ed.dir).ok()).unwrap_or_default();
         json!({
             "open": self.linked_notes.open,
             "running": self.linked_notes.session.as_ref().map(|s| json!({"kind": s.kind.id(), "target": s.target, "title": s.title})),
@@ -280,7 +280,7 @@ impl NoteCraftApp {
                     ui.push_id(n, |ui| {
                         let words = blocks
                             .get(p.block)
-                            .map(|b| notecraft_formats::render::blocks_to_text(std::slice::from_ref(b)))
+                            .map(|b| notewaraq_formats::render::blocks_to_text(std::slice::from_ref(b)))
                             .unwrap_or_default()
                             .split_whitespace()
                             .collect::<Vec<_>>()

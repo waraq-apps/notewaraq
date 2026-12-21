@@ -1,7 +1,7 @@
 //! Reading the notebook tree from folders.
 
-use notecraft_formats::{frontmatter, html};
-use notecraft_model::{NodeColor, NodeKind, PageFormat, kv};
+use notewaraq_formats::{frontmatter, html};
+use notewaraq_model::{NodeColor, NodeKind, PageFormat, kv};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -95,7 +95,7 @@ pub fn read_node(dir: &Path) -> Option<NodeInfo> {
     if let Some((format, file)) = page_file(dir) {
         let text = fs::read_to_string(&file).unwrap_or_default();
         let (id, order) = match format {
-            PageFormat::Html => (html::meta(&text, "notecraft:id"), html::meta(&text, "notecraft:order").and_then(|v| v.parse().ok())),
+            PageFormat::Html => (html::meta(&text, "notewaraq:id"), html::meta(&text, "notewaraq:order").and_then(|v| v.parse().ok())),
             PageFormat::Cmgfm => {
                 let (front, _) = frontmatter::split_front(&text);
                 (frontmatter::value(&front, "id"), frontmatter::value(&front, "order").and_then(|v| v.parse().ok()))

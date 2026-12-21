@@ -7,21 +7,21 @@
 
 ## Purpose
 
-Align NoteCraft's bidi controls with the visual language users already know from
-WordCraft while preserving NoteCraft's OneNote-oriented behavior.
+Align NoteWaraq's bidi controls with the visual language users already know from
+WordWaraq while preserving NoteWaraq's OneNote-oriented behavior.
 
 This is a UI and interaction alignment effort. It is not a request to copy
-WordCraft assets or implementation. Icons must be recreated or adapted using
-NoteCraft's own theme tokens, dimensions, and rendering conventions.
+WordWaraq assets or implementation. Icons must be recreated or adapted using
+NoteWaraq's own theme tokens, dimensions, and rendering conventions.
 
 ## Product position
 
 Word exposes page setup primarily as a dialog and places section direction
-inside page layout settings. NoteCraft is a note-taking application with
+inside page layout settings. NoteWaraq is a note-taking application with
 frequent page-level direction changes. Page direction and page setup therefore
 remain directly visible in the ribbon instead of being hidden behind a dialog.
 
-NoteCraft should follow OneNote's discoverability for common writing actions:
+NoteWaraq should follow OneNote's discoverability for common writing actions:
 
 - Paragraph alignment and paragraph direction stay together.
 - Page direction is a first-class ribbon action.
@@ -29,21 +29,21 @@ NoteCraft should follow OneNote's discoverability for common writing actions:
 - Direction controls are available without requiring a separate language-pack
   configuration step.
 
-## Controls to align with WordCraft
+## Controls to align with WordWaraq
 
 ### Paragraph direction
 
-Use the WordCraft icon concept for paragraph direction as the visual reference:
+Use the WordWaraq icon concept for paragraph direction as the visual reference:
 
 - Left-to-right paragraph.
 - Right-to-left paragraph.
 - Direction from the words, or automatic direction.
 
-The icons must use NoteCraft colors and theme tokens. They must work in light
+The icons must use NoteWaraq colors and theme tokens. They must work in light
 and dark themes and remain legible at the existing ribbon icon size.
 
 The controls belong with alignment, because that is where users expect
-paragraph-level direction. Existing NoteCraft behavior already follows this
+paragraph-level direction. Existing NoteWaraq behavior already follows this
 model.
 
 ### Text-run direction
@@ -56,12 +56,12 @@ as if it changes the whole page or paragraph.
 
 ### Indentation
 
-Use the WordCraft terminology:
+Use the WordWaraq terminology:
 
 - **Increase indentation**
 - **Decrease indentation**
 
-Use the corresponding WordCraft icon concepts, with NoteCraft's icon stroke,
+Use the corresponding WordWaraq icon concepts, with NoteWaraq's icon stroke,
 accent color, hover state, selected state, and disabled state.
 
 The keyboard hints remain:
@@ -69,15 +69,15 @@ The keyboard hints remain:
 - `Tab` for increase indentation.
 - `Shift+Tab` for decrease indentation.
 
-The command behavior must remain NoteCraft's existing list and block
+The command behavior must remain NoteWaraq's existing list and block
 indentation behavior. This change is terminology and visual alignment, not a
 change to the document model.
 
-## NoteCraft-specific controls that must remain
+## NoteWaraq-specific controls that must remain
 
 ### Page direction
 
-NoteCraft has a page direction control that WordCraft does not have. It must
+NoteWaraq has a page direction control that WordWaraq does not have. It must
 remain visible as its own action.
 
 Page direction affects paragraphs that do not have their own direction mark.
@@ -94,9 +94,9 @@ and visual grouping must say that it changes the page.
 
 ### Page setup
 
-Page setup is a ribbon feature in NoteCraft because page layout is part of the
+Page setup is a ribbon feature in NoteWaraq because page layout is part of the
 normal note-writing workflow. The initial visible controls should follow
-NoteCraft's existing page model and avoid presenting unsupported Word options.
+NoteWaraq's existing page model and avoid presenting unsupported Word options.
 
 Candidate controls include:
 
@@ -107,7 +107,7 @@ Candidate controls include:
 - Page width or layout options, when implemented.
 
 Unsupported actions must not appear as successful controls. If a control is
-shown for discoverability, it must use NoteCraft's standard not-built behavior
+shown for discoverability, it must use NoteWaraq's standard not-built behavior
 and label.
 
 Page setup should not become a Word-style modal dialog by default. A dialog can
@@ -118,9 +118,9 @@ the common page controls must remain one click away.
 
 - Reuse the existing icon registry and ribbon painting helpers.
 - Prefer the existing Fluent assets when a matching polished icon exists.
-- Use custom NoteCraft icons for bidi-specific concepts where the existing
+- Use custom NoteWaraq icons for bidi-specific concepts where the existing
   assets do not match.
-- Do not add WordCraft or Microsoft assets.
+- Do not add WordWaraq or Microsoft assets.
 - Do not hard-code light-theme colors.
 - Use `Tokens` for text, accent, hover, selected, muted, and disabled states.
 - Preserve the current ribbon geometry and accessibility metadata.
@@ -133,11 +133,11 @@ the common page controls must remain one click away.
 
 Included:
 
-- Bidi icon design alignment with WordCraft concepts.
-- NoteCraft theme and color integration.
+- Bidi icon design alignment with WordWaraq concepts.
+- NoteWaraq theme and color integration.
 - Ribbon grouping and labels.
 - Page direction discoverability.
-- Page setup controls that already have NoteCraft behavior.
+- Page setup controls that already have NoteWaraq behavior.
 - Increase/decrease indentation terminology and icon alignment.
 - Accessibility labels and tooltips.
 - Focused UI tests and icon visual tests.
@@ -173,8 +173,8 @@ Not included:
 
 - Bidi icons communicate paragraph direction, page direction, and text-run
   direction as separate scopes.
-- Icons follow WordCraft's recognizable concepts without copying its assets.
-- Icons use NoteCraft theme colors in light and dark themes.
+- Icons follow WordWaraq's recognizable concepts without copying its assets.
+- Icons use NoteWaraq theme colors in light and dark themes.
 - Increase and decrease indentation use clear, distinct directional icons.
 - Page direction is visually discoverable in the ribbon without opening a
   dialog.
@@ -203,8 +203,8 @@ Not included:
 Run the focused checks first:
 
 ```text
-cargo test -p notecraft-ui-egui --test ui
-cargo test -p notecraft-ui-egui --test icons_visual
+cargo test -p notewaraq-ui-egui --test ui
+cargo test -p notewaraq-ui-egui --test icons_visual
 ```
 
 Then run the repository gate:

@@ -1,5 +1,5 @@
 #!/bin/bash
-# NoteCraft PII Scanner - Checks for personally identifiable information
+# NoteWaraq PII Scanner - Checks for personally identifiable information
 # Run: bash SKILLS/nc-devx/scripts/check-pii.sh [--fix] [base-ref]
 #
 # What it scans, and where the content comes from:

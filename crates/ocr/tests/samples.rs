@@ -1,6 +1,6 @@
 //! OCR on the two CC0 samples the demo shows: a printed Arabic receipt with a handwritten total,
 //! and a handwritten Arabic page. The pictures are in `assets/demo`, so this runs without the
-//! private dataset. It needs the models: set `NOTECRAFT_OCR_MODELS` and run with `--ignored`.
+//! private dataset. It needs the models: set `NOTEWARAQ_OCR_MODELS` and run with `--ignored`.
 //!
 //! What is checked: each picture reads without error, the boxes lie inside it, and the receipt
 //! gives lines. The text is not compared with a truth yet: the recogniser is English, so the
@@ -8,14 +8,14 @@
 
 use std::path::PathBuf;
 
-use notecraft_ocr::OcrsReader;
+use notewaraq_ocr::OcrsReader;
 
 fn sample(name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..").join("assets").join("demo").join(name)
 }
 
 fn engine() -> OcrsReader {
-    let models = std::env::var_os("NOTECRAFT_OCR_MODELS").map(PathBuf::from).expect("set NOTECRAFT_OCR_MODELS");
+    let models = std::env::var_os("NOTEWARAQ_OCR_MODELS").map(PathBuf::from).expect("set NOTEWARAQ_OCR_MODELS");
     OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx")).expect("models load")
 }
 
@@ -32,7 +32,7 @@ fn check_boxes_inside(path: &PathBuf, engine: &OcrsReader) -> usize {
 
 /// The receipt is a printed receipt: the engine finds lines on it, with boxes inside the picture.
 #[test]
-#[ignore = "needs NOTECRAFT_OCR_MODELS; run with --ignored"]
+#[ignore = "needs NOTEWARAQ_OCR_MODELS; run with --ignored"]
 fn the_arabic_receipt_photo_reads_with_boxes_inside() {
     let engine = engine();
     let lines = check_boxes_inside(&sample("ocr-receipt-ar-photo.jpg"), &engine);
@@ -42,7 +42,7 @@ fn the_arabic_receipt_photo_reads_with_boxes_inside() {
 /// The handwritten page reads without error and its boxes lie inside the picture. Handwriting is
 /// a later stage, so no line count is asserted here.
 #[test]
-#[ignore = "needs NOTECRAFT_OCR_MODELS; run with --ignored"]
+#[ignore = "needs NOTEWARAQ_OCR_MODELS; run with --ignored"]
 fn the_handwritten_letter_reads_without_error_and_boxes_stay_inside() {
     let engine = engine();
     check_boxes_inside(&sample("ocr-letter-ar.jpg"), &engine);

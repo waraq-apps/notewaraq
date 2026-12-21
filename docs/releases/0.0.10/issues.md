@@ -36,7 +36,7 @@ fn target_name() -> &'static str {
 
 ### 2. Solution: Embedded OneNote Parser
 
-**Good News:** NoteCraft already has a pure Rust, cross-platform OneNote parser
+**Good News:** NoteWaraq already has a pure Rust, cross-platform OneNote parser
 
 **File:** `crates/onenote/src/lib.rs`
 - **Type:** Embedded crate (not external process)
@@ -51,12 +51,12 @@ fn target_name() -> &'static str {
 - Extract images and embedded files
 - Extract tables
 - Support lists and outline structure
-- Map OneNote sub-pages (level 1-3) to NoteCraft nested folders
+- Map OneNote sub-pages (level 1-3) to NoteWaraq nested folders
 
 **Architecture:**
 - Layer L1: `crates/onenote/src/store.rs` - reads binary file structure
 - Layer L2: `crates/onenote/src/one.rs` - parses objects into `Section { pages: Vec<Page> }`
-- Layer L3: `crates/import/src/convert.rs` - converts to NoteCraft blocks
+- Layer L3: `crates/import/src/convert.rs` - converts to NoteWaraq blocks
 - Layer L4: `crates/store/src/ops.rs` - writes to folder tree
 
 ---
@@ -185,7 +185,7 @@ UI FilePickerActivity
 | `crates/onenote/src/one.rs` | Page/content model |
 | `crates/onenote/src/store.rs` | Binary file structure reader |
 | `crates/import/src/officeimo.rs` | Desktop bridge (Android alternative: embedded) |
-| `crates/import/src/convert.rs` | OneNote to NoteCraft blocks |
+| `crates/import/src/convert.rs` | OneNote to NoteWaraq blocks |
 | `crates/import/src/lib.rs` | Import coordination |
 | `crates/store/src/ops.rs` | Folder tree writer |
 | `docs/research/onenote-file-format/` | Format research |

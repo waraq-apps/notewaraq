@@ -8,11 +8,11 @@
 use crate::theme::Tokens;
 use egui::text::{LayoutJob, TextFormat};
 use egui::{FontId, RichText, Stroke, Ui, vec2};
-use notecraft_formats::html;
-use notecraft_formats::markdown::{self, Block, Span};
-use notecraft_model::Dir;
-use notecraft_model::PageFormat;
-use notecraft_model::justify::{Align, Justified, Mark};
+use notewaraq_formats::html;
+use notewaraq_formats::markdown::{self, Block, Span};
+use notewaraq_model::Dir;
+use notewaraq_model::PageFormat;
+use notewaraq_model::justify::{Align, Justified, Mark};
 use std::borrow::Cow;
 use std::path::{Path, PathBuf};
 
@@ -28,7 +28,7 @@ pub fn blocks_for(format: PageFormat, body: &str) -> Vec<Block> {
 /// `assets/pic.png` relative to the page folder. Only links under `assets/` are
 /// resolved; anything else (a web address, a path that climbs out) gives `None`.
 pub fn image_uri(page_dir: &Path, src: &str) -> Option<String> {
-    let full = notecraft_store::tree::display_path(&page_asset_path(page_dir, src)?);
+    let full = notewaraq_store::tree::display_path(&page_asset_path(page_dir, src)?);
     Some(file_uri(&full))
 }
 
@@ -137,7 +137,7 @@ const READER_IDLE: std::time::Duration = std::time::Duration::from_secs(30);
 type PageImages = std::sync::Arc<std::sync::Mutex<Pictures>>;
 
 fn page_images(ctx: &egui::Context) -> PageImages {
-    ctx.data_mut(|d| d.get_temp_mut_or_default::<PageImages>(egui::Id::new("notecraft-page-images")).clone())
+    ctx.data_mut(|d| d.get_temp_mut_or_default::<PageImages>(egui::Id::new("notewaraq-page-images")).clone())
 }
 
 /// How many times this window has read a picture from disk.
@@ -322,7 +322,7 @@ impl Readers {
     fn start_reader(&self) -> bool {
         use std::sync::atomic::Ordering;
         let (waiting, idle, queued, live) = (self.waiting.clone(), self.idle.clone(), self.queued.clone(), self.live.clone());
-        let started = std::thread::Builder::new().name("notecraft-pictures".into()).spawn(move || {
+        let started = std::thread::Builder::new().name("notewaraq-pictures".into()).spawn(move || {
             // Counted as running once it runs, not when it was asked for: a reader still starting,
             // whose start may yet fail, is no reason to leave a read queued for it.
             live.fetch_add(1, Ordering::SeqCst);
@@ -435,7 +435,7 @@ fn format_of(s: &Span, size: f32, color: egui::Color32, tokens: &Tokens) -> Text
         italics: s.italic || s.math,
         underline: if s.link.is_some() || s.underline { Stroke::new(1.0, c) } else { Stroke::NONE },
         strikethrough: if s.strike { Stroke::new(1.0, c) } else { Stroke::NONE },
-        valign: if s.script == Some(notecraft_formats::markdown::Script::Superscript) { egui::Align::TOP } else { egui::Align::BOTTOM },
+        valign: if s.script == Some(notewaraq_formats::markdown::Script::Superscript) { egui::Align::TOP } else { egui::Align::BOTTOM },
         background: if s.code { tokens.code_bg } else { marked.unwrap_or(egui::Color32::TRANSPARENT) },
         ..TextFormat::default()
     }
@@ -520,7 +520,7 @@ fn selection_bands(galley: &egui::Galley, a: usize, b: usize) -> Vec<egui::Rect>
 
 /// Which way a block's words read, given the direction of the page they are on.
 pub fn dir_of(spans: &[Span], page: Option<Dir>) -> Dir {
-    notecraft_model::direction_in(&text_of(spans), page)
+    notewaraq_model::direction_in(&text_of(spans), page)
 }
 
 thread_local! {
@@ -1042,7 +1042,7 @@ pub fn show_zoomed(
 /// Draws one block and reports what happened in it. With `live` the to-do box can be
 /// ticked, which is what the page editor passes. With `justified` the block's lines are
 /// made to reach the column; the page says which blocks those are, and only a paragraph
-/// listens (see `notecraft_model::justify`).
+/// listens (see `notewaraq_model::justify`).
 #[allow(clippy::too_many_arguments)]
 pub fn show_block(
     ui: &mut Ui,
@@ -1192,7 +1192,7 @@ fn draw_block(
                         }
                         None => {
                             let marker_size = item_marker_size(spans, zoom);
-                            let mark = notecraft_formats::list_style::marker(*ordered, *number, style.as_deref());
+                            let mark = notewaraq_formats::list_style::marker(*ordered, *number, style.as_deref());
                             ui.label(RichText::new(mark).size(marker_size).color(tokens.muted));
                         }
                     }
@@ -1229,7 +1229,7 @@ fn draw_block(
                 ui.add_space(4.0 * zoom);
             }
             Block::Code { lang, text, .. } => {
-                let (numbered, language) = notecraft_formats::markdown::code_lang(lang);
+                let (numbered, language) = notewaraq_formats::markdown::code_lang(lang);
                 egui::Frame::new().fill(tokens.code_bg).corner_radius(6.0).inner_margin(8.0).show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     if !language.is_empty() {
@@ -1473,7 +1473,7 @@ pub struct PictureHighlight {
 }
 
 fn highlight_id() -> egui::Id {
-    egui::Id::new("notecraft-picture-highlight")
+    egui::Id::new("notewaraq-picture-highlight")
 }
 
 /// Sets, or with `None` clears, the picture whose matching lines are outlined.
@@ -1525,8 +1525,8 @@ pub fn is_blank(block: &Block) -> bool {
 }
 
 /// The tag at the start of a line, and the words without its marker.
-pub fn tagged(spans: &[Span]) -> Option<(notecraft_model::Tag, Vec<Span>)> {
-    let (tag, _) = notecraft_model::Tag::split(&text_of(spans));
+pub fn tagged(spans: &[Span]) -> Option<(notewaraq_model::Tag, Vec<Span>)> {
+    let (tag, _) = notewaraq_model::Tag::split(&text_of(spans));
     let tag = tag?;
     let marker = tag.marker();
     let mut out = spans.to_vec();
@@ -1541,7 +1541,7 @@ pub fn tagged(spans: &[Span]) -> Option<(notecraft_model::Tag, Vec<Span>)> {
 }
 
 /// Draws a line behind its tag mark.
-fn with_tag(ui: &mut Ui, tag: notecraft_model::Tag, tokens: &Tokens, body: impl FnOnce(&mut Ui)) {
+fn with_tag(ui: &mut Ui, tag: notewaraq_model::Tag, tokens: &Tokens, body: impl FnOnce(&mut Ui)) {
     ui.horizontal_top(|ui| {
         let (rect, resp) = ui.allocate_exact_size(egui::vec2(21.0, 20.0), egui::Sense::hover());
         crate::ribbon::paint_tag(
@@ -1607,7 +1607,7 @@ mod tests {
     #[test]
     fn the_places_found_are_lit_behind_their_words() {
         use egui::text::{ByteIndex, LayoutJob, TextFormat};
-        let span = |text: &str, bold: bool| notecraft_formats::markdown::Span { text: text.into(), bold, ..Default::default() };
+        let span = |text: &str, bold: bool| notewaraq_formats::markdown::Span { text: text.into(), bold, ..Default::default() };
         let spans = vec![span("a parity ", false), span("marker", true), span(" and parity marker", false)];
         let mut job = LayoutJob::default();
         for s in &spans {
@@ -1669,7 +1669,7 @@ mod tests {
     /// when the file changes.
     #[test]
     fn an_unchanged_picture_is_read_from_disk_once() {
-        let t = notecraft_store::testing::TempDir::new("page-image-once");
+        let t = notewaraq_store::testing::TempDir::new("page-image-once");
         std::fs::create_dir_all(t.path().join("assets")).expect("assets");
         std::fs::write(t.path().join("assets").join("a.png"), b"first picture bytes").expect("picture");
         let ctx = egui::Context::default();
@@ -1684,7 +1684,7 @@ mod tests {
 
     #[test]
     fn a_changed_picture_is_read_again_under_a_new_name() {
-        let t = notecraft_store::testing::TempDir::new("page-image-changed");
+        let t = notewaraq_store::testing::TempDir::new("page-image-changed");
         std::fs::create_dir_all(t.path().join("assets")).expect("assets");
         let file = t.path().join("assets").join("a.png");
         std::fs::write(&file, b"first").expect("picture");
@@ -1702,7 +1702,7 @@ mod tests {
 
     #[test]
     fn pictures_with_the_same_name_on_two_pages_are_kept_apart() {
-        let t = notecraft_store::testing::TempDir::new("page-image-two-pages");
+        let t = notewaraq_store::testing::TempDir::new("page-image-two-pages");
         for (page, bytes) in [("one", b"page one's picture".as_slice()), ("two", b"page two's picture".as_slice())] {
             std::fs::create_dir_all(t.path().join(page).join("assets")).expect("assets");
             std::fs::write(t.path().join(page).join("assets").join("a.png"), bytes).expect("picture");
@@ -1716,7 +1716,7 @@ mod tests {
 
     #[test]
     fn a_picture_that_is_not_there_is_missing_not_loading() {
-        let t = notecraft_store::testing::TempDir::new("page-image-missing");
+        let t = notewaraq_store::testing::TempDir::new("page-image-missing");
         let ctx = egui::Context::default();
         assert!(matches!(picture(&ctx, t.path(), "assets/none.png"), Picture::Missing));
         assert!(matches!(picture(&ctx, t.path(), "../outside.png"), Picture::Missing));
@@ -1728,7 +1728,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn pictures_stuck_on_one_page_do_not_keep_another_pages_from_loading() {
-        let t = notecraft_store::testing::TempDir::new("page-image-stuck");
+        let t = notewaraq_store::testing::TempDir::new("page-image-stuck");
         let (stuck, other) = (t.path().join("stuck"), t.path().join("other"));
         for page in [&stuck, &other] {
             std::fs::create_dir_all(page.join("assets")).expect("assets");
@@ -1778,7 +1778,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn a_picture_slow_to_read_does_not_hold_up_the_window() {
-        let t = notecraft_store::testing::TempDir::new("page-image-slow");
+        let t = notewaraq_store::testing::TempDir::new("page-image-slow");
         std::fs::create_dir_all(t.path().join("assets")).expect("assets");
         let pipe = t.path().join("assets").join("slow.png");
         let made = std::process::Command::new("mkfifo").arg(&pipe).status().expect("mkfifo");
@@ -1852,8 +1852,8 @@ mod tests {
         let underline = Span { underline: true, ..Span::default() };
         assert_ne!(format_of(&underline, 20.0, tokens.text, &tokens).underline, Stroke::NONE);
         for (script, alignment) in [
-            (notecraft_formats::markdown::Script::Subscript, egui::Align::BOTTOM),
-            (notecraft_formats::markdown::Script::Superscript, egui::Align::TOP),
+            (notewaraq_formats::markdown::Script::Subscript, egui::Align::BOTTOM),
+            (notewaraq_formats::markdown::Script::Superscript, egui::Align::TOP),
         ] {
             let span = Span { script: Some(script), ..Span::default() };
             let format = format_of(&span, 20.0, tokens.text, &tokens);
@@ -1864,7 +1864,7 @@ mod tests {
 
     #[test]
     fn a_blank_line_is_a_line_tall_so_it_can_be_clicked() {
-        use notecraft_formats::markdown::Block;
+        use notewaraq_formats::markdown::Block;
         let t = crate::theme::Theme::DEFAULT.tokens();
         let ctx = egui::Context::default();
         let mut heights = Vec::new();
@@ -1882,7 +1882,7 @@ mod tests {
                     std::path::Path::new("."),
                     &t,
                     true,
-                    Some(notecraft_model::Dir::Ltr),
+                    Some(notewaraq_model::Dir::Ltr),
                     None,
                     None,
                     ui.id().with("block"),
@@ -1905,7 +1905,7 @@ mod tests {
 
     #[test]
     fn ordinary_percent_encoded_and_consecutive_dot_image_names_load() {
-        let t = notecraft_store::testing::TempDir::new("preview-owned-image-names");
+        let t = notewaraq_store::testing::TempDir::new("preview-owned-image-names");
         let assets = t.path().join("assets");
         std::fs::create_dir(&assets).expect("assets directory");
         let png = include_bytes!("../../import/tests/fixtures/synthetic-pixel.png");
@@ -1978,7 +1978,7 @@ mod tests {
     /// An attachment link must resolve to something egui can actually load.
     #[test]
     fn attachment_images_load_through_the_file_loader() {
-        use notecraft_store::testing::TempDir;
+        use notewaraq_store::testing::TempDir;
         let t = TempDir::new("preview-img");
         let page = t.path().join("page");
         std::fs::create_dir_all(page.join("assets")).expect("assets");
@@ -2030,7 +2030,7 @@ mod tests {
     /// above have filled the view.
     #[test]
     fn a_picture_low_on_a_page_is_still_drawn() {
-        use notecraft_store::testing::TempDir;
+        use notewaraq_store::testing::TempDir;
         let t = TempDir::new("preview-low");
         let page = t.path().join("page");
         std::fs::create_dir_all(page.join("assets")).expect("assets");
@@ -2066,7 +2066,7 @@ mod tests {
     /// its page grows with the words, rather than stopping at the size of the picture's pixels.
     #[test]
     fn a_picture_grows_with_the_zoom_past_its_own_size() {
-        let t = notecraft_store::testing::TempDir::new("picture-zoom");
+        let t = notewaraq_store::testing::TempDir::new("picture-zoom");
         let page = t.path().to_path_buf();
         std::fs::create_dir_all(page.join("assets")).expect("assets");
         std::fs::write(page.join("assets").join("logo.png"), crate::LOGO_PNG).expect("png");
@@ -2195,7 +2195,7 @@ mod tests {
 
     #[test]
     fn rendered_images_are_recorded_for_standalone_and_inline_images() {
-        let t = notecraft_store::testing::TempDir::new("preview-img-hits");
+        let t = notewaraq_store::testing::TempDir::new("preview-img-hits");
         let page_dir = t.path();
         let assets_dir = page_dir.join("assets");
         std::fs::create_dir_all(&assets_dir).expect("assets");

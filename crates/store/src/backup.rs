@@ -21,7 +21,7 @@
 use crate::error::{Result, StoreError};
 use crate::settings::Settings;
 use crate::tree;
-use notecraft_model::{NodeKind, id::new_id, kv, time};
+use notewaraq_model::{NodeKind, id::new_id, kv, time};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
@@ -176,7 +176,7 @@ fn incomplete(live: &Path, before: &std::collections::HashMap<String, PathBuf>, 
         let page = copy.join(relative);
         let Some((format, file)) = tree::page_file(&page) else { continue };
         let Ok(text) = fs::read_to_string(&file) else { continue };
-        for reference in notecraft_formats::references::in_text(format, &text) {
+        for reference in notewaraq_formats::references::in_text(format, &text) {
             if reference.target.is_empty() || reference.target.starts_with('#') {
                 continue;
             }
@@ -559,7 +559,7 @@ mod tests {
         let notebook = crate::ops::create_notebook(&root, "Work", None, &settings).expect("notebook");
         let section = crate::ops::create_node(&notebook, "Plans", NodeKind::Section, None, &settings).expect("section");
         let page = crate::ops::create_node(&section, "Budget", NodeKind::Page, None, &settings).expect("page");
-        crate::ops::create_node(&section, "Notes", NodeKind::Page, Some(notecraft_model::PageFormat::Cmgfm), &settings).expect("markdown page");
+        crate::ops::create_node(&section, "Notes", NodeKind::Page, Some(notewaraq_model::PageFormat::Cmgfm), &settings).expect("markdown page");
         fs::create_dir_all(page.join("assets")).expect("assets");
         fs::write(page.join("assets").join("receipt.pdf"), b"%PDF-1.4 receipt").expect("attachment");
         fs::write(page.join("ink.svg"), "<svg/>").expect("ink");
@@ -600,7 +600,7 @@ mod tests {
         assert_eq!(page_text(&copied), page_text(&f.page), "the page is copied byte for byte");
         let tree = snap.tree().expect("the backup reads as a notebook");
         let formats: Vec<_> = tree.children[0].children.iter().map(|p| p.info.format).collect();
-        assert!(formats.contains(&Some(notecraft_model::PageFormat::Html)) && formats.contains(&Some(notecraft_model::PageFormat::Cmgfm)));
+        assert!(formats.contains(&Some(notewaraq_model::PageFormat::Html)) && formats.contains(&Some(notewaraq_model::PageFormat::Cmgfm)));
         assert!(
             !f.backups.read_dir().expect("bucket").flatten().any(|b| b
                 .path()

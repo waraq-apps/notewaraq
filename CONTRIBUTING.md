@@ -1,8 +1,8 @@
-# Contributing to NoteCraft
+# Contributing to NoteWaraq
 
-NoteCraft is an open-source, clean-room recreation of the OneNote notebook
+NoteWaraq is an open-source, clean-room recreation of the OneNote notebook
 experience. Notebooks, sections, pages, pictures and attachments are ordinary
-folders and files on the device. There is no NoteCraft server and no account.
+folders and files on the device. There is no NoteWaraq server and no account.
 Contributions are welcome: bug reports, feature and parity requests,
 documentation, and code.
 
@@ -10,15 +10,15 @@ This guide is the step-by-step entry point for new contributors. The developer
 workflow is in [`README_DEV.md`](README_DEV.md), and the authoritative CI and
 release rules are in [`SKILLS/nc-devx/SKILL.md`](SKILLS/nc-devx/SKILL.md).
 For questions, ask in the
-[NoteCraft Discord](https://discord.gg/KZfCj8SDr).
+[NoteWaraq Discord](https://discord.gg/KZfCj8SDr).
 
 ## Before opening an issue
 
-1. Search the [open issues](https://github.com/AlienTechSoftware/notecraft/issues)
+1. Search the [open issues](https://github.com/AlienTechSoftware/notewaraq/issues)
    first. The problem may already be reported, or fixed on `main`.
 2. Use the bug report form for a defect, and the blank issue for anything else.
    A good report states:
-   - the NoteCraft version and the platform (Windows, macOS, Linux, Android,
+   - the NoteWaraq version and the platform (Windows, macOS, Linux, Android,
      or the web demo),
    - the steps to reproduce, starting from a new notebook where possible,
    - what you expected, and what happened instead.
@@ -54,8 +54,8 @@ For questions, ask in the
 ## Build, run, and check
 
 ```sh
-cargo run --release -p notecraft                      # the app
-cargo run -p notecraft-cli -- --notebooks ./my-notebooks sample  # sample notebooks
+cargo run --release -p notewaraq                      # the app
+cargo run -p notewaraq-cli -- --notebooks ./my-notebooks sample  # sample notebooks
 cargo xtask ci     # fmt, clippy -D warnings, every test, layers, assets, links, text style
 ```
 
@@ -92,7 +92,7 @@ review requirements pass.
 
 ## Clean-room rule
 
-NoteCraft is a clean-room project. Never copy code, assets, or text from
+NoteWaraq is a clean-room project. Never copy code, assets, or text from
 OneNote or any other application. The `.one` reader is built from
 Microsoft's published specifications ([MS-ONESTORE] and [MS-ONE]) and from
 using the application that writes those files, never from its code or its
@@ -100,6 +100,6 @@ assets.
 
 ## Licence
 
-NoteCraft is dual-licensed under MIT or Apache-2.0, at your option. By
+NoteWaraq is dual-licensed under MIT or Apache-2.0, at your option. By
 contributing, you agree that your contribution is licensed under the same
 terms.

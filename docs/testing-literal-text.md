@@ -7,9 +7,9 @@ The page writers quote literal text only where the supported Markdown syntax wou
 Use the repository toolchain pin, including rustfmt and clippy.
 
 ```sh
-cargo test -p notecraft-formats --locked
-cargo test -p notecraft-ui-egui --lib --locked
-cargo clippy -p notecraft-formats -p notecraft-ui-egui --all-targets -- -D warnings
+cargo test -p notewaraq-formats --locked
+cargo test -p notewaraq-ui-egui --lib --locked
+cargo clippy -p notewaraq-formats -p notewaraq-ui-egui --all-targets -- -D warnings
 cargo xtask ci
 ```
 

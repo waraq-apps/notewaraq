@@ -1,7 +1,7 @@
 
-# NoteCraft 0.0.6
+# NoteWaraq 0.0.6
 
-![NoteCraft 0.0.6 release notes](0.0.6.jfif)
+![NoteWaraq 0.0.6 release notes](0.0.6.jfif)
 
 ## Highlights
 
@@ -11,15 +11,15 @@
   drawn below the attachment as a picture. Office documents need LibreOffice installed, because
   they are converted to PDF first. PDFs do not.
 - **Local diagnostics you control.** Turn logging on or off, see what has been recorded, and stop,
-  clear or export it. NoteCraft does not send it anywhere automatically.
+  clear or export it. NoteWaraq does not send it anywhere automatically.
 - **Colour icons and a Discord link.** The ribbon uses Fluent UI's colour icons where they exist,
-  and the header has a link to the ArtCraft Discord, which opens in your browser.
+  and the header has a link to the ArtWaraq Discord, which opens in your browser.
 
 ## Changes
 
 - Attachments open with a double-click, so a single click only selects them.
 - The New notebook and Add dialogs use the same theme as the rest of the window.
-- The Table menu's GridCraft entry has its icon and menu style.
+- The Table menu's SheetsWaraq entry has its icon and menu style.
 - The version is 0.0.6 in the README and the Welcome notebook.
 
 ## For contributors

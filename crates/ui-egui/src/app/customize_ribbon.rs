@@ -5,7 +5,7 @@
 //! Space, so the window is used from the keyboard as the rest are. The groups are only kept when
 //! Save is pressed; Cancel leaves the ribbon as it was.
 
-use super::{NoteCraftApp, modal_backdrop, modal_button, modal_frame, modal_title, stay_above};
+use super::{NoteWaraqApp, modal_backdrop, modal_button, modal_frame, modal_title, stay_above};
 use crate::icons::{self, Icon};
 use crate::ribbon_custom::{self, Command, Group, MOST_COMMANDS, MOST_GROUPS, TABS};
 use egui::Context;
@@ -27,7 +27,7 @@ pub(super) struct Editing {
     chosen: usize,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Opens Customize the Ribbon with the groups as they are.
     pub(super) fn open_customize_ribbon(&mut self) {
         self.customizing = Some(Editing { groups: self.custom_groups.clone(), chosen: 0 });

@@ -4,7 +4,7 @@
 
 ## Status
 
-**NoteCraft GAP** - code point order, breaking alphabetical organization
+**NoteWaraq GAP** - code point order, breaking alphabetical organization
 
 ## Problem
 

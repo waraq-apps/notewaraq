@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleDisplayName</key><string>NoteCraft</string>
-  <key>CFBundleName</key><string>NoteCraft</string>
-  <key>CFBundleExecutable</key><string>notecraft</string>
-  <key>CFBundleIdentifier</key><string>com.alientechsoftware.notecraft</string>
-  <key>CFBundleIconFile</key><string>notecraft.icns</string>
+  <key>CFBundleDisplayName</key><string>NoteWaraq</string>
+  <key>CFBundleName</key><string>NoteWaraq</string>
+  <key>CFBundleExecutable</key><string>notewaraq</string>
+  <key>CFBundleIdentifier</key><string>com.alientechsoftware.notewaraq</string>
+  <key>CFBundleIconFile</key><string>notewaraq.icns</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>@VERSION@</string>
   <key>CFBundleVersion</key><string>@BUILD@</string>
-  <key>NoteCraftVersion</key><string>@FULL_VERSION@</string>
-  <key>NoteCraftBuildCommit</key><string>@BUILD_SHA@</string>
+  <key>NoteWaraqVersion</key><string>@FULL_VERSION@</string>
+  <key>NoteWaraqBuildCommit</key><string>@BUILD_SHA@</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSMicrophoneUsageDescription</key><string>Dictation uses your microphone to transcribe speech locally into a page.</string>

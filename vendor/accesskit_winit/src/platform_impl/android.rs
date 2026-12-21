@@ -13,7 +13,7 @@ use winit::{
 };
 
 pub struct Adapter {
-    // NoteCraft patch: `None` when the activity offers no view (see below).
+    // NoteWaraq patch: `None` when the activity offers no view (see below).
     adapter: Option<InjectingAdapter>,
 }
 
@@ -29,8 +29,8 @@ impl Adapter {
         let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr() as *mut _) }.unwrap();
         let mut env = vm.get_env().unwrap();
         let activity = unsafe { JObject::from_raw(app.activity_as_ptr() as *mut _) };
-        // NoteCraft patch: the released crate reads GameActivity's surface view and nothing
-        // else. NoteCraft's activity is a NativeActivity, which has no such field, so the view
+        // NoteWaraq patch: the released crate reads GameActivity's surface view and nothing
+        // else. NoteWaraq's activity is a NativeActivity, which has no such field, so the view
         // also comes from the activity's own `getAccessibilityHost()` when it has one. A null
         // view means the activity wants no screen reader bridge, and the adapter does nothing.
         let view = match env.get_field(

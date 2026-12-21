@@ -100,7 +100,7 @@ mod tests {
 
     #[test]
     fn an_answer_is_kept_for_a_moment_and_then_asked_again() {
-        let t = notecraft_store::testing::TempDir::new("fscache");
+        let t = notewaraq_store::testing::TempDir::new("fscache");
         let file = t.path().join("a.png");
         let now = Instant::now();
         assert!(!seen_at(&file, now).file);
@@ -112,7 +112,7 @@ mod tests {
 
     #[test]
     fn forgetting_asks_the_disk_at_once() {
-        let t = notecraft_store::testing::TempDir::new("fscache-forget");
+        let t = notewaraq_store::testing::TempDir::new("fscache-forget");
         let file = t.path().join("b.svg");
         assert!(!is_file(&file));
         std::fs::write(&file, b"<svg/>").expect("write");

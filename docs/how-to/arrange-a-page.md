@@ -15,7 +15,7 @@ Both are saved into the page as soon as you let go.
 
 ## Copy and paste a box
 
-Select a box (click its bar), then **Ctrl+C** copies the whole of it and **Ctrl+X** cuts it, as the right-click menu's Copy and Cut do. Put the caret in the place it should go, a new box started on open paper for instance, and **Ctrl+V**, or the ribbon's Paste, puts the box back as it was: its headings are headings, its links links, its diagrams diagrams. Pasted into another program, or into another window of NoteCraft, it is its Markdown text. Text from elsewhere is read as it arrives: several lines are lines of their own, and text with tabs between cells is a table.
+Select a box (click its bar), then **Ctrl+C** copies the whole of it and **Ctrl+X** cuts it, as the right-click menu's Copy and Cut do. Put the caret in the place it should go, a new box started on open paper for instance, and **Ctrl+V**, or the ribbon's Paste, puts the box back as it was: its headings are headings, its links links, its diagrams diagrams. Pasted into another program, or into another window of NoteWaraq, it is its Markdown text. Text from elsewhere is read as it arrives: several lines are lines of their own, and text with tabs between cells is a table.
 
 ## Start a new box
 
@@ -55,18 +55,18 @@ A page nobody arranged has no boxes in its text. Opening it, or writing on it, d
 the first box that is moved, resized or added does.
 
 Pages from an earlier version kept the arrangement on one line of metadata instead
-(`containers: ...` in the front matter, or a `notecraft:containers` meta tag). They still open in
+(`containers: ...` in the front matter, or a `notewaraq:containers` meta tag). They still open in
 their boxes, and are rewritten in the new form the next time the boxes change.
 
-If the page is edited somewhere else so that a box's words no longer add up, NoteCraft reads what
+If the page is edited somewhere else so that a box's words no longer add up, NoteWaraq reads what
 is there: words outside every box join the box before them, and nothing is dropped.
 
 A script can do the same thing:
 
 ```sh
-notecraft-cli run page.containers path=work/notes
-notecraft-cli run page.containers path=work/notes boxes="0,0,320,2; 360,30,300,3"
-notecraft-cli run page.containers path=work/notes boxes=""     # back to one column
+notewaraq-cli run page.containers path=work/notes
+notewaraq-cli run page.containers path=work/notes boxes="0,0,320,2; 360,30,300,3"
+notewaraq-cli run page.containers path=work/notes boxes=""     # back to one column
 ```
 
 ## What is not built yet

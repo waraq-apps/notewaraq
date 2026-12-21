@@ -8,8 +8,8 @@
 //! - a heading with no words, and a heading that skips a level below the one before it;
 //! - a table whose header row is empty.
 
-use notecraft_formats::Block;
-use notecraft_formats::markdown::Span;
+use notewaraq_formats::Block;
+use notewaraq_formats::markdown::Span;
 
 /// What is wrong, by kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -160,7 +160,7 @@ mod tests {
     use super::*;
 
     fn blocks(md: &str) -> Vec<Block> {
-        notecraft_formats::markdown::parse(md)
+        notewaraq_formats::markdown::parse(md)
     }
 
     /// Issue #520: each kind of finding is found in the block it is in; a page with none of them

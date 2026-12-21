@@ -833,7 +833,7 @@ impl Writer {
 mod tests {
     use super::*;
 
-    const PAGE: &str = "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>A &amp; B</title>\n<meta name=\"notecraft:id\" content=\"x1\">\n</head>\n<body>\n<h1>A &amp; B</h1>\n</body>\n</html>\n";
+    const PAGE: &str = "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>A &amp; B</title>\n<meta name=\"notewaraq:id\" content=\"x1\">\n</head>\n<body>\n<h1>A &amp; B</h1>\n</body>\n</html>\n";
 
     #[test]
     fn reads_and_replaces_the_body() {
@@ -852,12 +852,12 @@ mod tests {
     #[test]
     fn meta_and_title() {
         assert_eq!(title(PAGE).as_deref(), Some("A & B"));
-        assert_eq!(meta(PAGE, "notecraft:id").as_deref(), Some("x1"));
-        let updated = set_meta(PAGE, "notecraft:updated", "now");
-        assert_eq!(meta(&updated, "notecraft:updated").as_deref(), Some("now"));
-        let again = set_meta(&updated, "notecraft:updated", "later");
-        assert_eq!(meta(&again, "notecraft:updated").as_deref(), Some("later"));
-        assert_eq!(again.matches("notecraft:updated").count(), 1);
+        assert_eq!(meta(PAGE, "notewaraq:id").as_deref(), Some("x1"));
+        let updated = set_meta(PAGE, "notewaraq:updated", "now");
+        assert_eq!(meta(&updated, "notewaraq:updated").as_deref(), Some("now"));
+        let again = set_meta(&updated, "notewaraq:updated", "later");
+        assert_eq!(meta(&again, "notewaraq:updated").as_deref(), Some("later"));
+        assert_eq!(again.matches("notewaraq:updated").count(), 1);
     }
 
     #[test]
@@ -999,10 +999,10 @@ mod remove_meta_tests {
     #[test]
     fn removing_a_meta_line_leaves_the_head_as_it_was() {
         let before = "<!doctype html>\n<html><head><meta charset=\"utf-8\">\n<title>T</title>\n</head>\n<body><p>x</p></body></html>\n";
-        let locked = set_meta(before, "notecraft:read-only", "true");
-        assert_eq!(meta(&locked, "notecraft:read-only").as_deref(), Some("true"));
-        assert_eq!(remove_meta(&locked, "notecraft:read-only"), before);
-        assert_eq!(remove_meta(before, "notecraft:read-only"), before, "absent is unchanged");
+        let locked = set_meta(before, "notewaraq:read-only", "true");
+        assert_eq!(meta(&locked, "notewaraq:read-only").as_deref(), Some("true"));
+        assert_eq!(remove_meta(&locked, "notewaraq:read-only"), before);
+        assert_eq!(remove_meta(before, "notewaraq:read-only"), before, "absent is unchanged");
     }
 
     /// A `>` inside an attribute value does not end the tag early, so unlocking takes the whole tag.
@@ -1015,10 +1015,10 @@ mod remove_meta_tests {
 ";
         let tagged = "<!doctype html>
 <html><head>
-<meta name=\"notecraft:read-only\" content=\"true\" data-note=\"a>b\">
+<meta name=\"notewaraq:read-only\" content=\"true\" data-note=\"a>b\">
 <title>T</title>
 </head><body></body></html>
 ";
-        assert_eq!(remove_meta(tagged, "notecraft:read-only"), before, "no part of the tag is left in the page");
+        assert_eq!(remove_meta(tagged, "notewaraq:read-only"), before, "no part of the tag is left in the page");
     }
 }

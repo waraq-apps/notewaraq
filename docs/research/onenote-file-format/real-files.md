@@ -13,7 +13,7 @@ The reader follows what real files do, and each point below has a test or a coun
 
 `crates/onenote/examples/survey.rs` reads every `.one` file under a folder and prints only
 counts: how many files read, pages, blocks, pictures, errors by kind. Run it with
-`cargo run --release -p notecraft-onenote --example survey -- <folder>`.
+`cargo run --release -p notewaraq-onenote --example survey -- <folder>`.
 
 ## Results
 

@@ -1,17 +1,17 @@
-# NoteCraft screenshot capture
+# NoteWaraq screenshot capture
 
-This is the canonical operational guide for capturing NoteCraft UI images.
+This is the canonical operational guide for capturing NoteWaraq UI images.
 
 ## Headless capture
 
 Use the off-screen wgpu runner when no desktop window is required:
 
 ```text
-cargo run -p notecraft-ui-egui --example ui_shot -- script.jsonl
+cargo run -p notewaraq-ui-egui --example ui_shot -- script.jsonl
 cargo xtask screenshots
 ```
 
-`ui_shot` executes JSON-lines control scripts against an off-screen NoteCraft
+`ui_shot` executes JSON-lines control scripts against an off-screen NoteWaraq
 window. `cargo xtask screenshots` runs `scripts/readme-screens.jsonl` and writes
 the documented README images under `docs/images/`. Keep the script viewport at
 `1440x900` for the shipped README set unless the task explicitly changes it.
@@ -22,10 +22,10 @@ for the request format.
 
 ## Test captures
 
-Set `NOTECRAFT_UI_VISUAL_DIR` when a UI test needs before/after/difference images:
+Set `NOTEWARAQ_UI_VISUAL_DIR` when a UI test needs before/after/difference images:
 
 ```text
-cargo test -p notecraft-ui-egui --test ui
+cargo test -p notewaraq-ui-egui --test ui
 ```
 
 These are diagnostic artifacts. They are normally written outside the repository

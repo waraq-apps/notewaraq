@@ -1,24 +1,24 @@
 ---
 name: nc-design-egui-integration
-description: Document and review NoteCraft's egui integration boundaries, including raw input, semantic events, platform clipboard behavior, and ArtCraft shared UI conventions.
+description: Document and review NoteWaraq's egui integration boundaries, including raw input, semantic events, platform clipboard behavior, and ArtWaraq shared UI conventions.
 ---
 
-# NoteCraft egui integration
+# NoteWaraq egui integration
 
-Use this skill when NoteCraft behavior depends on egui, eframe, winit, native
-clipboard integration, raw input hooks, text widgets, or shared ArtCraft UI
+Use this skill when NoteWaraq behavior depends on egui, eframe, winit, native
+clipboard integration, raw input hooks, text widgets, or shared ArtWaraq UI
 patterns.
 
 ## Integration boundary
 
-egui is a view and input framework, not NoteCraft's command layer. Use egui to
-report gestures and semantic events, then dispatch NoteCraft behavior through
+egui is a view and input framework, not NoteWaraq's command layer. Use egui to
+report gestures and semantic events, then dispatch NoteWaraq behavior through
 the application/controller command path.
 
 The normal input flow is:
 
 ```text
-winit/eframe raw input -> raw_input_hook adapter -> egui events/widgets -> NoteCraft command -> model/store/platform service
+winit/eframe raw input -> raw_input_hook adapter -> egui events/widgets -> NoteWaraq command -> model/store/platform service
 ```
 
 Use `raw_input_hook` only for integration cases that egui cannot represent
@@ -27,17 +27,17 @@ not perform the action a second time.
 
 ## Clipboard finding and decision
 
-ArtCraft egui apps such as CADCraft use egui semantic clipboard events:
+ArtWaraq egui apps such as CADWaraq use egui semantic clipboard events:
 `Event::Copy`, `Event::Cut`, and `Event::Paste(String)`, then translate them to
 application commands. That works for text or DXF text because egui's paste
 event is text-only.
 
-NoteCraft also supports image clipboard data. An image-only Windows `Ctrl+V`
-can fail inside egui/winit before NoteCraft receives `Event::Paste(String)`.
-The context menu succeeds because it directly dispatches NoteCraft's paste
+NoteWaraq also supports image clipboard data. An image-only Windows `Ctrl+V`
+can fail inside egui/winit before NoteWaraq receives `Event::Paste(String)`.
+The context menu succeeds because it directly dispatches NoteWaraq's paste
 command, which reads the clipboard image through the platform boundary.
 
-Therefore NoteCraft should:
+Therefore NoteWaraq should:
 
 - keep one paste command for keyboard, context menu, ribbon, and automation;
 - use egui `Event::Paste(String)` for text when it is available;

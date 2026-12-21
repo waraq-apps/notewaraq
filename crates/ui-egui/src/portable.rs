@@ -4,7 +4,7 @@ use crate::{
     backstage::{CopyChoice, CopyScope},
     theme::Tokens,
 };
-use notecraft_store::export::Prepared;
+use notewaraq_store::export::Prepared;
 use std::io::{Cursor, Write};
 use std::path::PathBuf;
 
@@ -43,7 +43,7 @@ fn contents(ui: &mut egui::Ui, choice: &mut Choice, mut review: Option<&Prepared
         (CopyScope::Notebook, crate::tl_id!("ui.this_notebook")),
     ] {
         if let Some(node) = choice.selection.node(scope) {
-            let title = notecraft_store::tree::read_node(&node).map(|n| n.title).unwrap_or_default();
+            let title = notewaraq_store::tree::read_node(&node).map(|n| n.title).unwrap_or_default();
             let text = crate::i18n::format_message_id("ui.scope_title", &[("scope", label), ("title", &title)]);
             if ui.radio(choice.selection.scope == scope, text).clicked() && choice.selection.scope != scope {
                 choice.selection.scope = scope;
@@ -114,18 +114,18 @@ fn contents(ui: &mut egui::Ui, choice: &mut Choice, mut review: Option<&Prepared
             egui::ScrollArea::vertical().id_salt("portable-text").max_height(240.0).show(ui, |ui| {
                 for (path, bytes) in review.entries() {
                     let format = match path.file_name().and_then(|s| s.to_str()) {
-                        Some("index.html") => notecraft_model::PageFormat::Html,
-                        Some("index.md") => notecraft_model::PageFormat::Cmgfm,
+                        Some("index.html") => notewaraq_model::PageFormat::Html,
+                        Some("index.md") => notewaraq_model::PageFormat::Cmgfm,
                         _ => continue,
                     };
                     if let Ok(text) = std::str::from_utf8(bytes) {
                         ui.strong(path.to_string_lossy());
                         let body = match format {
-                            notecraft_model::PageFormat::Html => notecraft_formats::html::inner(text),
-                            notecraft_model::PageFormat::Cmgfm => notecraft_formats::frontmatter::split_front(text).1,
+                            notewaraq_model::PageFormat::Html => notewaraq_formats::html::inner(text),
+                            notewaraq_model::PageFormat::Cmgfm => notewaraq_formats::frontmatter::split_front(text).1,
                         };
-                        let (blocks, _) = notecraft_formats::boxes::read(format, &body);
-                        ui.label(notecraft_formats::render::blocks_to_text(&blocks));
+                        let (blocks, _) = notewaraq_formats::boxes::read(format, &body);
+                        ui.label(notewaraq_formats::render::blocks_to_text(&blocks));
                     }
                 }
             });

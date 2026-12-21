@@ -9,7 +9,7 @@
 //! its position among the page's blocks.
 //!
 //! Nothing is written into the text itself. A justified Arabic paragraph is stretched by
-//! kashida when it is drawn (`notecraft_text::kashida`), and the tatweels live only in
+//! kashida when it is drawn (`notewaraq_text::kashida`), and the tatweels live only in
 //! the drawing: the page file keeps the words the writer typed, so another program reading
 //! the Markdown sees plain sentences and a page saved and reopened comes back the same.
 //!
@@ -30,7 +30,7 @@ const MAX_BLOCKS: usize = 500;
 /// words; `docs/rtl-in-word-and-onenote.md` has the comparison.
 ///
 /// What each one allows is typography, not page data, so it is decided in
-/// `notecraft_text::kashida` and not here.
+/// `notewaraq_text::kashida` and not here.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Strength {
     /// The fewest kashidas: only the joins that take elongation best, and one apiece. A

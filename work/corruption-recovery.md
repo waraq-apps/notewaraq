@@ -5,7 +5,7 @@ Date: 2026-10-24
 
 ## Requirement
 
-Old notes may contain malformed or partially written content. NoteCraft must tolerate these notes
+Old notes may contain malformed or partially written content. NoteWaraq must tolerate these notes
 where safe, avoid crashing, and never silently rewrite them.
 
 ## Load outcomes

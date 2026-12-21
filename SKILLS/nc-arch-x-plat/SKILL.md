@@ -1,6 +1,6 @@
 ---
 name: nc-arch-x-plat
-description: NoteCraft's cross-platform design rule. Branch the code so every platform uses what it does best; never reduce the app to the features all platforms share. Covers platform boundaries, per-platform backends, missing-feature handling, and how each backend is tested.
+description: NoteWaraq's cross-platform design rule. Branch the code so every platform uses what it does best; never reduce the app to the features all platforms share. Covers platform boundaries, per-platform backends, missing-feature handling, and how each backend is tested.
 license: MIT
 metadata:
   version: "0.0.20261025"
@@ -19,7 +19,7 @@ notifications, paths, or installers.
 
 ## The philosophy: union, not intersection
 
-- **Union.** NoteCraft gives each platform the best behaviour that platform offers. A feature that
+- **Union.** NoteWaraq gives each platform the best behaviour that platform offers. A feature that
   Windows does well is built for Windows, even if macOS or Linux do it differently or not yet.
 - **Not intersection.** We do not shrink the app to the subset that every platform supports. That
   would make the Windows app worse than it could be, and it hides what each platform can do.
@@ -93,12 +93,12 @@ notifications, paths, or installers.
 Shared path tests must be platform-neutral even when they describe a Windows, Linux or macOS
 user-facing location. Do not compare a joined path with a hard-coded string containing the
 separators of one operating system. That makes a valid implementation fail on another runner
-(for example, expecting `C:\\Users\\Ada\\Documents\\NoteCraft` while Linux correctly produces
-`C:\\Users\\Ada/Documents/NoteCraft` for a Windows-looking fixture).
+(for example, expecting `C:\\Users\\Ada\\Documents\\NoteWaraq` while Linux correctly produces
+`C:\\Users\\Ada/Documents/NoteWaraq` for a Windows-looking fixture).
 
 - Build expected paths with `PathBuf::from(...).join(...)` or the equivalent platform-aware API.
 - Keep the semantic assertion identical on every platform: the root is the current user's
-  `Documents/NoteCraft` folder.
+  `Documents/NoteWaraq` folder.
 - Use platform-looking fixture roots only to test parsing or policy; never use their spelling as a
   cross-platform separator expectation.
 - Run the focused test on at least Windows and Linux before claiming the path change is green.

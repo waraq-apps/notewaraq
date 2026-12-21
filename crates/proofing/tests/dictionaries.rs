@@ -1,6 +1,6 @@
 //! The catalog, a Hunspell dictionary and a thesaurus read from files, as the app finds them.
 
-use notecraft_proofing::{Catalog, Personal, Proofer, Source, Status};
+use notewaraq_proofing::{Catalog, Personal, Proofer, Source, Status};
 use std::path::PathBuf;
 
 fn fixtures() -> PathBuf {

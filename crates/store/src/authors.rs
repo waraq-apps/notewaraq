@@ -1,7 +1,7 @@
 //! Who changed a page, for History > Find by Author and Hide Authors (issue #292).
 //!
 //! A page keeps the names of the people who saved changes to it, in its own file beside its
-//! `updated` stamp: `notecraft:authors` and `notecraft:edited-by` metas in HTML, `authors:` and
+//! `updated` stamp: `notewaraq:authors` and `notewaraq:edited-by` metas in HTML, `authors:` and
 //! `edited-by:` in CMGFM front matter. A name is written only by a save made while a name is
 //! set (File > Account, issue #304), and only into the page that save changed. A page nobody
 //! saved with a name keeps none: its author is unknown, and it is never labelled after the
@@ -12,14 +12,14 @@
 //! File > Account says.
 
 use crate::tree::{Node, page_file};
-use notecraft_formats::{frontmatter, html};
-use notecraft_model::{NodeKind, PageFormat};
+use notewaraq_formats::{frontmatter, html};
+use notewaraq_model::{NodeKind, PageFormat};
 use std::path::{Path, PathBuf};
 
 const AUTHORS_KEY: &str = "authors";
-const AUTHORS_META: &str = "notecraft:authors";
+const AUTHORS_META: &str = "notewaraq:authors";
 const LAST_KEY: &str = "edited-by";
-const LAST_META: &str = "notecraft:edited-by";
+const LAST_META: &str = "notewaraq:edited-by";
 
 /// The longest name kept, in characters, and how many names one page keeps.
 pub const MAX_NAME: usize = 64;
@@ -195,7 +195,7 @@ mod tests {
     #[test]
     fn a_save_with_a_name_notes_it_in_both_formats_and_nothing_else_changes() {
         let html =
-            "<!doctype html><html><head><meta name=\"notecraft:updated\" content=\"2026-11-01T09:00:00Z\"></head><body><p>Hi</p></body></html>";
+            "<!doctype html><html><head><meta name=\"notewaraq:updated\" content=\"2026-11-01T09:00:00Z\"></head><body><p>Hi</p></body></html>";
         assert!(read(PageFormat::Html, html).unknown(), "a page nobody saved with a name is unknown");
         let once = note(PageFormat::Html, html, "Ada");
         let twice = note(PageFormat::Html, &once, "Grace");

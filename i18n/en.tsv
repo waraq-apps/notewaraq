@@ -21,7 +21,7 @@
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	A new notebook is a folder in {folder}, with one section and one page inside it.
 @id	ui.a_new_page_in_this_section	A new page in this section
 @id	ui.a_new_section_in_the_chosen_notebook	A new section in the chosen notebook
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	A new spreadsheet beside the page, opened in SheetsWaraq
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	A new spreadsheet beside the page, opened in SheetsWaraq
 @id	ui.a_numbered_list	A numbered list
 @id	ui.a_page_here	A page here
 @id	ui.a_row_above_the_caret_s	A row above the caret's
@@ -30,8 +30,8 @@
 @id	ui.a_table_pick_its_size	A table: pick its size
 @id	ui.a_tag_goes_on_a_line_of_text	A tag goes on a line of text
 @id	ui.a_to_do_box_on_this_line_ctrl_1	A to-do box on this line (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	A tour of NoteWaraq, shown on its own pages. It is added to an empty notebooks folder on the first start; this adds it again, or opens it if it is still here.
-@id	ui.about_notecraft	About NoteWaraq
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	A tour of NoteWaraq, shown on its own pages. It is added to an empty notebooks folder on the first start; this adds it again, or opens it if it is still here.
+@id	ui.about_notewaraq	About NoteWaraq
 @id	ui.accent_accent	Accent: {accent}
 @id	ui.accept	Accept
 @id	ui.add	Add
@@ -123,7 +123,7 @@
 @id	ui.all_of_them_live_in_folder	All of them live in {folder}
 @id	ui.always_on_top	Always on top
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	An equation, written in TeX: pick one to start from
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	App preferences reset. Restart NoteWaraq to apply every default.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	App preferences reset. Restart NoteWaraq to apply every default.
 @id	ui.appearance	Appearance
 @id	ui.append_link	Append link
 @id	ui.application_preferences	Application preferences
@@ -212,8 +212,8 @@
 @id	ui.bullets	Bullets
 @id	ui.cancel	Cancel
 @id	ui.cancel_import	Cancel import
-@id	ui.cannot_open_gridcraft_error	Cannot open SheetsWaraq: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	Cannot open the table in SheetsWaraq: {error}
+@id	ui.cannot_open_sheetswaraq_error	Cannot open SheetsWaraq: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	Cannot open the table in SheetsWaraq: {error}
 @id	ui.cannot_read_the_picture_error	Cannot read the picture: {error}
 @id	ui.cannot_save_the_pasted_picture_error	Cannot save the pasted picture: {error}
 @id	ui.cannot_write_name_error	Cannot write {name}: {error}
@@ -231,7 +231,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Choose a section to see its pages.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Choose a symbol to insert at the caret
 @id	ui.choose_how_to_insert_a_picture	Choose how to insert a picture
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Choose what NoteWaraq records locally. Nothing is uploaded automatically.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	Choose what NoteWaraq records locally. Nothing is uploaded automatically.
 @id	ui.chosen_for_this_page	chosen for this page
 @id	ui.circle	Circle
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Clear all local telemetry sessions and exported telemetry ZIP files?
@@ -266,7 +266,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	Contact
 @id	ui.convert	Convert
-@id	ui.convert_to_gridcraft_2	Convert to\nSheetsWaraq
+@id	ui.convert_to_sheetswaraq_2	Convert to\nSheetsWaraq
 @id	ui.copied	Copied
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Copies the file and inserts one picture for each printed page.
 @id	ui.copy	Copy
@@ -395,7 +395,7 @@
 @id	ui.green	Green
 @id	ui.green_2	green
 @id	ui.grey	grey
-@id	ui.gridcraft_is_not_installed	SheetsWaraq is not installed
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq is not installed
 @id	ui.help	Help
 @id	ui.hide	Hide
 @id	ui.hide_everything_but_the_page	Hide everything but the page
@@ -483,7 +483,7 @@
 @id	ui.local_diagnostics	Local diagnostics
 @id	ui.local_diagnostics_and_usage	Local diagnostics and usage
 @id	ui.logging_folder_folder	Logging folder: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logs and telemetry stay on this device. NoteWaraq does not send them automatically.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	Logs and telemetry stay on this device. NoteWaraq does not send them automatically.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Make Subpage
 @id	ui.make_the_page_larger	Make the page larger
@@ -528,12 +528,12 @@
 @id	ui.name_2	Name
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} is not built yet. See the roadmap for what is coming.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} is now a file in this page's folder
-@id	ui.name_is_open_in_gridcraft	{name} is open in SheetsWaraq
+@id	ui.name_is_open_in_sheetswaraq	{name} is open in SheetsWaraq
 @id	ui.name_not_used_by_the_page	{name}: not used by the page
 @id	ui.narrow	Narrow
 @id	ui.narrow_ruled	Narrow ruled
-@id	ui.new_gridcraft_spreadsheet	New SheetsWaraq Spreadsheet
-@id	ui.new_gridcraft_spreadsheet_not_installed	New SheetsWaraq Spreadsheet (not installed)
+@id	ui.new_sheetswaraq_spreadsheet	New SheetsWaraq Spreadsheet
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	New SheetsWaraq Spreadsheet (not installed)
 @id	ui.new_notebook	New notebook
 @id	ui.new_notebook_2	New notebook...
 @id	ui.new_page	New page
@@ -555,7 +555,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	No notebooks yet. Use "New notebook".
 @id	ui.no_pages_in_this_section_yet	No pages in this section yet.
 @id	ui.no_pages_match	No pages match.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	No saved versions yet. NoteWaraq keeps a copy when the page changes.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	No saved versions yet. NoteWaraq keeps a copy when the page changes.
 @id	ui.none	None
 @id	ui.normal_view	Normal\nview
 @id	ui.not_built	Not built
@@ -584,11 +584,11 @@
 @id	ui.notebooks_folder_folder	Notebooks folder: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Notebooks you open will appear here.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq found an attachment that is not referenced by this page:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq found an attachment without its generated icon:
-@id	ui.notecraft_ruled	NoteWaraq ruled
-@id	ui.notecraft_squares	NoteWaraq squares
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq found an attachment that is not referenced by this page:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq found an attachment without its generated icon:
+@id	ui.notewaraq_ruled	NoteWaraq ruled
+@id	ui.notewaraq_squares	NoteWaraq squares
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notes as plain folders. Open a page, or create a notebook to start.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Nothing at {path}: the link points to a page or file that is not there
 @id	ui.nothing_here_can_show_this_kind_of_file	Nothing here can show this kind of file.
@@ -602,7 +602,7 @@
 @id	ui.office_text_inspection	Office text inspection
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	One tree of notebooks
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	Online notebooks: not built. Point NoteWaraq at a folder your sync tool already watches and it is the same thing.
+@id	ui.onedrive_and_sharepoint_not_built_point_notewaraq_at_584930dc1b	Online notebooks: not built. Point NoteWaraq at a folder your sync tool already watches and it is the same thing.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Online notebooks are not built. A notebook in a folder your sync tool watches is synced by it.
 @id	ui.only_a_list_item_can_be_indented	Only a list item can be indented
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Only open it if you trust the file and the person who created it.
@@ -720,7 +720,7 @@
 @id	ui.replay	Replay
 @id	ui.reset_app_preferences	Reset app preferences
 @id	ui.reset_app_preferences_2	Reset app preferences…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	Reset NoteWaraq's saved preferences to their built-in defaults?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	Reset NoteWaraq's saved preferences to their built-in defaults?
 @id	ui.reset_preferences	Reset preferences
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Reset themes, layout, ribbon choices, and other saved NoteWaraq preferences to their defaults.
 @id	ui.restore	Restore
@@ -806,7 +806,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Text run direction
-@id	ui.thank_you_for_trying_notecraft	Thank you for trying NoteWaraq!
+@id	ui.thank_you_for_trying_notewaraq	Thank you for trying NoteWaraq!
 @id	ui.that_file_has_nothing_in_it_to_put_back	That file has nothing in it to put back
 @id	ui.that_file_is_not_in_this_page_s_folder	That file is not in this page's folder
 @id	ui.that_is_not_something_a_page_can_hold	That is not something a page can hold
@@ -818,7 +818,7 @@
 @id	ui.the_file_could_not_be_opened_error	The file could not be opened: {error}
 @id	ui.the_file_is_gone	The file is gone
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	The file is removed from disk. Undo does not bring a file back.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	The file is safe. NoteWaraq can append a link to it at the end of the page.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	The file is safe. NoteWaraq can append a link to it at the end of the page.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	The file was not attached: the attach command returned an unexpected result.
 @id	ui.the_folder_could_not_be_opened_error	The folder could not be opened: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	The format is set when the page is created
@@ -826,7 +826,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	The last tool stays on the rack
 @id	ui.the_notebook_could_not_be_deleted_error	The notebook could not be deleted: {error}
 @id	ui.the_notebook_or_section_setting	the notebook or section setting
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	The original file is still safe. NoteWaraq can regenerate the icon beside it.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	The original file is still safe. NoteWaraq can regenerate the icon beside it.
 @id	ui.the_page_beside_the_notebooks	The page beside the notebooks
 @id	ui.the_page_is_colour	The page is {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	The page is the theme's own colour
@@ -857,7 +857,7 @@
 @id	ui.this_is_the_last_page	This is the last page
 @id	ui.this_notebook_s_recycle_bin_is_empty	This notebook's recycle bin is empty.
 @id	ui.this_page	This page
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	This page holds markup NoteWaraq does not edit yet, so it is shown as it reads.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	This page holds markup NoteWaraq does not edit yet, so it is shown as it reads.
 @id	ui.this_page_reads_left_to_right	This page reads left to right
 @id	ui.this_page_reads_right_to_left	This page reads right to left
 @id	ui.this_paragraph_decides_from_its_own_first_letter	This paragraph decides from its own first letter
@@ -897,7 +897,7 @@
 @id	ui.undo_stroke	Undo\nstroke
 @id	ui.unread	Unread
 @id	ui.updated_the_welcome_notebook	Updated the welcome notebook
-@id	ui.use_notecraft_s_own_title_bar	Use NoteWaraq's own title bar
+@id	ui.use_notewaraq_s_own_title_bar	Use NoteWaraq's own title bar
 @id	ui.use_the_system_title_bar	Use the system title bar
 @id	ui.version_version_alpha	Version {version} (alpha)
 @id	ui.very_large	Very large
@@ -906,7 +906,7 @@
 @id	ui.views	Views
 @id	ui.warn	warn
 @id	ui.web_site_to_visit	Web site to visit
-@id	ui.welcome_to_notecraft	Welcome to NoteWaraq
+@id	ui.welcome_to_notewaraq	Welcome to NoteWaraq
 @id	ui.what_should_happen_to_this_file	What should happen to this file?
 @id	ui.what_to_add	What to add
 @id	ui.wide	Wide
@@ -914,7 +914,7 @@
 @id	ui.window	Window
 @id	ui.write_anywhere_on_the_page	Write anywhere on the page
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	Write the drawing again with no pen readings in it, for sending on
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	Write the table out and open it in SheetsWaraq
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	Write the table out and open it in SheetsWaraq
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	Yellow
@@ -996,7 +996,7 @@
 @id	ui.insert_space_how	Drag down where you want more room, or up to take room away. Esc puts the tool down.
 @id	ui.pen_keys_typing	Typing (Alt+0)
 @id	ui.pen_keys_picked	Pen {number} (Alt+{number})
-@id	ui.spreadsheet_gridcraft_is_not_installed	Spreadsheet: SheetsWaraq is not installed
+@id	ui.spreadsheet_sheetswaraq_is_not_installed	Spreadsheet: SheetsWaraq is not installed
 @id	ui.redo_stroke	Redo\nstroke
 @id	ui.put_back_the_stroke_undo_stroke_took_back	Put back the stroke Undo stroke took back
 @id	ui.version_and_updates	Version and updates
@@ -1359,8 +1359,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	No sound from the microphone yet. Check that the right microphone is selected and not muted.
 @id	voice.no_speech_was_recognized_7ff9a913	No speech was recognized.
 @id	voice.not_found_475c8486	Not found
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq can't hear your microphone. Check that it is connected and not muted, that the right one is chosen in Dictation setup, and that {system} lets desktop apps use it.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq couldn't save the page, so it won't add dictated words to it yet.
+@id	voice.notewaraq_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq can't hear your microphone. Check that it is connected and not muted, that the right one is chosen in Dictation setup, and that {system} lets desktop apps use it.
+@id	voice.notewaraq_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq couldn't save the page, so it won't add dictated words to it yet.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	Open a page to dictate into.
 @id	voice.open_system_microphone_settings_11e3ebb5	Open {system} microphone settings
 @id	voice.page_view_6a49efac	Page view

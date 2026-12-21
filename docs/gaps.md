@@ -21,23 +21,23 @@ Playground hosts with the Files API continue using their existing persistence pa
 The Android app (`android/`, from 2026-11-13) runs the same window as the desktop in an APK
 built by the Packaging workflow. What it does not do yet, each said in the window where it shows:
 
-- **Fingers and pens.** winit 0.30 gave every Android touch a force, so NoteCraft took every
+- **Fingers and pens.** winit 0.30 gave every Android touch a force, so NoteWaraq took every
   finger for a pen: a tap on the page in Type picked up the pen (issue #665). The vendored winit
-  (`vendor/winit/NOTECRAFT.md`) now gives a force only to a stylus or its eraser end, and cancels
+  (`vendor/winit/NOTEWARAQ.md`) now gives a force only to a stylus or its eraser end, and cancels
   a contact Android marks as a palm. Checked by build and unit test, not yet on a device.
 - **Checked on an emulator, not yet on a phone.** On 2026-12-03 the x86_64 APK ran on an
   Android 15 emulator (`android/smoke.sh`): install, launch, the first-use wizard, the Welcome
   notebook and typing into a title passed. The check that a typed title is still there after
-  NoteCraft is stopped and reopened failed and is not yet explained. The arm64 APK starts there
+  NoteWaraq is stopped and reopened failed and is not yet explained. The arm64 APK starts there
   through ARM translation. No physical phone or pen was tried; the Packaging workflow's
   `android-smoke` job runs the same check, and does not yet hold back a release.
 - **Folders are browsed in the window, not with Android's pickers.** Open, Import, Change
-  notebooks folder, Add file or picture and Print out list folders in NoteCraft's own browser
+  notebooks folder, Add file or picture and Print out list folders in NoteWaraq's own browser
   (`crates/ui-egui/src/browse.rs`, issues #636, #657). Folders outside the app's storage (a
   Syncthing or cloud folder) need "All files access" (Android 11 and later) or the storage
   permission (8 to 10), which the browser asks for. Saving to a chosen place (a picture, a PDF,
   diagnostics, a backup or copy folder) still shows "Android cannot show this file dialog yet".
-  Android's own pickers return `content://` addresses, which NoteCraft cannot read as folders.
+  Android's own pickers return `content://` addresses, which NoteWaraq cannot read as folders.
 - **The system clipboard holds text and HTML** (issue #671), through the Java activity. Pictures
   can be pasted from it, not copied to it. Ctrl shortcuts from a hardware keyboard depend on the
   vendored winit's modifier report, which was not tried on a device.
@@ -80,7 +80,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Ctrl+A, Ctrl+C, Ctrl+X and Ctrl+V reach the words**, from 2026-10-19. None of them was
   bound anywhere in the window before that: a left-to-right paragraph is an egui text box
   and egui answered them by itself, so the gap only showed where egui was not drawing. That
-  is a lot of places. In a right-to-left paragraph, which NoteCraft draws itself, Ctrl+C did
+  is a lot of places. In a right-to-left paragraph, which NoteWaraq draws itself, Ctrl+C did
   nothing and Ctrl+A selected nothing. A selection spanning paragraphs belongs to no text
   box, so neither did it. And nothing at all answered paste: boxes answer Ctrl+C and Ctrl+X
   in `containers.rs`, no key answered Ctrl+V, so a box that had been copied could not be
@@ -91,12 +91,12 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   to the whole page, as OneNote's does (issue #536); the status line says which is selected.
 
 - **Import is not finished.** It is a requirement, and the scope is import only
-  (owner's decision, 2026-10-17). `notecraft-cli import onenote` turns a folder of `.one`
+  (owner's decision, 2026-10-17). `notewaraq-cli import onenote` turns a folder of `.one`
   section files into notebooks, section groups, sections, pages and sub-pages, with pictures
   and attachments, in HTML or CommonMark + GFM. It was run on 443 real backup files (see
   `docs/research/onenote-file-format/real-files.md`). Notebook and section colors are read from
   `.onetoc2` when available and section colors from `.one` metadata; arbitrary source colors
-  map lossily to NoteCraft's named palette. A `.onepkg` package, given on its own or found in
+  map lossily to NoteWaraq's named palette. A `.onepkg` package, given on its own or found in
   the folder, is unpacked (LZX or MSZIP cabinet) into a temporary folder named after it and
   imported as a notebook of that name. A package's names are checked so nothing is written
   outside that folder. The window's Import notebook folder and Import File use the same reader
@@ -148,10 +148,10 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   Bold and italic faces are not loaded. Windows and macOS discovery have not been tested on
   those platforms. Browser local-font permission and access are not implemented.
 - **Add Font does not register fonts with the operating system on Windows.** Font files chosen with Add Font are copied into the
-  user's fonts folder (`%LOCALAPPDATA%\Microsoft\Windows\Fonts` on Windows, `~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux). NoteCraft reads that folder
+  user's fonts folder (`%LOCALAPPDATA%\Microsoft\Windows\Fonts` on Windows, `~/Library/Fonts` on macOS, `~/.local/share/fonts` on Linux). NoteWaraq reads that folder
   and lists the fonts, but Windows and other applications do not see them until each font is also
   registered under `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts` and announced to the system.
-  A page that uses such a font draws it in NoteCraft and falls back to another font in WordCraft or a browser.
+  A page that uses such a font draws it in NoteWaraq and falls back to another font in WordWaraq or a browser.
   Registration is not implemented on any platform. The add-font control is desktop only (Windows, macOS, Linux).
 - **Font size is in progress.** The ribbon can size a selected line, text in a selected
   container, safely mapped selections within or across paragraphs, or text typed at a plain
@@ -191,9 +191,9 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Rule lines are a window setting, not a page setting.** View, Rule Lines draws none, lines
   or squares behind every page, and the choice is remembered; the page itself carries no
   setting, so it does not travel with the notebook.
-- **Authors and the account (issues #292, #304).** NoteCraft has no online accounts.
+- **Authors and the account (issues #292, #304).** NoteWaraq has no online accounts.
   File > Account says so, and keeps one thing: a name, in the settings, that every save
-  made with it notes in the page it changed (`notecraft:authors` and `notecraft:edited-by`
+  made with it notes in the page it changed (`notewaraq:authors` and `notewaraq:edited-by`
   metas in HTML, `authors:` and `edited-by:` in CMGFM front matter), in the same write as the
   words. A page no save with a name has changed keeps none and is "unknown author"; nothing is
   labelled after the fact. History > Find by Author lists the names in the open notebooks
@@ -207,7 +207,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   will go on the page, and inserts the one picked as ordinary lines: the title, when, where,
   the link (web addresses only), the organizer, who was asked, whether it repeats, and the
   agenda. A UTC time is shown on the person's clock; a time on a named zone's clock is shown
-  as written with the zone's name, because NoteCraft has no zone database to move it; a
+  as written with the zone's name, because NoteWaraq has no zone database to move it; a
   whole-day event shows its days. Repeats are laid out for daily, weekly (with weekdays),
   monthly (by date) and yearly rules with intervals, counts, end dates and taken-out days;
   any other rule shows the meeting on its first day and says so. **Not built:** reading a
@@ -216,7 +216,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Follow-up Task (issue #551)**, in Home > Tags, makes a task from the words selected, or the
   caret's line, as OneNote's Outlook Tasks does: due today from the button, or Tomorrow, This
   Week (Friday), Next Week (next Friday), No Date or a day typed in from its menu. The task is
-  shown for review first (title, due day, notes, and the `notecraft:` link back to the page,
+  shown for review first (title, due day, notes, and the `notewaraq:` link back to the page,
   which can be left out), then written as a calendar task file (`.ics`, a `VTODO`) and opened in
   the task list the system has for such files, or saved in a folder the person picks. The page
   and its To Do tags are not changed, and no account is needed. **Not built:** creating the
@@ -248,11 +248,11 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   the page changes, in either page format. Its Proofing group (issues #276 and #524) has
   Spelling (F7): a pane beside the page lists the words spelt wrong in reading order, table
   cells included, and underlines them in red; for the word chosen it offers corrections with
-  Change, Change All, Ignore (until NoteCraft closes) and Add to Dictionary (kept in
+  Change, Change All, Ignore (until NoteWaraq closes) and Add to Dictionary (kept in
   `dictionary.txt` beside the settings), and the page's menu over such a word offers the same.
   Code, maths, pictures, web and file addresses, words with digits and words in capitals are not
   checked, and words in another script than the proofing language's are counted, not marked.
-  Language picks the proofing language, kept apart from NoteCraft's own language; Automatic
+  Language picks the proofing language, kept apart from NoteWaraq's own language; Automatic
   follows the system's. The words come from the Windows spell checker on Windows, and from
   Hunspell dictionaries on every platform (the system's folders, LibreOffice's on Windows, and
   the person's own `dictionaries` folder beside the settings, which Add Dictionaries opens). A
@@ -264,7 +264,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   page's places there are not lit. **Not built:** marks while the pane is shut
   (check as you type), a language per paragraph or per page, the page title, grammar, the
   macOS and Android spell checkers (Hunspell dictionaries work there), a thesaurus from the
-  operating system, and dictionaries bundled with NoteCraft. Missing tab: Help. Other controls that are not built
+  operating system, and dictionaries bundled with NoteWaraq. Missing tab: Help. Other controls that are not built
   say so rather than doing nothing. In a narrow window (docked to the side, a phone) the room
   round each tab name closes first, and the names that still do not fit are under More tabs
   (»), the tab in hand always on the strip.
@@ -307,7 +307,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   moved nothing, and setting a page of Arabic to left to right moved nothing either. The
   order is now the paragraph's own mark, then the page, then the paragraph's first strong
   letter, which is what `dir` on a containing element does in a browser and what a section
-  direction does in Word. `notecraft_model::direction_in` is the rule and
+  direction does in Word. `notewaraq_model::direction_in` is the rule and
   `crates/ui-egui/tests/rtl_quality.rs` measures it through the page painter. What is still
   missing: the window is not mirrored (the tree stays on the left whatever the page says),
   and the isolates the Run buttons write are kept in the file but not yet honoured when the
@@ -391,7 +391,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   `crates/ui-egui/tests/rtl_quality.rs` measures this and five other things a writer of
   Arabic would notice. **Not built:** a triple click that takes the line, and sorting names
   by Arabic collation rather than by code point.
-- **Each word of a right-to-left line is placed by NoteCraft.** egui lays the letters of an
+- **Each word of a right-to-left line is placed by NoteWaraq.** egui lays the letters of an
   Arabic or Hebrew word out the right way, but puts the next word to the right of the one
   before it, so a line of them came out with its words backwards; the owner read one on
   2026-10-19 and said so. `bidi.rs` draws each word on its own and places them from the
@@ -402,7 +402,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   most visible instance left, because it is on screen all the time. Anywhere else that hands
   a whole string to `Painter::text` still has the fault; `line_at` is the fix, and
   `crates/ui-egui/tests/rtl_quality.rs` measures both halves of it.
-- **The caret in a right-to-left line is NoteCraft's own, and it is new.** egui cannot place
+- **The caret in a right-to-left line is NoteWaraq's own, and it is new.** egui cannot place
   one there (`crates/ui-egui/tests/arabic_layout.rs` measures why: it counts glyphs where it
   means characters), so a line with Arabic in it is drawn by `crates/ui-egui/src/bidi.rs` and
   written in with a caret of ours: parley says which character a click landed on and which
@@ -425,7 +425,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **The caret is egui's, not ours.** Each block is an egui text box, so there is no caret of
   our own across blocks: no caret movement by visible step in mixed text. A selection may
   span blocks now (see above), but it is kept beside the caret rather than by it, and while
-  one is open the page stops being text boxes altogether. The sibling WordCraft owns its whole text pipeline (shaping, line boxes,
+  one is open the page stops being text boxes altogether. The sibling WordWaraq owns its whole text pipeline (shaping, line boxes,
   hit testing) and gets this right; matching a mature editor means a text crate of our own
   over parley or the same house stack. Decision pending.
 - **Printing draws pictures of the sheets.** File > Print and Ctrl+P lay the page, or every page of
@@ -455,10 +455,10 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   it stays ink.
 - **The clipboard carries text, HTML and pictures, through one boundary.** A copied selection
   is one logical clipboard item: rich-text clients receive HTML with headings, marks, links,
-  lists and tables; plain-text clients receive readable text without Markdown syntax. NoteCraft
+  lists and tables; plain-text clients receive readable text without Markdown syntax. NoteWaraq
   reads HTML before falling back to plain text, and a picture on the clipboard is pasted as a
   file beside the page. The shared `arboard` writer keeps clipboard ownership alive on X11 and
-  Wayland, and enables Wayland data-control. Not built yet: RTF output and paste, NoteCraft's own
+  Wayland, and enables Wayland data-control. Not built yet: RTF output and paste, NoteWaraq's own
   page format on the clipboard, URL and other registered formats, copy-as-image for selected
   visual blocks, and paste of copied file lists. Those need the Windows clipboard API; see
   [ADR 0001](adr/0001-clipboard-boundary.md).
@@ -483,9 +483,9 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Table column widths and justification are still on a metadata line.** The boxes of a page are
   elements in its text, but the widths a table's columns were dragged to (and the alignment and
   shading its cells were given) are kept in the head
-  (`notecraft:columns`) or the front matter (`columns:`), and which paragraphs are justified in the
-  same way (`notecraft:justify`, `justify:`), so the same disconnect remains for both: another
-  program does not see them, and a page whose blocks are rearranged outside NoteCraft may find a
+  (`notewaraq:columns`) or the front matter (`columns:`), and which paragraphs are justified in the
+  same way (`notewaraq:justify`, `justify:`), so the same disconnect remains for both: another
+  program does not see them, and a page whose blocks are rearranged outside NoteWaraq may find a
   number against the wrong block. The code view does show them, because it shows the page file's
   head. The reasoning, and what the alternatives cost, is in
   [page-model.md](dom_serialization/page-model.md) section 2.
@@ -500,7 +500,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   stretching is measured in the paragraph's own type, so a line with a run of code or maths in it
   may stop a little short of the column. A kashida also comes only in whole tatweels, because the
   bundled face has no `JSTF` table or elongation axis; `crates/text/src/kashida.rs` says so.
-- **A drawing in the code view** is drawn, not shown as a wall of numbers: NoteCraft's own
+- **A drawing in the code view** is drawn, not shown as a wall of numbers: NoteWaraq's own
   painter draws the strokes to fit the room, says how many there are, and Show the code puts
   the SVG one click away.
 - **The code view** is the page's folder as it is: every file of the page down the left, the one
@@ -538,13 +538,13 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   its pictures, Select, Order, Move and Resize.
 - **Copy Link to Paragraph** (issue #530) is on the page's menu, for the paragraph it was opened
   over. The paragraph's id is kept in the page's own head (`anchors`) and follows the paragraph
-  when NoteCraft saves the page, through edits above it and moves; a paragraph moved by another
+  when NoteWaraq saves the page, through edits above it and moves; a paragraph moved by another
   program is found again by its words. A link whose paragraph is gone opens the page at its top
   and says so. Not built: a link to a cell inside a table, a box's own menu entry, and finding a
   paragraph whose words were changed elsewhere as well as moved.
 - **Linked Notes** (issue #522) ties each paragraph written while a session runs to a source the
-  person names (a web address, a file or a NoteCraft page); the pane lists the page's linked
-  paragraphs and opens their sources. NoteCraft does not watch other programs, so nothing is
+  person names (a web address, a file or a NoteWaraq page); the pane lists the page's linked
+  paragraphs and opens their sources. NoteWaraq does not watch other programs, so nothing is
   linked that was not chosen, and the paragraphs carry no mark in the page's margin yet.
 - **Password-protected sections** (issue #523) are sealed whole while locked. While one is
   unlocked its files are ordinary files on disk, readable by any program; a page deleted from it
@@ -560,7 +560,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   own groups cannot be moved or hidden yet. A group goes after the tab's own groups.
 - **Spoken-word search** (issue #550) searches the timed lines of transcripts approved with
   Insert > Transcribe, once the search box's Spoken words is turned on (setting `audio_search`).
-  NoteCraft has no player that can start a recording part way through, so a result opens the
+  NoteWaraq has no player that can start a recording part way through, so a result opens the
   page at the line said at that time, with the recording's link above it. A recording with no
   timed transcript is counted and named but not searched; nothing transcribes it on its own. The
   pinned search pane does not list spoken results yet.
@@ -581,8 +581,8 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   total. A page that would exceed the preview's image limits can still be opened in its usual
   app, but is not rendered automatically.
 - **Live captions** (issue #300) caption the microphone chosen in the bar, recognised on this
-  computer by the Whisper program that comes with NoteCraft (or the one chosen for dictation).
-  Sound that NoteCraft or other programs play is not captioned: nothing records the computer's own
+  computer by the Whisper program that comes with NoteWaraq (or the one chosen for dictation).
+  Sound that NoteWaraq or other programs play is not captioned: nothing records the computer's own
   output. Words appear a few seconds after they are said, because the recogniser reads the stretch
   heard so far every five seconds; a stretch is at most a minute, and the next starts at once. The
   browser and Android versions have no captions, and a build without the `voice` feature cannot
@@ -599,7 +599,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Paper and page colour are the page's own.** Format Background on Draw or View gives
   the open page its rule lines or squares and a pale colour behind the words. View's
   Page colour opens the same colour palette directly, including No colour. Both choices are
-  written into that page's head (`notecraft:paper`, `notecraft:page-color`), so a page
+  written into that page's head (`notewaraq:paper`, `notewaraq:page-color`), so a page
   keeps them and another page is not touched. The window's own rule-lines setting stays as
   what a page with none of its own is drawn on. **Not built:** a rule line colour, and
   "always create pages with rule lines".
@@ -617,7 +617,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Copy link to page**, **to section** and **to notebook** are on the tree's menus, as in OneNote
   (a section's tab in the Tabs layout has its section's menu too). A section's or notebook's link
   opens it at the page last open there, else its first page. The link
-  names the page from the notebooks folder down (`notecraft:/book/section/page`), because
+  names the page from the notebooks folder down (`notewaraq:/book/section/page`), because
   a relative link would depend on the page it is pasted into, which nobody knows when the
   link is copied. It is copied as a Markdown link with the page's name, so pasting it into
   a page gives words to click, and clicking opens the page. A link of this kind cannot
@@ -629,7 +629,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   left exactly as it is, so the code view still shows it and another program still sees a
   page with a heading. Renaming moves both, as it did before.
 - **The demo notebook** ships pictures and handwriting: every language's welcome page opens with
-  the NoteCraft banner in that language, and the page about pictures and files carries a real
+  the NoteWaraq banner in that language, and the page about pictures and files carries a real
   `ink.svg`, drawn by the demo builder with the same crate the pen uses. The banner's words are in
   the picture only where the script needs no shaping; Arabic, Persian, Urdu, Hindi and Hebrew get
   the wordmark, and every language carries the line as words under it, which reads correctly and
@@ -641,13 +641,13 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   page rubbed clean loses it. The folder is what decides: the page's own text names every
   ink file beside it and names none that is gone, checked when the page opens and after
   every change to it, so a drawing cannot be left unnamed by deleting the line that named
-  it. An SVG counts as ink because it carries NoteCraft's namespace, not because of its
+  it. An SVG counts as ink because it carries NoteWaraq's namespace, not because of its
   name, so a picture of your own in the page's folder is never adopted as a drawing. The folder is what decides: the page's own text names every
   ink file beside it and names none that is gone, checked when the page opens and after
   every change to it, so a drawing cannot be left unnamed by deleting the line that named
-  it. An SVG counts as ink because it carries NoteCraft's namespace, not because of its
+  it. An SVG counts as ink because it carries NoteWaraq's namespace, not because of its
   name, so a picture of your own in the page's folder is never adopted as a drawing. It is SVG that also carries the pen's own readings in our
-  namespace, so NoteCraft can change a stroke later while anything else sees the picture.
+  namespace, so NoteWaraq can change a stroke later while anything else sees the picture.
   Built: the Draw tab; five nibs (pen, pencil, fountain pen, brush pen, highlighter); a
   rack the owner arranges, with Add, a right-click menu, a Modify Tool editor for colour
   and thickness, and the whole rack remembered between runs; a pressure sensitivity wedge;
@@ -721,7 +721,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   tool editor; replaying only selected ink. Pressure is real and measured on Windows (hardest 0.930 over 1223
   readings, 2026-10-18); on macOS, Linux and Wayland winit drops the tablet fields, so a
   pen there draws at full pressure like a mouse, and tilt and the eraser end are on no
-  platform. `cargo run -p notecraft --example pen_check` shows what a pen reports.
+  platform. `cargo run -p notewaraq --example pen_check` shows what a pen reports.
 - **Tables are edited cell by cell**: click a cell to write in it, Tab walks along the row
   and on to the next and grows a row off the end, Escape leaves. While the caret is in a
   table the ribbon offers a Table tab, as Office does for the thing in hand: rows and
@@ -733,7 +733,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   only that one; the page keeps the choice with the column widths (below). A column is a fixed width and
   stays that width when the box around it is resized, the way OneNote's does; a border
   dragged sideways changes the column to its left, and the page keeps the widths beside
-  the arrangement of its boxes (`notecraft:columns`), because neither CommonMark nor an
+  the arrangement of its boxes (`notewaraq:columns`), because neither CommonMark nor an
   HTML table that must match it has anywhere to put them. The Insert
   tab's Table button opens OneNote's size picker, where the pointer runs over a grid and
   names the size it would make. The Alignment group lines up the words of the caret's cell,
@@ -750,7 +750,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   into the first, in reading order with a space between, so none are lost, and the others are
   left empty. Split Cells makes it its cells again and leaves the words in the first. Both are
   one Undo step. The page keeps a merged cell on the same line as the widths
-  (`block+row.column=RxC`), so both formats carry it and an older NoteCraft reads past it; it
+  (`block+row.column=RxC`), so both formats carry it and an older NoteWaraq reads past it; it
   grows and shrinks with rows and columns put in or taken out inside it. A merged cell's words
   sit in its first row, which is as tall as they need; sorting splits a cell merged across rows
   (its words stay in its first cell) and keeps one merged along its row with that row. Sort Ascending
@@ -759,14 +759,14 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   A row has no height of its own on purpose: OneNote sizes a row by the text in it and
   offers no handle for one, which Microsoft's own help for OneNote for the web says in so
   many words, so a row here grows and shrinks with its words too. Word's Table Properties
-  can set a height; if NoteCraft ever does, it should be Word's "at least" rule, where
+  can set a height; if NoteWaraq ever does, it should be Word's "at least" rule, where
   content taller than the height still pushes the row down rather than being cut off.
-- **A spreadsheet goes to GridCraft**, the open spreadsheet from the same workshop, where
+- **A spreadsheet goes to SheetsWaraq**, the open spreadsheet from the same workshop, where
   OneNote converts a table to Excel. The Table tab writes the table out as a CSV file
   beside the page and opens it; the Insert tab starts an empty one and links it from the
-  page. Both are greyed when GridCraft is not installed, which is looked for on the PATH
-  and in the folder its installer uses (`%ProgramFiles%\GridCraft` on Windows). Checked
-  against GridCraft 0.8.0 on 2026-10-19: a table with a comma and a quote in it opens in
+  page. Both are greyed when SheetsWaraq is not installed, which is looked for on the PATH
+  and in the folder its installer uses (`%ProgramFiles%\SheetsWaraq` on Windows). Checked
+  against SheetsWaraq 0.8.0 on 2026-10-19: a table with a comma and a quote in it opens in
   the right cells. The table goes out and comes back: Read back
   from it, beside Convert, puts what the spreadsheet holds into the table it came from,
   quotes and commas undone. Nothing watches the file, because a page would be a strange
@@ -791,25 +791,25 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   can put there.
 - **The Insert tab** carries OneNote's groups. Working: tables, a file attachment, a
   picture, a link, the three time stamps, an equation, a symbol picker, insert space, and
-  NoteCraft's own Mermaid diagram. Desktop packages include a Whisper recognizer and model for
+  NoteWaraq's own Mermaid diagram. Desktop packages include a Whisper recognizer and model for
   offline transcription. The user reviews the recording's transcript and inserts editable text
   linked to the audio.
 - **Screen Clipping** (issue #172) runs the computer's own capture tool. On Windows that is the
-  system clipper, and NoteCraft waits for a new clipboard generation. An unchanged clipboard
+  system clipper, and NoteWaraq waits for a new clipboard generation. An unchanged clipboard
   is ignored, but a fresh copy with identical pixels is accepted. Custom clipboard commands
   on systems without a generation counter use picture content to detect changes.
   macOS uses `screencapture -i`. Linux uses the first of GNOME Screenshot,
   Spectacle, grim with slurp, Flameshot, the Xfce screenshooter, maim or scrot found. The
-  button's list sets a capture command of the person's own: with `{file}` NoteCraft reads that
-  file when the command ends, and without it NoteCraft waits for the clipboard. The window
+  button's list sets a capture command of the person's own: with `{file}` NoteWaraq reads that
+  file when the command ends, and without it NoteWaraq waits for the clipboard. The window
   steps aside while an area is picked, unless the system cannot say whether it is minimised.
   The picture goes under the paragraph the caret was in, as a file beside the page, in one
   step Undo takes back. No area, Cancel, bringing the window back, or two minutes with no
   picture leave the page as it was. In a browser or on Android use the system's screenshot
-  tool. NoteCraft on Android cannot paste a screenshot from the system clipboard.
+  tool. NoteWaraq on Android cannot paste a screenshot from the system clipboard.
   **Verified:** synthetic capture commands covered insertion and cancellation. Native
   capture tools and real window minimise/restore were not tested.
-  **Not built:** NoteCraft's own area picker, and browser screen-sharing as a capture source.
+  **Not built:** NoteWaraq's own area picker, and browser screen-sharing as a capture source.
 - **Record Audio and Record Video** (issue #261). Record Audio writes the microphone to a WAV
   file beside the page as it is heard. Builds without microphone support (the `voice` feature)
   say so instead. Record Video runs FFmpeg with the system's camera and microphone, or a
@@ -823,9 +823,9 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   while recording are tied to their moment with Linked Notes' `recording` sources
   (`assets/<name>#t=<seconds>`); opening one in the Linked Notes pane plays the recording from
   there. Clicking a WAV link plays it in a bar with Play, Pause, a position slider and Close;
-  videos open in the system's player. **Not built:** playing video inside NoteCraft, and
+  videos open in the system's player. **Not built:** playing video inside NoteWaraq, and
   recording in a browser or on Android, where the buttons say to use the device's own app.
-- **Stickers** opens a gallery of twelve stickers drawn for NoteCraft (plain SVG shapes,
+- **Stickers** opens a gallery of twelve stickers drawn for NoteWaraq (plain SVG shapes,
   no text; `ATTRIBUTION.md`); the one picked is copied into the page's folder
   (`assets/sticker-<name>.svg`, one file however often it is used) and put under the caret's
   line as a picture 96 points wide, so it moves, resizes, deletes and undoes as any picture
@@ -836,7 +836,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   A section can keep a template its new pages start from, chosen at the foot of the pane
   (issue #519). **Not built:** previews of the templates, and removing a saved template from
   the pane (`page.remove_template` does it). Spreadsheet is
-  available through the existing GridCraft integration when installed.
+  available through the existing SheetsWaraq integration when installed.
   Insert Space is
   OneNote's tool: with it in hand, a drag down the page moves every box and every stroke of
   ink that starts below where the drag began down by as far as it went, and a drag up moves
@@ -854,7 +854,7 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
   the theme's, and a per-word focus.
 - **Font Colour and Text Highlight Colour** (issue #260) on Home colour the selected words, or
   what is typed next at the caret, with ten text colours and six highlights; Automatic and No
-  Colour take them off. The exact `#rrggbb` is kept in both formats as a NoteCraft inline
+  Colour take them off. The exact `#rrggbb` is kept in both formats as a NoteWaraq inline
   `<span style="color: ...; background-color: ...">`; other colour notations from other
   programs (names, `rgb()`) are not read. On screen a colour too faint for the theme is moved
   towards the theme's text colour and a highlight is washed on dark themes; the file keeps the
@@ -881,12 +881,12 @@ narrower than 600 points, on Android, a narrow desktop window or the browser bui
 - **Crashes on one Windows PC are unexplained.** A release build was reported to crash several
   times on a Windows machine with AMD graphics. It was not reproduced: about fifteen runs under
   a debugger (empty folders, a restored session, real use) ended in clean exits, and no panic was
-  logged. One lead, assumed and not confirmed: NoteCraft takes the graphics library's default
-  backends (Vulkan, DirectX 12 and OpenGL), and WordCraft's README documents that also creating
-  an OpenGL instance can crash AMD's driver before the window appears. WordCraft's answer is
-  DirectX 12 only by default; NoteCraft has not made that change. To rule it in or out, set
+  logged. One lead, assumed and not confirmed: NoteWaraq takes the graphics library's default
+  backends (Vulkan, DirectX 12 and OpenGL), and WordWaraq's README documents that also creating
+  an OpenGL instance can crash AMD's driver before the window appears. WordWaraq's answer is
+  DirectX 12 only by default; NoteWaraq has not made that change. To rule it in or out, set
   `WGPU_BACKEND` to `dx12` or `vulkan` before starting (the library reads it; checked in its
-  source, not tested here). `notecraft.log` in `%APPDATA%\NoteCraft` records a panic with its
+  source, not tested here). `notewaraq.log` in `%APPDATA%\NoteWaraq` records a panic with its
   backtrace and the last step reached; see [the README](../README.md#logs).
 - **The installer is built but not yet installed, upgraded or removed on a clean machine.** The
   MSI's contents and properties were checked by unpacking it. The Start menu shortcut, the

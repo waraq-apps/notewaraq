@@ -25,7 +25,7 @@ Bir ayar yalnızca yeni sayfaları değiştirir. Zaten sahip olduğunuz sayfalar
 
 ## Bu sayfanın kaynağına bakın
 
-Sayfanın yanındaki `< >` düğmesine tıklayın. Dosyanın başı, sayfanın kimliğini ve tarihlerini `<meta name="notecraft:...">` etiketleri olarak taşır; bir Markdown sayfası aynısını ön bilgisinde taşır. NoteWaraq yalnızca `<body>` içindekileri düzenler.
+Sayfanın yanındaki `< >` düğmesine tıklayın. Dosyanın başı, sayfanın kimliğini ve tarihlerini `<meta name="notewaraq:...">` etiketleri olarak taşır; bir Markdown sayfası aynısını ön bilgisinde taşır. NoteWaraq yalnızca `<body>` içindekileri düzenler.
 
 Sonraki: [Eşitleme ve yedekleme](../sync-and-backup/).
 

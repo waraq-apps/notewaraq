@@ -186,7 +186,7 @@ mod tests {
 
     #[test]
     fn test_validate_and_read_image_success() {
-        let t = notecraft_store::testing::TempDir::new("imgmenu-valid");
+        let t = notewaraq_store::testing::TempDir::new("imgmenu-valid");
         let page_dir = t.path();
         let assets_dir = page_dir.join("assets");
         fs::create_dir_all(&assets_dir).expect("create assets dir");
@@ -203,7 +203,7 @@ mod tests {
 
     #[test]
     fn test_validate_and_read_image_rejects_unsafe_paths() {
-        let t = notecraft_store::testing::TempDir::new("imgmenu-unsafe");
+        let t = notewaraq_store::testing::TempDir::new("imgmenu-unsafe");
         let page_dir = t.path();
 
         assert!(validate_and_read_image(page_dir, "assets/../outside.png").is_err());
@@ -215,7 +215,7 @@ mod tests {
 
     #[test]
     fn test_validate_and_read_image_missing_file_fails() {
-        let t = notecraft_store::testing::TempDir::new("imgmenu-missing");
+        let t = notewaraq_store::testing::TempDir::new("imgmenu-missing");
         let page_dir = t.path();
         let res = validate_and_read_image(page_dir, "assets/missing.png");
         assert!(res.is_err());

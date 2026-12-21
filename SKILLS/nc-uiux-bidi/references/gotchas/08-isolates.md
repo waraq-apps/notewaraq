@@ -20,13 +20,13 @@ Intention: Keep Arabic in RTL, don't affect surrounding text
 Visual: Hello [Arabic in RTL] World
 ```
 
-## NoteCraft Status
+## NoteWaraq Status
 
 - Run buttons (Isolated menu) write these characters
 - Painter ignores them
 - User is confused: "I marked it isolated, why didn't it work?"
 
-## Wordcraft Status
+## Wordwaraq Status
 
 - Not documented as a known gap
 - Probably not implemented either

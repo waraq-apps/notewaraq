@@ -6,7 +6,7 @@
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
 use egui::{Align2, Sense, Ui, vec2};
-use notecraft_store::tree::Node;
+use notewaraq_store::tree::Node;
 
 /// How a page is laid out, as the person likes it (File > Options). Each default is the window's own
 /// way, so nothing changes for anyone who leaves these alone.
@@ -169,10 +169,10 @@ impl CopyChoice {
         let here = self.here.as_deref()?;
         let want = match scope {
             CopyScope::Page => return Some(here.to_path_buf()),
-            CopyScope::Section => notecraft_model::NodeKind::Section,
-            CopyScope::Notebook => notecraft_model::NodeKind::Notebook,
+            CopyScope::Section => notewaraq_model::NodeKind::Section,
+            CopyScope::Notebook => notewaraq_model::NodeKind::Notebook,
         };
-        here.ancestors().find(|p| notecraft_store::tree::read_node(p).is_some_and(|n| n.kind == want)).map(std::path::Path::to_path_buf)
+        here.ancestors().find(|p| notewaraq_store::tree::read_node(p).is_some_and(|n| n.kind == want)).map(std::path::Path::to_path_buf)
     }
 }
 
@@ -272,7 +272,7 @@ pub fn show(
     copy: &mut CopyChoice,
     account: &mut AccountChoice,
     export: &mut crate::portable::Choice,
-    review: Option<&notecraft_store::export::Prepared>,
+    review: Option<&notewaraq_store::export::Prepared>,
     export_acts: &mut Vec<crate::portable::Act>,
     backups: &mut crate::backups::Choice,
     backup_acts: &mut Vec<crate::backups::Act>,
@@ -410,7 +410,7 @@ fn save_copy_page(ui: &mut Ui, copy: &mut CopyChoice, show_path: &dyn Fn(&std::p
         (CopyScope::Notebook, crate::tl_id!("ui.this_notebook")),
     ] {
         let Some(node) = copy.node(scope) else { continue };
-        let title = notecraft_store::tree::read_node(&node).map(|n| n.title).unwrap_or_default();
+        let title = notewaraq_store::tree::read_node(&node).map(|n| n.title).unwrap_or_default();
         let text = crate::i18n::format_message_id("ui.scope_title", &[("scope", label), ("title", &title)]);
         if ui.radio(copy.scope == scope, text).clicked() {
             copy.scope = scope;
@@ -550,7 +550,7 @@ fn new_page(ui: &mut Ui, folder: &str, t: &Tokens, acts: &mut Vec<Act>) {
     }
     ui.add_space(14.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.somewhere_else")).size(14.0).color(t.strong));
-    ui.label(egui::RichText::new(crate::tl_id!("ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b")).size(11.5).color(t.muted));
+    ui.label(egui::RichText::new(crate::tl_id!("ui.onedrive_and_sharepoint_not_built_point_notewaraq_at_584930dc1b")).size(11.5).color(t.muted));
 }
 
 fn open_page(ui: &mut Ui, recent: &[Node], folder: &str, show_path: &dyn Fn(&std::path::Path) -> String, t: &Tokens, acts: &mut Vec<Act>) {
@@ -684,10 +684,10 @@ fn account_page(ui: &mut Ui, account: &mut AccountChoice, t: &Tokens, acts: &mut
         ui.add(
             egui::TextEdit::singleline(&mut account.typed)
                 .desired_width(ui.available_width().clamp(40.0, 260.0))
-                .char_limit(notecraft_store::authors::MAX_NAME),
+                .char_limit(notewaraq_store::authors::MAX_NAME),
         )
         .labelled_by(name.id);
-        let tidy = notecraft_store::authors::clean(&account.typed);
+        let tidy = notewaraq_store::authors::clean(&account.typed);
         let changed = tidy != account.kept;
         if ui.add_enabled(tidy.is_some() && changed, egui::Button::new(crate::tl_id!("ui.keep_this_name"))).clicked() {
             acts.push(Act::SetAuthor(tidy));
@@ -712,12 +712,12 @@ fn about_page(
     t: &Tokens,
     acts: &mut Vec<Act>,
 ) {
-    heading(ui, crate::tl_id!("ui.about_notecraft"), t);
+    heading(ui, crate::tl_id!("ui.about_notewaraq"), t);
     ui.horizontal_top(|ui| {
-        ui.add(egui::Image::from_bytes("bytes://notecraft-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(64.0, 64.0)));
+        ui.add(egui::Image::from_bytes("bytes://notewaraq-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(64.0, 64.0)));
         ui.add_space(8.0);
         ui.vertical(|ui| {
-            ui.label(egui::RichText::new(crate::tl_id!("ui.notecraft")).size(20.0).color(t.accent));
+            ui.label(egui::RichText::new(crate::tl_id!("ui.notewaraq")).size(20.0).color(t.accent));
             let version = crate::i18n::format_message_id("ui.version_version_alpha", &[("version", VERSION)]);
             ui.label(egui::RichText::new(version).size(12.0).color(t.muted));
             ui.label(
@@ -735,7 +735,7 @@ fn about_page(
     ui.label(egui::RichText::new(crate::tl_id!("ui.mit_or_apache_2_0_at_your_option_the_koala_artwork_i_2ad8f523c0")).size(11.5).color(t.muted));
     ui.add_space(14.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.local_diagnostics")).strong().size(14.0).color(t.strong));
-    ui.label(egui::RichText::new(crate::tl_id!("ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee")).size(11.5).color(t.muted));
+    ui.label(egui::RichText::new(crate::tl_id!("ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee")).size(11.5).color(t.muted));
     if let Some(id) = session_id {
         let label = crate::i18n::format_message_id("ui.session_id_id", &[("id", id)]);
         ui.label(egui::RichText::new(label).strong().monospace().size(11.5).color(t.text));
@@ -966,7 +966,7 @@ fn options_page(
     section_heading(ui, 3);
     ui.label(egui::RichText::new(crate::tl_id!("ui.privacy_is_our_top_priority_logs_and_telemetry_stay_17a34813d0")).strong().color(t.strong));
     ui.add_space(12.0);
-    ui.label(egui::RichText::new(crate::tl_id!("ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8")).size(12.0).color(t.muted));
+    ui.label(egui::RichText::new(crate::tl_id!("ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8")).size(12.0).color(t.muted));
     ui.horizontal(|ui| {
         ui.label(egui::RichText::new(crate::tl_id!("ui.level")).strong());
         let selected_level = crate::tl!(level);

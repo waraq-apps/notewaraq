@@ -9,7 +9,7 @@
 use crate::app::{modal_backdrop, modal_button, modal_button_enabled, stay_above};
 use crate::theme::Tokens;
 use egui::{Align2, vec2};
-use notecraft_formats::ics::{format_date, parse_date};
+use notewaraq_formats::ics::{format_date, parse_date};
 use std::path::PathBuf;
 
 /// When a task is due, as the ribbon's menu offers it.
@@ -57,7 +57,7 @@ impl Due {
 
 /// Today on the person's clock, as days since 1970.
 pub fn today() -> i64 {
-    (notecraft_model::time::now_secs() + i64::from(notecraft_model::time::local_offset())).div_euclid(86_400)
+    (notewaraq_model::time::now_secs() + i64::from(notewaraq_model::time::local_offset())).div_euclid(86_400)
 }
 
 /// The task as it is being reviewed, kept by the window between frames.
@@ -159,7 +159,7 @@ pub fn show(ctx: &egui::Context, choice: &mut Choice, t: &Tokens) -> Option<Act>
             if !choice.due_ok() {
                 ui.colored_label(t.warn, crate::tl_id!("ui.task_due_not_a_day"));
             } else if let Some(day) = parse_date(&choice.due) {
-                let shown = notecraft_model::time::date_from_iso(&notecraft_model::time::iso_from_secs(day * 86_400)).unwrap_or_default();
+                let shown = notewaraq_model::time::date_from_iso(&notewaraq_model::time::iso_from_secs(day * 86_400)).unwrap_or_default();
                 ui.label(egui::RichText::new(shown).small().color(t.muted));
             }
             ui.add_space(6.0);
@@ -226,7 +226,7 @@ mod tests {
 
     #[test]
     fn a_task_needs_a_title_and_a_real_day_or_none() {
-        let mut choice = Choice::new(PathBuf::from("/p"), "", "Budget", Due::NoDate, Some("notecraft:/a".into()));
+        let mut choice = Choice::new(PathBuf::from("/p"), "", "Budget", Due::NoDate, Some("notewaraq:/a".into()));
         assert_eq!(choice.title, "Budget", "the page title when nothing is selected");
         assert!(choice.link && choice.due.is_empty() && choice.ready());
         choice.due = "next friday".into();

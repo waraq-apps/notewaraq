@@ -2,11 +2,11 @@
 //! beside the page, the red lines under the words spelt wrong, the spelling entries on the page's
 //! menu, and putting a word in place of another as one step Undo takes back.
 
-use super::NoteCraftApp;
+use super::NoteWaraqApp;
 use crate::pageedit;
 use crate::spelling::{self, Found, Place, SpellMenu};
 use egui::{Context, Ui};
-use notecraft_proofing::{Meaning, Status, display_name};
+use notewaraq_proofing::{Meaning, Status, display_name};
 use std::path::PathBuf;
 
 /// How many corrections are offered for a word.
@@ -54,7 +54,7 @@ pub(super) enum Lookup {
     Broken(String),
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Review > Spelling (F7): opens the pane, checking the page, or closes it.
     pub(super) fn toggle_spelling(&mut self) {
         if self.spelling.take().is_some() {
@@ -341,7 +341,7 @@ impl NoteCraftApp {
             let from = if native {
                 crate::i18n::format_message_id(
                     "ui.spelling_from_native",
-                    &[("language", &language), ("checker", notecraft_proofing::Proofer::native_name())],
+                    &[("language", &language), ("checker", notewaraq_proofing::Proofer::native_name())],
                 )
             } else {
                 crate::i18n::format_message_id("ui.spelling_from_dictionary", &[("language", &language)])

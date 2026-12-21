@@ -15,8 +15,8 @@
 //! a stretch is full the next one starts straight away, and the last one's words are finished
 //! while the new one listens, so captions go on for as long as the bar is listening.
 
-use super::NoteCraftApp;
-use craft_voice_runtime::{Runtime, RuntimeEvent, WhisperConfig};
+use super::NoteWaraqApp;
+use waraq_voice_runtime::{Runtime, RuntimeEvent, WhisperConfig};
 use egui::Ui;
 use serde_json::{Value, json};
 
@@ -84,7 +84,7 @@ pub(super) struct Captions {
 }
 
 impl Captions {
-    pub fn new(settings: &notecraft_store::Settings) -> Self {
+    pub fn new(settings: &notewaraq_store::Settings) -> Self {
         Captions {
             open: false,
             listening: Listening::Off,
@@ -129,7 +129,7 @@ impl Captions {
     }
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// View > Live Captions: shows the bar, or hides it and closes the microphone.
     pub fn toggle_live_captions(&mut self) {
         if self.captions.open {
@@ -222,7 +222,7 @@ impl NoteCraftApp {
     /// for dictation. `None` when there are neither.
     fn caption_recogniser(&self) -> Option<WhisperConfig> {
         let cache = super::voice_cache_root(&self.session).ok()?;
-        if let Some(bundled) = std::env::current_exe().ok().and_then(|exe| craft_voice_runtime::recorded::bundled_config(&exe, cache.clone())) {
+        if let Some(bundled) = std::env::current_exe().ok().and_then(|exe| waraq_voice_runtime::recorded::bundled_config(&exe, cache.clone())) {
             return Some(bundled);
         }
         let program = self.session.settings.get("voice_executable").filter(|p| !p.trim().is_empty())?;
@@ -311,7 +311,7 @@ impl NoteCraftApp {
             return;
         }
         if self.captions.devices.is_none() {
-            self.captions.devices = Some(craft_voice_runtime::microphone_devices());
+            self.captions.devices = Some(waraq_voice_runtime::microphone_devices());
         }
         let tokens = self.tokens;
         let listening = self.captions.listening;
@@ -485,12 +485,12 @@ impl NoteCraftApp {
 mod tests {
     use super::super::*;
     use super::Listening;
-    use craft_voice_core::Transcript;
-    use craft_voice_runtime::{Runtime, RuntimeEvent, WhisperConfig, audio::PcmAudio};
-    use notecraft_store::{Settings, testing::TempDir};
+    use waraq_voice_core::Transcript;
+    use waraq_voice_runtime::{Runtime, RuntimeEvent, WhisperConfig, audio::PcmAudio};
+    use notewaraq_store::{Settings, testing::TempDir};
 
     /// A window with a page open and the caret in its first paragraph, in `format`.
-    fn app(format: PageFormat) -> (TempDir, NoteCraftApp) {
+    fn app(format: PageFormat) -> (TempDir, NoteWaraqApp) {
         let t = TempDir::new("live-captions");
         let settings = Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("privacy preference");
@@ -499,7 +499,7 @@ mod tests {
         session.run("notebook.create", &params(&[("name", "Captions"), ("format", format.id())])).expect("notebook");
         let body = if format == PageFormat::Html { "<p>Agenda</p>\n" } else { "Agenda\n" };
         session.run("page.save", &params(&[("path", "captions/new-section-1/untitled-page"), ("body", body)])).expect("page");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_page(&t.path().join("notebooks/captions/new-section-1/untitled-page"));
         let ed = app.editor.as_mut().expect("editor");
         ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (0, 0), ..Default::default() });
@@ -517,7 +517,7 @@ mod tests {
         Runtime::from_audio(session, Box::new(config), PcmAudio::new(vec![0; 160]).expect("audio")).expect("worker")
     }
 
-    fn poll_until(app: &mut NoteCraftApp, done: impl Fn(&NoteCraftApp) -> bool) {
+    fn poll_until(app: &mut NoteWaraqApp, done: impl Fn(&NoteWaraqApp) -> bool) {
         let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
         while !done(app) && std::time::Instant::now() < end {
             app.poll_captions();

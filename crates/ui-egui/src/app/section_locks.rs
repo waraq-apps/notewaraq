@@ -3,17 +3,17 @@
 //! A section's menu protects it with a password, unlocks, locks, changes the password or takes it
 //! away; Review > Password does the same for the open section and Review > Lock All locks every
 //! section this window unlocked. A locked section shows a box for its password where its pages
-//! would be. The store seals the section's content (see `notecraft_store::protect`); the window
+//! would be. The store seals the section's content (see `notewaraq_store::protect`); the window
 //! holds the key of each section it unlocked, in memory only, and locks them all again after a
 //! while with no input, and when it closes. A section the program left unlocked when it last
 //! stopped is found when the window starts, and its password asked for to lock it again.
 
-use super::NoteCraftApp;
+use super::NoteWaraqApp;
 use crate::floating::{self, Glyph};
 use crate::icons::Icon;
 use egui::{Context, Ui};
-use notecraft_model::NodeKind;
-use notecraft_store::protect::{self, Key, State};
+use notewaraq_model::NodeKind;
+use notewaraq_store::protect::{self, Key, State};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -76,7 +76,7 @@ pub(super) struct SectionLocks {
     idle_minutes: Option<u32>,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// The section the open page is in, or the one selected in the navigator.
     pub(super) fn section_of_open_page(&self) -> Option<PathBuf> {
         let at = self.editor.as_ref().map(|ed| ed.dir.clone()).or_else(|| self.selected.clone())?;
@@ -108,7 +108,7 @@ impl NoteCraftApp {
     fn sealed(&mut self, section: &Path) {
         self.section_locks.keys.remove(section);
         self.section_locks.forget_pictures = true;
-        notecraft_store::search::forget_under(section);
+        notewaraq_store::search::forget_under(section);
         if self.selected.as_ref().is_some_and(|s| s.starts_with(section)) {
             self.selected = Some(section.to_path_buf());
         }
@@ -266,7 +266,7 @@ impl NoteCraftApp {
     fn section_password_window(&mut self, ctx: &Context) {
         let Some(mut asking) = self.section_locks.asking.take() else { return };
         let tokens = self.tokens;
-        let title = self.title_in_tree(&asking.section).unwrap_or_else(|| notecraft_store::tree::folder_name(&asking.section));
+        let title = self.title_in_tree(&asking.section).unwrap_or_else(|| notewaraq_store::tree::folder_name(&asking.section));
         let (heading, about) = match asking.ask {
             Ask::Protect => (crate::tl_id!("ui.password_protect_section"), crate::tl_id!("ui.password_protect_about")),
             Ask::Change => (crate::tl_id!("ui.change_section_password"), crate::tl_id!("ui.change_section_password_about")),
@@ -430,7 +430,7 @@ impl NoteCraftApp {
     /// For `ui.inspect`: the protected sections in the open notebooks, by title, and whether each
     /// is locked, and whether a password is being asked for.
     pub(super) fn section_locks_state(&self) -> Value {
-        fn walk(nodes: &[notecraft_store::Node], out: &mut Vec<Value>) {
+        fn walk(nodes: &[notewaraq_store::Node], out: &mut Vec<Value>) {
             for n in nodes {
                 if let Some(state) = n.info.protected {
                     out.push(json!({"title": n.info.title, "locked": state == State::Locked}));

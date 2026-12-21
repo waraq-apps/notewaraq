@@ -9,7 +9,7 @@ direction, 2026-11-10.
 | Location | Holds |
 |---|---|
 | `crates/*` | Shared core. Platform code inside a shared crate uses `<feature>.<platform>.rs`. |
-| `apps/notecraft`, `crates/ui-egui` | Desktop front end today. No move in this step. |
+| `apps/notewaraq`, `crates/ui-egui` | Desktop front end today. No move in this step. |
 | `android/` | Android-only app shell: Kotlin where the platform needs it, touch UI, packaging. No suffix. |
 | `ios/` | iOS-only app shell, touch UI, packaging. No suffix. |
 
@@ -24,14 +24,14 @@ direction, 2026-11-10.
 
 - Same principles as Android. Design not started.
 
-## Procraft reference
+## Prowaraq reference
 
-- Procraft is the owner's own project, separated into engine, `desktop/` and `android/`
+- Prowaraq is the owner's own project, separated into engine, `desktop/` and `android/`
   folders (owner's description, not yet verified).
 - Read its public README and folder names only. Copy no code, fixtures or assets.
 - Record the source of each layout fact in the journal.
 
 ## Checkpoint
 
-- Moving `apps/notecraft` or `crates/ui-egui` into `desktop/` needs an estimate and the owner's
+- Moving `apps/notewaraq` or `crates/ui-egui` into `desktop/` needs an estimate and the owner's
   nod first, and it runs on its own branch.

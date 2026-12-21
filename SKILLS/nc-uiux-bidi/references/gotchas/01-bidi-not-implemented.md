@@ -18,7 +18,7 @@ Mixed-direction text is everyday reality for multilingual apps:
 
 ## Solution
 
-**NoteCraft approach:**
+**NoteWaraq approach:**
 - Detect mixed-direction lines
 - Route them to a custom painter (not the framework)
 - Let `parley` layout engine do the reordering
@@ -53,4 +53,4 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, pa
 
 - egui GitHub: https://github.com/emilk/egui
 - Unicode Bidi: https://www.unicode.org/reports/tr9/ (UAX #9)
-- NoteCraft code: `crates/ui-egui/src/bidi.rs`
+- NoteWaraq code: `crates/ui-egui/src/bidi.rs`

@@ -1,5 +1,5 @@
 //! A standalone library consumer. Supply your own whisper-cli, model and PCM16 WAV.
-use craft_voice_runtime::{
+use waraq_voice_runtime::{
     Runtime, RuntimeEvent, WhisperConfig,
     audio::{MAX_SAMPLES, PcmAudio},
 };

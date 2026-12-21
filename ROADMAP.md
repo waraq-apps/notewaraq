@@ -29,7 +29,7 @@ Last reviewed: 2026-10-17. Status of the proof of concept, measured where a numb
 - Colours per notebook, section group and section, stored in `_node.toml`.
 - 14 themes with contrast checks and a sun or moon switcher.
 - Control channel, headless screenshot runner, paired-comparison UI tests.
-- **MCP server** (`notecraft-cli mcp`), headless or against a running window. See
+- **MCP server** (`notewaraq-cli mcp`), headless or against a running window. See
   [`docs/mcp.md`](docs/mcp.md).
 - The `.one` reader: the container (header, file node lists, object spaces, objects,
   property sets, inserted files) and the object model ([MS-ONE]: sections, pages, outlines,
@@ -40,7 +40,7 @@ Last reviewed: 2026-10-17. Status of the proof of concept, measured where a numb
   direction for the page, for a paragraph and for a run, each written into the text itself as
   the Unicode mark or isolate, so it travels with the file; right-to-left lines drawn from the
   right edge, bullets, boxes and tag marks included; a line that mixes the two directions laid
-  out by the Unicode algorithm (`crates/text`, over parley), with a caret of NoteCraft's own
+  out by the Unicode algorithm (`crates/text`, over parley), with a caret of NoteWaraq's own
   in it, because egui cannot place one in a shaped script.
 - Gates: `cargo xtask ci`.
 
@@ -62,7 +62,7 @@ Last reviewed: 2026-10-17. Status of the proof of concept, measured where a numb
   Started 2026-11-13: the APK (`android/`), its CI and Packaging jobs, and the phone-width
   layout (issue #12). Device checks, file access and the clipboard remain (`docs/gaps.md`).
 
-1. **Import, the rest**: the importer runs (`notecraft-cli import onenote`) and has been tried on
+1. **Import, the rest**: the importer runs (`notewaraq-cli import onenote`) and has been tried on
    a real set of 443 backup files. Still to do: ink, tags and page dates, the notebook table of
    contents (`.onetoc2`) for section order and colours, an import command in the window, and
    password protected sections. (`.onepkg` packages are unpacked and imported, issue #17.)
@@ -89,7 +89,7 @@ Last reviewed: 2026-10-17. Status of the proof of concept, measured where a numb
 | Commit attribution lines | Two sources disagree. Resolve before the first commit. |
 
 Settled: `.one` support is import only for now, and the code is licensed MIT OR Apache-2.0,
-the same as the sibling Craft apps (owner, 2026-10-17).
+the same as the sibling Waraq apps (owner, 2026-10-17).
 
 See [`docs/gaps.md`](docs/gaps.md) for the full list of gaps and
 [`docs/feature-parity.md`](docs/feature-parity.md) for feature parity.

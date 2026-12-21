@@ -9,8 +9,8 @@
 
 use crate::theme::Tokens;
 use egui::{Sense, Ui, vec2};
-use notecraft_model::{NodeColor, NodeKind};
-use notecraft_store::tree::Node;
+use notewaraq_model::{NodeColor, NodeKind};
+use notewaraq_store::tree::Node;
 use std::path::{Path, PathBuf};
 
 /// One tab: a section, or a group of them.
@@ -299,7 +299,7 @@ fn overflow(ui: &mut Ui, tabs: &[Tab], here: Option<&Path>, t: &Tokens) -> Optio
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::tree::NodeInfo;
+    use notewaraq_store::tree::NodeInfo;
 
     fn node(kind: NodeKind, title: &str, children: Vec<Node>) -> Node {
         Node {

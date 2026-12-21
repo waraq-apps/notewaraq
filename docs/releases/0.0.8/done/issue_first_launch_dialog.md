@@ -30,12 +30,12 @@
 
 ### Part 1: Remove Welcome Notebook Auto-Deployment
 
-**File:** `apps/notecraft/src/main.rs` lines 145-161
+**File:** `apps/notewaraq/src/main.rs` lines 145-161
 
 **Change:**
 ```rust
 // REMOVE THIS ENTIRE BLOCK:
-match session.root().join("welcome-to-notecraft").try_exists() {
+match session.root().join("welcome-to-notewaraq").try_exists() {
     Ok(false) => { ... deploy notebook ... }
     Ok(_) => {}
     Err(e) => { ... show error ... }
@@ -59,9 +59,9 @@ fn show_first_launch_dialog() -> bool {
     // Show dialog
     let response = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Info)
-        .set_title("Welcome to NoteCraft")
+        .set_title("Welcome to NoteWaraq")
         .set_description(
-            "Help improve NoteCraft by sending anonymous usage data? \
+            "Help improve NoteWaraq by sending anonymous usage data? \
              This includes crash reports and feature usage, never document content. \
              You can change this anytime in Settings."
         )
@@ -102,7 +102,7 @@ fn show_first_launch_dialog() -> bool {
 
 ### First Launch (Fresh Installation)
 1. Start app for first time
-2. See friendly dialog: "Help improve NoteCraft by sending data?"
+2. See friendly dialog: "Help improve NoteWaraq by sending data?"
    - [Yes]  [No]
 3. App remembers choice
 4. No errors, no failed deployments
@@ -121,7 +121,7 @@ fn show_first_launch_dialog() -> bool {
 
 ## Files to Modify
 
-- `apps/notecraft/src/main.rs` - Remove lines 145-161, add first-launch dialog
+- `apps/notewaraq/src/main.rs` - Remove lines 145-161, add first-launch dialog
 - `crates/ui-egui/src/settings.rs` - Track "logging-consent-shown" flag
 - Tests: Verify first-launch behavior
 

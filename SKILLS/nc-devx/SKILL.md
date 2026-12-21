@@ -1,19 +1,19 @@
 ---
 name: nc-devx
-description: 'NoteCraft developer experience. One-time setup, development workflow, common tasks (lint, test, run app, git hooks), and platform-specific scripts. Fast feedback loop for local work.'
+description: 'NoteWaraq developer experience. One-time setup, development workflow, common tasks (lint, test, run app, git hooks), and platform-specific scripts. Fast feedback loop for local work.'
 license: MIT
 metadata:
   version: "0.0.20261101"
   related_skills: [code-assistant, nc-arch, nc-code-rust]
 ---
 
-# nc-devx - NoteCraft Developer Experience
+# nc-devx - NoteWaraq Developer Experience
 
 ## Job to be done
 
-Verify NoteCraft developer workflows with fast feedback and intact quality gates across supported environments.
+Verify NoteWaraq developer workflows with fast feedback and intact quality gates across supported environments.
 
-Developer setup, workflow, and automation for local NoteCraft work. The newcomer
+Developer setup, workflow, and automation for local NoteWaraq work. The newcomer
 summary is [`README_DEV.md`](../../README_DEV.md); this skill is the detailed and
 authoritative reference for the gates and CI/CD lanes.
 
@@ -39,7 +39,7 @@ cause, and report exactly what you ran and what it showed.
 
 ### Quick Setup (Recommended)
 
-Each setup script is also the environment check. It checks every tool NoteCraft needs, installs
+Each setup script is also the environment check. It checks every tool NoteWaraq needs, installs
 only what is missing, and ends with "All green." or a list of what is not ready (exit status 1).
 On a machine that is already set up it changes nothing and reports all OK. Run the one for your
 platform from the repository root:
@@ -118,8 +118,8 @@ bash SKILLS/nc-devx/scripts/setup.android.sh              # install missing tool
 
 The bootstrap installs the Rust Android target for the exact channel in `rust-toolchain.toml`,
 `cargo-ndk`, JDK 21, Android command-line tools, platform-tools (`adb`), API 35, Build Tools
-35.0.0, and NDK 27.2.12479018. Set `ARTCRAFT_TARGET_SDK`, `ARTCRAFT_BUILD_TOOLS_VERSION`, or
-`ARTCRAFT_NDK_VERSION` to match a different builder configuration. Android SDK packages and
+35.0.0, and NDK 27.2.12479018. Set `ARTWARAQ_TARGET_SDK`, `ARTWARAQ_BUILD_TOOLS_VERSION`, or
+`ARTWARAQ_NDK_VERSION` to match a different builder configuration. Android SDK packages and
 licenses are installed under `$HOME/Android/Sdk` by default. In WSL, keep this SDK on the Linux
 filesystem; the setup script refuses an SDK path under `/mnt/` because the mounted Windows drive
 can reject Android SDK directory moves.
@@ -159,7 +159,7 @@ rustup toolchain install 1.99.1 --profile minimal --component clippy --component
 cargo build -p xtask
 
 # 5. Verify the setup
-cargo build -p notecraft
+cargo build -p notewaraq
 cargo test --workspace --lib
 ```
 
@@ -171,23 +171,23 @@ cargo test --workspace --lib
 
 **Quick start (debug build, sample notebooks):**
 ```bash
-cargo run -p notecraft
+cargo run -p notewaraq
 ```
 
 **Release build (optimized):**
 ```bash
-cargo run --release -p notecraft
+cargo run --release -p notewaraq
 ```
 
 **With custom notebook folder:**
 ```bash
-cargo run -p notecraft -- --notebooks /path/to/notebooks
+cargo run -p notewaraq -- --notebooks /path/to/notebooks
 ```
 
 **With bundled demo (after copy):**
 ```bash
 cargo xtask demo-copy html
-cargo run -p notecraft -- --notebooks ./my-notebooks --expand-all
+cargo run -p notewaraq -- --notebooks ./my-notebooks --expand-all
 ```
 
 ### OCR test and label lab
@@ -195,11 +195,11 @@ cargo run -p notecraft -- --notebooks ./my-notebooks --expand-all
 `tools/ocr-lab` is a developer tool for OCR. It is never shipped and is not a default workspace
 member, so a bare `cargo build` and the release do not build it. `cargo xtask` gates and the CI use
 `--workspace`, so they do build and test it. It runs the product's own OCR code
-(`notecraft-ocr`), so what it shows is what the app would read.
+(`notewaraq-ocr`), so what it shows is what the app would read.
 
 - **Start it:** `run.cmd --ocr-lab`. Extra flags pass through: `--folder <dir>` for the test
   pictures, `--models <dir>` for the model folder. Without flags it reopens the last folder and
-  models. `cargo run -p notecraft-ocr-lab` does the same without the script.
+  models. `cargo run -p notewaraq-ocr-lab` does the same without the script.
 - **Headless:** `--check --folder <dir> --models <dir>` reads every picture, prints one line each
   and exits 1 if any picture fails. Use it in scripts; it opens no window.
 - **Models:** the header light is green when both ONNX files are present and match their checksum,
@@ -214,7 +214,7 @@ member, so a bare `cargo build` and the release do not build it. `cargo xtask` g
   licence.
 - **Local, never committed:** `tools/ocr-lab/local/` holds the settings, the log, the reports and
   the downloaded models. It is git-ignored.
-- **Checks:** `cargo test -p notecraft-ocr-lab` covers scoring, label files, the grouping rules,
+- **Checks:** `cargo test -p notewaraq-ocr-lab` covers scoring, label files, the grouping rules,
   the model check and the saved-run round trip.
 - **Full guide:** `tools/ocr-lab/README.md` (window layout, labels, picture sliders, runs, where
   files live, checks). The OCR design and engine facts are in the `nc-info-ocr` skill.
@@ -223,15 +223,15 @@ member, so a bare `cargo build` and the release do not build it. `cargo xtask` g
 
 ### Local diagnostics paths
 
-`cargo run -p notecraft` from a development checkout normally uses
-`local/settings.toml`. The app log is `local/notecraft.log` (and may rotate to
-`local/notecraft.log.old`); telemetry session files are under
+`cargo run -p notewaraq` from a development checkout normally uses
+`local/settings.toml`. The app log is `local/notewaraq.log` (and may rotate to
+`local/notewaraq.log.old`); telemetry session files are under
 `local/telemetry/<session-id>/`. The Options page's Folder value points to the
-telemetry directory, not to `notecraft.log`.
+telemetry directory, not to `notewaraq.log`.
 
-An installed Windows build normally uses `%APPDATA%\\NoteCraft\\settings.toml`,
+An installed Windows build normally uses `%APPDATA%\\NoteWaraq\\settings.toml`,
 with its app log and telemetry directory beside that settings file. These are
-defaults, not profile guarantees: `NOTECRAFT_SETTINGS` overrides the settings
+defaults, not profile guarantees: `NOTEWARAQ_SETTINGS` overrides the settings
 path, and a release binary launched from a checkout may use `local/settings.toml`.
 When diagnosing, copy the path shown by the running app or verify its resolved
 settings path before searching. See
@@ -245,7 +245,7 @@ precedence and platform paths.
 cargo test --workspace
 
 # Specific crate
-cargo test -p notecraft-formats
+cargo test -p notewaraq-formats
 
 # With output
 cargo test --workspace -- --nocapture
@@ -313,7 +313,7 @@ The four quality levels above are developer gates. The CI delivery lanes are a s
 prevents a slow or privileged packaging step from hiding a source-quality or cross-platform build
 failure. New contributors should know which lane they are changing:
 
-**Budget constraint:** NoteCraft currently has no budget for CI, signing, notarization, or larger
+**Budget constraint:** NoteWaraq currently has no budget for CI, signing, notarization, or larger
 hosted runners. Prefer GitHub-hosted free-tier capacity and existing local/VM validation. Keep full
 packaging manual or release-only, do not select paid/larger runners, and do not introduce paid
 services or signing infrastructure without explicit owner approval.
@@ -398,7 +398,7 @@ baseline with `cargo xtask coverage --update` in the change that raised coverage
 
 ## Personally Identifiable Information (PII) Scanner
 
-NoteCraft checks for sensitive data before commits and pushes to prevent accidental leaks.
+NoteWaraq checks for sensitive data before commits and pushes to prevent accidental leaks.
 
 ### What's Checked
 - Owner name and email patterns
@@ -662,13 +662,13 @@ For rapid iteration during development:
 
 ```bash
 # Terminal 1: Watch and rebuild on changes
-cargo watch -x 'check -p notecraft'
+cargo watch -x 'check -p notewaraq'
 
 # Terminal 2: Run the app
-cargo run -p notecraft
+cargo run -p notewaraq
 
 # Terminal 3: Run tests as you change them
-cargo watch -x 'test -p notecraft-formats'
+cargo watch -x 'test -p notewaraq-formats'
 ```
 
 Or use your IDE's built-in build/test runner if available.

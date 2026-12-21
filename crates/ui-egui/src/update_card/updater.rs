@@ -3,7 +3,7 @@
 //! [`Updater::show`] each frame, and acts on the [`Action`] it returns, so every app gets the same
 //! handling of failures, dropped workers, repaints and quitting.
 //!
-//! An app the launcher keeps on another version (see [`craft_update::pins`]) offers nothing itself: the
+//! An app the launcher keeps on another version (see [`waraq_update::pins`]) offers nothing itself: the
 //! check reads the shared choice first, and a requested check reports [`Status::Managed`] while
 //! [`Updater::managed`] says which choice it is.
 //!
@@ -18,11 +18,11 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
 use super::dialog::{StartupPrompt, StartupPromptResponse};
-use craft_update::pins::{Choice, Pins};
-use craft_update::release::Release;
-use craft_update::self_update::{Outcome, Restart};
-use craft_update::translate::{Note, Translate, english};
-use craft_update::{App, Http, Paths, Platform, Stop, check_for_update, self_update};
+use waraq_update::pins::{Choice, Pins};
+use waraq_update::release::Release;
+use waraq_update::self_update::{Outcome, Restart};
+use waraq_update::translate::{Note, Translate, english};
+use waraq_update::{App, Http, Paths, Platform, Stop, check_for_update, self_update};
 
 /// Asks for the newest release (blocking; it runs on its own thread). Tests stand in for the network
 /// with one; without it the check asks GitHub.
@@ -174,7 +174,7 @@ pub struct Updater {
     pins_path: Option<PathBuf>,
     /// The launcher's choice for this app when it is not stable, as of the last check or offer.
     managed: Option<Choice>,
-    /// Puts the prompt and its messages in the interface language ([`craft_update::translate`]).
+    /// Puts the prompt and its messages in the interface language ([`waraq_update::translate`]).
     translate: Translate,
 }
 
@@ -209,7 +209,7 @@ impl Updater {
     }
 
     /// Words the startup prompt and the messages it shows with `translate`, in the app's
-    /// interface language ([`craft_update::translate`]). Errors from the network stay as they came.
+    /// interface language ([`waraq_update::translate`]). Errors from the network stay as they came.
     #[must_use]
     pub fn with_translator(mut self, translate: Translate) -> Self {
         self.translate = translate;
@@ -475,7 +475,7 @@ impl Updater {
         let answer = match answer {
             Ok(Some(release))
                 if !release.version.as_ref().is_some_and(|v| {
-                    craft_update::version::parse(&self.version).is_some_and(|installed| craft_update::version::is_newer(v, &installed))
+                    waraq_update::version::parse(&self.version).is_some_and(|installed| waraq_update::version::is_newer(v, &installed))
                 }) =>
             {
                 log::info!("update: {} is not newer than {}; nothing offered", release.tag, self.version);
@@ -797,7 +797,7 @@ fn install(
 /// A link that fails the check falls back to the app's releases page: the prompt has closed, so
 /// Download must still open something.
 fn download_action(app: &App, release: &Release) -> Action {
-    let safe = craft_update::release::safe_web_link;
+    let safe = waraq_update::release::safe_web_link;
     if safe(&release.html_url) {
         return Action::OpenUrl(release.html_url.clone());
     }

@@ -1,8 +1,8 @@
 //! OneNote handwriting and drawings as NoteWaraq ink.
 
-use notecraft_formats::ink::{InkData, Point, Stroke as Original};
-use notecraft_ink::{Dab, Drawing, MAX_DABS, MAX_STROKES, Rgb, Stroke, Tool, svg, thin};
-use notecraft_onenote::{Ink, InkStroke};
+use notewaraq_formats::ink::{InkData, Point, Stroke as Original};
+use notewaraq_ink::{Dab, Drawing, MAX_DABS, MAX_STROKES, Rgb, Stroke, Tool, svg, thin};
+use notewaraq_onenote::{Ink, InkStroke};
 
 /// NoteWaraq's page units in half an inch, the unit of OneNote's page positions.
 pub(crate) const PER_HALF_INCH: f32 = 48.0;
@@ -117,7 +117,7 @@ fn pieces(source: &InkStroke, tolerance: f32) -> Vec<Stroke> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_onenote::InkPoint;
+    use notewaraq_onenote::InkPoint;
 
     fn stroke(points: usize, highlighter: bool) -> InkStroke {
         let points = (0..points).map(|i| InkPoint { x: i as f32 * 0.01, y: 1.0 + (i % 2) as f32 * 0.05, pressure: Some(0.5) }).collect();

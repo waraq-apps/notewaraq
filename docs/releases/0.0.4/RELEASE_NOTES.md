@@ -1,6 +1,6 @@
-# NoteCraft 0.0.4
+# NoteWaraq 0.0.4
 
-![NoteCraft 0.0.4 release notes](NC.0.0.4.jfif)
+![NoteWaraq 0.0.4 release notes](NC.0.0.4.jfif)
 
 ## Feature summary
 
@@ -20,5 +20,5 @@ OneNote parsing is provided by [OfficeIMO](https://github.com/EvotecIT/OfficeIMO
 
 ## Downloads
 
-See the [v0.0.4 GitHub release](https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.4) for the Windows MSI,
+See the [v0.0.4 GitHub release](https://github.com/AlienTechSoftware/notewaraq/releases/tag/v0.0.4) for the Windows MSI,
 portable ZIP, checksums, and the release artwork.

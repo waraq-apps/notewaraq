@@ -1,9 +1,9 @@
 //! When the licence ends every page counts as locked read only, so no page writer changes a page;
 //! when it is back, saving works again. A test file of its own: the lock is process-wide.
 
-use notecraft_store::{NodeKind, PageFormat};
-use notecraft_store::testing::TempDir;
-use notecraft_store::{Settings, ops, page};
+use notewaraq_store::{NodeKind, PageFormat};
+use notewaraq_store::testing::TempDir;
+use notewaraq_store::{Settings, ops, page};
 
 #[test]
 fn an_ended_licence_makes_every_page_read_only_and_a_new_one_frees_it() {

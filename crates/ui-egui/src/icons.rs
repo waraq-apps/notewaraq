@@ -660,7 +660,7 @@ pub fn paint_ribbon(ui: &Ui, rect: Rect, icon: Icon, color: Color32) {
     if let Some((name, bytes)) = fluent_color_asset(icon) {
         // A colour icon keeps its own colours and is only faded when its control is disabled.
         let tint = if ui.is_enabled() { Color32::WHITE } else { Color32::from_white_alpha(90) };
-        egui::Image::from_bytes(format!("bytes://notecraft-fluent-color/{name}.svg"), bytes)
+        egui::Image::from_bytes(format!("bytes://notewaraq-fluent-color/{name}.svg"), bytes)
             .fit_to_exact_size(rect.size())
             .tint(tint)
             .paint_at(ui, rect);
@@ -679,7 +679,7 @@ pub fn paint_ribbon(ui: &Ui, rect: Rect, icon: Icon, color: Color32) {
 /// only when the control is disabled (as `paint_ribbon` does for the other colour icons).
 pub fn paint_paste(ui: &Ui, rect: Rect, enabled: bool) {
     let tint = if enabled { Color32::WHITE } else { Color32::from_white_alpha(90) };
-    egui::Image::from_bytes("bytes://notecraft-fluent-color/clipboard.svg", include_bytes!("../assets/fluent-color/clipboard.svg"))
+    egui::Image::from_bytes("bytes://notewaraq-fluent-color/clipboard.svg", include_bytes!("../assets/fluent-color/clipboard.svg"))
         .fit_to_exact_size(rect.size())
         .tint(tint)
         .paint_at(ui, rect);
@@ -689,7 +689,7 @@ pub fn paint_paste(ui: &Ui, rect: Rect, enabled: bool) {
 /// is disabled.
 pub fn paint_colour_svg(ui: &Ui, rect: Rect, name: &'static str, bytes: &'static [u8], enabled: bool) {
     let tint = if enabled { Color32::WHITE } else { Color32::from_white_alpha(90) };
-    egui::Image::from_bytes(format!("bytes://notecraft-fluent-color/{name}.svg"), bytes).fit_to_exact_size(rect.size()).tint(tint).paint_at(ui, rect);
+    egui::Image::from_bytes(format!("bytes://notewaraq-fluent-color/{name}.svg"), bytes).fit_to_exact_size(rect.size()).tint(tint).paint_at(ui, rect);
 }
 
 /// A monochrome Fluent icon in `colour`, for a small control.
@@ -704,7 +704,7 @@ pub fn coloured_svg(name: &str, bytes: &[u8], colour: Color32) -> egui::Image<'s
     let hex = format!("#{:02x}{:02x}{:02x}", colour.r(), colour.g(), colour.b());
     let text = String::from_utf8_lossy(bytes).replace("#212121", &hex);
     // Keep the extension in the URI: egui uses it to choose the SVG loader for byte-backed images.
-    egui::Image::from_bytes(format!("bytes://notecraft-fluent/{name}-{}.svg", &hex[1..]), text.into_bytes())
+    egui::Image::from_bytes(format!("bytes://notewaraq-fluent/{name}-{}.svg", &hex[1..]), text.into_bytes())
 }
 
 /// The Fluent colour versions, for the icons that have one. The others stay monochrome.
@@ -723,12 +723,12 @@ fn fluent_color_asset(icon: Icon) -> Option<(&'static str, &'static [u8])> {
         Icon::Lock => ("lock_closed", include_bytes!("../assets/fluent-color/lock_closed.svg")),
         Icon::Help => ("question_circle", include_bytes!("../assets/fluent-color/question_circle.svg")),
         Icon::PageStack => ("document_text", include_bytes!("../assets/fluent-color/document_text.svg")),
-        Icon::Equation => ("equation", include_bytes!("../assets/notecraft-color/equation.svg")),
-        Icon::Symbol => ("symbol", include_bytes!("../assets/notecraft-color/symbol.svg")),
-        Icon::Diagram => ("diagram", include_bytes!("../assets/notecraft-color/diagram.svg")),
-        Icon::Sticker => ("sticker", include_bytes!("../assets/notecraft-color/sticker.svg")),
-        Icon::Pen => ("pen", include_bytes!("../assets/notecraft-color/pen.svg")),
-        Icon::Unlock => ("unlock", include_bytes!("../assets/notecraft-color/unlock.svg")),
+        Icon::Equation => ("equation", include_bytes!("../assets/notewaraq-color/equation.svg")),
+        Icon::Symbol => ("symbol", include_bytes!("../assets/notewaraq-color/symbol.svg")),
+        Icon::Diagram => ("diagram", include_bytes!("../assets/notewaraq-color/diagram.svg")),
+        Icon::Sticker => ("sticker", include_bytes!("../assets/notewaraq-color/sticker.svg")),
+        Icon::Pen => ("pen", include_bytes!("../assets/notewaraq-color/pen.svg")),
+        Icon::Unlock => ("unlock", include_bytes!("../assets/notewaraq-color/unlock.svg")),
         _ => return None,
     })
 }

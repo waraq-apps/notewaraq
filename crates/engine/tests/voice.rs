@@ -1,6 +1,6 @@
-use craft_voice_core::{State, Transcript};
-use notecraft_engine::{InvocationOrigin, Output, Params, Session, VoiceUpdate, output_json};
-use notecraft_store::{Settings, testing::TempDir};
+use waraq_voice_core::{State, Transcript};
+use notewaraq_engine::{InvocationOrigin, Output, Params, Session, VoiceUpdate, output_json};
+use notewaraq_store::{Settings, testing::TempDir};
 
 fn p(values: &[(&str, &str)]) -> Params {
     values.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()

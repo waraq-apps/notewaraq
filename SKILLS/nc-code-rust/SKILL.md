@@ -1,22 +1,22 @@
 ---
 name: nc-code-rust
-description: Implement and review NoteCraft Rust code with project conventions, safe error handling, logging, testing, lint compliance, and architectural awareness.
+description: Implement and review NoteWaraq Rust code with project conventions, safe error handling, logging, testing, lint compliance, and architectural awareness.
 license: MIT
 metadata:
   version: "0.0.20261024"
   related_skills: [code-assistant, nc-arch, nc-prod]
 ---
 
-# nc-code-rust - NoteCraft Rust Code Standards
+# nc-code-rust - NoteWaraq Rust Code Standards
 
 ## Job to be done
 
-Implement NoteCraft Rust changes that satisfy the approved design, project conventions, lint rules, and regression requirements.
+Implement NoteWaraq Rust changes that satisfy the approved design, project conventions, lint rules, and regression requirements.
 
 ## Core Rules (Non-Negotiable)
 
 ### 1. Indentation & Formatting
-- **2 spaces per indentation level** (matches ArtCraft convention)
+- **2 spaces per indentation level** (matches ArtWaraq convention)
 - Run `rustfmt` with project config before committing
 - Max line width: 100 characters (standard, can extend to 120 for complex types)
 - Use `rustfmt.toml` at workspace root to enforce 2-space indent:
@@ -54,13 +54,13 @@ pub enum PageError {
 
 impl std::fmt::Display for PageError {
   fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-    write!(f, "{:?}", self)  // ArtCraft pattern for simple errors
+    write!(f, "{:?}", self)  // ArtWaraq pattern for simple errors
   }
 }
 ```
 
 ### 4. Unsafe Code (Forbidden)
-- **Zero unsafe code** in NoteCraft (enforced via workspace lints)
+- **Zero unsafe code** in NoteWaraq (enforced via workspace lints)
 - If unsafe is truly needed, get explicit approval + design review
 - Document SAFETY comments explaining why unsafe is justified (and it almost never is in application code)
 
@@ -102,8 +102,8 @@ use std::path::{Path, PathBuf};  // stdlib first
 use anyhow::Result;  // external crates
 use serde::{Deserialize, Serialize};
 
-use notecraft_model::PageFormat;  // workspace crates
-use notecraft_store::tree::Node;
+use notewaraq_model::PageFormat;  // workspace crates
+use notewaraq_store::tree::Node;
 
 use crate::page;  // crate-local imports
 use crate::error::PageError;
@@ -215,12 +215,12 @@ pub fn create(title: &str, format: PageFormat) -> Result<Page, PageError> { ... 
 
 ## Crate-Specific Guidelines
 
-### Desktop App (`apps/notecraft`)
+### Desktop App (`apps/notewaraq`)
 - GUI initialization with `egui` / `eframe`
 - Logging to file (not stdout)
 - High latency tolerance (UI responsiveness > speed)
 
-### CLI (`apps/notecraft-cli`)
+### CLI (`apps/notewaraq-cli`)
 - Simple command dispatch
 - Exit codes: 0 = success, 1 = error
 - Help text via `clap` or manual implementation
@@ -384,18 +384,18 @@ Use `/nc-code-rust` for:
 - **[Edition 2024](https://blog.rust-lang.org/2024/11/21/Rust-2024-edition.html)** - Latest language features, breaking changes
 - **[Clippy Lints](https://doc.rust-lang.org/clippy/)** - Static analysis; zero warnings required
 
-### Summaries Created for NoteCraft
+### Summaries Created for NoteWaraq
 
 #### Code Style Foundations
 
-**[Official Rust Style Guide Summary](C:\dev\p-NoteCraft\ideation\code-style-guide\ideation.md)**
-- Core formatting: 100 char max, 4-space indent (NOTE: NoteCraft uses 2 spaces instead)
+**[Official Rust Style Guide Summary](C:\dev\p-NoteWaraq\ideation\code-style-guide\ideation.md)**
+- Core formatting: 100 char max, 4-space indent (NOTE: NoteWaraq uses 2 spaces instead)
 - Block indent over visual indent
 - Trailing commas in multi-line lists
 - Doc comments (///), attribute placement
 - Comment style and length limits
 
-**[Rust Best Practices (CodeLessGenie)](C:\dev\p-NoteCraft\ideation\code-style-guide\ideation.md)**
+**[Rust Best Practices (CodeLessGenie)](C:\dev\p-NoteWaraq\ideation\code-style-guide\ideation.md)**
 - Naming: `snake_case` vars, `PascalCase` types, `SCREAMING_SNAKE_CASE` constants
 - Error handling: Result over panic, custom error types with `thiserror`
 - Memory: borrowing over clones, Arc<Mutex<T>> for shared state
@@ -403,10 +403,10 @@ Use `/nc-code-rust` for:
 - Testing: property-based tests, doctest examples
 - Tools: cargo audit, tarpaulin, criterion benchmarks
 
-#### NoteCraft-Specific Guidance
+#### NoteWaraq-Specific Guidance
 
-**[ArtCraft Code Style Patterns](C:\dev\p-NoteCraft\ideation\code-style-guide\code-style-artcraft.md)**
-- **2-space indentation** (NOT 4) - matches NoteCraft convention
+**[ArtWaraq Code Style Patterns](C:\dev\p-NoteWaraq\ideation\code-style-guide\code-style-artwaraq.md)**
+- **2-space indentation** (NOT 4) - matches NoteWaraq convention
 - File layout: constants → primary type → helpers → impl → tests
 - impl block ordering: constructors → public → private helpers
 - Error enum Display pattern: `write!(f, "{:?}", self)`
@@ -414,35 +414,35 @@ Use `/nc-code-rust` for:
 - Imports: grouped (std → external → workspace → crate::), explicit over wildcards
 - No `println!` in production; use `log::` macros
 
-**[ArtCraft Testing Patterns](C:\dev\p-NoteCraft\ideation\code-style-guide\testing-artcraft.md)**
+**[ArtWaraq Testing Patterns](C:\dev\p-NoteWaraq\ideation\code-style-guide\testing-artwaraq.md)**
 - Co-locate tests: `#[cfg(test)] mod tests { ... }` at file bottom
 - Test layout: imports → constants → tests → helpers
 - Group related tests into sub-modules (only if 2+ tests)
 - What to test: enum serialization, parsers, error mappings, edge cases
 - Fixture structure: `tests/fixtures/` for sample data, `tests/common/` for helpers
 
-**[ArtCraft Architecture Patterns](C:\dev\p-NoteCraft\ideation\code-style-guide\architecture-artcraft.md)**
+**[ArtWaraq Architecture Patterns](C:\dev\p-NoteWaraq\ideation\code-style-guide\architecture-artwaraq.md)**
 - Type organization: Request → Response → Error → PathInfo
 - Builder pattern for complex types with optional fields (`maybe_` prefix)
 - Serde: derive with `#[serde(rename = "camelCase")]` for JSON
 - Atomic file writes: write-to-temp, then rename for data safety
 - Shared code: check sibling projects before duplicating
 
-#### NoteCraft Implementation & Quality
+#### NoteWaraq Implementation & Quality
 
-**[Code Quality Audit](C:\dev\p-NoteCraft\work\code-quality\implementation-audit.md)**
+**[Code Quality Audit](C:\dev\p-NoteWaraq\work\code-quality\implementation-audit.md)**
 - Current state: zero clippy warnings, 88 test modules, forbids unsafe ✓
 - Issues to fix: 43 panics (convert to Result), large files (5k lines), sparse docs
 - Crate breakdown: which are healthy, which need refactoring
 - Summary table: panic count, file sizes, test coverage trends
 
-**[Tidy-Up Tasks](C:\dev\p-NoteCraft\work\code-quality\tidy-up-tasks.md)**
+**[Tidy-Up Tasks](C:\dev\p-NoteWaraq\work\code-quality\tidy-up-tasks.md)**
 - High priority: replace panics with errors, split large files, add docs
 - Medium priority: audit panic usage, centralize test fixtures
 - Low priority: duplication analysis, performance benchmarks
 - Task templates: Definition of Done, estimated effort, acceptance criteria
 
-**[Action Plan](C:\dev\p-NoteCraft\work\code-quality\action-plan.md)**
+**[Action Plan](C:\dev\p-NoteWaraq\work\code-quality\action-plan.md)**
 - Quick wins (5 hours): add module docs, categorize panics
 - Sprint-by-sprint roadmap (Sprints 1-4)
 - Success metrics: reduce panic count, file sizes, improve coverage
@@ -502,5 +502,5 @@ Use `/nc-code-rust` for:
 ---
 
 **Last updated:** 2026-10-24  
-**Enforced in:** the current NoteCraft implementation checkout
+**Enforced in:** the current NoteWaraq implementation checkout
 **Workspace lints:** `unsafe_code = "forbid"`, `clippy::all = "warn"`

@@ -10,7 +10,7 @@
 //! **What this is.** [parley] does both properly: it shapes with HarfRust, runs the Unicode
 //! bidirectional algorithm, breaks lines, and answers where a click landed in *characters*.
 //! This crate wraps the part NoteWaraq needs and keeps egui out, so the UI can paint it and
-//! the model can be tested without a window. The sibling PhotoCraft uses parley the same way.
+//! the model can be tested without a window. The sibling PhotoWaraq uses parley the same way.
 //!
 //! **What it does not do yet.** Painting. parley hands back glyph ids and positions; egui
 //! draws text only through its own layout, so the glyphs have to be drawn another way
@@ -161,7 +161,7 @@ impl Text {
         // Which edge the lines hang from. parley's `Start` follows the base direction it
         // infers; NoteWaraq decides that itself (the mark at the start of the line, else
         // its first strong letter), so the geometry here and the drawing agree.
-        let align = if notecraft_model::direction(text).is_rtl() { Alignment::Right } else { Alignment::Left };
+        let align = if notewaraq_model::direction(text).is_rtl() { Alignment::Right } else { Alignment::Left };
         layout.align(align, AlignmentOptions::default());
         layout
     }

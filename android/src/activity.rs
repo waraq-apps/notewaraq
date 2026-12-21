@@ -1,34 +1,34 @@
-//! The native activity: Android's entry point into NoteCraft.
+//! The native activity: Android's entry point into NoteWaraq.
 
 use crate::{insets, storage, welcome};
 use eframe::{egui_wgpu::WgpuSetupCreateNew, wgpu};
-use notecraft_engine::Session;
-use notecraft_store::Settings;
-use notecraft_ui_egui::NoteCraftApp;
+use notewaraq_engine::Session;
+use notewaraq_store::Settings;
+use notewaraq_ui_egui::NoteWaraqApp;
 use std::ffi::CString;
 use std::path::PathBuf;
 use winit::platform::android::activity::AndroidApp;
 
 /// Android's loader calls this, by name, on the activity's own thread once the APK's
-/// `libnotecraft_android.so` is loaded. The name must not be mangled; that attribute is the
-/// only unsafe code in NoteCraft (see android/Cargo.toml).
+/// `libnotewaraq_android.so` is loaded. The name must not be mangled; that attribute is the
+/// only unsafe code in NoteWaraq (see android/Cargo.toml).
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
 fn android_main(app: AndroidApp) {
-    android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("NoteCraft"));
-    std::panic::set_hook(Box::new(|info| log::error!("NoteCraft stopped: {info}")));
+    android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("NoteWaraq"));
+    std::panic::set_hook(Box::new(|info| log::error!("NoteWaraq stopped: {info}")));
     if let Err(error) = run(app) {
-        log::error!("NoteCraft could not start: {error}");
+        log::error!("NoteWaraq could not start: {error}");
     }
 }
 
 fn run(app: AndroidApp) -> Result<(), String> {
     if let Ok(offset) = time::UtcOffset::current_local_offset() {
-        notecraft_model::time::set_local_offset(offset.whole_seconds());
+        notewaraq_model::time::set_local_offset(offset.whole_seconds());
     }
     let layout = storage::layout(app.internal_data_path().as_deref(), app.external_data_path().as_deref())
         .ok_or("Android reported no internal storage for the app")?;
-    log::info!("start: NoteCraft {} notebooks={} settings={}", env!("CARGO_PKG_VERSION"), layout.notebooks.display(), layout.settings.display());
+    log::info!("start: NoteWaraq {} notebooks={} settings={}", env!("CARGO_PKG_VERSION"), layout.notebooks.display(), layout.settings.display());
     let mut alerts: Vec<(&str, String)> = Vec::new();
 
     // The bundled Welcome notebook: unpacked into app storage once per version. A failure is
@@ -38,44 +38,44 @@ fn run(app: AndroidApp) -> Result<(), String> {
         Some(asset) => match welcome::refresh(asset, &payload, env!("CARGO_PKG_VERSION")) {
             Ok(true) => log::info!("Welcome notebook payload unpacked to {}", payload.display()),
             Ok(false) => log::info!("Welcome notebook payload is current"),
-            Err(error) => alerts.push(("welcome-payload", format!("The Welcome notebook bundled with NoteCraft could not be unpacked: {error}"))),
+            Err(error) => alerts.push(("welcome-payload", format!("The Welcome notebook bundled with NoteWaraq could not be unpacked: {error}"))),
         },
         None => alerts.push((
             "welcome-payload",
-            format!("This build of NoteCraft has no {} asset, so the Welcome notebook cannot be installed.", welcome::ASSET),
+            format!("This build of NoteWaraq has no {} asset, so the Welcome notebook cannot be installed.", welcome::ASSET),
         )),
     }
 
     std::fs::create_dir_all(&layout.notebooks).map_err(|e| format!("cannot create {}: {e}", layout.notebooks.display()))?;
     let settings = Settings::at(&layout.settings);
-    let root = notecraft_store::settings::configured_notebooks_dir(&settings).filter(|p| p.is_dir()).unwrap_or_else(|| layout.notebooks.clone());
+    let root = notewaraq_store::settings::configured_notebooks_dir(&settings).filter(|p| p.is_dir()).unwrap_or_else(|| layout.notebooks.clone());
     let session = Session::new(&root, settings).map_err(|e| format!("cannot open the notebooks folder {}: {e}", root.display()))?;
 
     // Android's clipboard, through the APK's Java activity (crates/ui-egui/src/java.android.rs).
-    let clipboard: Box<dyn notecraft_ui_egui::clipboard::Board> = match notecraft_ui_egui::clipboard::open() {
+    let clipboard: Box<dyn notewaraq_ui_egui::clipboard::Board> = match notewaraq_ui_egui::clipboard::open() {
         Ok(board) => board,
         Err(error) => {
             log::info!("clipboard: {error}");
-            Box::new(notecraft_ui_egui::clipboard::Unavailable)
+            Box::new(notewaraq_ui_egui::clipboard::Unavailable)
         }
     };
 
     let window = app.clone();
     let options = eframe::NativeOptions { android_app: Some(app), wgpu_options: graphics(), ..Default::default() };
     eframe::run_native(
-        "NoteCraft",
+        "NoteWaraq",
         options,
         Box::new(move |cc| {
             // Wakes the window when the soft keyboard sends text (issue #672).
-            notecraft_ui_egui::java::start_keyboard_waker(cc.egui_ctx.clone());
+            notewaraq_ui_egui::java::start_keyboard_waker(cc.egui_ctx.clone());
             let setup_payload: PathBuf = payload.clone();
-            let mut app = NoteCraftApp::new(session)
+            let mut app = NoteWaraqApp::new(session)
                 .with_welcome_notebook_setup(move |notebooks_root, format| {
-                    notecraft_setup::install_edition(&setup_payload, notebooks_root, format).map_err(|error| error.to_string())
+                    notewaraq_setup::install_edition(&setup_payload, notebooks_root, format).map_err(|error| error.to_string())
                 })
                 .with_clipboard(clipboard);
             for (key, message) in alerts.drain(..) {
-                app.alert(key, "NoteCraft", &message);
+                app.alert(key, "NoteWaraq", &message);
             }
             log::info!("window ready");
             Ok(Box::new(Shell { app, focused: true, window, keyboard: Keyboard::default() }))
@@ -106,7 +106,7 @@ fn graphics() -> eframe::WgpuConfiguration {
 
 /// The egui app inside Android's window.
 struct Shell {
-    app: NoteCraftApp,
+    app: NoteWaraqApp,
     /// Whether the activity had the input focus last frame.
     focused: bool,
     /// The activity, asked each frame where the system bars are.
@@ -123,7 +123,7 @@ struct Keyboard {
     /// The text box or block that had the keyboard last frame.
     target: Option<egui::Id>,
     /// What the keyboard is composing, carried across frames.
-    decoder: notecraft_ui_egui::softkeyboard::Decoder,
+    decoder: notewaraq_ui_egui::softkeyboard::Decoder,
 }
 
 impl eframe::App for Shell {
@@ -156,7 +156,7 @@ impl eframe::App for Shell {
         // moves the caret, so the keyboard starts afresh and what it was composing stays typed.
         // The keyboard's events go first: they were sent before this frame's touches.
         if self.keyboard.shown {
-            if let Some(input) = notecraft_ui_egui::java::take_keyboard_input() {
+            if let Some(input) = notewaraq_ui_egui::java::take_keyboard_input() {
                 let typed = self.keyboard.decoder.events(&input);
                 raw_input.events.splice(0..0, typed);
             }
@@ -165,7 +165,7 @@ impl eframe::App for Shell {
             });
             if tapped {
                 self.keyboard.decoder.reset();
-                notecraft_ui_egui::java::reset_keyboard();
+                notewaraq_ui_egui::java::reset_keyboard();
             }
         }
         // A finger on the page pans it and a tap puts the caret there; a palm under a pen goes
@@ -210,10 +210,10 @@ impl eframe::App for Shell {
         let shown = ctx.output(|o| o.ime.is_some());
         let target = ctx.memory(|m| m.focused());
         if shown != self.keyboard.shown {
-            notecraft_ui_egui::java::set_keyboard(shown);
+            notewaraq_ui_egui::java::set_keyboard(shown);
         } else if shown && target != self.keyboard.target {
             self.keyboard.decoder.reset();
-            notecraft_ui_egui::java::reset_keyboard();
+            notewaraq_ui_egui::java::reset_keyboard();
         }
         self.keyboard.shown = shown;
         self.keyboard.target = target;
@@ -222,7 +222,7 @@ impl eframe::App for Shell {
         ctx.output(|o| {
             for command in &o.commands {
                 if let egui::OutputCommand::CopyText(text) = command
-                    && !notecraft_ui_egui::java::set_clipboard(text, None)
+                    && !notewaraq_ui_egui::java::set_clipboard(text, None)
                 {
                     log::warn!("copied text did not reach the Android clipboard");
                 }

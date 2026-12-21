@@ -16,14 +16,14 @@ pub enum PageError {
 
 impl std::fmt::Display for PageError {
   fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-    write!(f, "{:?}", self)  // ArtCraft pattern
+    write!(f, "{:?}", self)  // ArtWaraq pattern
   }
 }
 
 impl std::error::Error for PageError {}
 ```
 
-### Pattern 2: Rich Context (From ArtCraft)
+### Pattern 2: Rich Context (From ArtWaraq)
 
 ```rust
 #[derive(Debug)]

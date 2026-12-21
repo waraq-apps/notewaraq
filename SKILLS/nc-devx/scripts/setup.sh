@@ -1,8 +1,8 @@
 #!/bin/bash
-# NoteCraft developer setup and check - Linux
+# NoteWaraq developer setup and check - Linux
 # Run from the repository root: bash SKILLS/nc-devx/scripts/setup.sh
 #
-# Checks each tool NoteCraft needs. On a machine that is already set up it only reports, all OK.
+# Checks each tool NoteWaraq needs. On a machine that is already set up it only reports, all OK.
 # What is missing is installed:
 #   - a C compiler, pkg-config and the window system libraries, through apt, dnf or pacman
 #     (sudo, or the WSL root launcher when non-interactive sudo cannot prompt)
@@ -47,7 +47,7 @@ install_apt_packages() {
 # Puts rustup's folder on PATH for this run, if it is there.
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
-echo -e "\033[36mNoteCraft developer setup (Linux)\033[0m"
+echo -e "\033[36mNoteWaraq developer setup (Linux)\033[0m"
 [ "$CHECK_ONLY" = "1" ] && echo "Check only: nothing is installed or changed."
 
 step "Git"
@@ -137,7 +137,7 @@ fi
 echo
 if [ ${#FAILED[@]} -eq 0 ]; then
     echo -e "\033[32mAll green.\033[0m"
-    echo "  cargo run -p notecraft      run the app"
+    echo "  cargo run -p notewaraq      run the app"
     echo "  cargo xtask ci              the full gate"
     echo "Open a new terminal if a tool was installed, so it is on PATH there too."
     exit 0

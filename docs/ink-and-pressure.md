@@ -1,6 +1,6 @@
 # Ink thickness, pressure, and edge treatment
 
-This is the NoteCraft product behavior for pressure-sensitive drawing. The detailed engineering
+This is the NoteWaraq product behavior for pressure-sensitive drawing. The detailed engineering
 contract is maintained by the [`nc-uiux-drawing` skill](../SKILLS/nc-uiux-drawing/SKILL.md), in
 [Ink scaling and edge treatment](../SKILLS/nc-uiux-drawing/references/ink-scaling-and-edge-treatment.md).
 The skill is the owner of this contract: implementation changes must update it first, and this
@@ -35,7 +35,7 @@ clearly visible difference between light, medium, and hard pressure. Highlighter
 because their broad translucent mark is intentional.
 
 Pressure readings must be inspected before tuning the curve. If a tablet driver compresses the
-range delivered to NoteCraft, a curve alone cannot restore the missing physical distinction.
+range delivered to NoteWaraq, a curve alone cannot restore the missing physical distinction.
 
 ## Ink edges
 

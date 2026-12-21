@@ -1,7 +1,7 @@
 # AGENTS.md - nc-dom-ser skill
 
-This folder is a reusable NoteCraft page-representation skill. Keep it small,
-portable within the NoteCraft repository, and useful to the next skill author.
+This folder is a reusable NoteWaraq page-representation skill. Keep it small,
+portable within the NoteWaraq repository, and useful to the next skill author.
 
 ## Package shape
 
@@ -16,7 +16,7 @@ portable within the NoteCraft repository, and useful to the next skill author.
 ## Maintenance rules
 
 - Every rule must change a decision an agent makes during page representation work.
-- Keep product decisions in the host repository and canonical NoteCraft docs.
+- Keep product decisions in the host repository and canonical NoteWaraq docs.
 - When a failure teaches a reusable lesson, generalize the mechanism and place
   it in the smallest suitable section or reference.
 - Prefer a test or repository gate over prose when an existing check can prove
@@ -28,12 +28,12 @@ portable within the NoteCraft repository, and useful to the next skill author.
 
 ## Validation
 
-From the NoteCraft repository, run:
+From the NoteWaraq repository, run:
 
 ```text
 cargo xtask docs
 cargo xtask text
-cargo test -p notecraft-formats --test format_parity
+cargo test -p notewaraq-formats --test format_parity
 cargo xtask demo-check
 cargo xtask ci
 ```

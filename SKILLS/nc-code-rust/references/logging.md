@@ -127,10 +127,10 @@ RUST_LOG=debug cargo run
 RUST_LOG=info cargo run
 
 # Specific crate
-RUST_LOG=notecraft_engine=debug cargo run
+RUST_LOG=notewaraq_engine=debug cargo run
 
 # Multiple crates
-RUST_LOG=notecraft_engine=debug,notecraft_store=info cargo run
+RUST_LOG=notewaraq_engine=debug,notewaraq_store=info cargo run
 
 # Show everything (rarely useful)
 RUST_LOG=trace cargo run
@@ -151,13 +151,13 @@ RUST_LOG=debug cargo test test_import -- --nocapture
 Apps should log to a file:
 
 ```rust
-// In apps/notecraft/src/main.rs
+// In apps/notewaraq/src/main.rs
 use log4rs;
 
 fn init_logging() -> Result<()> {
   let log_file = dirs::config_dir()
     .ok_or("No config dir")?
-    .join("notecraft")
+    .join("notewaraq")
     .join("app.log");
   
   log4rs::init_file("log4rs.yaml", Default::default())?;
@@ -170,7 +170,7 @@ fn init_logging() -> Result<()> {
 appenders:
   file:
     kind: file
-    path: "~/.config/notecraft/app.log"
+    path: "~/.config/notewaraq/app.log"
 
 root:
   level: info
@@ -260,7 +260,7 @@ fn test_layout() {
 
 ```bash
 # With lldb (macOS/Linux)
-lldb target/debug/notecraft
+lldb target/debug/notewaraq
 (lldb) break set -f page.rs -l 42
 (lldb) run
 (lldb) frame variable  # Print locals

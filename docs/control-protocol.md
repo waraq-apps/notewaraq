@@ -2,14 +2,14 @@
 
 Last reviewed: 2026-10-17.
 
-A running NoteCraft window can be driven by scripts and tools over a loopback port. This is
+A running NoteWaraq window can be driven by scripts and tools over a loopback port. This is
 how the UI tests, the headless screenshot runner and any later automation talk to the app. It
-follows the control channel of the other Craft apps, so the same tools can drive them.
+follows the control channel of the other Waraq apps, so the same tools can drive them.
 
 ## Starting it
 
 ```bash
-notecraft --control 0
+notewaraq --control 0
 ```
 
 `0` picks a free port. The window prints nothing; read the port and the key from the key file.
@@ -51,7 +51,7 @@ returns `{}`); later requests on the same connection may leave it out. Replies:
 |---|---|---|
 | `auth` | none | `{}` |
 | `engine.commands` | none | every command: `id`, `label`, `params`, `changesTree` |
-| `engine.execute` | `command`, `params` (object) | the command's output; same as `notecraft-cli run` |
+| `engine.execute` | `command`, `params` (object) | the command's output; same as `notewaraq-cli run` |
 | `ui.inspect` | none | visible tree rows, open page, canvas `viewOffset` in screen points and `horizontalBar` and `horizontalThumb` (the page's sideways scroll bar and its thumb as `[left, top, right, bottom]` in screen points, or null when the page fits the view) (the caret: its block, text, `at` and `anchor` in characters; `containers`: the boxes the blocks are arranged in; `across`: a selection dragged across more than one block, as the block and byte at each end, or null; `selectedContainer`: the index of the box that is selected, or null; `edgesShown`: the boxes whose edges are showing, by index; `nav` (`back` and `forward` counts and the `current` page), `quickAccess` (which of Back, Forward, Undo and Redo are shown, `below`, `hidden`); `windowFrame` (`own` when the band across the top is the title bar, `system` when the system draws it); and `history`: how many steps of undo the page is keeping, where in them it is, and whether undo and redo have anywhere to go), theme, `pagePrefs` (File > Options: `centrePage`, `fitDateBox`, `outlineNewBoxes`), window size, `pageDiagrams` (the same counts for the Mermaid diagrams of the page as it is drawn, `found`, `drawn`, `drawing`, `failed`), `panes` (whether the side panel is split into organisers and pages, and whether the organisers column is showing), `tagsSummary` (while Home > Find Tags is open: its `scope`, `page`, `section`, `notebook` or `all`, whether it shows only `unchecked` To Do items, and the `lines` it lists, each with its `tag`, `text`, `done` (for a To Do), `page` and `section`; null while it is closed), `paper` (the rule lines behind the pages, by id), `proofing` (Review's spelling and thesaurus: the `language` checked in, the one `chosen` (empty for Automatic), `status` (`native`, `dictionary`, `no-dictionary`, `not-checked` or `not-loaded`), `spelling` while its pane is open (the `words` spelt wrong, each with its `word`, `block`, `cell`, `start` and `end` in characters, the `current` one, and `otherScript`, how many words in another script were passed over), and `thesaurus` while it is open (the `query`, the `place` of the word on the page, its `meanings` each with `part` and `words`, and `missing` when there is no thesaurus for the language)), `linkedNotes` (Review > Linked Notes: whether its pane is `open`, the source it is `running` with (`kind`, `target`, `title`) or null, and the page's linked `paragraphs`, each with its `block`, `source` and `kind`), `sectionLocks` (the password-protected `sections` in the open notebooks, each with its `title` and whether it is `locked`, how many this window holds unlocked, `unlockedHere`, and the password being `asking` for, with its `ask` (`Protect`, `Change`, `Remove` or `LockLeftOpen`) and `problem`, or null), `liveCaptions` (View > Live Captions: whether the bar is `open`, whether the microphone is `listening` (`off`, `starting`, `on` or `stopping`), how many stretches are `finishing`, the captions `text`, the `device` and `language` chosen and the `problem` that stopped it, null only on web and Android builds; on desktop it is an object even with the bar closed or no caption text), `customGroups` (the person's own ribbon groups, each with its `name`, `tab`, whether it is `shown` and its `commands` by id), `spokenSearch` (whether audio search is `on`, the `clips` found for the query, each with its `title`, `recording`, `start`, `block` and `text`, and the `unindexed` recordings with no timed transcript), `screenClip` (Insert > Screen Clipping: whether one is `active`, and while it is, the capture command as the `tool` line, whether the tool is `running`, whether it is `watchingClipboard` for the tool's picture, and whether the window was `hidden` for it), `recording`, `start`, `block` and `text`, and the `unindexed` recordings with no timed transcript), `recording` (Insert > Record Audio and Record Video: the `recording` in progress, with its `media` (`audio` or `video`), `link`, whether it is `listening`, `paused` or `saving`, its `seconds` and `problem`, or null; and the `playback` bar's recording, with its `name`, whether it is `playing`, and its `position` and `duration` in seconds, or null) and `pen` (see below) |
 | `ui.window.reload` | none | `{reloaded: bool}`; explicitly discard local changes and reload the page |
 | `ui.window.keep-copy` | none | `{path: string}`; keep local text and ink as a new sibling page |
@@ -85,20 +85,20 @@ pressure to this window; after that, `seen` is true and the three numbers are th
 now, the hardest press so far and how many readings have arrived. A mouse always reads 1.0
 with `seen` false.
 
-Nothing draws with this yet. It is here so the question "does a pen reach NoteCraft on this
+Nothing draws with this yet. It is here so the question "does a pen reach NoteWaraq on this
 machine" can be answered without a person in front of the window. On Windows the pressure is
 real: measured on 2026-10-18 at a hardest press of 0.930 over 1223 readings (winit reads
 `WM_POINTER`). On macOS, Linux and Wayland winit drops the tablet fields, so a pen there
 reports nothing. Tilt and the eraser end are not available on any platform.
 `crates\ui-egui\src\stylus.rs` has the detail, and
-`cargo run -p notecraft --example pen_check` opens a sheet to scribble on.
+`cargo run -p notewaraq --example pen_check` opens a sheet to scribble on.
 
 ## Headless use
 
 `ui_shot` runs the same methods against a window drawn off screen, so no real window opens:
 
 ```bash
-cargo run -p notecraft-ui-egui --example ui_shot -- script.jsonl
+cargo run -p notewaraq-ui-egui --example ui_shot -- script.jsonl
 ```
 
 A script is JSON lines. Control requests are sent as they are. Extra lines: `{"shot": "/abs/out.png"}`,

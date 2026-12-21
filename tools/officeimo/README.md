@@ -1,16 +1,16 @@
 # OfficeIMO release bundle
 
-NoteCraft loads the optional OfficeIMO bridge from:
+NoteWaraq loads the optional OfficeIMO bridge from:
 
 ```text
-<NoteCraft data directory>/importers/officeimo/<rid>/officeimo-notecraft[.exe]
+<NoteWaraq data directory>/importers/officeimo/<rid>/officeimo-notewaraq[.exe]
 ```
 
 Build a self-contained release bundle with:
 
 ```powershell
 pwsh tools/officeimo/package.ps1 `
-  -BridgeProject path/to/OfficeIMO.NoteCraft.Poc.csproj `
+  -BridgeProject path/to/OfficeIMO.NoteWaraq.Poc.csproj `
   -Rid win-x64 `
   -Version 0.0.7 `
   -OutputRoot path/to/release

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a NoteCraft.app, a separate notebook setup app, DMG and CLI archive on macOS.
+# Build a NoteWaraq.app, a separate notebook setup app, DMG and CLI archive on macOS.
 # Default: universal. Options: --arch aarch64|x86_64|universal, --out DIR, --no-build, --voice.
 # CARGO_TARGET_DIR and DIST may override the build and distribution directories.
 set -euo pipefail
@@ -14,7 +14,7 @@ while [[ $# -gt 0 ]]; do
     --arch) [[ $# -ge 2 ]] || { echo "--arch needs a value" >&2; exit 2; }; ARCH="$2"; shift 2 ;;
     --out) [[ $# -ge 2 ]] || { echo "--out needs a value" >&2; exit 2; }; OUT="$2"; shift 2 ;;
     --no-build) BUILD=0; shift ;;
-    --voice) VOICE_FEATURE=(--features notecraft/voice); shift ;;
+    --voice) VOICE_FEATURE=(--features notewaraq/voice); shift ;;
     -h|--help) sed -n '2,4p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -33,14 +33,14 @@ done
 if [[ "$BUILD" = 1 ]]; then
   command -v rustup >/dev/null || { echo "missing tool: rustup" >&2; exit 1; }
 fi
-VERSION="$(cd "$ROOT" && cargo metadata --no-deps --locked --format-version 1 | jq -er '[.packages[] | select(.name == "notecraft" or .name == "notecraft-cli") | .version] | if length == 2 and (unique | length) == 1 then .[0] else error("GUI and CLI Cargo versions differ or are missing") end')"
+VERSION="$(cd "$ROOT" && cargo metadata --no-deps --locked --format-version 1 | jq -er '[.packages[] | select(.name == "notewaraq" or .name == "notewaraq-cli") | .version] | if length == 2 and (unique | length) == 1 then .[0] else error("GUI and CLI Cargo versions differ or are missing") end')"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "invalid Cargo version: $VERSION" >&2; exit 1; }
 TARGET_ROOT="${CARGO_TARGET_DIR:-$ROOT/target}"
 mkdir -p "$TARGET_ROOT/packaging" "$OUT"
 TARGET_ROOT="$(cd "$TARGET_ROOT" && pwd)"
 OUT="$(cd "$OUT" && pwd)"
-DMG="$OUT/NoteCraft-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$OUT/NoteCraft-cli-$VERSION-macos-$ARCH.zip"
+DMG="$OUT/NoteWaraq-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$OUT/NoteWaraq-cli-$VERSION-macos-$ARCH.zip"
 export MACOSX_DEPLOYMENT_TARGET=11.0
 
 sha256() { shasum -a 256 "$1" | awk '{print $1}'; }
@@ -56,17 +56,17 @@ native_target() {
 
 source "$ROOT/packaging/OSX/provenance.sh"
 build_source="$(source_provenance "$ROOT")"
-echo "==> NoteCraft $VERSION ($ARCH)"
+echo "==> NoteWaraq $VERSION ($ARCH)"
 if [[ "$BUILD" = 1 ]]; then
   rustup target add "${targets[@]}"
   for target in "${targets[@]}"; do
-    (cd "$ROOT" && CARGO_TARGET_DIR="$TARGET_ROOT" cargo build --locked --release --target "$target" -p notecraft -p notecraft-cli ${VOICE_FEATURE[@]+"${VOICE_FEATURE[@]}"})
+    (cd "$ROOT" && CARGO_TARGET_DIR="$TARGET_ROOT" cargo build --locked --release --target "$target" -p notewaraq -p notewaraq-cli ${VOICE_FEATURE[@]+"${VOICE_FEATURE[@]}"})
   done
 fi
 # Both slices must be built from the same inputs, including local uncommitted work.
 check_source_provenance "$build_source" "$(source_provenance "$ROOT")" 0
 
-WORK="$(mktemp -d "$TARGET_ROOT/packaging/notecraft-osx.XXXXXX")"
+WORK="$(mktemp -d "$TARGET_ROOT/packaging/notewaraq-osx.XXXXXX")"
 RECORD_TMP=""
 cleanup() {
   local status=$?
@@ -79,16 +79,16 @@ trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
-APP="$WORK/NoteCraft.app"
+APP="$WORK/NoteWaraq.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/licenses"
 mkdir -p "$APP/Contents/Resources/demo"
-ditto "$ROOT/docs/demo/DemoNotebook" "$APP/Contents/Resources/demo/welcome-to-notecraft"
+ditto "$ROOT/docs/demo/DemoNotebook" "$APP/Contents/Resources/demo/welcome-to-notewaraq"
 for entry in html/_node.toml html/00-start/welcome/index.html cmgfm/_node.toml cmgfm/00-start/welcome/index.md; do
-  [[ -s "$APP/Contents/Resources/demo/welcome-to-notecraft/$entry" ]] || { echo "demo resource is missing $entry" >&2; exit 1; }
+  [[ -s "$APP/Contents/Resources/demo/welcome-to-notewaraq/$entry" ]] || { echo "demo resource is missing $entry" >&2; exit 1; }
 done
 for format in html cmgfm; do
   languages=0
-  for folder in "$APP/Contents/Resources/demo/welcome-to-notecraft/$format"/*; do
+  for folder in "$APP/Contents/Resources/demo/welcome-to-notewaraq/$format"/*; do
     [[ -d "$folder" ]] || continue
     name="${folder##*/}"
     if [[ "$name" =~ ^(1[0-9]|2[0-9])-[a-z]{2}$ ]]; then languages=$((languages + 1)); fi
@@ -99,9 +99,9 @@ done
 # --no-build accepts only binaries recorded by a successful package build. The record
 # binds both executable hashes to the Cargo version and source identity, including foreign slices.
 for target in "${targets[@]}"; do
-  gui="$TARGET_ROOT/$target/release/notecraft"
-  cli="$TARGET_ROOT/$target/release/notecraft-cli"
-  record="$TARGET_ROOT/$target/release/.notecraft-osx-provenance"
+  gui="$TARGET_ROOT/$target/release/notewaraq"
+  cli="$TARGET_ROOT/$target/release/notewaraq-cli"
+  record="$TARGET_ROOT/$target/release/.notewaraq-osx-provenance"
   [[ -x "$gui" && -x "$cli" ]] || { echo "missing executable for $target" >&2; exit 1; }
   expected_arch="${target%%-*}"
   [[ "$expected_arch" = aarch64 ]] && expected_arch=arm64
@@ -117,11 +117,11 @@ for target in "${targets[@]}"; do
     check_source_provenance "$(tail -n +5 "$record")" "$build_source" 1
   else
     if native_target "$target"; then
-      check_version "$gui" notecraft
-      check_version "$cli" notecraft-cli
+      check_version "$gui" notewaraq
+      check_version "$cli" notewaraq-cli
     fi
     [[ ! -L "$record" && ( ! -e "$record" || -f "$record" ) ]] || { echo "unsafe provenance path: $record" >&2; exit 1; }
-    RECORD_TMP="$(mktemp "$TARGET_ROOT/$target/release/.notecraft-osx-provenance.XXXXXX")"
+    RECORD_TMP="$(mktemp "$TARGET_ROOT/$target/release/.notewaraq-osx-provenance.XXXXXX")"
     printf '%s\n%s\n' "$expected_record" "$build_source" > "$RECORD_TMP"
     mv -f "$RECORD_TMP" "$record"
     RECORD_TMP=""
@@ -145,7 +145,7 @@ else
   install -m 755 "${voice_slices[0]}" "$APP/Contents/Helpers/whisper-cli"
 fi
 
-for binary in notecraft notecraft-cli; do
+for binary in notewaraq notewaraq-cli; do
   slices=()
   for target in "${targets[@]}"; do
     candidate="$TARGET_ROOT/$target/release/$binary"
@@ -169,14 +169,14 @@ sed -e "s|@VERSION@|${VERSION%%[-+]*}|g" -e "s|@FULL_VERSION@|$VERSION|g" \
   "$ROOT/packaging/OSX/Info.plist.in" > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 # Build the .icns from the checked-in PNG family; this keeps the source asset portable.
-ICONSET="$WORK/notecraft.iconset"
+ICONSET="$WORK/notewaraq.iconset"
 mkdir -p "$ICONSET"
 for spec in "16:32" "32:64" "128:256" "256:512" "512:1024"; do
   size="${spec%%:*}"; source_size="${spec##*:}"
-  sips -z "$size" "$size" "$ROOT/assets/brand/notecraft-512.png" --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
-  sips -z "$source_size" "$source_size" "$ROOT/assets/brand/notecraft-512.png" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+  sips -z "$size" "$size" "$ROOT/assets/brand/notewaraq-512.png" --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+  sips -z "$source_size" "$source_size" "$ROOT/assets/brand/notewaraq-512.png" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
 done
-iconutil --convert icns "$ICONSET" --output "$APP/Contents/Resources/notecraft.icns"
+iconutil --convert icns "$ICONSET" --output "$APP/Contents/Resources/notewaraq.icns"
 
 for file in LICENSE-MIT LICENSE-APACHE NOTICE; do
   install -m 644 "$ROOT/$file" "$APP/Contents/Resources/licenses/$file"
@@ -196,45 +196,45 @@ sign() {
     codesign --force --timestamp=none --sign - "$1"
   fi
 }
-sign "$APP/Contents/MacOS/notecraft-cli"
+sign "$APP/Contents/MacOS/notewaraq-cli"
 sign "$APP/Contents/Helpers/whisper-cli"
 sign "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
-codesign --verify --strict --verbose=2 "$APP/Contents/MacOS/notecraft-cli"
+codesign --verify --strict --verbose=2 "$APP/Contents/MacOS/notewaraq-cli"
 if [[ "$ARCH" = universal || ( "$ARCH" = aarch64 && "$(uname -m)" = arm64 ) || \
       ( "$ARCH" = x86_64 && "$(uname -m)" = x86_64 ) ]]; then
-  check_version "$APP/Contents/MacOS/notecraft" notecraft
-  check_version "$APP/Contents/MacOS/notecraft-cli" notecraft-cli
+  check_version "$APP/Contents/MacOS/notewaraq" notewaraq
+  check_version "$APP/Contents/MacOS/notewaraq-cli" notewaraq-cli
 else
   echo "==> skipping $ARCH execution on $(uname -m); verify on a native host"
 fi
 
 DMG_ROOT="$WORK/dmg"
 mkdir -p "$DMG_ROOT"
-ditto "$APP" "$DMG_ROOT/NoteCraft.app"
+ditto "$APP" "$DMG_ROOT/NoteWaraq.app"
 install -m 644 "$ROOT/packaging/OSX/DMG Read Me.txt" "$DMG_ROOT/Read Me First.txt"
-app_hash="$(sha256 "$DMG_ROOT/NoteCraft.app/Contents/MacOS/notecraft")"
+app_hash="$(sha256 "$DMG_ROOT/NoteWaraq.app/Contents/MacOS/notewaraq")"
 printf '%s\n%s\n%s\n%s\n' "$VERSION" "$ARCH" "$app_hash" "$build_source" > "$DMG_ROOT/BuildProvenance.txt"
 ln -s /Applications "$DMG_ROOT/Applications"
-hdiutil create -volname "NoteCraft $VERSION" -srcfolder "$DMG_ROOT" -ov -format UDZO "$DMG"
+hdiutil create -volname "NoteWaraq $VERSION" -srcfolder "$DMG_ROOT" -ov -format UDZO "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 
-CLI_DIR="$WORK/NoteCraft-cli-$VERSION-macos-$ARCH"
+CLI_DIR="$WORK/NoteWaraq-cli-$VERSION-macos-$ARCH"
 mkdir -p "$CLI_DIR/licenses"
-install -m 755 "$APP/Contents/MacOS/notecraft-cli" "$CLI_DIR/notecraft-cli"
+install -m 755 "$APP/Contents/MacOS/notewaraq-cli" "$CLI_DIR/notewaraq-cli"
 for file in LICENSE-MIT LICENSE-APACHE NOTICE; do
   install -m 644 "$ROOT/$file" "$CLI_DIR/licenses/$file"
 done
 install -m 644 "$ROOT/ATTRIBUTION.md" "$CLI_DIR/ATTRIBUTION.md"
 ditto "$ROOT/licenses" "$CLI_DIR/licenses"
-sign "$CLI_DIR/notecraft-cli"
-cli_hash="$(sha256 "$CLI_DIR/notecraft-cli")"
+sign "$CLI_DIR/notewaraq-cli"
+cli_hash="$(sha256 "$CLI_DIR/notewaraq-cli")"
 printf '%s\n%s\n%s\n%s\n' "$VERSION" "$ARCH" "$cli_hash" "$build_source" > "$CLI_DIR/BuildProvenance.txt"
-codesign --verify --strict --verbose=2 "$CLI_DIR/notecraft-cli"
+codesign --verify --strict --verbose=2 "$CLI_DIR/notewaraq-cli"
 if [[ "$ARCH" = universal || ( "$ARCH" = aarch64 && "$(uname -m)" = arm64 ) || \
       ( "$ARCH" = x86_64 && "$(uname -m)" = x86_64 ) ]]; then
-  check_version "$CLI_DIR/notecraft-cli" notecraft-cli
+  check_version "$CLI_DIR/notewaraq-cli" notewaraq-cli
 fi
 ditto -c -k --keepParent "$CLI_DIR" "$CLI_ZIP"
 check_source_provenance "$build_source" "$(source_provenance "$ROOT")" 0

@@ -80,7 +80,7 @@ Additionally, for the empty-block case specifically, if `c.text.is_empty()` and 
 **Date:** 2026-11-09  
 **Severity:** HIGH  
 **Confidence:** 8/10  
-**Related issues:** [#55](https://github.com/AlienTechSoftware/notecraft/issues/55)  
+**Related issues:** [#55](https://github.com/AlienTechSoftware/notewaraq/issues/55)  
 
 ### Description
 
@@ -92,7 +92,7 @@ There is a systemic inconsistency between the source (DOM model) and the view (e
    ```
    renders as literal text on the page instead of being parsed and displayed as formatted content.
 
-2. **Editing becomes disabled after an HTML edit round-trip.** As reported in [#55](https://github.com/AlienTechSoftware/notecraft/issues/55), going to the HTML editor, making a modification, and returning to regular edit mode leaves the page uneditable -- the cursor is effectively dead on the page.
+2. **Editing becomes disabled after an HTML edit round-trip.** As reported in [#55](https://github.com/AlienTechSoftware/notewaraq/issues/55), going to the HTML editor, making a modification, and returning to regular edit mode leaves the page uneditable -- the cursor is effectively dead on the page.
 
 Both symptoms point to the same underlying problem: after an HTML round-trip the DOM model state and the edit surface state diverge.
 
@@ -131,10 +131,10 @@ Two likely failure modes in the codebase:
 
 ### Affected code
 
-- `crates/notecraft-formats/` - HTML page model parsing / DOM deserialization (symptom A)
+- `crates/notewaraq-formats/` - HTML page model parsing / DOM deserialization (symptom A)
 - `crates/ui-egui/src/pageedit.rs` - edit surface, focus path, and raw-content sync (both symptoms)
 - `crates/ui-egui/src/bidi.rs` - `pub fn hit()` at line 741 (symptom A: nothing to hit for unparsed nodes)
-- `crates/notecraft-dom/` - DOM node types and rendering traits for inline spans
+- `crates/notewaraq-dom/` - DOM node types and rendering traits for inline spans
 
 ### Proposed fix
 
@@ -148,7 +148,7 @@ Two likely failure modes in the codebase:
 ### Test plan
 
 1. Reopen the `Chapter 1 25 a.docx` source or an equivalent import that produces date-stamp spans.
-2. Regenerate the notebook, open it in NoteCraft, and switch to regular edit mode -- verify the span text renders cleanly with no `<span>` markers.
+2. Regenerate the notebook, open it in NoteWaraq, and switch to regular edit mode -- verify the span text renders cleanly with no `<span>` markers.
 3. repeat the workflow from issue #55: edit in HTML view, switch back -- verify cursor is responsive and typing works immediately.
 4. Add a DOM round-trip test that asserts inline spans are serialized as editable nodes (not raw element wrappers).
 5. Verify code view still shows the original HTML source as-is (code view is expected to display raw markup).

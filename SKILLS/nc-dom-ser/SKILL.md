@@ -1,17 +1,17 @@
 ---
 name: nc-dom-ser
-description: Serialize and deserialize NoteCraft HTML and CMGFM pages while preserving semantic, structural, and visual parity.
+description: Serialize and deserialize NoteWaraq HTML and CMGFM pages while preserving semantic, structural, and visual parity.
 license: MIT
 metadata:
   version: "0.0.20261024"
   related_skills: [nc-code-rust, nc-prod, nc-arch]
 ---
 
-# nc-dom-ser - NoteCraft Format Serialization
+# nc-dom-ser - NoteWaraq Format Serialization
 
 ## Job to be done
 
-Serialize and deserialize NoteCraft page content while preserving semantic, structural, and cross-format parity.
+Serialize and deserialize NoteWaraq page content while preserving semantic, structural, and cross-format parity.
 
 ## Core Requirement (Hard Rule)
 
@@ -98,9 +98,9 @@ written in the page's head, never in the body, and it is read in the same read a
 
 | Property (object field) | HTML head (`<meta>`) | CMGFM front matter | Value | Absent means |
 |---|---|---|---|---|
-| `justify` | `notecraft:justify` | `justify` | list of block positions | nothing justified |
-| `columns` | `notecraft:columns` | `columns` | table widths | default widths |
-| `read_only` | `notecraft:read-only` | `read-only` | `true` | editable |
+| `justify` | `notewaraq:justify` | `justify` | list of block positions | nothing justified |
+| `columns` | `notewaraq:columns` | `columns` | table widths | default widths |
+| `read_only` | `notewaraq:read-only` | `read-only` | `true` | editable |
 
 Rules for every page property:
 
@@ -165,14 +165,14 @@ fn md_round_trip() {
 
 **Last updated:** 2026-11-22 | **Blocking requirement:** Yes
 
-## Reference: WordCraft and NoteCraft document models
+## Reference: WordWaraq and NoteWaraq document models
 
-See `references/wordcraft_x_notecraft_dom.md` for the comparison of the two document models and what it means for caret, runs and inline objects.
+See `references/wordwaraq_x_notewaraq_dom.md` for the comparison of the two document models and what it means for caret, runs and inline objects.
 
 ## Reference: object types
 
-See `references/object-types.md` for the object identifiers, Rust names, WordCraft and OneNote equivalents, and the room for future object kinds.
+See `references/object-types.md` for the object identifiers, Rust names, WordWaraq and OneNote equivalents, and the room for future object kinds.
 
 See `references/naming-convention.md` for the rules that the identifiers, Rust names, HTML classes and data attributes follow.
 
-RFC 0001, the proposed NoteCraft document model with its integration appendix: `references/rfc-0001-notecraft-dom.md`.
+RFC 0001, the proposed NoteWaraq document model with its integration appendix: `references/rfc-0001-notewaraq-dom.md`.

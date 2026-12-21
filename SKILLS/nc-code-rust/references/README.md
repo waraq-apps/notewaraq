@@ -1,4 +1,4 @@
-# NoteCraft Rust Code Standards - References
+# NoteWaraq Rust Code Standards - References
 
 Supporting documentation for `nc-code-rust` skill.
 

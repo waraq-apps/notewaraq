@@ -1,4 +1,4 @@
-//! Sending the sheets to a printer (issue #168) with the suite's print crate from craft-libs: CUPS
+//! Sending the sheets to a printer (issue #168) with the suite's print crate from waraq-libs: CUPS
 //! on macOS and Linux; on Windows the printers Windows knows (EnumPrinters, local and shared) and
 //! the job drawn into the XPS print API in this process, with no PDF viewer or other program
 //! started.
@@ -7,7 +7,7 @@
 //! the network or a sleeping driver can take seconds to answer, and the dialog stays usable
 //! meanwhile.
 
-use craft_print::{Duplex, Job, Printer, Scaling};
+use waraq_print::{Duplex, Job, Printer, Scaling};
 use egui::Context;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
@@ -71,8 +71,8 @@ impl Spooler {
     /// again while it is there.
     pub fn new(remembered: Option<String>) -> Spooler {
         let (tell, listed) = channel();
-        let spawned = std::thread::Builder::new().name("notecraft-printers".into()).spawn(move || {
-            let _ = tell.send(craft_print::printers());
+        let spawned = std::thread::Builder::new().name("notewaraq-printers".into()).spawn(move || {
+            let _ = tell.send(waraq_print::printers());
         });
         let mut spooler = Spooler {
             printers: None,
@@ -87,7 +87,7 @@ impl Spooler {
         if spawned.is_ok() {
             spooler.listing = Some(listed);
         } else {
-            spooler.found(craft_print::printers());
+            spooler.found(waraq_print::printers());
         }
         spooler
     }
@@ -278,13 +278,13 @@ impl Spooler {
         let (tell, sending) = channel();
         let ctx = ctx.clone();
         std::thread::Builder::new()
-            .name("notecraft-print-job".into())
+            .name("notewaraq-print-job".into())
             .spawn(move || {
                 let mut progress = |done: usize, total: usize| {
                     let _ = tell.send(Progress::Sheet(done, total));
                     ctx.request_repaint();
                 };
-                let result = craft_print::submit_with_progress(&pdf, &job, &mut progress).map_err(|e| e.to_string());
+                let result = waraq_print::submit_with_progress(&pdf, &job, &mut progress).map_err(|e| e.to_string());
                 let _ = tell.send(Progress::Done(result));
                 ctx.request_repaint();
             })

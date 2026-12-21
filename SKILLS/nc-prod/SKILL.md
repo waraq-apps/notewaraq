@@ -1,6 +1,6 @@
 ---
 name: nc-prod
-description: Assess NoteCraft features and design decisions against product requirements for local files, format parity, OneNote behavior, and import.
+description: Assess NoteWaraq features and design decisions against product requirements for local files, format parity, OneNote behavior, and import.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -9,11 +9,11 @@ metadata:
   related_skills: [nc-arch, nc-hl-design]
 ---
 
-# nc-prod - NoteCraft Product Principles
+# nc-prod - NoteWaraq Product Principles
 
 ## Job to be done
 
-Assess NoteCraft changes against the product requirements and non-negotiable user promises.
+Assess NoteWaraq changes against the product requirements and non-negotiable user promises.
 
 ## Runtime profiles and local-only diagnostics
 
@@ -25,14 +25,14 @@ for the product and privacy decisions that those diagnostics must obey.
 There are three supported runtime environments: `debug`, `release`, and `production`. There are
 five user-visible local logging levels: `None`, `Usage`, `Warning`, `Error`, and `Debug`. Debug
 builds default to `Debug`; release and production default to `None` unless the user chooses a
-level. Logs and usage telemetry remain on the user's device. NoteCraft does not send them
+level. Logs and usage telemetry remain on the user's device. NoteWaraq does not send them
 automatically.
 
 Do not conflate a build environment with its diagnostics path. The active settings file determines
-where diagnostics are written. `NOTECRAFT_SETTINGS` overrides the default. In a development
-checkout, the app normally uses `local/settings.toml`; its app log is `local/notecraft.log`, and
+where diagnostics are written. `NOTEWARAQ_SETTINGS` overrides the default. In a development
+checkout, the app normally uses `local/settings.toml`; its app log is `local/notewaraq.log`, and
 its telemetry sessions are under `local/telemetry/<session-id>/`. An installed Windows build
-normally uses `%APPDATA%\\NoteCraft\\settings.toml`, with `notecraft.log` and `telemetry/` beside
+normally uses `%APPDATA%\\NoteWaraq\\settings.toml`, with `notewaraq.log` and `telemetry/` beside
 it. A release binary launched from a development checkout can still resolve to the checkout's
 `local/` path. The Options page's Folder value is the telemetry directory, not the app log file.
 See [`nc-runtime-diagnostics`](../nc-runtime-diagnostics/SKILL.md) for path precedence and the
@@ -69,7 +69,7 @@ other platform locations.
 
 #### Corruption tolerance and user-approved repair
 
-Opening a damaged page must never silently replace or discard the user's source file. NoteCraft
+Opening a damaged page must never silently replace or discard the user's source file. NoteWaraq
 should make a best-effort read when safe, identify what was recovered and what was dropped, and
 ask the user before writing any repair. Before an approved repair, preserve the original in the
 page's recoverable version history or an explicit backup. If the user denies repair, open the
@@ -85,7 +85,7 @@ one installer bundles both. Installation copies no notebook content. The app bun
 editions as the source for a one-time first-use wizard: one dialog with five pages (welcome and
 banner, logging level, page format, create the demo notebook, thank you). It opens once after
 installation or a preferences reset and does not reopen for later app versions. Choosing Yes creates
-or completely replaces the per-user `welcome-to-notecraft` copy in the chosen format only; No creates
+or completely replaces the per-user `welcome-to-notewaraq` copy in the chosen format only; No creates
 nothing and leaves an existing copy alone. The app never changes sibling notebooks. For 0.0.9 the
 wizard is implemented and verified on Windows only. The single cross-platform contract is
 `packaging/installation artifacts.md`.
@@ -154,7 +154,7 @@ HTML:              CommonMark:
 **What "friction-free" means:**
 - User exports a section from OneNote (or provides a `.one` file)
 - One click: "Import OneNote"
-- Pages appear in NoteCraft with minimal information loss
+- Pages appear in NoteWaraq with minimal information loss
 - User can immediately read and edit the imported content
 
 **What "high-fidelity" covers:**
@@ -183,7 +183,7 @@ HTML:              CommonMark:
 - User can see a preview before committing to import
 - Partial imports work (skip unrecognizable content, keep the rest)
 
-**Test:** Take 10 diverse real OneNote notebooks (from various users). Import each into NoteCraft. Check:
+**Test:** Take 10 diverse real OneNote notebooks (from various users). Import each into NoteWaraq. Check:
 - No crash or hang
 - ≥85% of text content preserved
 - Tables appear as tables (not flattened)
@@ -195,7 +195,7 @@ HTML:              CommonMark:
 
 ### 4. OneNote Look and Feel (Visual & Behavioral Familiarity)
 
-**Principle:** NoteCraft should feel familiar to OneNote users, not foreign.
+**Principle:** NoteWaraq should feel familiar to OneNote users, not foreign.
 
 **Visual elements:**
 - Ribbon/toolbar at top (like OneNote)
@@ -219,7 +219,7 @@ HTML:              CommonMark:
 - All OneNote keyboard shortcuts (but common ones must work)
 - OneNote's cloud features (we're local-first)
 
-**Outcome:** A OneNote user should be able to pick up NoteCraft and navigate without reading a manual.
+**Outcome:** A OneNote user should be able to pick up NoteWaraq and navigate without reading a manual.
 
 **Test:** Usability test with a OneNote power user. Can they:
 1. Open a notebook from disk? ✓
@@ -232,7 +232,7 @@ HTML:              CommonMark:
 
 ### 5. RTL & Caret Excellence (Design Decision: 2026-10-19)
 
-**Principle:** NoteCraft's RTL (right-to-left) and caret behavior is best-in-class.
+**Principle:** NoteWaraq's RTL (right-to-left) and caret behavior is best-in-class.
 
 **The challenge:**
 - Arabic, Hebrew, Persian, Urdu scripts read right-to-left
@@ -241,7 +241,7 @@ HTML:              CommonMark:
 - Most note-taking apps (OneNote, Notion, Obsidian) get this wrong
 
 **The requirement:**
-> The caret and the right-to-left experience must be the best of any note taking application. Not "good enough for Arabic": better than OneNote, Obsidian, Notion, and Evernote at writing in Arabic, Hebrew, Persian and Urdu, and at putting the caret exactly where a writer means in text of either direction or both. The measure is a writer of those scripts preferring NoteCraft for that reason alone.
+> The caret and the right-to-left experience must be the best of any note taking application. Not "good enough for Arabic": better than OneNote, Obsidian, Notion, and Evernote at writing in Arabic, Hebrew, Persian and Urdu, and at putting the caret exactly where a writer means in text of either direction or both. The measure is a writer of those scripts preferring NoteWaraq for that reason alone.
 
 **What this means:**
 - Caret always appears exactly where the user expects it
@@ -263,7 +263,7 @@ HTML:              CommonMark:
 4. Undo/redo preserves text correctly
 5. Behavior is identical on Windows, macOS, Linux
 
-**Reference:** [work/rtl-and-caret-bar.md](C:\dev\p-NoteCraft\work\rtl-and-caret-bar.md) (detailed tracking of this requirement)
+**Reference:** [work/rtl-and-caret-bar.md](C:\dev\p-NoteWaraq\work\rtl-and-caret-bar.md) (detailed tracking of this requirement)
 
 ---
 
@@ -271,7 +271,7 @@ HTML:              CommonMark:
 
 ### No Server, No Authentication
 
-- NoteCraft is a desktop app
+- NoteWaraq is a desktop app
 - Notebooks are local files
 - No login required
 - No telemetry / usage tracking (user's data stays private)
@@ -280,7 +280,7 @@ HTML:              CommonMark:
 
 ### No Paid Features
 
-- NoteCraft is open-source and free
+- NoteWaraq is open-source and free
 - All features available to all users
 - No "pro" tier, no feature gating
 
@@ -288,7 +288,7 @@ HTML:              CommonMark:
 
 ### Cross-Platform (Windows, macOS, Linux)
 
-- NoteCraft runs on all three platforms
+- NoteWaraq runs on all three platforms
 - Feature parity across platforms (no "Windows only" features)
 - Platform-native features OK (file dialogs, clipboard) but fallback on all platforms
 
@@ -346,7 +346,7 @@ HTML:              CommonMark:
 
 If you have to choose, prioritize in this order:
 
-1. **Local file persistence** - If we lose this, we're not NoteCraft
+1. **Local file persistence** - If we lose this, we're not NoteWaraq
 2. **Format parity** - If formats diverge, we're not credible
 3. **OneNote import** - If import is broken, users can't get started
 4. **RTL excellence** - If RTL is broken, we're discriminating against a billion people
@@ -408,10 +408,10 @@ If you have to choose, prioritize in this order:
 
 ## References
 
-- [AGENTS.md](C:\dev\p-NoteCraft\AGENTS.md) - Full project contract
-- [JOURNAL.md](C:\dev\p-NoteCraft\JOURNAL.md) - Design decisions over time
-- [RTL & Caret Bar](C:\dev\p-NoteCraft\work\rtl-and-caret-bar.md) - RTL implementation tracking
-- [OneNote Importer Plan](C:\dev\p-NoteCraft\work\onenote-importer-plan.md) - Import design and progress
+- [AGENTS.md](C:\dev\p-NoteWaraq\AGENTS.md) - Full project contract
+- [JOURNAL.md](C:\dev\p-NoteWaraq\JOURNAL.md) - Design decisions over time
+- [RTL & Caret Bar](C:\dev\p-NoteWaraq\work\rtl-and-caret-bar.md) - RTL implementation tracking
+- [OneNote Importer Plan](C:\dev\p-NoteWaraq\work\onenote-importer-plan.md) - Import design and progress
 
 ---
 
@@ -422,7 +422,7 @@ If you have to choose, prioritize in this order:
 
 ## Generated Data Versus User Content (Virtual Boundary)
 
-Everything NoteCraft generates is derived, and it stays on its side of a boundary. Derived data includes OCR text, text boxes (polygons), descriptions (alt text), tags, thumbnails, previews and caches.
+Everything NoteWaraq generates is derived, and it stays on its side of a boundary. Derived data includes OCR text, text boxes (polygons), descriptions (alt text), tags, thumbnails, previews and caches.
 
 - **Derived data lives beside its source,** as a sidecar named after the file it came from. For example `<image>.<ext>.ocr.json` sits in the page folder next to `<image>.<ext>`. Derived data is never written into the user's own text unless the user asks for it.
 - **Derived data can always be deleted and rebuilt** from its source without loss. If it is missing, the app rebuilds it; it never treats it as the only copy.

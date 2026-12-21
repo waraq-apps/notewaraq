@@ -1,21 +1,21 @@
 [package]
-name = "notecraft-engine"
+name = "notewaraq-engine"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-description = "NoteCraft engine: the session and the command registry. Every user-visible action is a command"
+description = "NoteWaraq engine: the session and the command registry. Every user-visible action is a command"
 
 [lints]
 workspace = true
 
 [dependencies]
-craft-voice-core = { workspace = true }
-notecraft-model = { workspace = true }
-notecraft-formats = { workspace = true }
-notecraft-store = { workspace = true }
-notecraft-ocr = { workspace = true }
+waraq-voice-core = { workspace = true }
+notewaraq-model = { workspace = true }
+notewaraq-formats = { workspace = true }
+notewaraq-store = { workspace = true }
+notewaraq-ocr = { workspace = true }
 serde_json = { workspace = true }
 image = { workspace = true }
-notecraft-ink = { workspace = true }
+notewaraq-ink = { workspace = true }

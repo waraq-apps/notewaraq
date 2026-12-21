@@ -285,7 +285,7 @@ cargo tarpaulin --all --timeout 300 --out Html
 Check per-crate:
 
 ```bash
-cargo tarpaulin -p notecraft-engine
+cargo tarpaulin -p notewaraq-engine
 ```
 
 ### What Counts
@@ -317,7 +317,7 @@ cargo test --all -- --nocapture
 ### Run Specific Crate
 
 ```bash
-cargo test -p notecraft-engine
+cargo test -p notewaraq-engine
 ```
 
 ### Run Specific Test
@@ -329,7 +329,7 @@ cargo test page::tests::creation::should_create_page
 ### Run with Logging
 
 ```bash
-RUST_LOG=debug cargo test -p notecraft-engine
+RUST_LOG=debug cargo test -p notewaraq-engine
 ```
 
 ### Run Tests Serially (Useful for Debugging)

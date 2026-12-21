@@ -1,4 +1,4 @@
-# NoteCraft v0.0.9 Release Notes
+# NoteWaraq v0.0.9 Release Notes
 
 ## Highlights
 
@@ -28,4 +28,4 @@
 
 ## Contributors
 
-Thank you to everyone who contributed code, reviews, testing, design, documentation, and ideas to NoteCraft v0.0.9. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the full list.
+Thank you to everyone who contributed code, reviews, testing, design, documentation, and ideas to NoteWaraq v0.0.9. See [CONTRIBUTORS.md](CONTRIBUTORS.md) for the full list.

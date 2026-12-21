@@ -6,7 +6,7 @@
 //! The strokes are drawn dark on white whatever their colour, so pale ink reads as well as black.
 //! Highlighter strokes are left out: they lie over words rather than being words.
 
-use notecraft_ink::{Stroke, Tool};
+use notewaraq_ink::{Stroke, Tool};
 
 /// Picture pixels to a page point: handwriting a line high (about 20 points) is then about 40
 /// pixels tall, which the recogniser reads well.
@@ -117,7 +117,7 @@ fn disk(out: &mut image::GrayImage, cx: f32, cy: f32, r: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_ink::{Dab, Rgb};
+    use notewaraq_ink::{Dab, Rgb};
 
     fn line(tool: Tool, colour: Rgb, from: (f32, f32), to: (f32, f32)) -> Stroke {
         Stroke { tool, colour, width: 3.0, gain: 1.0, dabs: vec![Dab::new(from.0, from.1, 1.0), Dab::new(to.0, to.1, 1.0)] }

@@ -1,4 +1,4 @@
-# NoteCraft Format Fidelity Matrix
+# NoteWaraq Format Fidelity Matrix
 
 **Complete reference for all supported content types, objects, and their representations in HTML and CommonMark/GFM formats.**
 
@@ -330,7 +330,7 @@ If a feature exists in one format, provide an equivalent in the other:
 1. **What is the canonical semantic value?** - Not the rendering, the data meaning
 2. **Where is it serialized in HTML and CMGFM?** - Both representations of that meaning
 3. **Which metadata or companion file carries it?** - Attributes, front matter, separate assets?
-4. **Can another program read the page without NoteCraft and still see the data?** - Portability
+4. **Can another program read the page without NoteWaraq and still see the data?** - Portability
 5. **What happens to unknown input or a format that cannot represent it?** - Graceful degradation
 6. **Which test proves read, write, reload, and cross-format behavior?** - Coverage
 

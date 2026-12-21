@@ -404,7 +404,7 @@ fn kind_of(path: &Path, name: &str, page_file: &str) -> Kind {
     let ext = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default();
     match ext.as_str() {
         "svg" => {
-            if head_of(path, 4096).is_some_and(|head| notecraft_ink::svg::is_ink(&head)) {
+            if head_of(path, 4096).is_some_and(|head| notewaraq_ink::svg::is_ink(&head)) {
                 Kind::Ink
             } else {
                 Kind::Svg
@@ -828,7 +828,7 @@ pub fn show(ui: &mut Ui, state: &mut State, entries: &[Entry], dir: &Path, t: &T
                     let room = egui::vec2(ui.available_width(), (height - 70.0).max(80.0));
                     let (rect, _) = ui.allocate_exact_size(room, Sense::hover());
                     ui.painter().rect_filled(rect, 2.0, t.editor);
-                    match std::fs::read_to_string(dir.join(&entry.name)).ok().and_then(|text| notecraft_ink::svg::read(&text).ok()) {
+                    match std::fs::read_to_string(dir.join(&entry.name)).ok().and_then(|text| notewaraq_ink::svg::read(&text).ok()) {
                         Some((drawing, _)) => {
                             // Drawn to fit, so a sheet the size of a page can be seen in
                             // the room the view has.
@@ -1022,10 +1022,10 @@ pub fn show(ui: &mut Ui, state: &mut State, entries: &[Entry], dir: &Path, t: &T
 }
 
 /// The same stroke at a different size, for drawing a whole sheet in a small space.
-fn scale_stroke(stroke: &notecraft_ink::Stroke, scale: f32) -> notecraft_ink::Stroke {
-    let mut out = notecraft_ink::Stroke::with_gain(stroke.tool, stroke.colour, (stroke.width * scale).max(0.4), stroke.gain);
+fn scale_stroke(stroke: &notewaraq_ink::Stroke, scale: f32) -> notewaraq_ink::Stroke {
+    let mut out = notewaraq_ink::Stroke::with_gain(stroke.tool, stroke.colour, (stroke.width * scale).max(0.4), stroke.gain);
     for dab in &stroke.dabs {
-        out.add(notecraft_ink::Dab { x: dab.x * scale, y: dab.y * scale, pressure: dab.pressure });
+        out.add(notewaraq_ink::Dab { x: dab.x * scale, y: dab.y * scale, pressure: dab.pressure });
     }
     out
 }
@@ -1122,7 +1122,7 @@ mod tests {
     #[test]
     fn office_text_is_cut_at_a_characters_edge() {
         use std::io::Write;
-        let t = notecraft_store::testing::TempDir::new("codeview-office-unicode");
+        let t = notewaraq_store::testing::TempDir::new("codeview-office-unicode");
         let path = t.path().join("long.docx");
         let words = "a".repeat(MAX_SHOWN - 1) + "\u{e9}";
         let xml = format!(
@@ -1147,7 +1147,7 @@ mod tests {
         use egui_kittest::Harness;
         use egui_kittest::kittest::Queryable;
 
-        let t = notecraft_store::testing::TempDir::new("codeview-ocr-dirty");
+        let t = notewaraq_store::testing::TempDir::new("codeview-ocr-dirty");
         let dir = t.path().join("page");
         std::fs::create_dir_all(&dir).expect("dir");
         std::fs::write(dir.join("index.md"), "# Page").expect("page");
@@ -1213,7 +1213,7 @@ mod tests {
     /// write that text over the whole file, losing everything after the cut, notice and all.
     #[test]
     fn a_file_cut_for_the_view_is_not_written_back() {
-        let t = notecraft_store::testing::TempDir::new("codeview-cut-read-only");
+        let t = notewaraq_store::testing::TempDir::new("codeview-cut-read-only");
         let dir = t.path().join("page");
         std::fs::create_dir_all(&dir).expect("page folder");
         let whole = format!("# Long\n\n{}\n\nEND_SENTINEL\n", "words ".repeat(MAX_SHOWN / 5));
@@ -1235,7 +1235,7 @@ mod tests {
     /// name alone, so egui drew the first page's `assets/a.png` for the second page's.
     #[test]
     fn pictures_of_the_same_name_on_two_pages_are_two_pictures() {
-        let t = notecraft_store::testing::TempDir::new("codeview-picture-names");
+        let t = notewaraq_store::testing::TempDir::new("codeview-picture-names");
         let red = t.path().join("red").join("assets").join("a.png");
         let lime = t.path().join("lime").join("assets").join("a.png");
         for (path, bytes) in [(&red, b"red picture".as_slice()), (&lime, b"lime picture".as_slice())] {
@@ -1260,12 +1260,12 @@ mod tests {
 
     #[test]
     fn the_page_file_comes_first_and_an_unnamed_file_is_an_orphan() {
-        let t = notecraft_store::testing::TempDir::new("codeview-files");
+        let t = notewaraq_store::testing::TempDir::new("codeview-files");
         let dir = t.path().join("page");
         std::fs::create_dir_all(dir.join("assets")).expect("folders");
         std::fs::write(dir.join("index.html"), "<html></html>").expect("page file");
         std::fs::write(dir.join("_node.toml"), "title = \"P\"").expect("node");
-        std::fs::write(dir.join("ink.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notecraft.org/ns/ink\"></svg>")
+        std::fs::write(dir.join("ink.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notewaraq.org/ns/ink\"></svg>")
             .expect("ink");
         std::fs::write(dir.join("assets").join("koala.png"), [0u8; 10]).expect("picture");
 

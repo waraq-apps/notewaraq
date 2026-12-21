@@ -1,28 +1,28 @@
 # Logos
 
-All NoteCraft logo files live in `assets/brand/`.
+All NoteWaraq logo files live in `assets/brand/`.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `koala-tile.png` | Koala tile artwork |
-| `notecraft-32.png` | App logo, 32 px |
-| `notecraft-64.png` | App logo, 64 px |
-| `notecraft-128.png` | App logo, 128 px |
-| `notecraft-256.png` | App logo, 256 px |
-| `notecraft-512.png` | App logo, 512 px |
-| `notecraft-social-dark.png` | Social card for dark backgrounds |
-| `notecraft-social-light.png` | Social card for light backgrounds |
-| `try-notecraft-badge.png` | Try NoteCraft! badge, used in the README |
+| `notewaraq-32.png` | App logo, 32 px |
+| `notewaraq-64.png` | App logo, 64 px |
+| `notewaraq-128.png` | App logo, 128 px |
+| `notewaraq-256.png` | App logo, 256 px |
+| `notewaraq-512.png` | App logo, 512 px |
+| `notewaraq-social-dark.png` | Social card for dark backgrounds |
+| `notewaraq-social-light.png` | Social card for light backgrounds |
+| `try-notewaraq-badge.png` | Try NoteWaraq! badge, used in the README |
 | `sponsor-button.svg` | Recreated GitHub Sponsor button, used in the README Sponsors section |
 
 ## Which logo to use
 
-- App icon and installer art: `notecraft-512.png`, scaled down as needed.
-- README and web pages: the Try NoteCraft! badge for links to the demo,
+- App icon and installer art: `notewaraq-512.png`, scaled down as needed.
+- README and web pages: the Try NoteWaraq! badge for links to the demo,
   the social card for link previews (dark or light to match the page).
-- The koala is NoteCraft's mark. Do not substitute Demelien, the AlienTech
+- The koala is NoteWaraq's mark. Do not substitute Demelien, the AlienTech
   mascot, for it.
 
 ## Licensing

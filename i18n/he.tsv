@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	תרשים Mermaid, שמור כמקור שלו
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	מחברת חדשה היא תיקייה ב-{folder}, עם חלק אחד ודף אחד בתוכה.
 @id	ui.a_new_page_in_this_section	דף חדש בחלק זה
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	גיליון אלקטרוני חדש ליד הדף, נפתח ב-GridCraft
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	גיליון אלקטרוני חדש ליד הדף, נפתח ב-SheetsWaraq
 @id	ui.a_numbered_list	רשימה ממוספרת
 @id	ui.a_page_here	דף כאן
 @id	ui.a_row_above_the_caret_s	שורה מעל למיקום העכבר
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	טבלה: בחר את גודלה
 @id	ui.a_tag_goes_on_a_line_of_text	תגית מופיעה על שורה של טקסט
 @id	ui.a_to_do_box_on_this_line_ctrl_1	תיבת מטלה בשורה זו (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	סיור ב-NoteWaraq, המוצג בדפים עצמאיים. הוא נוסף לתיקיית מחברות ריקה בהפעלה הראשונה; פעולה זו תוסיף אותו שוב או תפתח אותו אם הוא עדיין כאן.
-@id	ui.about_notecraft	אודות NoteWaraq
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	סיור ב-NoteWaraq, המוצג בדפים עצמאיים. הוא נוסף לתיקיית מחברות ריקה בהפעלה הראשונה; פעולה זו תוסיף אותו שוב או תפתח אותו אם הוא עדיין כאן.
+@id	ui.about_notewaraq	אודות NoteWaraq
 @id	ui.accent_accent	גוון: {accent}
 @id	ui.accept	קבל
 @id	ui.add	הוסף
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	כולם חיים ב-{folder}
 @id	ui.always_on_top	תמיד בחזית
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	משוואה, כתובה ב-TeX: בחר אחת להתחיל ממנה
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	הגדרות האפליקציה אופסו. הפעל מחדש את NoteWaraq כדי להחיל את כל ברירת המחדל.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	הגדרות האפליקציה אופסו. הפעל מחדש את NoteWaraq כדי להחיל את כל ברירת המחדל.
 @id	ui.appearance	מראה
 @id	ui.append_link	צרף קישור
 @id	ui.application_preferences	הגדרות אפליקציה
@@ -81,8 +81,8 @@
 @id	ui.bullets	רשימות מסומנות
 @id	ui.cancel	ביטול
 @id	ui.cancel_import	ביטול ייבוא
-@id	ui.cannot_open_gridcraft_error	לא ניתן לפתוח את GridCraft: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	לא ניתן לפתוח את הטבלה ב-GridCraft: {error}
+@id	ui.cannot_open_sheetswaraq_error	לא ניתן לפתוח את SheetsWaraq: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	לא ניתן לפתוח את הטבלה ב-SheetsWaraq: {error}
 @id	ui.cannot_save_the_pasted_picture_error	לא ניתן לשמור את התמונה שהודבקה: {error}
 @id	ui.cannot_write_name_error	לא ניתן לכתוב {name}: {error}
 @id	ui.cannot_write_the_drawing_error	לא ניתן לכתוב את הציור: {error}
@@ -98,7 +98,7 @@
 @id	ui.choose_a_section_to_see_its_pages	בחירת קטע כדי לראות את הדפים שלו.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	בחירת סמל להכנסה בנקודת ההזנה
 @id	ui.choose_how_to_insert_a_picture	בחירת אופן הכנסת תמונה
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	בחירת מה NoteWaraq מקליט מקומית. אין העלאה אוטומטית.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	בחירת מה NoteWaraq מקליט מקומית. אין העלאה אוטומטית.
 @id	ui.chosen_for_this_page	נבחר עבור דף זה
 @id	ui.circle	עיגול
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	לנקות את כל סשני הטלמטריה המקומיים ואת קובצי ה-ZIP של טלמטריה מיובאים?
@@ -132,7 +132,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	יצירת קשר
 @id	ui.convert	המרה
-@id	ui.convert_to_gridcraft_2	המר ל-\nGridCraft
+@id	ui.convert_to_sheetswaraq_2	המר ל-\nSheetsWaraq
 @id	ui.copied	הועתק
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	מעתיק את הקובץ ומכניס תמונה אחת עבור כל עמוד מודפס.
 @id	ui.copy	העתק
@@ -257,7 +257,7 @@
 @id	ui.green	ירוק
 @id	ui.green_2	ירוק
 @id	ui.grey	אפור
-@id	ui.gridcraft_is_not_installed	GridCraft אינו מותקן
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq אינו מותקן
 @id	ui.help	עזרה
 @id	ui.hide	הסתר
 @id	ui.hide_everything_but_the_page	הסתרת הכל למעט הדף
@@ -337,7 +337,7 @@
 @id	ui.local_diagnostics	אבחון מקומי
 @id	ui.local_diagnostics_and_usage	אבחון מקומי ושימוש
 @id	ui.logging_folder_folder	תיקיית יומן: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	יומנים וטלמטריה נשארים במכשיר זה. NoteWaraq אינו שולח אותם אוטומטית.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	יומנים וטלמטריה נשארים במכשיר זה. NoteWaraq אינו שולח אותם אוטומטית.
 @id	ui.magenta	מג'נטה
 @id	ui.make_subpage	הפוך לעמוד משנה
 @id	ui.make_the_page_larger	הגדלת הדף
@@ -380,12 +380,12 @@
 @id	ui.name_2	שם
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} טרם נבנה. ראה את מסלול המוצר לפרטים על מה שעתיד לבוא.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} הוא כעת קובץ בתיקייה של הדף הזה
-@id	ui.name_is_open_in_gridcraft	{name} פתוח ב-GridCraft
+@id	ui.name_is_open_in_sheetswaraq	{name} פתוח ב-SheetsWaraq
 @id	ui.name_not_used_by_the_page	{name}: לא בשימוש על ידי הדף
 @id	ui.narrow	צר
 @id	ui.narrow_ruled	משובץ צר
-@id	ui.new_gridcraft_spreadsheet	גיליון GridCraft חדש
-@id	ui.new_gridcraft_spreadsheet_not_installed	גיליון GridCraft חדש (לא מותקן)
+@id	ui.new_sheetswaraq_spreadsheet	גיליון SheetsWaraq חדש
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	גיליון SheetsWaraq חדש (לא מותקן)
 @id	ui.new_notebook	מחברת חדשה
 @id	ui.new_notebook_2	מחברת חדשה...
 @id	ui.new_page	דף חדש
@@ -406,7 +406,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	טרם נוצרו מחברות. השתמש ב-"מחברת חדשה".
 @id	ui.no_pages_in_this_section_yet	טרם נוצרו דפים בסעיף זה.
 @id	ui.no_pages_match	אין התאמות לדפים.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	טרם נשמרו גרסאות. NoteWaraq שומר עותק כאשר הדף משתנה.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	טרם נשמרו גרסאות. NoteWaraq שומר עותק כאשר הדף משתנה.
 @id	ui.none	ללא
 @id	ui.normal_view	תצוגה רגילה\n
 @id	ui.not_built	טרם נבנה
@@ -433,11 +433,11 @@
 @id	ui.notebooks_folder_folder	תיקיית מחברות: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	המחברות שתפתח תופענה כאן.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq מצא קובץ מצורף שאינו מופיע בהפניה של הדף הזה:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq מצא קובץ מצורף ללא התמונה שנוצרה עבורו:
-@id	ui.notecraft_ruled	משובץ NoteWaraq
-@id	ui.notecraft_squares	ריבועי NoteWaraq
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq מצא קובץ מצורף שאינו מופיע בהפניה של הדף הזה:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq מצא קובץ מצורף ללא התמונה שנוצרה עבורו:
+@id	ui.notewaraq_ruled	משובץ NoteWaraq
+@id	ui.notewaraq_squares	ריבועי NoteWaraq
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	הערות כתיקיות רגילות. פתח דף, או צור מחברת כדי להתחיל.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	אין כלל ב-{path}: הקישור מפנה לדף או קובץ שאינם קיימים
 @id	ui.nothing_here_can_show_this_kind_of_file	שום דבר כאן לא יכול להציג סוג קובע זה.
@@ -557,7 +557,7 @@
 @id	ui.replay	הפעל מחדש
 @id	ui.reset_app_preferences	אפס הגדרות אפליקציה
 @id	ui.reset_app_preferences_2	אפס הגדרות אפליקציה…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	לאפס את ההגדרות השמורות של NoteWaraq לברירות המחדל המובנות?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	לאפס את ההגדרות השמורות של NoteWaraq לברירות המחדל המובנות?
 @id	ui.reset_preferences	אפס הגדרות
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	אפס ערכות נושא, פריסה, בחירות סרטון והגדרות אחרות שמורות של NoteWaraq לברירות המחדל.
 @id	ui.restore	שחזר
@@ -638,7 +638,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	כיוון ריצת טקסט
-@id	ui.thank_you_for_trying_notecraft	תודה שניסית את NoteWaraq!
+@id	ui.thank_you_for_trying_notewaraq	תודה שניסית את NoteWaraq!
 @id	ui.that_file_has_nothing_in_it_to_put_back	לקובץ זה אין תוכן לשחזור
 @id	ui.that_file_is_not_in_this_page_s_folder	הקובץ אינו נמצא בתיקייה של הדף הזה
 @id	ui.that_is_not_something_a_page_can_hold	זהו דבר שאינו יכול להיכלל בדף
@@ -650,7 +650,7 @@
 @id	ui.the_file_could_not_be_opened_error	לא ניתן לפתוח את הקובץ: {error}
 @id	ui.the_file_is_gone	הקובץ אינו קיים עוד
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	הקובץ הוסר מהדיסק. פעולת ביטול לא תחזיר את הקובץ.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	הקובץ בטוח. NoteWaraq יכול להוסיף קישור אליו בסוף הדף.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	הקובץ בטוח. NoteWaraq יכול להוסיף קישור אליו בסוף הדף.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	הקובץ לא צורף: פקודת ההצמדה החזירה תוצאה בלתי צפויה.
 @id	ui.the_folder_could_not_be_opened_error	לא ניתן לפתוח את התיקייה: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	הפורמט נקבע בעת יצירת הדף
@@ -658,7 +658,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	הכלי האחרון נשאר על הסרגל
 @id	ui.the_notebook_could_not_be_deleted_error	לא ניתן למחוק את המחברת: {error}
 @id	ui.the_notebook_or_section_setting	ההגדרה של המחברת או החלק
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	הקובץ המקורי עדיין בטוח. NoteWaraq יכול לייצר מחדש את האייקון לצדו.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	הקובץ המקורי עדיין בטוח. NoteWaraq יכול לייצר מחדש את האייקון לצדו.
 @id	ui.the_page_beside_the_notebooks	הדף הסמוך למחברות
 @id	ui.the_page_is_colour	הדף הוא {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	צבע הדף תואם את צבע הערכת הנושא
@@ -687,7 +687,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	הקובץ ייפתח באמצעות היישום המשויך אליו.
 @id	ui.this_notebook_s_recycle_bin_is_empty	סל המחסלים של המחברת הזו ריק.
 @id	ui.this_page	דף זה
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	דף זה מכיל סימון ש-NoteWaraq עדיין לא עורך, ולכן הוא מוצג כפי שהוא נקרא.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	דף זה מכיל סימון ש-NoteWaraq עדיין לא עורך, ולכן הוא מוצג כפי שהוא נקרא.
 @id	ui.this_page_reads_left_to_right	קריאת הדף משמאל לימין
 @id	ui.this_page_reads_right_to_left	קריאת הדף מימין לשמאל
 @id	ui.this_paragraph_decides_from_its_own_first_letter	הפסקה הזו קובעת כיוון לפי האות הראשונה שלה
@@ -727,7 +727,7 @@
 @id	ui.undo_stroke	קו \n
 @id	ui.unread	לא נקרא
 @id	ui.updated_the_welcome_notebook	עודכן מחברת הברכה
-@id	ui.use_notecraft_s_own_title_bar	השתמש בשורת הכותרת של NoteWaraq
+@id	ui.use_notewaraq_s_own_title_bar	השתמש בשורת הכותרת של NoteWaraq
 @id	ui.use_the_system_title_bar	השתמש בשורת הכותרת של המערכת
 @id	ui.version_version_alpha	גרסה {version} (אלפא)
 @id	ui.very_large	גדול מאוד
@@ -736,7 +736,7 @@
 @id	ui.views	תצוגות
 @id	ui.warn	אזהרה
 @id	ui.web_site_to_visit	אתר לבקר בו
-@id	ui.welcome_to_notecraft	ברוכים הבאים ל-NoteWaraq
+@id	ui.welcome_to_notewaraq	ברוכים הבאים ל-NoteWaraq
 @id	ui.what_should_happen_to_this_file	מה צריך לקרות עם הקובץ הזה?
 @id	ui.what_to_add	מה להוסיף
 @id	ui.wide	רחב
@@ -744,7 +744,7 @@
 @id	ui.window	חלון
 @id	ui.write_anywhere_on_the_page	כתוב בכל מקום בדף
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	כתוב מחדש את הציור ללא קריאות עט, לשליחה
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	הצג את הטבלה ופתח אותה ב-GridCraft
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	הצג את הטבלה ופתח אותה ב-SheetsWaraq
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	צהוב

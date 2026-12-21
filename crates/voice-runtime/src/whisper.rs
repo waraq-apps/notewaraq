@@ -1,7 +1,7 @@
 //! A user-selected whisper-cli process. No shell, downloads, or provider accounts.
 
 use crate::{Cancellation, Transcriber, audio::PcmAudio, temporary::JobFiles};
-use craft_voice_core::{Capabilities, MAX_TRANSCRIPT_BYTES};
+use waraq_voice_core::{Capabilities, MAX_TRANSCRIPT_BYTES};
 use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::Read;

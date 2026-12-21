@@ -2,7 +2,7 @@
 
 - Date: 2026-10-31
 - Status: IMPLEMENTATION VERIFIED locally; full CI gate passes on 2026-11-01.
-- Issue: https://github.com/AlienTechSoftware/notecraft/issues/18
+- Issue: https://github.com/AlienTechSoftware/notewaraq/issues/18
 - Skills applied: `nc-dom-ser`, `nc-hl-design`, `nc-arch`.
 
 This document replaces the earlier handover. The earlier theory was that "container i=7 is
@@ -50,8 +50,8 @@ Implemented and verified:
 - A 16pt minimum is enforced on each dimension.
 - The resize drag uses the pointer position captured at drag start, avoiding
   frame-delta oscillation.
-- Detailed resize diagnostics are written to `%APPDATA%\NoteCraft\notecraft.log`.
-- `RUST_LOG=notecraft_ui_egui=debug` now enables debug logging in the custom
+- Detailed resize diagnostics are written to `%APPDATA%\NoteWaraq\notewaraq.log`.
+- `RUST_LOG=notewaraq_ui_egui=debug` now enables debug logging in the custom
   application logger.
 
 Focused verification:
@@ -78,8 +78,8 @@ width and height. Natural-size images keep the old aspect-preserving path.
 Verification on 2026-11-01:
 
 - `cargo fmt --all -- --check` passed.
-- `cargo test -p notecraft-ui-egui image_resize` passed: 9 tests.
-- `cargo test -p notecraft-ui-egui --test ui double_clicking_an_attachment_card_opens_it -- --exact --nocapture` passed.
+- `cargo test -p notewaraq-ui-egui image_resize` passed: 9 tests.
+- `cargo test -p notewaraq-ui-egui --test ui double_clicking_an_attachment_card_opens_it -- --exact --nocapture` passed.
 - `cargo xtask demo-check` passed: 662 files up to date.
 - `cargo xtask ci` passed: clippy, workspace tests, layers, assets, docs, text and demo parity; UI suite 124 passed.
 
@@ -93,7 +93,7 @@ Manual handoff:
    remains fixed.
 5. Drag a corner. Width and height must change together, preserving aspect
    ratio unless Shift is held.
-6. Review `%APPDATA%\NoteCraft\notecraft.log` for `resize drag` and
+6. Review `%APPDATA%\NoteWaraq\notewaraq.log` for `resize drag` and
    `image resize` entries. The log includes the handle index, frame delta,
    total delta, start pointer, current pointer, width, and height.
 
@@ -103,10 +103,10 @@ Manual handoff:
 
 The app was driven, not just read.
 
-- Build: `cargo build -p notecraft` with `CARGO_TARGET_DIR` on a local disk. The repository's
+- Build: `cargo build -p notewaraq` with `CARGO_TARGET_DIR` on a local disk. The repository's
   own `target` sits on a VirtualBox share, and incremental builds fail there with os error 32.
-- Run: `notecraft --notebooks <scratch copy of DemoNotebook> --control 47123` with
-  `RUST_LOG=notecraft_ui_egui=debug`. The log is `%APPDATA%\NoteCraft\notecraft.log`.
+- Run: `notewaraq --notebooks <scratch copy of DemoNotebook> --control 47123` with
+  `RUST_LOG=notewaraq_ui_egui=debug`. The log is `%APPDATA%\NoteWaraq\notewaraq.log`.
 - Drive: a Python client on the control channel (`docs/control-protocol.md`). It sent
   `ui.open`, `ui.move` (hover), `ui.click`, `ui.press` / `ui.move` / `ui.release` (drags),
   `ui.inspect` and `ui.screenshot`. Each step cut the log at the file offset before the step,
@@ -117,8 +117,8 @@ The app was driven, not just read.
 - A scratch crate (outside the repository) called `boxes::write` and `boxes::read` directly
   to prove F3 for both formats without the UI.
 
-Caution: the test PNG is a screenshot of NoteCraft, and it includes the purple window edge.
-A thin purple line around the picture at rest is part of that PNG, not a NoteCraft frame.
+Caution: the test PNG is a screenshot of NoteWaraq, and it includes the purple window edge.
+A thin purple line around the picture at rest is part of that PNG, not a NoteWaraq frame.
 Do not mistake it for a third frame when repeating this.
 
 ---
@@ -502,7 +502,7 @@ No mocks; real fixtures and real temporary folders (`AGENTS.md`).
 
 ## 8. Risks
 
-- **Older readers.** A page saved with a sized picture and opened by NoteCraft 0.0.7 loses the
+- **Older readers.** A page saved with a sized picture and opened by NoteWaraq 0.0.7 loses the
   size, as it does today; nothing worse. In CMGFM, 0.0.7 shows the inline `<img>` tag as text
   (seen in the probe above). Note this in the 0.0.8 release notes.
 - **Format churn.** The size is written only when set, so the demo notebook does not change.

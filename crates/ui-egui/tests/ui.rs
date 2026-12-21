@@ -1,17 +1,17 @@
-//! UI tests, in the style of the other Craft apps: drive the real window headlessly, assert on
-//! behaviour and on pixels, and never commit golden screenshots. Set `NOTECRAFT_UI_VISUAL_DIR`
+//! UI tests, in the style of the other Waraq apps: drive the real window headlessly, assert on
+//! behaviour and on pixels, and never commit golden screenshots. Set `NOTEWARAQ_UI_VISUAL_DIR`
 //! to also write review pictures of key screens to that folder (see `docs/testing.md`).
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use notecraft_engine::sample::{Sample, create_sample};
-use notecraft_engine::{Output, Params, Session};
-use notecraft_store::Settings;
-use notecraft_store::testing::TempDir;
-use notecraft_ui_egui::block_emoji::HEADER_ROW;
-use notecraft_ui_egui::control::{ControlRequest, start};
-use notecraft_ui_egui::theme::{Accent, Mode, ModePref, Theme, Tokens, contrast};
-use notecraft_ui_egui::{LOGO_PNG, NoteCraftApp};
+use notewaraq_engine::sample::{Sample, create_sample};
+use notewaraq_engine::{Output, Params, Session};
+use notewaraq_store::Settings;
+use notewaraq_store::testing::TempDir;
+use notewaraq_ui_egui::block_emoji::HEADER_ROW;
+use notewaraq_ui_egui::control::{ControlRequest, start};
+use notewaraq_ui_egui::theme::{Accent, Mode, ModePref, Theme, Tokens, contrast};
+use notewaraq_ui_egui::{LOGO_PNG, NoteWaraqApp};
 
 mod support;
 use serde_json::{Value, json};
@@ -22,7 +22,7 @@ use support::clipboard::MemoryBoard;
 /// Forwards the copies egui was asked to make in the frames just drawn to the test's clipboard,
 /// as the system clipboard would receive them. egui's own copies leave a frame as output and
 /// are never written to the real clipboard by a test.
-fn forward_copies(h: &mut Harness<'_, NoteCraftApp>, board: &MemoryBoard) {
+fn forward_copies(h: &mut Harness<'_, NoteWaraqApp>, board: &MemoryBoard) {
     for command in &h.output().platform_output.commands {
         if let egui::OutputCommand::CopyText(text) = command {
             board.put_text(text);
@@ -31,7 +31,7 @@ fn forward_copies(h: &mut Harness<'_, NoteCraftApp>, board: &MemoryBoard) {
 }
 
 /// Presses Ctrl+`key` and lets the frames it takes run, forwarding what was copied.
-fn press_copy(h: &mut Harness<'_, NoteCraftApp>, board: &MemoryBoard, key: &str) {
+fn press_copy(h: &mut Harness<'_, NoteWaraqApp>, board: &MemoryBoard, key: &str) {
     ask(h, "ui.key", json!({"key": key, "ctrl": true})).expect("ctrl key");
     for _ in 0..8 {
         pump(h);
@@ -82,7 +82,7 @@ fn portable_export_writes_the_reviewed_section_and_download_hosts_get_the_same_f
         let out = t.path().join("exports");
         std::fs::create_dir(&out).expect("destination");
         let section = sample.md_page.parent().expect("section");
-        let section_title = notecraft_store::tree::read_node(section).expect("section").title;
+        let section_title = notewaraq_store::tree::read_node(section).expect("section").title;
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 1000.0));
         settle(&mut h);
         h.get_by_label("File").click();
@@ -118,8 +118,8 @@ fn portable_export_writes_the_reviewed_section_and_download_hosts_get_the_same_f
         } else {
             let container = std::fs::read_dir(&out).expect("output").next().expect("export folder").expect("entry").path();
             let notebook = std::fs::read_dir(&container).expect("container").next().expect("notebook").expect("entry").path();
-            assert_eq!(notecraft_store::tree::read_node(&notebook).expect("independent notebook").kind, notecraft_model::NodeKind::Notebook);
-            assert!(!notebook.join(".notecraft").exists());
+            assert_eq!(notewaraq_store::tree::read_node(&notebook).expect("independent notebook").kind, notewaraq_model::NodeKind::Notebook);
+            assert!(!notebook.join(".notewaraq").exists());
         }
     }
 }
@@ -170,7 +170,7 @@ fn portable_export_review_is_accessible_in_a_narrow_window_in_light_and_dark() {
             .with_size(egui::vec2(820.0, 760.0))
             .with_accessibility_check(true)
             .renderer(support::gui::renderer())
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         settle(&mut h);
         h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Export destination folder");
         h.get_by_label("Review export").click();
@@ -200,11 +200,11 @@ fn session(t: &TempDir) -> Session {
     Session::new(&t.path().join("notebooks"), settings).expect("session")
 }
 
-fn sample_app(label: &str) -> (TempDir, NoteCraftApp, Sample) {
+fn sample_app(label: &str) -> (TempDir, NoteWaraqApp, Sample) {
     let t = TempDir::new(label);
     let mut s = session(&t);
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     (t, app, sample)
 }
@@ -248,12 +248,12 @@ fn ordinary_file_host_retains_its_saved_caption() {
     assert_eq!(h.query_all_by_label_contains(" - Saved").count(), 1);
 }
 
-fn split_sample_app(label: &str) -> (TempDir, NoteCraftApp, Sample) {
+fn split_sample_app(label: &str) -> (TempDir, NoteWaraqApp, Sample) {
     let t = TempDir::new(label);
     let mut s = session(&t);
     s.settings.set("split_panes", "true").expect("split test setting");
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     (t, app, sample)
 }
@@ -269,22 +269,22 @@ fn touch_event(phase: egui::TouchPhase, force: Option<f32>) -> egui::Event {
     egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos: egui::Pos2::new(100.0, 100.0), force }
 }
 
-fn harness(app: NoteCraftApp, theme: Theme) -> Harness<'static, NoteCraftApp> {
+fn harness(app: NoteWaraqApp, theme: Theme) -> Harness<'static, NoteWaraqApp> {
     sized_harness(app, theme, egui::vec2(1200.0, 760.0))
 }
 
 /// A window of a given size, for a test that needs more room than the usual one: the Draw
 /// tab has more groups than fit in 1200 points, and a button that is scrolled off cannot
 /// be clicked.
-fn sized_harness(mut app: NoteCraftApp, theme: Theme, size: egui::Vec2) -> Harness<'static, NoteCraftApp> {
+fn sized_harness(mut app: NoteWaraqApp, theme: Theme, size: egui::Vec2) -> Harness<'static, NoteWaraqApp> {
     app.set_theme(theme);
     let builder = Harness::builder().with_size(size).with_accessibility_check(false);
     let builder = if support::gui::pixel_test_active() { builder.renderer(support::gui::renderer()) } else { builder };
-    builder.build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app)
+    builder.build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app)
 }
 
 /// Feeds the clicks, keys and text that control requests queued into the next frame, then runs it.
-fn pump(h: &mut Harness<'_, NoteCraftApp>) {
+fn pump(h: &mut Harness<'_, NoteWaraqApp>) {
     let events = h.state_mut().take_events();
     h.input_mut().events.extend(events);
     h.step();
@@ -302,7 +302,7 @@ fn pump(h: &mut Harness<'_, NoteCraftApp>) {
 /// for repaints, two quiet frames plus a short grace period are enough; do not spend the full
 /// timeout after every interaction. The deadline remains a cap for slow image loads and saves.
 /// Steps the window until it asks for no more repaints (the work it waits on finishes on its own).
-fn wait_until_quiet(h: &mut Harness<'_, NoteCraftApp>) {
+fn wait_until_quiet(h: &mut Harness<'_, NoteWaraqApp>) {
     // A clock deadline, as settle uses: the window keeps stepping while it asks for repaints, and only a
     // deadline that passes is a failure.
     const LIMIT: Duration = Duration::from_secs(60);
@@ -318,7 +318,7 @@ fn wait_until_quiet(h: &mut Harness<'_, NoteCraftApp>) {
 
 /// Pumps until nothing is left to write: the autosave runs off the window's thread, so a test
 /// that reads the file straight after an edit has to wait for the write, not guess how long it takes.
-fn wait_until_saved(h: &mut Harness<'_, NoteCraftApp>) {
+fn wait_until_saved(h: &mut Harness<'_, NoteWaraqApp>) {
     let deadline = std::time::Instant::now() + Duration::from_secs(20);
     while h.state().is_dirty() && std::time::Instant::now() < deadline {
         pump(h);
@@ -328,7 +328,7 @@ fn wait_until_saved(h: &mut Harness<'_, NoteCraftApp>) {
     pump(h);
 }
 
-fn settle(h: &mut Harness<'_, NoteCraftApp>) {
+fn settle(h: &mut Harness<'_, NoteWaraqApp>) {
     const BACKGROUND: Duration = Duration::from_millis(500);
     const QUIET: Duration = Duration::from_millis(40);
     let start = std::time::Instant::now();
@@ -354,9 +354,9 @@ fn settle(h: &mut Harness<'_, NoteCraftApp>) {
     pump(h);
 }
 
-/// Writes a review picture when `NOTECRAFT_UI_VISUAL_DIR` is set. Never asserts.
-fn review(h: &mut Harness<'_, NoteCraftApp>, name: &str) {
-    if let Some(dir) = std::env::var_os("NOTECRAFT_UI_VISUAL_DIR") {
+/// Writes a review picture when `NOTEWARAQ_UI_VISUAL_DIR` is set. Never asserts.
+fn review(h: &mut Harness<'_, NoteWaraqApp>, name: &str) {
+    if let Some(dir) = std::env::var_os("NOTEWARAQ_UI_VISUAL_DIR") {
         let dir = PathBuf::from(dir);
         let _ = std::fs::create_dir_all(&dir);
         if let Ok(img) = support::gui::render(h) {
@@ -365,7 +365,7 @@ fn review(h: &mut Harness<'_, NoteCraftApp>, name: &str) {
     }
 }
 
-fn ask(h: &mut Harness<'_, NoteCraftApp>, method: &str, p: Value) -> Result<Value, String> {
+fn ask(h: &mut Harness<'_, NoteWaraqApp>, method: &str, p: Value) -> Result<Value, String> {
     let (req, rx) = ControlRequest::new(method, p);
     let ctx = h.ctx.clone();
     h.state_mut().handle_control(&ctx, req);
@@ -391,7 +391,7 @@ fn interface_language_choice_is_saved_and_restored_in_a_new_app() {
     let t = TempDir::new("ui-language-setting");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("set English UI");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     let mut h = harness(app, LIGHT);
     h.state_mut().open_backstage_page("Options");
@@ -405,7 +405,7 @@ fn interface_language_choice_is_saved_and_restored_in_a_new_app() {
     let settings = Settings::at(t.path().join("settings.toml"));
     assert_eq!(settings.get("ui_language").as_deref(), Some("fr"));
 
-    let mut restored = NoteCraftApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
+    let mut restored = NoteWaraqApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
     restored.set_redact_paths(true);
     let mut restored = harness(restored, LIGHT);
     pump(&mut restored);
@@ -422,12 +422,12 @@ fn interface_language_choice_is_saved_and_restored_in_a_new_app() {
 /// does not press it: what pressing does is covered by the tests in `update.rs`.
 #[test]
 fn about_and_options_show_the_version_and_an_update_button() {
-    use notecraft_ui_egui::backstage::VERSION;
+    use notewaraq_ui_egui::backstage::VERSION;
     for page in ["About", "Options"] {
         let t = TempDir::new("ui-check-for-updates");
         let s = session(&t);
         s.settings.set("ui_language", "en").expect("set English UI");
-        let mut app = NoteCraftApp::new(s);
+        let mut app = NoteWaraqApp::new(s);
         app.set_redact_paths(true);
         let mut h = harness(app, LIGHT);
         h.state_mut().open_backstage_page(page);
@@ -448,7 +448,7 @@ fn interface_size_choice_scales_the_window_and_is_restored_in_a_new_app() {
     let t = TempDir::new("ui-interface-size");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("set English UI");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     let mut h = harness(app, LIGHT);
     pump(&mut h);
@@ -468,7 +468,7 @@ fn interface_size_choice_scales_the_window_and_is_restored_in_a_new_app() {
 
     let settings = Settings::at(t.path().join("settings.toml"));
     assert_eq!(settings.get("ui_scale").as_deref(), Some("150"), "the choice is saved");
-    let mut restored = NoteCraftApp::new(Session::new(&t.path().join("notebooks"), settings.clone()).expect("reopen session"));
+    let mut restored = NoteWaraqApp::new(Session::new(&t.path().join("notebooks"), settings.clone()).expect("reopen session"));
     restored.set_redact_paths(true);
     let mut restored = harness(restored, LIGHT);
     pump(&mut restored);
@@ -477,7 +477,7 @@ fn interface_size_choice_scales_the_window_and_is_restored_in_a_new_app() {
 
     // A value the list does not offer, written by hand, falls back to the system's scale.
     settings.set("ui_scale", "900").expect("hand-edited setting");
-    let odd = NoteCraftApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
+    let odd = NoteWaraqApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
     assert_eq!(odd.ui_scale(), 100, "an unknown size is not applied");
 }
 
@@ -486,7 +486,7 @@ fn french_screen_strings_from_the_localization_screenshots_are_rendered() {
     let t = TempDir::new("ui-french-ribbon");
     let s = session(&t);
     s.settings.set("ui_language", "fr").expect("French UI setting");
-    let mut h = harness(NoteCraftApp::new(s), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut h);
 
     for label in [
@@ -512,7 +512,7 @@ fn header_language_picker_changes_and_persists_interface_language() {
     let t = TempDir::new("ui-header-language");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
-    let mut h = harness(NoteCraftApp::new(s), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut h);
 
     h.get_by_label("Interface language: English").click();
@@ -532,7 +532,7 @@ fn header_language_picker_labels_render_light_text_on_the_purple_band() {
     let t = TempDir::new("ui-header-language-contrast");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
-    let mut h = harness(NoteCraftApp::new(s), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut h);
 
     h.get_by_label("Interface language: English").click();
@@ -563,7 +563,7 @@ fn en_xa_can_be_selected_saved_and_restored_from_the_language_picker() {
     let t = TempDir::new("ui-en-xa-language");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
-    let mut h = harness(NoteCraftApp::new(s), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut h);
 
     h.get_by_label("Interface language: English").click();
@@ -575,7 +575,7 @@ fn en_xa_can_be_selected_saved_and_restored_from_the_language_picker() {
     assert!(h.query_all_by_label_contains("$$$Home@@@").count() > 0, "pseudo text is visible");
 
     let s = Session::new(&t.path().join("notebooks"), Settings::at(t.path().join("settings.toml"))).expect("reopened session");
-    let mut restored = harness(NoteCraftApp::new(s), LIGHT);
+    let mut restored = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut restored);
     assert!(restored.query_all_by_label_contains("$$$Home@@@").count() > 0, "pseudo choice is restored");
 }
@@ -585,7 +585,7 @@ fn ar_xb_can_be_selected_saved_and_restored_from_the_language_picker() {
     let t = TempDir::new("ui-ar-xb-language");
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
-    let mut h = harness(NoteCraftApp::new(s), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut h);
 
     h.get_by_label("Interface language: English").click();
@@ -598,7 +598,7 @@ fn ar_xb_can_be_selected_saved_and_restored_from_the_language_picker() {
     assert!(h.query_all_by_label_contains("$$$Home@@@").count() > 0, "RTL pseudo text is visible");
 
     let s = Session::new(&t.path().join("notebooks"), Settings::at(t.path().join("settings.toml"))).expect("reopened session");
-    let mut restored = harness(NoteCraftApp::new(s), LIGHT);
+    let mut restored = harness(NoteWaraqApp::new(s), LIGHT);
     settle(&mut restored);
     assert!(restored.query_all_by_label_contains("$$$Home@@@").count() > 0, "RTL pseudo choice is restored");
 }
@@ -608,7 +608,7 @@ fn pressure_availability_is_detected_from_input_not_tab_selection() {
     let t = TempDir::new("ui-pressure-modes");
     let mut s = pressure_session(&t);
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
@@ -763,7 +763,7 @@ fn drawing_over_text_keeps_ink_above_the_page_without_editing_words() {
     let state = ask(&mut h, "ui.inspect", json!({})).expect("inspect overlay drawing");
     assert_eq!(state.pointer("/ink/strokes").and_then(Value::as_u64), Some(1), "the overlay owns the drag: {state}");
     let body_after = h.state().body().unwrap_or_default().replace("<img src=\"ink.svg\" alt=\"Ink\">", "");
-    let normalize = |html: &str| notecraft_formats::html::to_markdown(html).replace("\n\n- [ ]", "\n- [ ]");
+    let normalize = |html: &str| notewaraq_formats::html::to_markdown(html).replace("\n\n- [ ]", "\n- [ ]");
     assert_eq!(normalize(&body_after), normalize(&text), "drawing leaves the page words unchanged apart from its ink reference");
     assert_eq!(
         state.pointer("/page/blocks").and_then(Value::as_u64),
@@ -899,7 +899,7 @@ fn ctrl_f_in_the_page_goes_to_search_and_writes_nothing() {
     }
 }
 
-fn search_for(h: &mut Harness<'_, NoteCraftApp>, query: &str) {
+fn search_for(h: &mut Harness<'_, NoteWaraqApp>, query: &str) {
     ask(h, "ui.key", json!({"key": "F", "ctrl": true})).expect("focus search");
     settle(h);
     ask(h, "ui.text", json!({"text": query})).expect("search query");
@@ -1014,7 +1014,7 @@ fn search_enter_opens_the_first_match_without_editing_either_page() {
     settle(&mut h);
     assert!(h.state().body().unwrap_or_default().contains("Kickoff notes"), "Enter opens the first matching page");
     assert_eq!(h.query_all_by_label_contains("kickoff notes for").count(), 0, "keyboard navigation closes results");
-    assert_eq!(notecraft_store::page::load_page(&s.md_page).expect("original page").body, before, "search leaves the original page unchanged");
+    assert_eq!(notewaraq_store::page::load_page(&s.md_page).expect("original page").body, before, "search leaves the original page unchanged");
 }
 
 /// Issue #148: on a new page, a click in the blank space under the date line puts a caret
@@ -1052,7 +1052,7 @@ fn a_click_under_a_new_pages_date_starts_writing() {
 }
 
 /// #542: text typed on a new page is set in Noto Sans, and the saved page keeps it. Set
-/// NOTECRAFT_UI_VISUAL_DIR to save the picture.
+/// NOTEWARAQ_UI_VISUAL_DIR to save the picture.
 #[test]
 fn typed_text_on_a_new_page_is_in_noto_sans_and_saved_that_way() {
     let (_t, app, s) = sample_app("ui-new-page-typed-font");
@@ -1078,7 +1078,7 @@ fn typed_text_on_a_new_page_is_in_noto_sans_and_saved_that_way() {
 }
 
 /// Renders the beginning of the page body, away from the chrome and save status.
-fn render_note_body(h: &mut Harness<'_, NoteCraftApp>) -> image::RgbaImage {
+fn render_note_body(h: &mut Harness<'_, NoteWaraqApp>) -> image::RgbaImage {
     let note = h.state().page_rect().expect("page rectangle");
     let scale = h.ctx.pixels_per_point();
     let image = support::gui::render(h).expect("render note");
@@ -1089,7 +1089,7 @@ fn render_note_body(h: &mut Harness<'_, NoteCraftApp>) -> image::RgbaImage {
     image::imageops::crop_imm(&image, x, y, right - x, bottom - y).to_image()
 }
 
-fn render_reopened_note(h: &mut Harness<'_, NoteCraftApp>, page: &str, words: &str) -> image::RgbaImage {
+fn render_reopened_note(h: &mut Harness<'_, NoteWaraqApp>, page: &str, words: &str) -> image::RgbaImage {
     h.state_mut().open_path(page);
     settle(h);
     assert!(h.state().body().is_some_and(|body| body.contains(words)), "the typed text reopened");
@@ -1115,14 +1115,14 @@ fn with_note_run_style(body: &str, line: &str, style: &str) -> String {
     format!("{}<span style=\"{style}\">{}", &body[..open], &body[end..])
 }
 
-fn render_note_reference(h: &mut Harness<'_, NoteCraftApp>, other: &str, page: &str, words: &str, body: &str) -> image::RgbaImage {
+fn render_note_reference(h: &mut Harness<'_, NoteWaraqApp>, other: &str, page: &str, words: &str, body: &str) -> image::RgbaImage {
     h.state_mut().open_path(other);
     ask(h, "engine.execute", json!({"command": "page.save", "params": {"path": page, "body": body}})).expect("write reference");
     render_reopened_note(h, page, words)
 }
 
 /// Click the paper below the existing date stamp, so the test exercises regular note text.
-fn click_new_note_body(h: &mut Harness<'_, NoteCraftApp>) {
+fn click_new_note_body(h: &mut Harness<'_, NoteWaraqApp>) {
     let state = ask(h, "ui.inspect", json!({})).expect("inspect");
     let origin = state.pointer("/page/origin").and_then(Value::as_array).expect("note origin");
     let (x, y) = (origin[0].as_f64().expect("x"), origin[1].as_f64().expect("y"));
@@ -1201,7 +1201,7 @@ fn enter_keeps_the_size_of_the_line_on_a_new_page() {
     let other = sample.html_page.to_string_lossy();
     h.state_mut().open_path(&other);
     let actual = render_reopened_note(&mut h, &page, SECOND);
-    let reference = |h: &mut Harness<'_, NoteCraftApp>, size| {
+    let reference = |h: &mut Harness<'_, NoteWaraqApp>, size| {
         let explicit = with_note_run_style(body, SECOND, &format!("font-family: Noto Sans; font-size: {size}pt"));
         render_note_reference(h, &other, &page, SECOND, &explicit)
     };
@@ -1553,7 +1553,7 @@ fn a_selection_can_be_made_inside_an_arabic_line() {
     pump(&mut h);
     ask(&mut h, "ui.text", json!({"text": "السعر 123 ريال"})).expect("type");
     pump(&mut h);
-    let selection = |h: &mut Harness<'_, NoteCraftApp>| -> (u64, u64) {
+    let selection = |h: &mut Harness<'_, NoteWaraqApp>| -> (u64, u64) {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         let caret = v.pointer("/page/caret").cloned().unwrap_or(Value::Null);
         (caret.get("at").and_then(Value::as_u64).unwrap_or(0), caret.get("anchor").and_then(Value::as_u64).unwrap_or(0))
@@ -1621,7 +1621,7 @@ fn a_page_opens_in_the_boxes_it_was_arranged_in() {
     assert!(blocks >= 3, "the sample page has blocks in it: {blocks}");
 
     // One box for everything is what a page that was never arranged gets.
-    let boxes = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<Value> {
+    let boxes = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<Value> {
         ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/page/containers").and_then(Value::as_array).cloned().unwrap_or_default()
     };
     assert_eq!(boxes(&mut h).len(), 1, "one box holding the page");
@@ -1647,7 +1647,7 @@ fn a_container_can_be_dragged_and_stays_where_it_is_put() {
     app.open_path(&page);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
-    let look = |h: &mut Harness<'_, NoteCraftApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
+    let look = |h: &mut Harness<'_, NoteWaraqApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
     let blocks = look(&mut h).pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
     let line = format!("40,20,320,{blocks}");
     ask(&mut h, "engine.execute", json!({"command": "page.containers", "params": {"path": page.clone(), "boxes": line}})).expect("arrange");
@@ -1695,7 +1695,7 @@ fn the_notebooks_and_the_pages_can_have_columns_of_their_own() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
     settle(&mut h);
-    let panes = |h: &mut Harness<'_, NoteCraftApp>| -> (bool, bool) {
+    let panes = |h: &mut Harness<'_, NoteWaraqApp>| -> (bool, bool) {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         (
             v.pointer("/panes/split").and_then(Value::as_bool).unwrap_or(false),
@@ -1769,7 +1769,7 @@ fn a_page_can_be_added_between_two_others() {
     h.get_by_label("\u{2630}").click();
     settle(&mut h);
 
-    let titles = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<String> {
+    let titles = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<String> {
         ask(h, "ui.inspect", json!({}))
             .expect("inspect")
             .pointer("/rows")
@@ -1868,7 +1868,7 @@ fn a_long_title_wraps_on_a_narrow_page() {
     ask(&mut h, "ui.open", json!({"path": s.html_page.to_string_lossy()})).expect("open");
     settle(&mut h);
     review(&mut h, "title_wraps_debug");
-    let title = |h: &Harness<'_, NoteCraftApp>| {
+    let title = |h: &Harness<'_, NoteWaraqApp>| {
         h.get_all_by_role(egui::accesskit::Role::MultilineTextInput)
             .find(|n| n.value().is_some_and(|v| v.starts_with("Welcome")))
             .expect("the title box")
@@ -1953,7 +1953,7 @@ fn a_notebook_opened_from_elsewhere_joins_the_others() {
     let (t, app, _s) = sample_app("ui-open-elsewhere");
     let mut h = harness(app, LIGHT);
     settle(&mut h);
-    let count = |h: &mut Harness<'_, NoteCraftApp>| h.state().session().tree().len();
+    let count = |h: &mut Harness<'_, NoteWaraqApp>| h.state().session().tree().len();
     let before = count(&mut h);
     assert!(before >= 1, "the sample notebooks are open");
 
@@ -1961,10 +1961,10 @@ fn a_notebook_opened_from_elsewhere_joins_the_others() {
     let away = t.path().join("away");
     std::fs::create_dir_all(&away).expect("dir");
     let made = {
-        let settings = notecraft_store::Settings::at(t.path().join("settings").join("s.toml"));
-        let mut other = notecraft_engine::Session::new(&away, settings).expect("session");
-        match other.run("notebook.create", &notecraft_engine::Params::from([("name".to_string(), "Elsewhere".to_string())])) {
-            Ok(notecraft_engine::Output::Path(p)) => p,
+        let settings = notewaraq_store::Settings::at(t.path().join("settings").join("s.toml"));
+        let mut other = notewaraq_engine::Session::new(&away, settings).expect("session");
+        match other.run("notebook.create", &notewaraq_engine::Params::from([("name".to_string(), "Elsewhere".to_string())])) {
+            Ok(notewaraq_engine::Output::Path(p)) => p,
             other => panic!("expected a path, got {other:?}"),
         }
     };
@@ -1991,7 +1991,7 @@ fn the_last_page_opens_again_next_time() {
     assert!(h.state().body().is_some_and(|b| b.starts_with("# Format ideas")));
     drop(h);
     // A new window on the same notebooks folder and settings file.
-    let again = NoteCraftApp::new(session(&t));
+    let again = NoteWaraqApp::new(session(&t));
     let mut h2 = harness(again, LIGHT);
     settle(&mut h2);
     let inspect = ask(&mut h2, "ui.inspect", json!({})).expect("inspect");
@@ -2006,7 +2006,7 @@ fn deep_pages_expand_and_collapse_at_every_level() {
     let (_t, app, _s) = sample_app("ui-deep");
     let mut h = harness(app, LIGHT);
     h.run();
-    let rows = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["rows"].as_array().map(Vec::len).unwrap_or(0);
+    let rows = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["rows"].as_array().map(Vec::len).unwrap_or(0);
     assert_eq!(rows(&mut h), 2, "collapsed: the two notebooks");
     h.get_by_label("Expand all").click();
     h.run();
@@ -2060,7 +2060,7 @@ fn a_page_dropped_on_a_gap_lands_between_its_neighbours() {
     h.get_by_label("\u{2630}").click();
     settle(&mut h);
     let section = "my-notebook/work/projects/";
-    let titles_here = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<String> {
+    let titles_here = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<String> {
         let rows = ask(h, "ui.inspect", json!({})).expect("inspect")["rows"].clone();
         rows.as_array()
             .map(|rows| {
@@ -2168,11 +2168,11 @@ fn insert_table_dialog_makes_a_table_of_the_typed_size() {
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
         settle(&mut h);
         let tables =
-            |h: &Harness<'_, NoteCraftApp>| h.state().editor_blocks().iter().filter(|b| matches!(b, notecraft_formats::Block::Table { .. })).count();
+            |h: &Harness<'_, NoteWaraqApp>| h.state().editor_blocks().iter().filter(|b| matches!(b, notewaraq_formats::Block::Table { .. })).count();
         let before = tables(&h);
         h.get_by_label("Insert").click();
         h.run();
-        let open = |h: &mut Harness<'_, NoteCraftApp>| {
+        let open = |h: &mut Harness<'_, NoteWaraqApp>| {
             h.get_by_label("Table").click();
             h.run();
             h.get_by_label("Insert Table…").click();
@@ -2206,7 +2206,7 @@ fn insert_table_dialog_makes_a_table_of_the_typed_size() {
         settle(&mut h);
         let blocks = h.state().editor_blocks();
         let made = blocks.iter().find_map(|b| match b {
-            notecraft_formats::Block::Table { head, rows, .. } => Some((head.len(), rows.len() + 1)),
+            notewaraq_formats::Block::Table { head, rows, .. } => Some((head.len(), rows.len() + 1)),
             _ => None,
         });
         assert_eq!(made, Some((12, 25)), "html={html}: 12 columns and 25 rows, heading included");
@@ -2221,7 +2221,7 @@ fn insert_table_dialog_makes_a_table_of_the_typed_size() {
             .state()
             .editor_blocks()
             .iter()
-            .any(|b| matches!(b, notecraft_formats::Block::Table { head, rows, .. } if head.len() == 12 && rows.len() + 1 == 25));
+            .any(|b| matches!(b, notewaraq_formats::Block::Table { head, rows, .. } if head.len() == 12 && rows.len() + 1 == 25));
         assert!(reopened, "html={html}: saved and read back at 12 by 25");
     }
 }
@@ -2257,7 +2257,7 @@ fn the_ribbon_formats_what_the_caret_is_in() {
 #[test]
 fn creating_a_notebook_through_the_dialog() {
     let t = TempDir::new("ui-newnb");
-    let mut app = NoteCraftApp::new(session(&t));
+    let mut app = NoteWaraqApp::new(session(&t));
     app.set_redact_paths(true);
     let mut h = harness(app, LIGHT);
     h.run();
@@ -2275,7 +2275,7 @@ fn creating_a_notebook_through_the_dialog() {
 #[test]
 fn the_default_format_selector_changes_the_global_setting() {
     let t = TempDir::new("ui-format");
-    let mut h = harness(NoteCraftApp::new(session(&t)), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(session(&t)), LIGHT);
     h.run();
     assert_eq!(h.state().session().settings.global_format().0.id(), "html");
     h.get_by_role(egui::accesskit::Role::ComboBox).click();
@@ -2330,7 +2330,7 @@ fn control_requests_run_commands_and_drive_input() {
 
 /// A link in a page is followed with a plain click when the caret is not in its line: a
 /// relative link opens the page it names, a broken one says so and stays put, a web address
-/// is handed to the browser. The resolver itself is tested in `notecraft-store`.
+/// is handed to the browser. The resolver itself is tested in `notewaraq-store`.
 #[test]
 fn clicking_a_link_opens_the_page_it_names() {
     let (_t, app, s) = sample_app("ui-link");
@@ -2346,7 +2346,7 @@ fn clicking_a_link_opens_the_page_it_names() {
     let page = made.as_str().expect("a path").to_string();
     let body = "[Open the format page](../format-ideas/)\n\n[A page that is not there](../nowhere/)\n\n[The web](https://example.test/)\n";
     ask(&mut h, "engine.execute", json!({"command": "page.save", "params": {"path": page, "body": body}})).expect("save");
-    let click = |h: &mut Harness<'static, NoteCraftApp>, label: &str| {
+    let click = |h: &mut Harness<'static, NoteWaraqApp>, label: &str| {
         let rect = h.get_by_label(label).rect();
         ask(h, "ui.click", json!({"x": rect.center().x, "y": rect.center().y})).expect("click");
         for _ in 0..6 {
@@ -2459,7 +2459,7 @@ fn the_first_use_wizard_fits_a_phone_and_every_step_can_be_reached() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+    let app = NoteWaraqApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
     let size = egui::vec2(360.0, 740.0);
     let mut h = sized_harness(app, LIGHT, size);
     settle(&mut h);
@@ -2492,7 +2492,7 @@ fn welcome_notebook_prompt_can_replace_and_open_the_release_copy() {
     let destination = notebooks.join("welcome-to-notewaraq");
     std::fs::create_dir_all(&destination).expect("old Welcome notebook");
     std::fs::write(destination.join("old-user-edit.txt"), "replace this managed copy").expect("old Welcome edit");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(move |root, format| {
+    let app = NoteWaraqApp::new(s).with_welcome_notebook_setup(move |root, format| {
         let destination = root.join("welcome-to-notewaraq");
         if destination.exists() {
             std::fs::remove_dir_all(&destination).map_err(|error| error.to_string())?;
@@ -2519,7 +2519,7 @@ fn welcome_notebook_prompt_can_replace_and_open_the_release_copy() {
     assert!(destination.join("_node.toml").is_file(), "the chosen edition is the notebook itself, so the notebook list finds it");
     assert!(destination.join("00-start/welcome/index.md").is_file(), "the chosen CMGFM release content is installed");
     assert!(!destination.join("html").exists(), "the other edition is not installed");
-    assert_eq!(h.state().session().settings.default_format(), Some(notecraft_model::PageFormat::Cmgfm), "the format step saves the default");
+    assert_eq!(h.state().session().settings.default_format(), Some(notewaraq_model::PageFormat::Cmgfm), "the format step saves the default");
     // The title carries the version the demo content was written for, which is not
     // necessarily this build's version, so only the name and the version label are checked.
     assert!(
@@ -2536,7 +2536,7 @@ fn declining_the_welcome_notebook_prompt_does_not_create_it() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| {
+    let app = NoteWaraqApp::new(s).with_welcome_notebook_setup(|root, _format| {
         let destination = root.join("welcome-to-notewaraq");
         std::fs::create_dir_all(&destination).map_err(|error| error.to_string())?;
         Ok(destination)
@@ -2566,7 +2566,7 @@ fn clicking_outside_the_first_use_wizard_keeps_its_buttons_working() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
+    let app = NoteWaraqApp::new(s).with_welcome_notebook_setup(|root, _format| Ok(root.join("welcome-to-notewaraq")));
     let mut h = harness(app, LIGHT);
     settle(&mut h);
 
@@ -2598,7 +2598,7 @@ fn failed_welcome_notebook_generation_keeps_the_prompt_open() {
     let s = session(&t);
     s.settings.set("ui_language", "en").expect("English UI setting");
     s.settings.set("privacy_welcome_seen", "").expect("first use: the wizard opens");
-    let app = NoteCraftApp::new(s).with_welcome_notebook_setup(|_, _| Err("permission denied".to_string()));
+    let app = NoteWaraqApp::new(s).with_welcome_notebook_setup(|_, _| Err("permission denied".to_string()));
     let mut h = harness(app, LIGHT);
     h.get_by_label("Next").click();
     settle(&mut h);
@@ -2620,7 +2620,7 @@ fn failed_welcome_notebook_generation_keeps_the_prompt_open() {
 #[test]
 fn an_empty_notebooks_folder_stays_empty_when_the_app_opens() {
     let t = TempDir::new("ui-empty-notebooks");
-    let app = NoteCraftApp::new(session(&t));
+    let app = NoteWaraqApp::new(session(&t));
     let mut h = harness(app, LIGHT);
     h.run();
     assert!(h.state().session().tree().is_empty(), "app startup only discovers existing user data");
@@ -2641,7 +2641,7 @@ fn an_installed_welcome_notebook_is_discovered_and_opened_as_user_data() {
     settings.set("privacy_welcome_seen", "true").expect("test settings");
     settings.set("split_panes", "false").expect("test navigation setting");
     settings.set("pressure_unavailable_never", "true").expect("test pressure setting");
-    let app = NoteCraftApp::new(Session::new(&notebooks, settings).expect("session"));
+    let app = NoteWaraqApp::new(Session::new(&notebooks, settings).expect("session"));
     let mut h = harness(app, LIGHT);
     h.run();
     assert_eq!(h.state().session().tree().len(), 1);
@@ -2683,11 +2683,11 @@ fn an_installed_welcome_notebook_is_discovered_and_opened_as_user_data() {
 #[test]
 fn the_control_port_works_end_to_end() {
     let t = TempDir::new("ui-port");
-    let probe = harness(NoteCraftApp::new(session(&t)), LIGHT);
+    let probe = harness(NoteWaraqApp::new(session(&t)), LIGHT);
     let (server, rx) = start(0, t.path(), probe.ctx.clone()).expect("start");
     let (port, key) = (server.port, std::fs::read_to_string(&server.key_file).expect("key file"));
     drop(probe);
-    let mut app = NoteCraftApp::new(session(&t));
+    let mut app = NoteWaraqApp::new(session(&t));
     app.set_redact_paths(true);
     let mut h = harness(app.with_control(server, rx), LIGHT);
     let client = std::thread::spawn(move || {
@@ -2728,8 +2728,8 @@ fn display_math_paints_ink_inside_its_box() {
     let mut h = Harness::builder().with_size(egui::vec2(400.0, 160.0)).renderer(support::gui::renderer()).build_ui(|ui| {
         let full = ui.max_rect();
         ui.painter().rect_filled(full, 0.0, egui::Color32::WHITE);
-        notecraft_ui_egui::fonts::install_once(ui.ctx());
-        notecraft_ui_egui::mathview::display(ui, "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", 28.0, egui::Color32::BLACK);
+        notewaraq_ui_egui::fonts::install_once(ui.ctx());
+        notewaraq_ui_egui::mathview::display(ui, "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", 28.0, egui::Color32::BLACK);
     });
     h.run();
     let img = support::gui::render(&mut h).expect("render");
@@ -2757,7 +2757,7 @@ fn an_equation_in_a_page_is_not_shown_as_tex_source() {
 #[test]
 fn the_theme_menu_offers_fourteen_themes() {
     let t = TempDir::new("ui-menu");
-    let mut h = harness(NoteCraftApp::new(session(&t)), DARK);
+    let mut h = harness(NoteWaraqApp::new(session(&t)), DARK);
     h.run();
     h.get_by_label("Theme: Dark Default").click();
     h.run();
@@ -2768,7 +2768,7 @@ fn the_theme_menu_offers_fourteen_themes() {
 #[test]
 fn picking_a_swatch_changes_the_theme_and_is_remembered() {
     let t = TempDir::new("ui-pick");
-    let mut h = harness(NoteCraftApp::new(session(&t)), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(session(&t)), LIGHT);
     h.run();
     h.get_by_label("Theme: Light Default").click();
     h.run();
@@ -2777,12 +2777,12 @@ fn picking_a_swatch_changes_the_theme_and_is_remembered() {
     assert_eq!(h.state().theme(), Theme { mode: Mode::Dark, accent: Accent::Purple });
     assert_eq!(h.state().mode_pref(), ModePref::Dark);
     drop(h);
-    let again = NoteCraftApp::new(session(&t));
+    let again = NoteWaraqApp::new(session(&t));
     assert_eq!(again.mode_pref(), ModePref::Dark, "a new window starts in the saved theme");
     let mut h2 = Harness::builder()
         .with_size(egui::vec2(1200.0, 760.0))
         .with_accessibility_check(false)
-        .build_ui_state(|ui, a: &mut NoteCraftApp| a.show(ui), again);
+        .build_ui_state(|ui, a: &mut NoteWaraqApp| a.show(ui), again);
     h2.run();
     assert_eq!(h2.state().theme(), Theme { mode: Mode::Dark, accent: Accent::Purple });
 }
@@ -2794,10 +2794,10 @@ fn picking_a_swatch_changes_the_theme_and_is_remembered() {
 fn a_swatch_overrides_the_system_mode() {
     let _pixel_test = support::gui::pixel_test();
     let t = TempDir::new("ui-swatch-mode");
-    let mut app = NoteCraftApp::new(session(&t));
+    let mut app = NoteWaraqApp::new(session(&t));
     app.follow_system_theme(Accent::Default);
     assert_eq!(app.mode_pref(), ModePref::System);
-    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 760.0)).build_ui_state(|ui, a: &mut NoteCraftApp| a.show(ui), app);
+    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 760.0)).build_ui_state(|ui, a: &mut NoteWaraqApp| a.show(ui), app);
     // Step until the window stops asking for frames. Image decoding in the background can keep it
     // asking past the harness's default step cap on a slow runner, so `run()` is not enough here.
     let mut settled = false;
@@ -2824,7 +2824,7 @@ fn a_swatch_overrides_the_system_mode() {
     let matching = img
         .pixels()
         .filter(|p| {
-            let l = notecraft_ui_egui::theme::luminance(egui::Color32::from_rgb(p[0], p[1], p[2]));
+            let l = notewaraq_ui_egui::theme::luminance(egui::Color32::from_rgb(p[0], p[1], p[2]));
             if other == Mode::Dark { l < 0.1 } else { l > 0.6 }
         })
         .count();
@@ -2925,12 +2925,12 @@ fn blocks_keep_their_place_on_the_page_at_every_zoom_and_with_the_pen() {
         body += &format!("A line about picture {n}\n\n![p{n}](assets/p{n}.png)\n\n");
     }
     s.run("page.save", &params(&[("path", &path), ("body", &body)])).expect("page");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.open_path(&path);
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
     settle(&mut h);
     // Where each picture is, in page points, as drawn this frame.
-    let places = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<(usize, f32)> {
+    let places = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<(usize, f32)> {
         let st = ask(h, "ui.inspect", json!({})).expect("inspect");
         let oy = st["page"]["origin"][1].as_f64().unwrap_or(0.0) as f32;
         let z = h.state().zoom_percent() as f32 / 100.0;
@@ -3022,7 +3022,7 @@ fn holding_the_pen_does_not_slow_the_page_down_frame_by_frame() {
     s.attach_bytes(&path, "one.png", LOGO_PNG).expect("picture");
     s.attach_bytes(&path, "two.png", LOGO_PNG).expect("picture");
     s.run("page.save", &params(&[("path", &path), ("body", "Words\n\n![one](assets/one.png)\n\n![two](assets/two.png)\n")])).expect("page");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.open_path(&path);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -3035,7 +3035,7 @@ fn holding_the_pen_does_not_slow_the_page_down_frame_by_frame() {
     }
     let drawn = h
         .ctx
-        .data(|d| d.get_temp::<Vec<notecraft_ui_egui::preview::RenderedImage>>(notecraft_ui_egui::preview::rendered_images_id()))
+        .data(|d| d.get_temp::<Vec<notewaraq_ui_egui::preview::RenderedImage>>(notewaraq_ui_egui::preview::rendered_images_id()))
         .map_or(0, |v| v.len());
     assert!(drawn <= 2, "forty frames with the pen in hand keep {drawn} pictures in the list, not forty frames' worth");
 }
@@ -3131,7 +3131,7 @@ fn ink_is_written_on_the_page_itself_and_saved_beside_it() {
 
     // Draw > Insert Space picks up the same tool as Insert > Insert Space, and Esc puts it down.
     let tool =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/canvas/insertSpace").and_then(Value::as_bool);
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/canvas/insertSpace").and_then(Value::as_bool);
     assert_eq!(tool(&mut h), Some(false));
     assert!(!h.get_by_label("Insert Space").accesskit_node().is_disabled(), "Draw > Insert Space is no longer a placeholder");
     h.get_by_label("Insert Space").click();
@@ -3378,7 +3378,7 @@ fn page_toolbar_opens_a_focused_find_field_for_the_current_page() {
 /// Compare the live page and its chrome across formats, with no saved golden image.
 #[test]
 fn the_canvas_matches_between_formats_at_each_zoom() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     let _pixels = support::gui::pixel_test();
     for theme in [LIGHT, DARK] {
         for (name, zoom, rules, colour, locked, content) in [
@@ -3411,12 +3411,12 @@ fn the_canvas_matches_between_formats_at_each_zoom() {
                     }
                 };
                 s.run("page.save", &params(&[("path", path), ("body", body)])).expect("body");
-                notecraft_store::page::set_appearance(&page, rules, colour).expect("paper");
+                notewaraq_store::page::set_appearance(&page, rules, colour).expect("paper");
                 if locked {
-                    notecraft_store::page::set_read_only(&page, true).expect("lock");
+                    notewaraq_store::page::set_read_only(&page, true).expect("lock");
                 }
                 s.settings.set("last_zoom", &zoom.to_string()).expect("zoom");
-                let mut h = sized_harness(NoteCraftApp::new(s), theme, egui::vec2(1200.0, 800.0));
+                let mut h = sized_harness(NoteWaraqApp::new(s), theme, egui::vec2(1200.0, 800.0));
                 settle(&mut h);
                 h.state_mut().open_path(path);
                 settle(&mut h);
@@ -3429,7 +3429,7 @@ fn the_canvas_matches_between_formats_at_each_zoom() {
                     assert!((picture.min.x - title_rect.min.x).abs() <= 1.0, "{name}: the title and body share a leading edge");
                 }
                 let img = support::gui::render(&mut h).expect("render");
-                if let Some(dir) = std::env::var_os("NOTECRAFT_UI_VISUAL_DIR") {
+                if let Some(dir) = std::env::var_os("NOTEWARAQ_UI_VISUAL_DIR") {
                     let dir = PathBuf::from(dir);
                     std::fs::create_dir_all(&dir).expect("review folder");
                     img.save(dir.join(format!("canvas-{name}-{}-{format:?}.png", theme.id()))).expect("review picture");
@@ -3543,7 +3543,7 @@ fn the_laser_pointer_leaves_a_fading_trail_and_nothing_on_the_page() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 800.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let state = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+    let state = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
     // Red against the page: the ribbon's own red words (Pressure off) are counted before and taken off.
     let red = |img: &image::RgbaImage| {
         img.pixels().filter(|p| i32::from(p.0[0]) - i32::from(p.0[1]) > 70 && i32::from(p.0[0]) - i32::from(p.0[2]) > 60).count()
@@ -3565,7 +3565,7 @@ fn the_laser_pointer_leaves_a_fading_trail_and_nothing_on_the_page() {
     // The laser fades on the frame clock, so the test sets that clock: each step is 0.1 s, however
     // long the machine takes to draw it. A slow runner then cannot age the trail out early.
     let mut clock = h.ctx.input(|i| i.time);
-    let mut tick = |h: &mut Harness<'_, NoteCraftApp>| {
+    let mut tick = |h: &mut Harness<'_, NoteWaraqApp>| {
         clock += 0.05;
         h.input_mut().time = Some(clock);
     };
@@ -3617,7 +3617,7 @@ fn save_a_copy_copies_the_section_into_a_folder_and_leaves_the_original() {
     let out = t.path().join("copies");
     std::fs::create_dir_all(&out).expect("out");
     let section = s.html_page.parent().expect("section").to_path_buf();
-    let section_title = notecraft_store::tree::read_node(&section).expect("section").title;
+    let section_title = notewaraq_store::tree::read_node(&section).expect("section").title;
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -3637,13 +3637,13 @@ fn save_a_copy_copies_the_section_into_a_folder_and_leaves_the_original() {
     h.get_by_label("Save the copy").click();
     settle(&mut h);
 
-    let copied = std::fs::canonicalize(&out).expect("out").join(notecraft_store::tree::folder_name(&section));
-    let info = notecraft_store::tree::read_node(&copied).expect("the copy is a section");
+    let copied = std::fs::canonicalize(&out).expect("out").join(notewaraq_store::tree::folder_name(&section));
+    let info = notewaraq_store::tree::read_node(&copied).expect("the copy is a section");
     assert_eq!(info.title, section_title);
-    assert_ne!(info.id, notecraft_store::tree::read_node(&section).expect("original").id, "an id of its own");
-    let page_copy = copied.join(notecraft_store::tree::folder_name(&s.html_page));
-    assert!(notecraft_store::page::load_page(&page_copy).is_ok(), "the open page came along");
-    assert!(!page_copy.join(".notecraft").exists(), "without its saved versions");
+    assert_ne!(info.id, notewaraq_store::tree::read_node(&section).expect("original").id, "an id of its own");
+    let page_copy = copied.join(notewaraq_store::tree::folder_name(&s.html_page));
+    assert!(notewaraq_store::page::load_page(&page_copy).is_ok(), "the open page came along");
+    assert!(!page_copy.join(".notewaraq").exists(), "without its saved versions");
     assert!(h.query_by_label("Open folder").is_some(), "the screen says where the copy went");
     assert_eq!(std::fs::read_dir(&section).expect("read").count(), before, "the original is as it was");
     assert!(h.state().body().is_some(), "and the page is still open");
@@ -3658,11 +3658,11 @@ fn next_unread_and_mark_as_read_follow_what_changed_since_it_was_read() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let state = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
-    let unread = |h: &mut Harness<'_, NoteCraftApp>| state(h)["unread"].as_array().cloned().unwrap_or_default();
-    let title = |h: &mut Harness<'_, NoteCraftApp>| state(h)["page"]["title"].clone();
-    let md_title = notecraft_store::tree::read_node(&s.md_page).expect("node").title;
-    let html_title = notecraft_store::tree::read_node(&s.html_page).expect("node").title;
+    let state = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+    let unread = |h: &mut Harness<'_, NoteWaraqApp>| state(h)["unread"].as_array().cloned().unwrap_or_default();
+    let title = |h: &mut Harness<'_, NoteWaraqApp>| state(h)["page"]["title"].clone();
+    let md_title = notewaraq_store::tree::read_node(&s.md_page).expect("node").title;
+    let html_title = notewaraq_store::tree::read_node(&s.html_page).expect("node").title;
     h.get_by_label("History").click();
     settle(&mut h);
 
@@ -3722,16 +3722,16 @@ fn opening_a_page_in_a_second_window_preserves_unread_marks_from_the_first() {
     let other = sample.md_page;
     app.open_path(&first.to_string_lossy());
     let mut child =
-        app.child_window(&notecraft_ui_egui::windows::Request { path: other.clone(), quick: false, docked: false }).expect("second window");
+        app.child_window(&notewaraq_ui_egui::windows::Request { path: other.clone(), quick: false, docked: false }).expect("second window");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     settle(&mut h);
     h.get_by_label("History").click();
     settle(&mut h);
     h.get_by_label("Mark as Unread").click();
     settle(&mut h);
-    let id = notecraft_store::tree::read_node(&first).expect("node").id;
+    let id = notewaraq_store::tree::read_node(&first).expect("node").id;
     let file = t.path().join("read-state.tsv");
-    let marked = || notecraft_store::read_state::ReadState::load(&file).is_marked_unread(&id);
+    let marked = || notewaraq_store::read_state::ReadState::load(&file).is_marked_unread(&id);
     assert!(marked());
     child.open_path(&other.to_string_lossy());
     assert!(marked(), "the second window did not forget the first window's newer mark");
@@ -3756,13 +3756,13 @@ fn recent_edits_lists_the_pages_changed_lately_and_opens_one() {
         .join("\n");
     assert_ne!(old, text, "the page keeps a stamp of its own");
     std::fs::write(&file, old).expect("write");
-    let old_title = notecraft_store::tree::read_node(&s.md_page).expect("node").title;
-    let new_title = notecraft_store::tree::read_node(&s.html_page).expect("node").title;
+    let old_title = notewaraq_store::tree::read_node(&s.md_page).expect("node").title;
+    let new_title = notewaraq_store::tree::read_node(&s.html_page).expect("node").title;
 
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let link = |h: &Harness<'_, NoteCraftApp>, title: &str| h.query_by_role_and_label(egui::accesskit::Role::Link, title).is_some();
+    let link = |h: &Harness<'_, NoteWaraqApp>, title: &str| h.query_by_role_and_label(egui::accesskit::Role::Link, title).is_some();
     h.get_by_label("History").click();
     settle(&mut h);
     h.get_by_label("Recent Edits").click();
@@ -3797,19 +3797,19 @@ fn a_page_version_can_be_previewed_and_compared_before_it_is_restored() {
     use egui_kittest::kittest::Queryable as _;
     let (_t, app, s) = sample_app("ui-version-preview");
     let page = s.md_page.clone();
-    notecraft_store::page::save_body(&page, "alpha\n\nbravo\n").expect("save");
+    notewaraq_store::page::save_body(&page, "alpha\n\nbravo\n").expect("save");
     let file = page.join("index.md");
     let saved = std::fs::read(&file).expect("read");
     // The newest saved copy, as the list shows it first, and a line of its words.
-    let version = notecraft_store::page::versions(&page).expect("versions").into_iter().next().expect("a saved copy");
-    let (_, then) = notecraft_store::page::version_body(&page, &version.id).expect("its body");
+    let version = notewaraq_store::page::versions(&page).expect("versions").into_iter().next().expect("a saved copy");
+    let (_, then) = notewaraq_store::page::version_body(&page, &version.id).expect("its body");
     let then_line = then.lines().map(str::trim).find(|l| !l.is_empty()).expect("a line").to_string();
     assert!(!then.contains("bravo"), "the copy is not the page as it is now: {then}");
 
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&page.to_string_lossy());
     settle(&mut h);
-    let open_preview = |h: &mut Harness<'_, NoteCraftApp>| {
+    let open_preview = |h: &mut Harness<'_, NoteWaraqApp>| {
         // The History tab, the first time; after that its group is named History too.
         if h.query_by_label("Page Versions").is_none() {
             h.get_by_label("History").click();
@@ -3858,8 +3858,8 @@ fn page_versions_is_a_workspace_with_the_list_beside_the_preview() {
     use egui_kittest::kittest::NodeT as _;
     let (_t, app, s) = sample_app("ui-versions-workspace");
     let page = s.md_page.clone();
-    notecraft_store::page::save_body(&page, "the page now\n").expect("save");
-    // Saved versions as the folder keeps them (`.notecraft/versions/<id>/`): the store keeps one
+    notewaraq_store::page::save_body(&page, "the page now\n").expect("save");
+    // Saved versions as the folder keeps them (`.notewaraq/versions/<id>/`): the store keeps one
     // every five minutes, too slow to wait for here.
     for (n, (words, when)) in
         [("first draft", "2026-11-20T09:00:00Z"), ("second draft", "2026-11-21T09:00:00Z"), ("third draft", "2026-11-22T09:00:00Z")]
@@ -3867,12 +3867,12 @@ fn page_versions_is_a_workspace_with_the_list_beside_the_preview() {
             .enumerate()
     {
         let id = format!("{:016x}{:04x}", 0x1000 + n, n);
-        let entry = page.join(".notecraft").join("versions").join(&id);
+        let entry = page.join(".notewaraq").join("versions").join(&id);
         std::fs::create_dir_all(&entry).expect("version folder");
         std::fs::write(entry.join("index.md"), format!("---\ntitle: Version\n---\n\n{words}\n")).expect("version body");
         std::fs::write(entry.join("version.toml"), format!("id = \"{id}\"\ncreated = \"{when}\"\n")).expect("version info");
     }
-    let versions = notecraft_store::page::versions(&page).expect("versions");
+    let versions = notewaraq_store::page::versions(&page).expect("versions");
     assert!(versions.len() >= 3, "several saved versions: {}", versions.len());
     let file = page.join("index.md");
     let live = std::fs::read(&file).expect("page");
@@ -3919,7 +3919,7 @@ fn page_versions_is_a_workspace_with_the_list_beside_the_preview() {
     h.get_by_label("Page Versions").click();
     settle(&mut h);
     let chosen = versions[1].clone();
-    let (_, chosen_body) = notecraft_store::page::version_body(&page, &chosen.id).expect("its body");
+    let (_, chosen_body) = notewaraq_store::page::version_body(&page, &chosen.id).expect("its body");
     h.key_press(egui::Key::ArrowDown);
     h.key_press(egui::Key::ArrowDown);
     settle(&mut h);
@@ -3931,7 +3931,7 @@ fn page_versions_is_a_workspace_with_the_list_beside_the_preview() {
 
     // A narrow window stacks the preview under the list.
     let (_t2, app, s2) = sample_app("ui-versions-narrow");
-    notecraft_store::page::save_body(&s2.md_page, "a saved draft\n").expect("save");
+    notewaraq_store::page::save_body(&s2.md_page, "a saved draft\n").expect("save");
     let mut h = sized_harness(app, DARK, egui::vec2(700.0, 820.0));
     h.state_mut().open_path(&s2.md_page.to_string_lossy());
     settle(&mut h);
@@ -3985,14 +3985,14 @@ fn recent_edits_tell_two_pages_of_one_name_apart() {
     settle(&mut h);
     h.get_by_label("Recent Edits").click();
     settle(&mut h);
-    let places: Vec<String> = made.iter().map(|p| notecraft_store::tree::read_node(p.parent().expect("section")).expect("section").title).collect();
+    let places: Vec<String> = made.iter().map(|p| notewaraq_store::tree::read_node(p.parent().expect("section")).expect("section").title).collect();
     let links: Vec<_> = h.query_all_by_role_and_label(egui::accesskit::Role::Link, "Weekly plan").map(|n| n.rect()).collect();
     assert_eq!(links.len(), 2, "both pages are listed");
     for place in &places {
         assert!(h.query_all_by_label_contains(place).count() > 0, "the section {place} is named under its page");
     }
     // The second one, by the place written under it.
-    let detail_under = |h: &Harness<'_, NoteCraftApp>, link: egui::Rect| {
+    let detail_under = |h: &Harness<'_, NoteWaraqApp>, link: egui::Rect| {
         h.query_all_by_label_contains(" \u{b7} ")
             .find(|n| (n.rect().min.y - link.max.y).abs() < 6.0)
             .and_then(|n| n.accesskit_node().value().or_else(|| n.accesskit_node().label()))
@@ -4016,7 +4016,7 @@ fn page_versions_scrolls_a_version_picked_with_the_keys_into_sight() {
     let page = s.md_page.clone();
     for n in 0..24u32 {
         let id = format!("{:016x}{:04x}", 0x2000 + n, n);
-        let entry = page.join(".notecraft").join("versions").join(&id);
+        let entry = page.join(".notewaraq").join("versions").join(&id);
         std::fs::create_dir_all(&entry).expect("version folder");
         std::fs::write(entry.join("index.md"), format!("---\ntitle: Version\n---\n\nDraft {n}\n")).expect("version body");
         std::fs::write(entry.join("version.toml"), format!("id = \"{id}\"\ncreated = \"2026-10-{:02}T09:00:00Z\"\n", n + 1)).expect("version info");
@@ -4052,7 +4052,7 @@ fn page_versions_with_no_saved_versions_says_so() {
     let page = s.html_page.clone();
     h.state_mut().open_path(&page.to_string_lossy());
     settle(&mut h);
-    if notecraft_store::page::versions(&page).expect("versions").is_empty() {
+    if notewaraq_store::page::versions(&page).expect("versions").is_empty() {
         h.state_mut().open_page_versions();
         settle(&mut h);
         assert_eq!(h.query_all_by_label_contains("Saved version, ").count(), 0);
@@ -4073,11 +4073,11 @@ fn paper_size_gives_a_page_a_sheet_and_auto_takes_it_away() {
         let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
         h.run();
         let page = if html { s.html_page.clone() } else { s.md_page.clone() };
-        let (file, key) = if html { ("index.html", "notecraft:paper-size\" content=\"") } else { ("index.md", "paper_size: ") };
+        let (file, key) = if html { ("index.html", "notewaraq:paper-size\" content=\"") } else { ("index.md", "paper_size: ") };
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         let body = h.state().body().unwrap_or_default().to_string();
-        let width = |h: &mut egui_kittest::Harness<'_, notecraft_ui_egui::app::NoteCraftApp>| {
+        let width = |h: &mut egui_kittest::Harness<'_, notewaraq_ui_egui::app::NoteWaraqApp>| {
             ask(h, "ui.inspect", json!({})).expect("inspect")["paperSize"].as_str().unwrap_or_default().to_string()
         };
         assert_eq!(width(&mut h), "auto");
@@ -4146,9 +4146,9 @@ fn customize_tags_makes_a_tag_that_goes_on_a_line() {
     h.get_by_label("Red").click();
     h.run_steps(2);
     review(&mut h, "customize_tags");
-    let mine = notecraft_model::tag::custom();
+    let mine = notewaraq_model::tag::custom();
     assert!(
-        mine.iter().any(|c| c.id == "asklegal" && c.name == "Ask legal" && c.symbol == "♣" && c.color == notecraft_model::NodeColor::Red),
+        mine.iter().any(|c| c.id == "asklegal" && c.name == "Ask legal" && c.symbol == "♣" && c.color == notewaraq_model::NodeColor::Red),
         "the tag is defined: {mine:?}"
     );
     h.get_by_label("Close").click();
@@ -4176,15 +4176,15 @@ fn customize_tags_makes_a_tag_that_goes_on_a_line() {
     pump(&mut h);
     h.get_by_role_and_label(egui::accesskit::Role::TextInput, "Tag name").type_text("Legal review");
     h.run_steps(2);
-    assert_eq!(notecraft_model::Tag::parse("asklegal").map(|t| t.label()), Some("Legal review"), "renamed");
+    assert_eq!(notewaraq_model::Tag::parse("asklegal").map(|t| t.label()), Some("Legal review"), "renamed");
     let body = h.state().body().unwrap_or_default().to_string();
     assert!(body.contains("#asklegal NoteWaraq pages"), "the line keeps its tag:\n{body}");
 
     // Removed, the line keeps its words.
     h.get_by_label("Remove Legal review").click();
     h.run_steps(2);
-    assert!(notecraft_model::tag::custom().iter().all(|c| c.id != "asklegal"), "removed");
-    assert_eq!(notecraft_model::Tag::split("#asklegal NoteWaraq").0, None);
+    assert!(notewaraq_model::tag::custom().iter().all(|c| c.id != "asklegal"), "removed");
+    assert_eq!(notewaraq_model::Tag::split("#asklegal NoteWaraq").0, None);
     let body = h.state().body().unwrap_or_default().to_string();
     assert!(body.contains("#asklegal NoteWaraq pages"), "nothing is taken out of the page:\n{body}");
     h.get_by_label("Close").click();
@@ -4200,7 +4200,7 @@ fn the_eyedropper_takes_a_colour_from_ink_on_the_page() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
     h.get_by_label("Draw").click();
     settle(&mut h);
     // A red line on the page.
@@ -4267,7 +4267,7 @@ fn ribbon_overflow_arrows_show_and_reach_the_hidden_groups() {
     settle(&mut h);
     let right = "Show more of the ribbon to the right";
     let left = "Show more of the ribbon to the left";
-    let x_of = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().map_or(f64::MAX, |b| b.x0);
+    let x_of = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().map_or(f64::MAX, |b| b.x0);
     assert!(h.query_by_label(right).is_some(), "a narrow window says there is more to the right");
     assert!(h.query_by_label(left).is_none(), "and nothing to the left at the start");
     assert!(x_of(&h, "Collect All") > 900.0, "the last group starts out of sight");
@@ -4309,7 +4309,7 @@ fn the_panning_hand_drags_the_page_and_changes_nothing_on_it() {
     app.open_path(&s.html_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
     settle(&mut h);
-    let state = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+    let state = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
     let offset = |v: &Value| (v["canvas"]["viewOffset"][0].as_f64().unwrap_or(0.0), v["canvas"]["viewOffset"][1].as_f64().unwrap_or(0.0));
     let body = h.state().body().unwrap_or_default().to_string();
     h.get_by_label("Draw").click();
@@ -4393,7 +4393,7 @@ fn insert_symbol_is_modal_and_escape_closes_it() {
     pump(&mut h);
     let origin = page_origin(&mut h);
     drag_by(&mut h, origin + egui::vec2(60.0, 160.0), egui::vec2(180.0, 0.0));
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64();
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64();
     assert_eq!(strokes(&mut h), Some(1), "one stroke drawn");
     let body = h.state().body().unwrap_or_default().to_string();
 
@@ -4401,7 +4401,7 @@ fn insert_symbol_is_modal_and_escape_closes_it() {
     settle(&mut h);
     h.get_by_label("Symbol").click();
     settle(&mut h);
-    let open = |h: &Harness<'_, NoteCraftApp>| h.query_all_by_label("Choose a symbol to insert at the caret").count() > 0;
+    let open = |h: &Harness<'_, NoteWaraqApp>| h.query_all_by_label("Choose a symbol to insert at the caret").count() > 0;
     assert!(open(&h), "the symbol dialog is open");
 
     for (key, ctrl) in [("Z", true), ("Y", true)] {
@@ -4454,7 +4454,7 @@ fn undo_and_redo_of_ink_follow_what_was_done_this_session() {
     }
     ask(&mut h, "ui.release", json!({"x": ox + 240.0, "y": y})).expect("release");
     settle(&mut h);
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64();
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64();
     assert_eq!(strokes(&mut h), Some(1), "one stroke drawn");
 
     ask(&mut h, "ui.undo", json!({})).expect("undo");
@@ -4496,7 +4496,7 @@ fn every_tool_on_the_rack_can_be_picked_up() {
     h.get_by_label("Draw").click();
     h.run();
 
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
     for (pen, tool, colour) in [
         ("Pen red", "pen", "#d02121"),
         ("Highlighter yellow", "highlighter", "#ffdd33"),
@@ -4533,7 +4533,7 @@ fn the_rack_can_be_arranged_and_is_remembered() {
     let t = TempDir::new("ui-rack-edit");
     let mut sess = session(&t);
     let s = create_sample(&mut sess, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(sess);
+    let mut app = NoteWaraqApp::new(sess);
     app.set_redact_paths(true);
     app.open_path(&s.md_page.to_string_lossy());
     let settings = t.path().join("settings.toml");
@@ -4542,7 +4542,7 @@ fn the_rack_can_be_arranged_and_is_remembered() {
     h.get_by_label("Draw").click();
     h.run();
     let rack =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["rack"].as_str().unwrap_or_default().to_string();
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["rack"].as_str().unwrap_or_default().to_string();
     let before = rack(&mut h);
     assert_eq!(before.split('|').count(), 7, "the rack a notebook starts with: {before}");
 
@@ -4569,11 +4569,11 @@ fn the_rack_can_be_arranged_and_is_remembered() {
         "the rack is in the settings file:
 {saved}"
     );
-    let again = NoteCraftApp::new(session(&t));
+    let again = NoteWaraqApp::new(session(&t));
     let mut h2 = Harness::builder()
         .with_size(egui::vec2(1200.0, 760.0))
         .with_accessibility_check(false)
-        .build_ui_state(|ui, a: &mut NoteCraftApp| a.show(ui), again);
+        .build_ui_state(|ui, a: &mut NoteWaraqApp| a.show(ui), again);
     h2.run();
     let reopened = ask(&mut h2, "ui.inspect", json!({})).expect("inspect")["ink"]["rack"].as_str().unwrap_or_default().to_string();
     assert_eq!(reopened, after, "the rack came back as it was left");
@@ -4594,7 +4594,7 @@ fn ink_can_be_picked_up_moved_and_deleted() {
 
     // Two strokes, well apart.
     let body = h.state().page_rect().expect("the page");
-    let draw = |h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32| {
+    let draw = |h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32| {
         ask(h, "ui.press", json!({"x": x, "y": y})).expect("down");
         pump(h);
         for step in 1..=4 {
@@ -4606,7 +4606,7 @@ fn ink_can_be_picked_up_moved_and_deleted() {
     };
     draw(&mut h, body.min.x + 40.0, body.min.y + 120.0);
     draw(&mut h, body.min.x + 40.0, body.min.y + 260.0);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
     let mut now = Value::Null;
     for _ in 0..20 {
         settle(&mut h);
@@ -4653,8 +4653,8 @@ fn ink_can_be_picked_up_moved_and_deleted() {
 
 /// On the Draw tab: draws two strokes side by side with the black pen, like a short word, on the
 /// page's column right of the words, and picks both up with Lasso Select. Gives the box round them.
-fn pick_up_two_strokes(h: &mut Harness<'_, NoteCraftApp>) -> Vec<f64> {
-    let look = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+fn pick_up_two_strokes(h: &mut Harness<'_, NoteWaraqApp>) -> Vec<f64> {
+    let look = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
     h.get_by_label("Pen black").click();
     h.run();
     let body = h.state().page_rect().expect("the page");
@@ -4695,7 +4695,7 @@ fn pick_up_two_strokes(h: &mut Harness<'_, NoteCraftApp>) -> Vec<f64> {
 }
 
 /// Presses `button` (Ink to Text or Ink to Math) and waits for the reading to finish.
-fn open_ink_review(h: &mut Harness<'_, NoteCraftApp>, button: &str) {
+fn open_ink_review(h: &mut Harness<'_, NoteWaraqApp>, button: &str) {
     h.get_by_label(button).click();
     let deadline = std::time::Instant::now() + Duration::from_secs(5);
     while std::time::Instant::now() < deadline {
@@ -4716,17 +4716,17 @@ fn open_ink_review(h: &mut Harness<'_, NoteCraftApp>, button: &str) {
 fn search_finds_handwriting_and_outlines_it_on_the_page() {
     let (_t, mut app, s) = sample_app("ui-search-handwriting");
     let page = &s.md_page;
-    let mut drawing = notecraft_ink::Drawing::new(600.0, 800.0);
-    let mut stroke = notecraft_ink::Stroke::new(notecraft_ink::Tool::Pen, notecraft_ink::Rgb::BLACK, 3.0);
-    stroke.dabs = vec![notecraft_ink::Dab::new(120.0, 420.0, 1.0), notecraft_ink::Dab::new(260.0, 430.0, 1.0)];
+    let mut drawing = notewaraq_ink::Drawing::new(600.0, 800.0);
+    let mut stroke = notewaraq_ink::Stroke::new(notewaraq_ink::Tool::Pen, notewaraq_ink::Rgb::BLACK, 3.0);
+    stroke.dabs = vec![notewaraq_ink::Dab::new(120.0, 420.0, 1.0), notewaraq_ink::Dab::new(260.0, 430.0, 1.0)];
     drawing.strokes.push(stroke);
-    std::fs::write(page.join("ink.svg"), notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("ink");
+    std::fs::write(page.join("ink.svg"), notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("ink");
     let assets = page.join("assets");
     std::fs::create_dir_all(&assets).expect("assets");
     let lines = [("Buy marmalade", [[118.0, 410.0], [262.0, 410.0], [262.0, 440.0], [118.0, 440.0]])];
-    let reading = notecraft_ocr::Line::new(lines[0].0, lines[0].1.map(|[x, y]| notecraft_ocr::Point { x, y }), None).expect("a line");
-    let hash = notecraft_ocr::fingerprint(&std::fs::read(page.join("ink.svg")).expect("the ink"));
-    notecraft_ocr::write_companion(&assets.join("ink.svg.ocr.json"), "ink.svg", &hash, &[reading]).expect("the reading");
+    let reading = notewaraq_ocr::Line::new(lines[0].0, lines[0].1.map(|[x, y]| notewaraq_ocr::Point { x, y }), None).expect("a line");
+    let hash = notewaraq_ocr::fingerprint(&std::fs::read(page.join("ink.svg")).expect("the ink"));
+    notewaraq_ocr::write_companion(&assets.join("ink.svg.ocr.json"), "ink.svg", &hash, &[reading]).expect("the reading");
     app.open_path(&s.html_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 860.0));
     settle(&mut h);
@@ -4757,7 +4757,7 @@ fn search_finds_handwriting_and_outlines_it_on_the_page() {
     settle(&mut h);
     let ink = page.join("ink.svg");
     drawing.strokes[0].dabs[0].x += 25.0;
-    std::fs::write(&ink, notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("edited ink");
+    std::fs::write(&ink, notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("edited ink");
     // Reopen the pinned result, which still carries the old coordinates.
     h.query_all(egui_kittest::kittest::by().label_contains("In handwriting: ")).next().expect("pinned result").click();
     settle(&mut h);
@@ -4783,7 +4783,7 @@ fn ink_to_math_reviews_the_equation_and_puts_it_where_the_ink_was() {
         app.open_path(&page.to_string_lossy());
         let mut h = sized_harness(app, LIGHT, egui::vec2(2600.0, 1000.0));
         settle(&mut h);
-        let look = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+        let look = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
         h.get_by_label("Draw").click();
         h.run();
         h.get_by_label("Ink to Math").click();
@@ -4813,7 +4813,7 @@ fn ink_to_math_reviews_the_equation_and_puts_it_where_the_ink_was() {
         let edit = h.get_by_role_and_label(egui::accesskit::Role::MultilineTextInput, review_label).rect();
         ask(&mut h, "ui.click", json!({"x": edit.center().x, "y": edit.center().y})).expect("click the TeX");
         settle(&mut h);
-        let enter_tex = |h: &mut Harness<'_, NoteCraftApp>, value: &str| {
+        let enter_tex = |h: &mut Harness<'_, NoteWaraqApp>, value: &str| {
             ask(h, "ui.key", json!({"key": "A", "ctrl": true})).expect("select the TeX");
             settle(h);
             h.get_by_role_and_label(egui::accesskit::Role::MultilineTextInput, review_label).type_text(value);
@@ -4824,7 +4824,7 @@ fn ink_to_math_reviews_the_equation_and_puts_it_where_the_ink_was() {
         assert!(h.query_by_label("Type the equation above to see it here.").is_some());
 
         if format == "md" {
-            let preview = |h: &mut Harness<'_, NoteCraftApp>| {
+            let preview = |h: &mut Harness<'_, NoteWaraqApp>| {
                 let label = h.get_by_label("As it will look:").rect();
                 let img = support::gui::render(h).expect("render the equation review");
                 // Capture the centered equation below its label, not the source edit above it.
@@ -4858,9 +4858,9 @@ fn ink_to_math_reviews_the_equation_and_puts_it_where_the_ink_was() {
         let deadline = std::time::Instant::now() + Duration::from_secs(3);
         loop {
             settle(&mut h);
-            if let Ok(saved) = notecraft_store::page::load_page(page) {
-                let (blocks, _) = notecraft_formats::boxes::read(saved.format, &saved.body);
-                if matches!(blocks.last(), Some(notecraft_formats::Block::MathBlock(tex, _)) if tex == TEX) {
+            if let Ok(saved) = notewaraq_store::page::load_page(page) {
+                let (blocks, _) = notewaraq_formats::boxes::read(saved.format, &saved.body);
+                if matches!(blocks.last(), Some(notewaraq_formats::Block::MathBlock(tex, _)) if tex == TEX) {
                     break;
                 }
             }
@@ -4895,7 +4895,7 @@ fn ink_to_text_reviews_the_handwriting_and_puts_its_text_where_it_was() {
         app.open_path(&page.to_string_lossy());
         let mut h = sized_harness(app, LIGHT, egui::vec2(2600.0, 1000.0));
         settle(&mut h);
-        let look = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+        let look = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
         h.get_by_label("Draw").click();
         h.run();
 
@@ -4909,7 +4909,7 @@ fn ink_to_text_reviews_the_handwriting_and_puts_its_text_where_it_was() {
         let blocks = look(&mut h)["page"]["blocks"].as_u64().expect("blocks");
         let before = h.state().body().unwrap_or_default().to_string();
         assert!(before.contains("ink.svg"), "the original page names its ink");
-        let open_review = |h: &mut Harness<'_, NoteCraftApp>| open_ink_review(h, "Ink to Text");
+        let open_review = |h: &mut Harness<'_, NoteWaraqApp>| open_ink_review(h, "Ink to Text");
         let review_label = "Check the text and correct it, or type what the handwriting says. The ink stays as it is until you insert the text.";
 
         // Cancel changes nothing.
@@ -4983,9 +4983,9 @@ fn ink_to_text_reviews_the_handwriting_and_puts_its_text_where_it_was() {
 
         assert!(!saved.contains("ink.svg"), "the saved page does not name the deleted ink file");
         assert!(!page.join("ink.svg").exists(), "the empty drawing file is gone");
-        let page_format = if format == "md" { notecraft_model::PageFormat::Cmgfm } else { notecraft_model::PageFormat::Html };
-        let saved_page = notecraft_store::page::load_page(page).expect("saved page loads");
-        let (_, saved_boxes) = notecraft_formats::boxes::read(page_format, &saved_page.body);
+        let page_format = if format == "md" { notewaraq_model::PageFormat::Cmgfm } else { notewaraq_model::PageFormat::Html };
+        let saved_page = notewaraq_store::page::load_page(page).expect("saved page loads");
+        let (_, saved_boxes) = notewaraq_formats::boxes::read(page_format, &saved_page.body);
         let saved_box = saved_boxes.and_then(|boxes| boxes.last().copied()).expect("the placement was serialized");
         assert_eq!(saved_box.blocks, 2);
         assert!((f64::from(saved_box.x) - bx).abs() < 1.0 && (f64::from(saved_box.y) - by).abs() < 1.0, "the box keeps its place");
@@ -5033,7 +5033,7 @@ fn a_small_stroke_dragged_with_select_moves_and_keeps_its_size() {
         pump(&mut h);
     }
     ask(&mut h, "ui.release", json!({"x": x + 12.0, "y": y})).expect("up");
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
     let bounds = |v: &Value| -> Vec<f64> { v["bounds"].as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default() };
     let mut before = Vec::new();
     for _ in 0..20 {
@@ -5140,7 +5140,7 @@ fn the_equation_button_offers_equations_and_puts_the_one_picked_in_the_page() {
     for _ in 0..8 {
         pump(&mut h);
     }
-    for (name, _) in notecraft_ui_egui::ribbon::EQUATIONS {
+    for (name, _) in notewaraq_ui_egui::ribbon::EQUATIONS {
         assert!(h.query_all_by_label(&format!("Equation: {name}")).count() >= 1, "{name} is in the list");
     }
     let row = h.get_by_label("Equation: Matrix").rect();
@@ -5396,7 +5396,7 @@ fn clicking_bare_page_starts_a_box_where_the_pointer_is() {
     ask(&mut h, "ui.open", json!({"path": page})).expect("open");
     settle(&mut h);
 
-    let boxes = |h: &mut Harness<'_, NoteCraftApp>| {
+    let boxes = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/page/containers").and_then(Value::as_array).map_or(0, Vec::len)
     };
     let before = boxes(&mut h);
@@ -5625,14 +5625,14 @@ fn hide_borders_formats_only_the_selected_table_and_the_page_keeps_it() {
     ask(&mut h, "ui.open", json!({"path": page})).expect("open");
     settle(&mut h);
 
-    fn into(h: &mut Harness<'_, NoteCraftApp>, word: &str) {
+    fn into(h: &mut Harness<'_, NoteWaraqApp>, word: &str) {
         let cell = h.get_by_label(word).rect().center();
         ask(h, "ui.click", json!({"x": cell.x, "y": cell.y})).expect("into the cell");
         settle(h);
         h.get_by_label("Table").click();
         settle(h);
     }
-    fn kept(h: &mut Harness<'_, NoteCraftApp>, page: &str) -> String {
+    fn kept(h: &mut Harness<'_, NoteWaraqApp>, page: &str) -> String {
         let line = ask(h, "engine.execute", json!({"command": "page.columns", "params": {"path": page}})).expect("layout");
         line.as_str().unwrap_or_default().to_string()
     }
@@ -5679,7 +5679,7 @@ fn a_new_section_button_adds_a_section_to_the_chosen_notebook() {
         ask(&mut h, "ui.open", json!({"path": s.md_page.to_string_lossy()})).expect("open");
         settle(&mut h);
         let notebook = s.notebook.clone();
-        let before = notecraft_store::tree::child_dirs(&notebook).len();
+        let before = notewaraq_store::tree::child_dirs(&notebook).len();
         review(&mut h, if split { "new_section_split" } else { "new_section_tree" });
 
         h.get_by_label("+ New section").click();
@@ -5689,15 +5689,15 @@ fn a_new_section_button_adds_a_section_to_the_chosen_notebook() {
         ask(&mut h, "ui.key", json!({"key": "Enter"})).expect("Enter");
         settle(&mut h);
 
-        let made: Vec<_> = notecraft_store::tree::child_dirs(&notebook)
+        let made: Vec<_> = notewaraq_store::tree::child_dirs(&notebook)
             .into_iter()
-            .filter(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Plans" && n.kind == notecraft_model::NodeKind::Section))
+            .filter(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Plans" && n.kind == notewaraq_model::NodeKind::Section))
             .collect();
         assert_eq!(made.len(), 1, "split={split}: one section named Plans was made in the notebook");
-        assert_eq!(notecraft_store::tree::child_dirs(&notebook).len(), before + 1, "split={split}: and nothing else");
+        assert_eq!(notewaraq_store::tree::child_dirs(&notebook).len(), before + 1, "split={split}: and nothing else");
         // The new section is the one chosen: it starts with a page, which is open (issue #570).
         let open = h.state().current_page().map(std::path::Path::to_path_buf).expect("a page is open");
-        let section = open.parent().and_then(notecraft_store::tree::read_node).map(|n| n.title);
+        let section = open.parent().and_then(notewaraq_store::tree::read_node).map(|n| n.title);
         assert_eq!(section.as_deref(), Some("Plans"), "split={split}: the page open is in the new section");
     }
 }
@@ -5711,7 +5711,7 @@ fn ctrl_f1_folds_the_ribbon_and_a_tab_shows_it_over_the_page() {
     let mut h = harness(app, LIGHT);
     ask(&mut h, "ui.open", json!({"path": s.md_page.to_string_lossy()})).expect("open");
     settle(&mut h);
-    let ribbon = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ribbon"].clone();
+    let ribbon = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ribbon"].clone();
     let top = h.state().page_rect().expect("the page").min.y;
     assert!(h.query_all_by_label("Bold").next().is_some(), "the Home tab's commands are there to begin with");
 
@@ -5760,8 +5760,8 @@ fn ctrl_f1_folds_the_ribbon_and_a_tab_shows_it_over_the_page() {
 /// background. Wait for that page, without sending another shortcut on a slow runner.
 #[track_caller]
 fn wait_for_navigation<T: std::fmt::Debug + PartialEq>(
-    h: &mut Harness<'_, NoteCraftApp>,
-    read: impl Fn(&mut Harness<'_, NoteCraftApp>) -> T,
+    h: &mut Harness<'_, NoteWaraqApp>,
+    read: impl Fn(&mut Harness<'_, NoteWaraqApp>) -> T,
     expected: T,
     action: &str,
 ) {
@@ -5795,12 +5795,12 @@ fn ctrl_page_up_and_down_step_through_the_pages_of_the_section() {
         made.push(PathBuf::from(page.as_str().expect("a path")));
     }
     // The section's pages in the order the page list shows them.
-    let listed: Vec<PathBuf> = notecraft_store::tree::child_dirs(&section)
+    let listed: Vec<PathBuf> = notewaraq_store::tree::child_dirs(&section)
         .into_iter()
-        .filter(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.kind == notecraft_model::NodeKind::Page))
+        .filter(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.kind == notewaraq_model::NodeKind::Page))
         .collect();
     assert!(listed.len() >= 3, "the section has pages to step through: {listed:?}");
-    let open_now = |h: &mut Harness<'_, NoteCraftApp>| {
+    let open_now = |h: &mut Harness<'_, NoteWaraqApp>| {
         let state = ask(h, "ui.inspect", json!({})).expect("inspect");
         // The page list names a page by its folder; the section is the same for all of them.
         state["page"]["path"].as_str().and_then(|p| p.rsplit('/').next()).map(str::to_string)
@@ -5847,11 +5847,11 @@ fn move_or_copy_takes_a_page_to_another_section() {
     let ideas = s.md_page.parent().expect("ideas").to_path_buf();
     let projects = s.html_page.parent().expect("projects").to_path_buf();
     std::fs::write(s.md_page.join("assets").join("kept.txt"), "kept").expect("a file");
-    let id = notecraft_store::tree::read_node(&s.md_page).map(|n| n.id).expect("id");
+    let id = notewaraq_store::tree::read_node(&s.md_page).map(|n| n.id).expect("id");
 
     // Ctrl+Alt+M is Cmd+Option+M on macOS, which the control channel's key command cannot send,
     // so there the dialog is opened as the row menu opens it.
-    let open_move_or_copy = |h: &mut Harness<'_, NoteCraftApp>, page: &std::path::Path| {
+    let open_move_or_copy = |h: &mut Harness<'_, NoteWaraqApp>, page: &std::path::Path| {
         if cfg!(target_os = "macos") {
             h.state_mut().open_move_or_copy(page);
         } else {
@@ -5868,14 +5868,14 @@ fn move_or_copy_takes_a_page_to_another_section() {
     settle(&mut h);
 
     let pages_in = |dir: &std::path::Path| -> Vec<PathBuf> {
-        notecraft_store::tree::child_dirs(dir)
+        notewaraq_store::tree::child_dirs(dir)
             .into_iter()
-            .filter(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.kind == notecraft_model::NodeKind::Page))
+            .filter(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.kind == notewaraq_model::NodeKind::Page))
             .collect()
     };
     assert!(!s.md_page.exists(), "the page left its section");
     let moved =
-        pages_in(&projects).into_iter().find(|p| notecraft_store::tree::read_node(p).is_some_and(|n| n.id == id)).expect("the page is in Projects");
+        pages_in(&projects).into_iter().find(|p| notewaraq_store::tree::read_node(p).is_some_and(|n| n.id == id)).expect("the page is in Projects");
     assert!(moved.join("assets").join("kept.txt").is_file(), "with its files");
     let open = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"]["path"].as_str().unwrap_or_default().to_string();
     assert!(open.ends_with(&format!("projects/{}", moved.file_name().expect("name").to_string_lossy())), "and it is still the open page: {open}");
@@ -5892,7 +5892,7 @@ fn move_or_copy_takes_a_page_to_another_section() {
     let copies = pages_in(&ideas);
     assert_eq!(copies.len(), 1, "a copy is in Ideas: {copies:?}");
     assert!(copies[0].join("assets").join("kept.txt").is_file(), "with its files");
-    assert_ne!(notecraft_store::tree::read_node(&copies[0]).map(|n| n.id), Some(id), "and an id of its own");
+    assert_ne!(notewaraq_store::tree::read_node(&copies[0]).map(|n| n.id), Some(id), "and an id of its own");
 }
 
 /// Issue #254: Ctrl+N and Ctrl+Alt+M did nothing while the caret was in a paragraph, because
@@ -5901,19 +5901,19 @@ fn move_or_copy_takes_a_page_to_another_section() {
 #[test]
 fn page_shortcuts_work_while_typing_in_the_page_but_not_in_search() {
     let (_t, app, s) = sample_app("ui-page-shortcuts-editing");
-    notecraft_store::page::save_body(&s.md_page, "alpha bravo").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "alpha bravo").expect("fixture");
     let mut h = harness(app, LIGHT);
     ask(&mut h, "ui.open", json!({"path": s.md_page.to_string_lossy()})).expect("open");
     settle(&mut h);
     let section = s.md_page.parent().expect("section").to_path_buf();
     let pages = || {
-        notecraft_store::tree::child_dirs(&section)
+        notewaraq_store::tree::child_dirs(&section)
             .into_iter()
-            .filter(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.kind == notecraft_model::NodeKind::Page))
+            .filter(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.kind == notewaraq_model::NodeKind::Page))
             .count()
     };
     let before = pages();
-    let open_page = |h: &mut Harness<'_, NoteCraftApp>| {
+    let open_page = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["path"].as_str().unwrap_or_default().to_string()
     };
 
@@ -5970,7 +5970,7 @@ fn page_shortcuts_work_while_typing_in_the_page_but_not_in_search() {
 fn undo_takes_back_an_inserted_date() {
     let (_t, app, s) = sample_app("ui-undo-insert-date");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
-    notecraft_store::page::save_body(&s.md_page, "plain text").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "plain text").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -6130,7 +6130,7 @@ fn a_page_names_the_ink_in_its_folder_and_no_ink_that_is_gone() {
     // used to leave behind.
     let folder = s.md_page.parent().expect("section").join("drawn");
     let ink = "<?xml version=\"1.0\"?>
-<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notecraft.org/ns/ink\" width=\"820\" height=\"1100\" viewBox=\"0 0 820 1100\">
+<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notewaraq.org/ns/ink\" width=\"820\" height=\"1100\" viewBox=\"0 0 820 1100\">
 <title>Ink</title>
 <path nc:tool=\"pen\" nc:width=\"3\" nc:dabs=\"10,10,0.5 40,40,0.5\" d=\"M10 10 L40 40 Z\" fill=\"#202020\"/>
 </svg>
@@ -6238,7 +6238,7 @@ fn a_click_on_open_paper_starts_a_new_box_where_it_was_made() {
 }
 
 /// Every rectangle painted in the last frame, nested shapes included.
-fn painted_rects(h: &Harness<'_, NoteCraftApp>) -> Vec<egui::Rect> {
+fn painted_rects(h: &Harness<'_, NoteWaraqApp>) -> Vec<egui::Rect> {
     fn walk(shape: &egui::Shape, out: &mut Vec<egui::Rect>) {
         match shape {
             egui::Shape::Rect(r) => out.push(r.rect),
@@ -6453,7 +6453,7 @@ fn the_page_scroll_bar_works_while_the_select_tool_is_active() {
     ask(&mut h, "ui.open", json!({"path": dir})).expect("open it");
     settle(&mut h);
 
-    let page_bar = |h: &mut Harness<'_, NoteCraftApp>| {
+    let page_bar = |h: &mut Harness<'_, NoteWaraqApp>| {
         h.get_all_by_role(egui::accesskit::Role::ScrollBar)
             .map(|node| node.rect())
             .filter(|rect| rect.height() > rect.width() && rect.height() > 200.0)
@@ -6461,8 +6461,8 @@ fn the_page_scroll_bar_works_while_the_select_tool_is_active() {
             .expect("the page has a vertical scroll bar")
     };
     let origin_y =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["origin"][1].as_f64().unwrap_or(0.0) as f32;
-    let click_bar = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["origin"][1].as_f64().unwrap_or(0.0) as f32;
+    let click_bar = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         ask(h, "ui.click", json!({"x": at.x, "y": at.y})).expect("click the scroll bar");
         settle(h);
     };
@@ -6721,7 +6721,7 @@ fn a_selection_box_picks_up_ink_with_the_boxes_and_they_move_and_go_together() {
     settle(&mut h);
     let page = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
     let (ox, oy) = (page["origin"][0].as_f64().unwrap_or(0.0) as f32, page["origin"][1].as_f64().unwrap_or(0.0) as f32);
-    let drag = |h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, to: egui::Pos2| {
+    let drag = |h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, to: egui::Pos2| {
         ask(h, "ui.move", json!({"x": from.x, "y": from.y})).expect("move");
         settle(h);
         ask(h, "ui.press", json!({"x": from.x, "y": from.y})).expect("down");
@@ -6743,7 +6743,7 @@ fn a_selection_box_picks_up_ink_with_the_boxes_and_they_move_and_go_together() {
     drag(&mut h, egui::pos2(ox + 400.0, oy + 100.0), egui::pos2(ox + 500.0, oy + 100.0));
     h.get_by_label("Type").click();
     settle(&mut h);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
     let before = ink(&mut h);
     assert_eq!(before["ink"]["strokes"], json!(1), "one line of writing: {}", before["ink"]);
     assert_eq!(before["ink"]["pointer"], json!("write"), "and the ordinary pointer again: {}", before["ink"]);
@@ -6819,7 +6819,7 @@ fn a_selection_box_shows_what_it_takes_and_ctrl_click_leaves_a_box_out() {
     settle(&mut h);
     let page = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
     let (ox, oy) = (page["origin"][0].as_f64().unwrap_or(0.0) as f32, page["origin"][1].as_f64().unwrap_or(0.0) as f32);
-    let line = |h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, to: egui::Pos2| {
+    let line = |h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, to: egui::Pos2| {
         ask(h, "ui.move", json!({"x": from.x, "y": from.y})).expect("move");
         settle(h);
         ask(h, "ui.press", json!({"x": from.x, "y": from.y})).expect("down");
@@ -6830,7 +6830,7 @@ fn a_selection_box_shows_what_it_takes_and_ctrl_click_leaves_a_box_out() {
             pump(h);
         }
     };
-    let up = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let up = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         ask(h, "ui.release", json!({"x": at.x, "y": at.y})).expect("up");
         settle(h);
     };
@@ -6901,7 +6901,7 @@ fn a_click_puts_the_caret_under_the_pointer_when_zoomed_in() {
     ask(&mut h, "engine.execute", json!({"command": "page.save", "params": {"path": dir, "body": html}})).expect("save it");
     ask(&mut h, "ui.open", json!({"path": dir})).expect("open it");
     settle(&mut h);
-    let caret_after_click = |h: &mut Harness<'_, NoteCraftApp>, rel: egui::Vec2| {
+    let caret_after_click = |h: &mut Harness<'_, NoteWaraqApp>, rel: egui::Vec2| {
         let page = ask(h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
         let (ox, oy) = (page["origin"][0].as_f64().unwrap_or(0.0) as f32, page["origin"][1].as_f64().unwrap_or(0.0) as f32);
         ask(h, "ui.click", json!({"x": ox + rel.x, "y": oy + rel.y})).expect("click the words");
@@ -6966,7 +6966,7 @@ fn pinch_zoom_and_panning_work_low_in_a_scrolled_page() {
     settle(&mut h);
     assert!(h.state().zoom_percent() > before, "a pinch there zooms: {before} -> {}", h.state().zoom_percent());
     let offset =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["canvas"]["viewOffset"][0].as_f64().unwrap_or(0.0);
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["canvas"]["viewOffset"][0].as_f64().unwrap_or(0.0);
     let x0 = offset(&mut h);
     ask(&mut h, "ui.scroll", json!({"y": -120.0, "shift": true})).expect("scroll sideways");
     settle(&mut h);
@@ -6996,7 +6996,7 @@ fn zooming_keeps_the_spot_under_the_pointer() {
     let at = egui::pos2(700.0, 600.0);
     ask(&mut h, "ui.move", json!({"x": at.x, "y": at.y})).expect("pointer onto the page");
     settle(&mut h);
-    let spot = |h: &mut Harness<'_, NoteCraftApp>| {
+    let spot = |h: &mut Harness<'_, NoteWaraqApp>| {
         let state = ask(h, "ui.inspect", json!({})).expect("inspect");
         let o = |i: usize| state["page"]["origin"][i].as_f64().unwrap_or(0.0) as f32;
         let zoom = h.state().zoom_percent() as f32 / 100.0;
@@ -7021,7 +7021,7 @@ fn zooming_keeps_the_spot_under_the_pointer() {
 }
 
 /// A long page, scrolled to the top, with a box far to the right to pan to.
-fn long_wide_page(name: &str) -> (TempDir, Harness<'static, NoteCraftApp>) {
+fn long_wide_page(name: &str) -> (TempDir, Harness<'static, NoteWaraqApp>) {
     let (t, app, s) = sample_app(name);
     let mut h = sized_harness(app, LIGHT, egui::vec2(1200.0, 800.0));
     settle(&mut h);
@@ -7045,7 +7045,7 @@ fn long_wide_page(name: &str) -> (TempDir, Harness<'static, NoteCraftApp>) {
     (t, h)
 }
 
-fn page_corner(h: &mut Harness<'_, NoteCraftApp>) -> egui::Vec2 {
+fn page_corner(h: &mut Harness<'_, NoteWaraqApp>) -> egui::Vec2 {
     let state = ask(h, "ui.inspect", json!({})).expect("inspect");
     let o = |i: usize| state["page"]["origin"][i].as_f64().unwrap_or(0.0) as f32;
     egui::vec2(o(0), o(1))
@@ -7089,7 +7089,7 @@ fn a_mouse_wheel_notch_pans_a_line() {
 fn a_touchpad_swipe_carries_the_page_on() {
     let (_t, mut h) = long_wide_page("ui-fling");
     let mut now = 100.0;
-    let mut frame = |h: &mut Harness<'_, NoteCraftApp>, event: Option<egui::Event>| {
+    let mut frame = |h: &mut Harness<'_, NoteWaraqApp>, event: Option<egui::Event>| {
         now += 1.0 / 60.0;
         h.input_mut().time = Some(now);
         if let Some(event) = event {
@@ -7150,7 +7150,7 @@ fn a_box_left_with_nothing_in_it_goes() {
     ask(&mut h, "ui.open", json!({"path": dir})).expect("open it");
     settle(&mut h);
     let count =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["containers"].as_array().map_or(0, Vec::len);
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["containers"].as_array().map_or(0, Vec::len);
     assert_eq!(count(&mut h), 3, "three boxes to begin with");
     let origin = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"]["origin"].clone();
     let (ox, oy) = (origin[0].as_f64().unwrap_or(0.0), origin[1].as_f64().unwrap_or(0.0));
@@ -7216,7 +7216,7 @@ fn a_box_left_with_nothing_in_it_goes() {
     ask(&mut h, "engine.execute", json!({"command": "page.justify", "params": {"path": dir, "blocks": "1"}})).expect("justify it");
     ask(&mut h, "ui.open", json!({"path": dir})).expect("open it");
     settle(&mut h);
-    let marks = |h: &mut Harness<'_, NoteCraftApp>| {
+    let marks = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "engine.execute", json!({"command": "page.justify", "params": {"path": dir}})).expect("read the marks")
     };
     let opened = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
@@ -7262,8 +7262,8 @@ fn a_box_that_is_copied_and_pasted_comes_back_as_it_was() {
 
     // What that put on the clipboard: the Markdown of the box's blocks.
     let body = h.state().body().unwrap_or_default().to_string();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Html, &body);
-    let markdown = notecraft_formats::render::blocks_to_markdown(&blocks);
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Html, &body);
+    let markdown = notewaraq_formats::render::blocks_to_markdown(&blocks);
     assert!(markdown.contains("# Copy me") && markdown.contains("mermaid"), "the box as Markdown: {markdown}");
 
     // A new box on the open paper to the right, and paste into it.
@@ -7284,7 +7284,7 @@ fn a_box_that_is_copied_and_pasted_comes_back_as_it_was() {
 }
 
 /// What the page says of its own diagrams, once the threads that draw them have had their say.
-fn drawn_in_page(h: &mut Harness<'_, NoteCraftApp>) -> Option<Value> {
+fn drawn_in_page(h: &mut Harness<'_, NoteWaraqApp>) -> Option<Value> {
     let began = std::time::Instant::now();
     loop {
         for _ in 0..4 {
@@ -7549,7 +7549,7 @@ fn the_code_view_colours_the_file_and_finds_text_in_it() {
     settle(&mut h);
     h.state_mut().set_show_source(true);
     settle(&mut h);
-    let view = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["codeView"].clone();
+    let view = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["codeView"].clone();
     let v = view(&mut h);
     assert_eq!(v["language"], json!("Markdown"), "{v}");
     assert!(v["colouredStretches"].as_u64().unwrap_or(0) > 10, "the file is coloured: {v}");
@@ -7665,7 +7665,7 @@ fn the_code_view_lists_the_pages_files_and_shows_the_one_that_is_picked() {
     h.run();
     let page = s.md_page.to_string_lossy().into_owned();
     let ink = "<?xml version=\"1.0\"?>
-<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notecraft.org/ns/ink\" width=\"820\" height=\"1100\">
+<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notewaraq.org/ns/ink\" width=\"820\" height=\"1100\">
 <title>Ink</title>
 <path nc:tool=\"pen\" nc:width=\"3\" nc:dabs=\"10,10,0.5 40,40,0.5\" d=\"M10 10 L40 40 Z\" fill=\"#202020\"/>
 </svg>
@@ -7771,7 +7771,7 @@ Line {n}
         // Low on the page, above the status bar, at the right of the page's column, past the
         // end of every line.
         let spot = egui::pos2(page.max.x - 24.0, size.y - 80.0);
-        let colour_at = |h: &mut Harness<'_, NoteCraftApp>| {
+        let colour_at = |h: &mut Harness<'_, NoteWaraqApp>| {
             let image = support::gui::render(h).expect("render the page");
             let scale = image.width() as f32 / size.x;
             image.get_pixel((spot.x * scale) as u32, (spot.y * scale) as u32).0
@@ -7809,7 +7809,7 @@ fn view_page_colour_uses_the_existing_palette_and_persists_only_on_its_page() {
             h.get_by_label("Page colour").click();
             settle(&mut h);
             assert_eq!(h.get_by_label("No colour").accesskit_node().toggled(), Some(egui::accesskit::Toggled::True));
-            for colour in notecraft_model::NodeColor::ALL {
+            for colour in notewaraq_model::NodeColor::ALL {
                 assert_eq!(h.get_by_label(colour.label()).accesskit_node().toggled(), Some(egui::accesskit::Toggled::False));
             }
             review(&mut h, &format!("page_colour_palette_{format}_{}", theme.id()));
@@ -7921,7 +7921,7 @@ fn a_page_keeps_the_paper_and_the_colour_it_was_given() {
 #[test]
 fn rule_line_colour_colours_the_lines_and_is_kept_with_the_page() {
     let _pixel_test = support::gui::pixel_test();
-    for (page, file, line) in [(true, "index.md", "rule-color: blue"), (false, "index.html", "notecraft:rule-color")] {
+    for (page, file, line) in [(true, "index.md", "rule-color: blue"), (false, "index.html", "notewaraq:rule-color")] {
         let (_t, app, s) = sample_app("ui-rule-colour");
         let mut h = harness(app, LIGHT);
         h.run();
@@ -7982,7 +7982,7 @@ fn the_link_dialog_puts_in_edits_and_removes_a_link() {
         let mut h = harness(app, LIGHT);
         h.run();
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p>see the plan today</p>" } else { "see the plan today" }).expect("fixture");
+        notewaraq_store::page::save_body(page, if html { "<p>see the plan today</p>" } else { "see the plan today" }).expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -8010,7 +8010,7 @@ fn the_link_dialog_puts_in_edits_and_removes_a_link() {
         h.get_by_label("OK").click();
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         let made = if html { "<a href=\"https://example.test/plan\">the plan</a>" } else { "[the plan](https://example.test/plan)" };
         assert!(body.contains(made), "html={html}: the words became a link:\n{body}");
         assert!(body.contains("see ") && body.contains(" today"), "html={html}: and the rest is as it was:\n{body}");
@@ -8026,7 +8026,7 @@ fn the_link_dialog_puts_in_edits_and_removes_a_link() {
         h.get_by_label("Remove link").click();
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         assert!(!body.contains("example.test"), "html={html}: the link is gone:\n{body}");
         assert!(body.contains("see the plan today"), "html={html}: and its words are kept:\n{body}");
 
@@ -8040,7 +8040,7 @@ fn the_link_dialog_puts_in_edits_and_removes_a_link() {
 /// #407: the Link dialog on a new note puts its link beneath the generated date.
 #[test]
 fn link_on_a_new_page_leaves_the_date_line_alone() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (_t, app, sample) = sample_app("ui-link-new-page");
         let mut h = harness(app, LIGHT);
@@ -8056,8 +8056,8 @@ fn link_on_a_new_page_leaves_the_date_line_alone() {
         ask(&mut h, "ui.open", json!({"path": page})).expect("open");
         settle(&mut h);
         let old_body = h.state().body().expect("page body").to_owned();
-        let (before, _) = notecraft_formats::boxes::read(format, &old_body);
-        assert!(notecraft_ui_egui::pageedit::is_page_stamp(&before, 0), "the new page has a date");
+        let (before, _) = notewaraq_formats::boxes::read(format, &old_body);
+        assert!(notewaraq_ui_egui::pageedit::is_page_stamp(&before, 0), "the new page has a date");
 
         ask(&mut h, "ui.key", json!({"key": "K", "ctrl": true})).expect("open Link");
         settle(&mut h);
@@ -8076,19 +8076,19 @@ fn link_on_a_new_page_leaves_the_date_line_alone() {
         settle(&mut h);
         h.state_mut().save();
         let body = h.state().body().expect("page body");
-        let (after, _) = notecraft_formats::boxes::read(format, body);
+        let (after, _) = notewaraq_formats::boxes::read(format, body);
         assert_eq!(after.first(), before.first(), "the original date is intact");
         assert!(
             matches!(
                 after.get(1),
-                Some(notecraft_formats::Block::Paragraph(spans, _))
+                Some(notewaraq_formats::Block::Paragraph(spans, _))
                     if spans.iter().any(|span| span.text == "Plan" && span.link.as_deref() == Some("https://example.test/plan"))
             ),
             "the link is on its own line: {body}"
         );
         ask(&mut h, "ui.undo", json!({})).expect("undo link insertion");
         settle(&mut h);
-        let (undone, _) = notecraft_formats::boxes::read(format, h.state().body().expect("body after Undo"));
+        let (undone, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("body after Undo"));
         assert_eq!(undone, before);
     }
 }
@@ -8096,12 +8096,12 @@ fn link_on_a_new_page_leaves_the_date_line_alone() {
 /// #407: punctuation typed in the live editor produces links, bold, and code in both formats.
 #[test]
 fn typing_inline_markdown_a_character_at_a_time_formats_the_words() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (_t, app, sample) = sample_app("ui-typed-markdown");
         let page = if format == PageFormat::Html { sample.html_page } else { sample.md_page };
         let initial = if format == PageFormat::Html { "<p>Start here.</p>" } else { "Start here." };
-        notecraft_store::page::save_body(&page, initial).expect("fixture");
+        notewaraq_store::page::save_body(&page, initial).expect("fixture");
         let mut h = harness(app, LIGHT);
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
@@ -8112,9 +8112,9 @@ fn typing_inline_markdown_a_character_at_a_time_formats_the_words() {
         }
         settle(&mut h);
         h.state_mut().save();
-        let persisted = notecraft_store::page::load_page(&page).expect("saved note");
-        let (blocks, _) = notecraft_formats::boxes::read(format, &persisted.body);
-        let [notecraft_formats::Block::Paragraph(spans, _)] = &blocks[..] else {
+        let persisted = notewaraq_store::page::load_page(&page).expect("saved note");
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &persisted.body);
+        let [notewaraq_formats::Block::Paragraph(spans, _)] = &blocks[..] else {
             panic!("one paragraph in {format:?}: {blocks:?}");
         };
         assert!(spans.iter().any(|span| span.text == "bold" && span.bold), "{format:?}: {spans:?}");
@@ -8151,7 +8151,7 @@ fn a_link_to_a_page_can_be_copied_and_pasted_into_another_page() {
     ask(&mut h, "ui.open", json!({"path": other})).expect("open the other page");
     settle(&mut h);
     let root = s.notebook.parent().map(PathBuf::from).unwrap_or_else(|| s.notebook.clone());
-    let uri = notecraft_store::links::page_uri(&[root], &s.md_page).unwrap_or_default();
+    let uri = notewaraq_store::links::page_uri(&[root], &s.md_page).unwrap_or_default();
     ask(&mut h, "engine.execute", json!({"command": "page.save", "params": {"path": other, "body": format!("<p><a href=\"{uri}\">go</a></p>")}}))
         .expect("save with the link");
     ask(&mut h, "ui.open", json!({"path": other})).expect("open again");
@@ -8217,8 +8217,8 @@ fn a_shape_is_drawn_on_the_page_as_ink() {
 fn a_table_is_read_back_from_the_spreadsheet_beside_the_page() {
     let (_t, app, s) = sample_app("ui-grid-back");
     // Reading back needs no program, only the spreadsheet's file, but the button is offered only
-    // where GridCraft is installed, so the test says it is: a runner that has none must pass too.
-    let app = app.with_gridcraft(Some(std::path::PathBuf::from("gridcraft")));
+    // where SheetsWaraq is installed, so the test says it is: a runner that has none must pass too.
+    let app = app.with_sheetswaraq(Some(std::path::PathBuf::from("sheetswaraq")));
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.run();
     let ideas = s.md_page.parent().expect("section").to_string_lossy().into_owned();
@@ -8241,7 +8241,7 @@ fn a_table_is_read_back_from_the_spreadsheet_beside_the_page() {
     ask(&mut h, "ui.open", json!({"path": page})).expect("open");
     settle(&mut h);
 
-    // The spreadsheet's own work, as GridCraft would leave it beside the page.
+    // The spreadsheet's own work, as SheetsWaraq would leave it beside the page.
     let folder = s.md_page.parent().expect("section").join("budget");
     std::fs::write(
         folder.join("table-1.csv"),
@@ -8288,7 +8288,7 @@ fn first_use_wizard_choices_survive_restarting_the_app() {
     let t = TempDir::new("ui-privacy-choice-restart");
     let settings_path = t.path().join("settings.toml");
     let s = Session::new(&t.path().join("notebooks"), Settings::at(&settings_path)).expect("session");
-    let mut h = sized_harness(NoteCraftApp::new(s), LIGHT, egui::vec2(900.0, 700.0));
+    let mut h = sized_harness(NoteWaraqApp::new(s), LIGHT, egui::vec2(900.0, 700.0));
     settle(&mut h);
 
     h.get_by_label("Next").click();
@@ -8308,7 +8308,7 @@ fn first_use_wizard_choices_survive_restarting_the_app() {
     assert!(settings.get("telemetry_level").is_some(), "the logging step saves its level");
 
     let s = Session::new(&t.path().join("notebooks"), settings).expect("reopened session");
-    let mut h = sized_harness(NoteCraftApp::new(s), LIGHT, egui::vec2(900.0, 700.0));
+    let mut h = sized_harness(NoteWaraqApp::new(s), LIGHT, egui::vec2(900.0, 700.0));
     settle(&mut h);
     assert_eq!(h.query_all_by_label("Finish").count(), 0, "a finished wizard does not open again on restart");
 }
@@ -8390,10 +8390,10 @@ fn the_rule_lines_gallery_shows_every_paper_and_picking_one_rules_the_page() {
 #[test]
 fn following_the_system_keeps_the_accent() {
     let t = TempDir::new("ui-system");
-    let mut app = NoteCraftApp::new(session(&t));
+    let mut app = NoteWaraqApp::new(session(&t));
     app.follow_system_theme(Accent::Green);
     assert_eq!(app.mode_pref(), ModePref::System);
-    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 760.0)).build_ui_state(|ui, a: &mut NoteCraftApp| a.show(ui), app);
+    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 760.0)).build_ui_state(|ui, a: &mut NoteWaraqApp| a.show(ui), app);
     h.run();
     assert_eq!(h.state().theme().accent, Accent::Green);
 }
@@ -8445,12 +8445,12 @@ fn results_of_an_unused_output_variant_compile() {
 }
 
 /// Two containers on the sample page, and where the first one is drawn: its top left corner.
-fn two_boxes(label: &str) -> (TempDir, Harness<'static, NoteCraftApp>, u64, (f64, f64)) {
+fn two_boxes(label: &str) -> (TempDir, Harness<'static, NoteWaraqApp>, u64, (f64, f64)) {
     two_boxes_on(label, &MemoryBoard::new())
 }
 
 /// [`two_boxes`], with the app's clipboard being `board`.
-fn two_boxes_on(label: &str, board: &MemoryBoard) -> (TempDir, Harness<'static, NoteCraftApp>, u64, (f64, f64)) {
+fn two_boxes_on(label: &str, board: &MemoryBoard) -> (TempDir, Harness<'static, NoteWaraqApp>, u64, (f64, f64)) {
     let (t, app, s) = sample_app(label);
     let mut app = app.with_clipboard(Box::new(board.clone()));
     let page = s.md_page.to_string_lossy().to_string();
@@ -8470,7 +8470,7 @@ fn two_boxes_on(label: &str, board: &MemoryBoard) -> (TempDir, Harness<'static, 
     (t, h, blocks, at)
 }
 
-fn look_at(h: &mut Harness<'_, NoteCraftApp>) -> Value {
+fn look_at(h: &mut Harness<'_, NoteWaraqApp>) -> Value {
     ask(h, "ui.inspect", json!({})).expect("inspect")
 }
 
@@ -8575,12 +8575,12 @@ fn escape_lets_go_of_a_selected_container() {
 /// The first line of words in `blocks` of a page body, to look for in what is left of it.
 fn needle(body: &str, from: usize, to: usize) -> String {
     // The page's text has its boxes written in it; the blocks are what is inside them.
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, body);
-    let md = notecraft_formats::render::blocks_to_markdown(blocks.get(from..to.min(blocks.len())).unwrap_or_default());
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, body);
+    let md = notewaraq_formats::render::blocks_to_markdown(blocks.get(from..to.min(blocks.len())).unwrap_or_default());
     md.lines().map(|l| l.trim_start_matches(['#', '-', '*', '>', ' ']).trim()).find(|l| l.len() > 6).unwrap_or_default().to_string()
 }
 
-fn select_box_by_handle(h: &mut Harness<'_, NoteCraftApp>, ox: f64, oy: f64, x: f64) {
+fn select_box_by_handle(h: &mut Harness<'_, NoteWaraqApp>, ox: f64, oy: f64, x: f64) {
     let by = bar_y(h, oy);
     ask(h, "ui.click", json!({"x": ox + x, "y": by})).expect("click the handle");
     for _ in 0..6 {
@@ -8747,7 +8747,7 @@ fn clicking_into_words_lets_go_of_a_selected_box() {
 
 /// Opens `page` arranged in two boxes: the first holds two blocks, the second the rest. Returns
 /// the page's block count and where its first box is drawn.
-fn arrange_in_two(h: &mut Harness<'_, NoteCraftApp>, page: &str) -> (u64, (f64, f64)) {
+fn arrange_in_two(h: &mut Harness<'_, NoteWaraqApp>, page: &str) -> (u64, (f64, f64)) {
     ask(h, "ui.open", json!({"path": page})).expect("open");
     settle(h);
     let blocks = look_at(h).pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
@@ -8975,7 +8975,7 @@ fn ctrl_click_inside_the_held_box_takes_a_stroke_out_and_puts_it_back() {
     let (x, y) = (body.min.x + 40.0, body.min.y + 160.0);
     draw_across(&mut h, x, y);
     draw_across(&mut h, x, y + 60.0);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["ink"].clone();
     assert_eq!(ink(&mut h)["strokes"].as_u64(), Some(2), "two strokes: {}", ink(&mut h));
     let before = ink(&mut h)["bounds"].clone();
 
@@ -9028,7 +9028,7 @@ fn a_box_picked_up_with_ink_follows_the_ink_while_select_drags_it() {
     settle(&mut h);
     let page = look_at(&mut h)["page"].clone();
     let (ox, oy) = (page["origin"][0].as_f64().unwrap_or(0.0) as f32, page["origin"][1].as_f64().unwrap_or(0.0) as f32);
-    let press_and_move = |h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, to: egui::Pos2| {
+    let press_and_move = |h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, to: egui::Pos2| {
         ask(h, "ui.move", json!({"x": from.x, "y": from.y})).expect("move");
         settle(h);
         ask(h, "ui.press", json!({"x": from.x, "y": from.y})).expect("down");
@@ -9110,13 +9110,13 @@ fn dragging_a_picture_right_edge_resizes_it() {
     let picture = rendered_picture_rect(&h, 0);
     assert!(picture.width() < after as f32, "the intrinsic image is narrower than the container");
     drag_by(&mut h, egui::pos2(picture.max.x, picture.min.y + picture.height() * 0.3), egui::vec2(40.0, 0.0));
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, h.state().body().expect("page body"));
-    assert!(matches!(blocks[0], notecraft_formats::Block::Image { width: Some(width), .. } if (width - picture.width() - 40.0).abs() < 1.0));
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, h.state().body().expect("page body"));
+    assert!(matches!(blocks[0], notewaraq_formats::Block::Image { width: Some(width), .. } if (width - picture.width() - 40.0).abs() < 1.0));
 }
 
 /// Issue #18: use the visible picture handle, not the container's resize edge. A browser
 /// may deliver the whole pointer movement in one frame, including on a mixed-content page.
-fn rendered_picture_rect(h: &Harness<'_, NoteCraftApp>, block: usize) -> egui::Rect {
+fn rendered_picture_rect(h: &Harness<'_, NoteWaraqApp>, block: usize) -> egui::Rect {
     h.ctx
         .data(|d| d.get_temp::<Vec<(usize, egui::Rect, String)>>(egui::Id::unique("embedded-object-hits")))
         .expect("rendered objects")
@@ -9128,7 +9128,7 @@ fn rendered_picture_rect(h: &Harness<'_, NoteCraftApp>, block: usize) -> egui::R
 
 #[test]
 fn welcome_banner_resizes_through_one_inward_drag_and_stays_selected() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
 
     for (format, folder) in [(PageFormat::Html, "html"), (PageFormat::Cmgfm, "cmgfm")] {
         for corner in [false, true] {
@@ -9139,7 +9139,7 @@ fn welcome_banner_resizes_through_one_inward_drag_and_stays_selected() {
             copy_tree(&source, &destination);
             let page = destination.join("00-start/welcome");
             let path = page.to_string_lossy();
-            let mut app = NoteCraftApp::new(s);
+            let mut app = NoteWaraqApp::new(s);
             app.open_path(&path);
             let mut h = sized_harness(app, LIGHT, egui::vec2(1700.0, 1020.0));
             settle(&mut h);
@@ -9147,7 +9147,7 @@ fn welcome_banner_resizes_through_one_inward_drag_and_stays_selected() {
             let before = rendered_picture_rect(&h, 0);
             ask(&mut h, "ui.click", json!({"x": before.center().x, "y": before.center().y})).expect("select banner");
             settle(&mut h);
-            let assert_selected = |h: &mut Harness<'_, NoteCraftApp>| {
+            let assert_selected = |h: &mut Harness<'_, NoteWaraqApp>| {
                 assert_eq!(
                     look_at(h).pointer("/page/selectedImage").and_then(Value::as_u64),
                     Some(0),
@@ -9185,11 +9185,11 @@ fn welcome_banner_resizes_through_one_inward_drag_and_stays_selected() {
             }
             let size = rendered_picture_rect(&h, 0).size();
             h.state_mut().save_page_now();
-            let saved = notecraft_store::page::load_page(&page).expect("saved Welcome page");
-            let (blocks, _) = notecraft_formats::boxes::read(format, &saved.body);
+            let saved = notewaraq_store::page::load_page(&page).expect("saved Welcome page");
+            let (blocks, _) = notewaraq_formats::boxes::read(format, &saved.body);
             assert!(matches!(
                 blocks.first(),
-                Some(notecraft_formats::Block::Image { width: Some(w), height: Some(h), .. }) if (*w - size.x).abs() <= 1.0 && (*h - size.y).abs() <= 1.0
+                Some(notewaraq_formats::Block::Image { width: Some(w), height: Some(h), .. }) if (*w - size.x).abs() <= 1.0 && (*h - size.y).abs() <= 1.0
             ));
         }
     }
@@ -9204,7 +9204,7 @@ fn a_picture_resize_keeps_the_last_move_and_wins_over_an_adjacent_box() {
     let body = "<img src=\"assets/koala.png\" alt=\"banner\" width=\"400\" height=\"200\">\n\nA paragraph in the next box.\n";
     session.run("page.save", &params(&[("path", &path), ("body", body)])).expect("page");
     session.run("page.containers", &params(&[("path", &path), ("boxes", "40,40,400,1; 40,240,600,1")])).expect("arrange adjacent boxes");
-    let mut app = NoteCraftApp::new(session);
+    let mut app = NoteWaraqApp::new(session);
     app.open_path(&path);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -9264,8 +9264,8 @@ fn a_picture_resize_keeps_the_last_move_and_wins_over_an_adjacent_box() {
 
 #[test]
 fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
-    use notecraft_formats::Block;
-    use notecraft_model::PageFormat;
+    use notewaraq_formats::Block;
+    use notewaraq_model::PageFormat;
 
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         for (handle, delta, expected, zoom_percent) in [
@@ -9293,7 +9293,7 @@ fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
             s.run("page.save", &params(&[("path", &path), ("body", body)])).expect("page");
             s.run("page.containers", &params(&[("path", &path), ("boxes", "0,0,400,3")])).expect("mixed container");
             s.settings.set("last_zoom", &zoom_percent.to_string()).expect("zoom");
-            let mut h = harness(NoteCraftApp::new(s), if handle % 2 == 0 { LIGHT } else { DARK });
+            let mut h = harness(NoteWaraqApp::new(s), if handle % 2 == 0 { LIGHT } else { DARK });
             settle(&mut h);
             h.state_mut().open_path(&path);
             settle(&mut h);
@@ -9322,14 +9322,14 @@ fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
             ask(&mut h, "ui.release", json!({"x": to.x, "y": to.y})).expect("release corner");
             settle(&mut h);
             review(&mut h, &format!("picture-handle-after-{format:?}-{handle}-{zoom_percent}"));
-            let (blocks, _) = notecraft_formats::boxes::read(format, h.state().body().expect("open page"));
+            let (blocks, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("open page"));
             match &blocks[1] {
                 Block::Image { width, height, .. } => {
                     assert_eq!((*width, *height), (Some(expected.0), Some(expected.1)), "the first motion must resize handle {handle} in {format:?}");
                 }
                 other => panic!("picture changed kind: {other:?}"),
             }
-            let (original, _) = notecraft_formats::boxes::read(format, body);
+            let (original, _) = notewaraq_formats::boxes::read(format, body);
             assert_eq!(blocks[0], original[0]);
             assert_eq!(blocks[2], original[2]);
             let state = look_at(&mut h);
@@ -9338,15 +9338,15 @@ fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
             assert_eq!(state.pointer("/page/containers/0/width").and_then(Value::as_f64), Some(400.0));
             if handle == 7 {
                 ask(&mut h, "ui.undo", json!({})).expect("undo resize");
-                let (undone, _) = notecraft_formats::boxes::read(format, h.state().body().expect("undone page"));
+                let (undone, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("undone page"));
                 assert_eq!(undone, original, "undo restores picture and surrounding words");
                 ask(&mut h, "ui.redo", json!({})).expect("redo resize");
-                let (redone, _) = notecraft_formats::boxes::read(format, h.state().body().expect("redone page"));
+                let (redone, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("redone page"));
                 assert_eq!(redone, blocks, "redo restores the resized picture");
             }
             ask(&mut h, "ui.open", json!({"path": sample.deep_page.to_string_lossy()})).expect("save and leave");
             ask(&mut h, "ui.open", json!({"path": path})).expect("reopen resized page");
-            let (reopened, _) = notecraft_formats::boxes::read(format, h.state().body().expect("reopened page"));
+            let (reopened, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("reopened page"));
             assert_eq!(reopened, blocks, "the actual picture dimensions persist in {format:?}");
             if handle == 7 {
                 // Independently positioned pictures must still move by their body, while
@@ -9382,7 +9382,7 @@ fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
                 assert_eq!(resized.pointer("/page/containers/1/x").and_then(Value::as_f64), Some(100.0));
                 assert_eq!(resized.pointer("/page/containers/1/y").and_then(Value::as_f64), Some(90.0));
                 assert_eq!(resized.pointer("/page/containers/1/width").and_then(Value::as_f64), Some(280.0));
-                let (saved, _) = notecraft_formats::boxes::read(format, h.state().body().expect("saved picture"));
+                let (saved, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("saved picture"));
                 assert!(matches!(saved[1], Block::Image { width: Some(280.0), height: Some(140.0), .. }));
                 assert_eq!(saved[0], original[0]);
                 assert_eq!(saved[2], original[2]);
@@ -9397,8 +9397,8 @@ fn a_picture_handle_keeps_the_first_drag_movement_in_both_formats() {
 /// after stay where they were, and the arrangement survives saving and reopening in both formats.
 #[test]
 fn a_picture_in_a_shared_box_is_moved_by_dragging_it() {
-    use notecraft_formats::Block;
-    use notecraft_model::PageFormat;
+    use notewaraq_formats::Block;
+    use notewaraq_model::PageFormat;
 
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         for arranged in [false, true] {
@@ -9417,11 +9417,11 @@ fn a_picture_in_a_shared_box_is_moved_by_dragging_it() {
             if arranged {
                 s.run("page.containers", &params(&[("path", &path), ("boxes", "0,0,400,3")])).expect("one shared box");
             }
-            let mut app = NoteCraftApp::new(s);
+            let mut app = NoteWaraqApp::new(s);
             app.open_path(&path);
             let mut h = harness(app, LIGHT);
             settle(&mut h);
-            let (original, _) = notecraft_formats::boxes::read(format, body);
+            let (original, _) = notewaraq_formats::boxes::read(format, body);
             assert!(matches!(original[1], Block::Image { .. }), "the picture is a block of its own in {what}");
 
             let state = look_at(&mut h);
@@ -9467,7 +9467,7 @@ fn a_picture_in_a_shared_box_is_moved_by_dragging_it() {
             assert_eq!(at(2, "x"), 0.0, "and where they were across in {what}");
 
             // The blocks are the page's own and in the same order; only the arrangement changed.
-            let (moved, _) = notecraft_formats::boxes::read(format, h.state().body().expect("open page"));
+            let (moved, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("open page"));
             assert_eq!(moved, original, "the words and the picture are untouched in {what}");
 
             // It is saved with the page.
@@ -9482,7 +9482,7 @@ fn a_picture_in_a_shared_box_is_moved_by_dragging_it() {
                 .unwrap_or_default();
             assert_eq!(kept.len(), 3, "the arrangement is still three boxes after reopening in {what}: {again}");
             assert!((kept[1] as f32 - (from_x + 80.0)).abs() < 2.0, "the picture is where it was dropped after reopening in {what}");
-            let (reopened, _) = notecraft_formats::boxes::read(format, h.state().body().expect("reopened page"));
+            let (reopened, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("reopened page"));
             assert_eq!(reopened, original, "the same blocks after reopening in {what}");
         }
     }
@@ -9491,7 +9491,7 @@ fn a_picture_in_a_shared_box_is_moved_by_dragging_it() {
 // ---------- File > Print (issue #168) ----------
 
 /// Waits until the Print dialog has laid out its sheets.
-fn wait_for_sheets(h: &mut Harness<'_, NoteCraftApp>) {
+fn wait_for_sheets(h: &mut Harness<'_, NoteWaraqApp>) {
     use egui_kittest::kittest::NodeT as _;
     for _ in 0..200 {
         settle(h);
@@ -9572,10 +9572,10 @@ fn file_print_is_built_and_opens_the_print_dialog() {
 /// read, written through the OCR crate's reader boundary, so these tests need no model files.
 struct PrintedLines(Vec<&'static str>);
 
-impl notecraft_ocr::PictureReader for PrintedLines {
-    fn read_picture(&self, _path: &std::path::Path) -> Result<Vec<notecraft_ocr::Line>, notecraft_ocr::OcrError> {
-        let corner = notecraft_ocr::Point { x: 0.0, y: 0.0 };
-        self.0.iter().map(|text| notecraft_ocr::Line::new(*text, [corner; 4], None)).collect()
+impl notewaraq_ocr::PictureReader for PrintedLines {
+    fn read_picture(&self, _path: &std::path::Path) -> Result<Vec<notewaraq_ocr::Line>, notewaraq_ocr::OcrError> {
+        let corner = notewaraq_ocr::Point { x: 0.0, y: 0.0 };
+        self.0.iter().map(|text| notewaraq_ocr::Line::new(*text, [corner; 4], None)).collect()
     }
 }
 
@@ -9585,7 +9585,7 @@ fn picture_text_page(
     label: &str,
     pictures: &[(&str, Option<Vec<&'static str>>)],
     board: &MemoryBoard,
-) -> (TempDir, PathBuf, Harness<'static, NoteCraftApp>) {
+) -> (TempDir, PathBuf, Harness<'static, NoteWaraqApp>) {
     let t = TempDir::new(label);
     let mut s = session(&t);
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
@@ -9599,11 +9599,11 @@ fn picture_text_page(
         s.attach_bytes(&path, name, &bytes).expect("picture");
         body.push_str(&format!("<img src=\"assets/{name}\" alt=\"\" width=\"160\" height=\"80\">"));
         if let Some(lines) = lines {
-            notecraft_ocr::refresh_companion(&PrintedLines(lines.clone()), &page.join("assets").join(name)).expect("the picture's text");
+            notewaraq_ocr::refresh_companion(&PrintedLines(lines.clone()), &page.join("assets").join(name)).expect("the picture's text");
         }
     }
     s.run("page.save", &params(&[("path", &path), ("body", &body)])).expect("page");
-    let mut app = NoteCraftApp::new(s).with_clipboard(Box::new(board.clone()));
+    let mut app = NoteWaraqApp::new(s).with_clipboard(Box::new(board.clone()));
     app.open_path(&path);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -9611,7 +9611,7 @@ fn picture_text_page(
 }
 
 /// Right-clicks picture `block` and picks `row` from its menu, then waits for the reading to finish.
-fn copy_text_from(h: &mut Harness<'_, NoteCraftApp>, block: usize, row: &str) {
+fn copy_text_from(h: &mut Harness<'_, NoteWaraqApp>, block: usize, row: &str) {
     let rect = rendered_picture_rect(h, block);
     ask(h, "ui.click", json!({"x": rect.center().x, "y": rect.center().y, "button": "right"})).expect("right click the picture");
     settle(h);
@@ -9727,7 +9727,7 @@ fn copy_text_from_a_printout_reads_one_page_or_every_page_in_order() {
 /// one box back. A picture alone in its box is not offered it.
 #[test]
 fn a_picture_is_taken_out_of_its_box_from_its_menu() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
 
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let what = format!("{format:?}");
@@ -9743,11 +9743,11 @@ fn a_picture_is_taken_out_of_its_box_from_its_menu() {
         };
         s.run("page.save", &params(&[("path", &path), ("body", body)])).expect("page");
         s.run("page.containers", &params(&[("path", &path), ("boxes", "0,0,400,3")])).expect("one shared box");
-        let mut app = NoteCraftApp::new(s);
+        let mut app = NoteWaraqApp::new(s);
         app.open_path(&path);
         let mut h = harness(app, LIGHT);
         settle(&mut h);
-        let (original, _) = notecraft_formats::boxes::read(format, body);
+        let (original, _) = notewaraq_formats::boxes::read(format, body);
 
         let state = look_at(&mut h);
         let origin = state.pointer("/page/origin").and_then(Value::as_array).cloned().unwrap_or_default();
@@ -9770,7 +9770,7 @@ fn a_picture_is_taken_out_of_its_box_from_its_menu() {
         assert!((field(1, "x") - at_x).abs() < 2.0 && (field(1, "y") - at_y).abs() < 2.0, "the picture stayed where it was in {what}: {state}");
         let after = rendered_picture_rect(&h, 1);
         assert!((after.min - rect.min).length() < 2.0, "the picture is drawn where it was in {what}: {rect:?} then {after:?}");
-        let (now, _) = notecraft_formats::boxes::read(format, h.state().body().expect("open page"));
+        let (now, _) = notewaraq_formats::boxes::read(format, h.state().body().expect("open page"));
         assert_eq!(now, original, "the words and the picture are untouched in {what}");
 
         // Alone in its box now, it has nothing to come out of.
@@ -9808,7 +9808,7 @@ fn a_printout_is_taken_out_of_its_box_where_it_stands() {
     let body = "Before\n\n[![a.pdf](assets/a.pdf.svg)](assets/a.pdf)\n\n<img src=\"assets/a.pdf.printout-001.png\" alt=\"Printout page 1\" width=\"200\" height=\"100\">\n\n<img src=\"assets/a.pdf.printout-002.png\" alt=\"Printout page 2\" width=\"200\" height=\"100\">\n\nAfter\n";
     s.run("page.save", &params(&[("path", &path), ("body", body)])).expect("page");
     s.run("page.containers", &params(&[("path", &path), ("boxes", "0,0,500,5")])).expect("one box");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.open_path(&path);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -9844,7 +9844,7 @@ fn take_out_of_box_takes_out_the_copy_that_was_right_clicked() {
     s.run("page.save", &params(&[("path", &path), ("body", &body)])).expect("page");
     // Five blocks share the first box; the last copy is alone in a box of its own far below.
     s.run("page.containers", &params(&[("path", &path), ("boxes", "0,0,400,5;0,900,400,1")])).expect("boxes");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.open_path(&path);
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -9885,11 +9885,11 @@ fn a_printout_moves_as_one_and_undo_puts_it_back() {
         let blocks = if shared { 5 } else { 3 };
         s.run("page.save", &params(&[("path", &path), ("body", &body)])).expect("page");
         s.run("page.containers", &params(&[("path", &path), ("boxes", &format!("0,0,500,{blocks}"))])).expect("one box");
-        let mut app = NoteCraftApp::new(s);
+        let mut app = NoteWaraqApp::new(s);
         app.open_path(&path);
         let mut h = harness(app, LIGHT);
         settle(&mut h);
-        let boxes = |h: &mut Harness<'_, NoteCraftApp>| {
+        let boxes = |h: &mut Harness<'_, NoteWaraqApp>| {
             let state = look_at(h);
             state
                 .pointer("/page/containers")
@@ -10029,7 +10029,7 @@ fn delete_and_backspace_remove_a_selected_picture() {
 /// its toolbar are meant for. Block 0 is the page's title heading, which the window does not draw
 /// because the title area above the page already shows it, so the caret lands on the line under
 /// it.
-fn right_click_on_selected_words(label: &str) -> (TempDir, Harness<'static, NoteCraftApp>) {
+fn right_click_on_selected_words(label: &str) -> (TempDir, Harness<'static, NoteWaraqApp>) {
     let (t, mut h, _, (ox, oy)) = two_boxes(label);
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
     for _ in 0..4 {
@@ -10128,7 +10128,7 @@ fn a_boxs_menu_has_no_formatting_toolbar() {
 }
 
 /// A new page whose body is `body`, opened, and where the first box on it is drawn.
-fn blank_page(label: &str, body: &str) -> (TempDir, Harness<'static, NoteCraftApp>, (f64, f64)) {
+fn blank_page(label: &str, body: &str) -> (TempDir, Harness<'static, NoteWaraqApp>, (f64, f64)) {
     let (t, mut app, s) = sample_app(label);
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
@@ -10205,7 +10205,7 @@ fn an_empty_line_can_be_clicked_into_again() {
     assert!(h.state().body().unwrap_or_default().contains("again"), "and typing goes in");
 }
 
-fn nav(h: &mut Harness<'_, NoteCraftApp>) -> (u64, u64, String) {
+fn nav(h: &mut Harness<'_, NoteWaraqApp>) -> (u64, u64, String) {
     let v = look_at(h);
     (
         v.pointer("/nav/back").and_then(Value::as_u64).unwrap_or(99),
@@ -10215,7 +10215,7 @@ fn nav(h: &mut Harness<'_, NoteCraftApp>) -> (u64, u64, String) {
 }
 
 /// Three pages opened one after another, so there is somewhere to go back to.
-fn three_pages(label: &str) -> (TempDir, Harness<'static, NoteCraftApp>, [String; 3]) {
+fn three_pages(label: &str) -> (TempDir, Harness<'static, NoteWaraqApp>, [String; 3]) {
     let (t, mut app, s) = sample_app(label);
     let pages = [s.md_page.to_string_lossy().to_string(), s.html_page.to_string_lossy().to_string(), s.deep_page.to_string_lossy().to_string()];
     app.open_path(&pages[0]);
@@ -10324,7 +10324,7 @@ fn undo_brings_a_deleted_box_back_and_redo_deletes_it_again() {
     assert_eq!(v.pointer("/page/blocks").and_then(Value::as_u64), Some(blocks), "undo gave the blocks back: {v}");
     assert_eq!(v.pointer("/page/containers").and_then(Value::as_array).map(Vec::len), Some(2), "and the box");
     let now = h.state().body().unwrap_or_default().to_string();
-    assert_eq!(notecraft_formats::markdown::parse(&now), notecraft_formats::markdown::parse(&original), "the page has the same blocks as it did");
+    assert_eq!(notewaraq_formats::markdown::parse(&now), notewaraq_formats::markdown::parse(&original), "the page has the same blocks as it did");
     assert_eq!(v.pointer("/page/history/canRedo").and_then(Value::as_bool), Some(true));
 
     ask(&mut h, "ui.redo", json!({})).expect("redo");
@@ -10556,7 +10556,7 @@ fn an_older_page_is_read_and_moved_to_the_new_form() {
 }
 
 /// A page with one paragraph of `line` on it, opened and ready to write in.
-fn page_of(h: &mut Harness<'_, NoteCraftApp>, s: &Sample, title: &str, line: &str) -> String {
+fn page_of(h: &mut Harness<'_, NoteWaraqApp>, s: &Sample, title: &str, line: &str) -> String {
     let section = s.md_page.parent().expect("section").to_string_lossy().into_owned();
     let made =
         ask(h, "engine.execute", json!({"command": "node.create", "params": {"parent": section, "kind": "page", "title": title, "format": "cmgfm"}}))
@@ -10703,7 +10703,7 @@ fn a_drag_can_select_across_paragraphs() {
     h.run();
     page_of(&mut h, &s, "Cross", &body);
 
-    let across = |h: &mut Harness<'_, NoteCraftApp>| -> Value {
+    let across = |h: &mut Harness<'_, NoteWaraqApp>| -> Value {
         ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/page/across").cloned().unwrap_or(Value::Null)
     };
     let first = h.get_by_label(FIRST).rect();
@@ -10862,7 +10862,7 @@ fn font_size_applies_to_a_selection_across_paragraphs() {
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 #[test]
 fn font_family_applies_to_a_selection_across_paragraphs() {
-    let catalog = match notecraft_ui_egui::fonts::system::Catalog::discover() {
+    let catalog = match notewaraq_ui_egui::fonts::system::Catalog::discover() {
         Ok(catalog) => catalog,
         Err(error) => {
             eprintln!("System font discovery unavailable: {error}");
@@ -10952,11 +10952,11 @@ fn the_clipboard_keys_work_in_an_arabic_paragraph() {
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
     settle(&mut h);
 
-    let caret = |h: &mut Harness<'_, NoteCraftApp>| -> (u64, u64) {
+    let caret = |h: &mut Harness<'_, NoteWaraqApp>| -> (u64, u64) {
         let c = ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/page/caret").cloned().unwrap_or(Value::Null);
         (c.get("at").and_then(Value::as_u64).unwrap_or(0), c.get("anchor").and_then(Value::as_u64).unwrap_or(0))
     };
-    let status = |h: &mut Harness<'_, NoteCraftApp>| -> String {
+    let status = |h: &mut Harness<'_, NoteWaraqApp>| -> String {
         ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/status/text").and_then(|v| v.as_str()).unwrap_or("").to_string()
     };
 
@@ -11071,19 +11071,19 @@ fn a_selected_box_takes_the_ribbon_as_a_whole() {
     app.open_path(&page);
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     settle(&mut h);
-    let look = |h: &mut Harness<'_, NoteCraftApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
+    let look = |h: &mut Harness<'_, NoteWaraqApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
     let blocks = look(&mut h).pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
     let line = format!("40,20,320,{blocks}");
     ask(&mut h, "engine.execute", json!({"command": "page.containers", "params": {"path": page.clone(), "boxes": line}})).expect("arrange");
     ask(&mut h, "ui.open", json!({"path": page.clone()})).expect("open");
     settle(&mut h);
-    let click = |h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32| {
+    let click = |h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32| {
         ask(h, "ui.click", json!({"x": x, "y": y})).expect("click");
         for _ in 0..6 {
             pump(h);
         }
     };
-    let click_label = |h: &mut Harness<'_, NoteCraftApp>, label: &str| {
+    let click_label = |h: &mut Harness<'_, NoteWaraqApp>, label: &str| {
         let r = h.get_by_label(label).rect();
         click(h, r.center().x, r.center().y);
     };
@@ -11143,10 +11143,10 @@ fn bold_and_italic_toggle_over_a_line_that_is_partly_marked() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     settle(&mut h);
-    let line = |h: &Harness<'_, NoteCraftApp>| {
+    let line = |h: &Harness<'_, NoteWaraqApp>| {
         h.state().body().unwrap_or_default().lines().find(|l| l.contains("plain folders")).unwrap_or_default().to_string()
     };
-    let select_the_line = |h: &mut Harness<'_, NoteCraftApp>| {
+    let select_the_line = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.caret", json!({"block": 1})).expect("caret");
         pump(h);
         ask(h, "ui.key", json!({"key": "A", "ctrl": true})).expect("select all");
@@ -11177,7 +11177,7 @@ fn font_selectors_show_selection_values_and_mixed_state_in_both_formats() {
         (&s.md_page, "<span style=\"font-family: Example Sans; font-size: 18pt\">alpha</span> plain"),
         (&s.html_page, "<p><span style=\"font-family: Example Sans; font-size: 18pt\">alpha</span> plain</p>"),
     ] {
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -11224,13 +11224,13 @@ fn typed_font_size_case(html: bool, enter: bool) {
     let (theme, width) = if html == enter { (LIGHT, 2000.0) } else { (DARK, 1280.0) };
     let mut h = sized_harness(app, theme, egui::vec2(width, 900.0));
     let page = if html { &s.html_page } else { &s.md_page };
-    let format = if html { notecraft_model::PageFormat::Html } else { notecraft_model::PageFormat::Cmgfm };
+    let format = if html { notewaraq_model::PageFormat::Html } else { notewaraq_model::PageFormat::Cmgfm };
     let body = if html {
         "<p><span style=\"font-size: 18pt\"><b>alpha</b></span> plain</p><p>untouched paragraph</p>"
     } else {
         "<span style=\"font-size: 18pt\">**alpha**</span> plain\n\nuntouched paragraph"
     };
-    notecraft_store::page::save_body(page, body).expect("fixture");
+    notewaraq_store::page::save_body(page, body).expect("fixture");
     h.state_mut().open_path(&page.to_string_lossy());
     settle(&mut h);
     let before = h.state().body().unwrap_or_default().to_string();
@@ -11256,13 +11256,13 @@ fn typed_font_size_case(html: bool, enter: bool) {
     settle(&mut h);
     assert_eq!(h.get_by_label("Font Size").value().as_deref(), Some("24"), "the box shows the typed size");
     let after = h.state().body().unwrap_or_default().to_string();
-    let (blocks, _) = notecraft_formats::boxes::read(format, &after);
+    let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
     assert_eq!(blocks.len(), 2, "Enter in the combo must not create a paragraph in the note");
-    let notecraft_formats::Block::Paragraph(selected, _) = &blocks[0] else { panic!("selected paragraph") };
+    let notewaraq_formats::Block::Paragraph(selected, _) = &blocks[0] else { panic!("selected paragraph") };
     assert_eq!(selected.iter().map(|s| s.text.as_str()).collect::<String>(), "alpha plain", "typing in the combo did not edit the note");
     assert!(selected.iter().all(|s| s.font_size == Some(24)), "the original selection took the size: {after}");
     assert_eq!(selected.iter().filter(|s| s.bold).map(|s| s.text.as_str()).collect::<String>(), "alpha", "other marks survive");
-    let notecraft_formats::Block::Paragraph(outside, _) = &blocks[1] else { panic!("outside paragraph") };
+    let notewaraq_formats::Block::Paragraph(outside, _) = &blocks[1] else { panic!("outside paragraph") };
     assert_eq!(outside.iter().map(|s| s.text.as_str()).collect::<String>(), "untouched paragraph");
     assert!(outside.iter().all(|s| s.font_size.is_none()), "the unselected paragraph is unchanged");
     review(&mut h, &format!("typed_font_size_{html}_{enter}"));
@@ -11340,7 +11340,7 @@ fn the_size_list_opens_under_the_size_box() {
 fn the_size_box_shows_the_current_size() {
     let (_t, app, s) = sample_app("ui-font-size-box-current");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    notecraft_store::page::save_body(&s.md_page, "<span style=\"font-size: 18pt\">alpha</span>").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "<span style=\"font-size: 18pt\">alpha</span>").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -11353,8 +11353,8 @@ fn the_size_box_shows_the_current_size() {
 /// Choosing a font in the list changes the font box to that font (with the caret in plain text).
 #[test]
 fn choosing_a_font_changes_the_font_box() {
-    let Ok(catalog) = notecraft_ui_egui::fonts::system_catalog() else { return };
-    let Some(name) = catalog.families().iter().find(|n| notecraft_formats::markdown::valid_font_family(n)).cloned() else { return };
+    let Ok(catalog) = notewaraq_ui_egui::fonts::system_catalog() else { return };
+    let Some(name) = catalog.families().iter().find(|n| notewaraq_formats::markdown::valid_font_family(n)).cloned() else { return };
     let (_t, app, s) = sample_app("ui-font-choose");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
@@ -11375,8 +11375,8 @@ fn choosing_a_font_changes_the_font_box() {
 /// its middle letters rather than scrolled to.
 #[test]
 fn typing_a_font_name_lists_the_families_that_contain_it() {
-    let Ok(catalog) = notecraft_ui_egui::fonts::system_catalog() else { return };
-    let Some(name) = catalog.families().iter().find(|n| notecraft_formats::markdown::valid_font_family(n) && n.len() > 4).cloned() else { return };
+    let Ok(catalog) = notewaraq_ui_egui::fonts::system_catalog() else { return };
+    let Some(name) = catalog.families().iter().find(|n| notewaraq_formats::markdown::valid_font_family(n) && n.len() > 4).cloned() else { return };
     let query: String = name.chars().skip(1).take(3).collect();
     let (_t, app, s) = sample_app("ui-font-filter");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
@@ -11399,7 +11399,7 @@ fn typing_a_font_name_lists_the_families_that_contain_it() {
 fn dragging_across_text_selects_it() {
     let (_t, app, s) = sample_app("ui-drag-select");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    notecraft_store::page::save_body(&s.md_page, "hello world").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "hello world").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     let page = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"].clone();
@@ -11428,8 +11428,8 @@ fn dragging_across_text_selects_it() {
 /// it to the next text typed).
 #[test]
 fn choosing_a_font_without_a_caret_changes_the_font_box() {
-    let Ok(catalog) = notecraft_ui_egui::fonts::system_catalog() else { return };
-    let Some(name) = catalog.families().iter().find(|n| notecraft_formats::markdown::valid_font_family(n)).cloned() else { return };
+    let Ok(catalog) = notewaraq_ui_egui::fonts::system_catalog() else { return };
+    let Some(name) = catalog.families().iter().find(|n| notewaraq_formats::markdown::valid_font_family(n)).cloned() else { return };
     let (_t, app, s) = sample_app("ui-font-choose-no-caret");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
@@ -11480,7 +11480,7 @@ fn font_controls_include_family_underline_and_scripts() {
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 #[test]
 fn installed_font_family_can_be_applied_and_undone_in_both_formats() {
-    let catalog = match notecraft_ui_egui::fonts::system::Catalog::discover() {
+    let catalog = match notewaraq_ui_egui::fonts::system::Catalog::discover() {
         Ok(catalog) => catalog,
         Err(error) => {
             eprintln!("System font discovery unavailable: {error}");
@@ -11490,8 +11490,8 @@ fn installed_font_family_can_be_applied_and_undone_in_both_formats() {
     let family = catalog.families().first().expect("non-empty catalog").clone();
     let (_t, app, s) = sample_app("ui-font-family-selected");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
-        notecraft_store::page::save_body(page, if format == notecraft_model::PageFormat::Html { "<p>simple words</p>" } else { "simple words" })
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
+        notewaraq_store::page::save_body(page, if format == notewaraq_model::PageFormat::Html { "<p>simple words</p>" } else { "simple words" })
             .expect("write fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -11508,8 +11508,8 @@ fn installed_font_family_can_be_applied_and_undone_in_both_formats() {
         h.get_by_label(&family).click();
         settle(&mut h);
         let after = h.state().body().unwrap_or_default().to_string();
-        let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert!(spans.iter().all(|span| span.font_family.as_deref() == Some(family.as_str())), "{family}: {after}");
         let inspection = ask(&mut h, "ui.inspect", json!({})).expect("inspect");
         assert_eq!(h.get_by_label("Font Family").value().as_deref(), Some(family.as_str()), "{inspection}");
@@ -11530,7 +11530,7 @@ fn installed_font_family_can_be_applied_and_undone_in_both_formats() {
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 #[test]
 fn installed_family_and_underline_apply_to_new_text() {
-    let catalog = match notecraft_ui_egui::fonts::system::Catalog::discover() {
+    let catalog = match notewaraq_ui_egui::fonts::system::Catalog::discover() {
         Ok(catalog) => catalog,
         Err(error) => {
             eprintln!("System font discovery unavailable: {error}");
@@ -11539,7 +11539,7 @@ fn installed_family_and_underline_apply_to_new_text() {
     };
     let family = catalog.families().first().expect("non-empty catalog").clone();
     let (_t, app, s) = sample_app("ui-pending-family");
-    notecraft_store::page::save_body(&s.md_page, "plain").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "plain").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -11559,8 +11559,8 @@ fn installed_family_and_underline_apply_to_new_text() {
     assert_eq!(h.state().body().unwrap_or_default(), before);
     ask(&mut h, "ui.text", json!({"text": "字"})).expect("typing");
     settle(&mut h);
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
     assert!(spans.iter().any(|span| span.text.contains('字') && span.underline && span.font_family.as_deref() == Some(family.as_str())), "{spans:?}");
 }
 
@@ -11568,9 +11568,9 @@ fn installed_family_and_underline_apply_to_new_text() {
 fn underline_and_scripts_toggle_and_undo_for_a_selected_line_in_both_formats() {
     let (_t, app, s) = sample_app("ui-inline-marks");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
         for mark in ["Underline", "Subscript", "Superscript"] {
-            notecraft_store::page::save_body(page, if format == notecraft_model::PageFormat::Html { "<p>simple words</p>" } else { "simple words" })
+            notewaraq_store::page::save_body(page, if format == notewaraq_model::PageFormat::Html { "<p>simple words</p>" } else { "simple words" })
                 .expect("write fixture");
             h.state_mut().open_path(&page.to_string_lossy());
             settle(&mut h);
@@ -11582,13 +11582,13 @@ fn underline_and_scripts_toggle_and_undo_for_a_selected_line_in_both_formats() {
             h.get_by_label(mark).click();
             settle(&mut h);
             let after = h.state().body().unwrap_or_default().to_string();
-            let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-            let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+            let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+            let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
             assert!(
                 spans.iter().all(|span| match mark {
                     "Underline" => span.underline,
-                    "Subscript" => span.script == Some(notecraft_formats::markdown::Script::Subscript),
-                    _ => span.script == Some(notecraft_formats::markdown::Script::Superscript),
+                    "Subscript" => span.script == Some(notewaraq_formats::markdown::Script::Subscript),
+                    _ => span.script == Some(notewaraq_formats::markdown::Script::Superscript),
                 }),
                 "{mark}: {after}"
             );
@@ -11610,13 +11610,13 @@ fn underline_and_scripts_toggle_and_undo_for_a_selected_line_in_both_formats() {
 fn formatting_shortcuts_match_existing_table_cell_actions() {
     let (_t, app, s) = sample_app("ui-formatting-table-shortcuts");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
         for key in ["B", "I", "U"] {
             // Finish the previous case before replacing its real on-disk fixture.
             h.state_mut().save();
-            notecraft_store::page::save_body(
+            notewaraq_store::page::save_body(
                 page,
-                if format == notecraft_model::PageFormat::Html {
+                if format == notewaraq_model::PageFormat::Html {
                     "<table><tr><th>Head</th></tr><tr><td>bravo</td></tr></table>"
                 } else {
                     "| Head |\n| --- |\n| bravo |\n"
@@ -11648,8 +11648,8 @@ fn formatting_shortcuts_match_existing_table_cell_actions() {
                 assert_eq!(h.state().body().unwrap_or_default(), before);
                 continue;
             }
-            let (blocks, _) = notecraft_formats::boxes::read(format, h.state().body().unwrap_or_default());
-            let notecraft_formats::Block::Table { rows, .. } = &blocks[0] else { panic!("table expected") };
+            let (blocks, _) = notewaraq_formats::boxes::read(format, h.state().body().unwrap_or_default());
+            let notewaraq_formats::Block::Table { rows, .. } = &blocks[0] else { panic!("table expected") };
             assert_eq!(rows[0][0].iter().map(|s| s.text.as_str()).collect::<String>(), "bravo");
             assert!(rows[0][0].iter().all(|s| if key == "B" { s.bold } else { s.italic }), "{key} formats the focused cell");
         }
@@ -11659,7 +11659,7 @@ fn formatting_shortcuts_match_existing_table_cell_actions() {
 #[test]
 fn formatting_shortcuts_do_not_format_a_stale_page_caret_from_search_or_source() {
     let (_t, mut app, s) = sample_app("ui-formatting-focus");
-    notecraft_store::page::save_body(&s.html_page, "<p>alpha bravo omega</p>").expect("fixture");
+    notewaraq_store::page::save_body(&s.html_page, "<p>alpha bravo omega</p>").expect("fixture");
     app.open_path(&s.html_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
     settle(&mut h);
@@ -11693,16 +11693,16 @@ fn formatting_shortcuts_do_not_format_a_stale_page_caret_from_search_or_source()
 #[test]
 fn paragraph_alignment_moves_the_line_saves_and_undoes() {
     use egui_kittest::kittest::NodeT as _;
-    for (format, body) in [(notecraft_model::PageFormat::Html, "<p>alpha</p><p>bravo</p>"), (notecraft_model::PageFormat::Cmgfm, "alpha\n\nbravo")] {
+    for (format, body) in [(notewaraq_model::PageFormat::Html, "<p>alpha</p><p>bravo</p>"), (notewaraq_model::PageFormat::Cmgfm, "alpha\n\nbravo")] {
         let (_t, app, s) = sample_app("ui-paragraph-align");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
-        let page = if format == notecraft_model::PageFormat::Html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        let page = if format == notewaraq_model::PageFormat::Html { &s.html_page } else { &s.md_page };
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let left_of = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().expect("drawn").x0;
-        let saved = || notecraft_store::page::justified(page).expect("read").align_of(0);
-        let caret = |h: &mut Harness<'_, NoteCraftApp>, block: usize| {
+        let left_of = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().expect("drawn").x0;
+        let saved = || notewaraq_store::page::justified(page).expect("read").align_of(0);
+        let caret = |h: &mut Harness<'_, NoteWaraqApp>, block: usize| {
             ask(h, "ui.caret", json!({"block": block})).expect("caret");
             settle(h);
         };
@@ -11715,7 +11715,7 @@ fn paragraph_alignment_moves_the_line_saves_and_undoes() {
         h.run_steps(2);
         h.get_by_label("Center").click();
         settle(&mut h);
-        assert_eq!(saved(), Some(notecraft_model::justify::Align::Center), "{format:?}: the page's file says centred");
+        assert_eq!(saved(), Some(notewaraq_model::justify::Align::Center), "{format:?}: the page's file says centred");
         assert_eq!(h.state().body().unwrap_or_default(), words, "{format:?}: the words are untouched");
         caret(&mut h, 1);
         let centred = left_of(&h, "alpha");
@@ -11729,16 +11729,16 @@ fn paragraph_alignment_moves_the_line_saves_and_undoes() {
         assert!((left_of(&h, "alpha") - ragged).abs() < 1.0, "{format:?}: and the line is back at the left");
         ask(&mut h, "ui.redo", json!({})).expect("redo");
         settle(&mut h);
-        assert_eq!(saved(), Some(notecraft_model::justify::Align::Center), "{format:?}: redo puts it back");
+        assert_eq!(saved(), Some(notewaraq_model::justify::Align::Center), "{format:?}: redo puts it back");
 
         // Ctrl+R sets it against the right, and Ctrl+R again gives it back its own alignment.
         caret(&mut h, 0);
-        let ctrl_r = |h: &mut Harness<'_, NoteCraftApp>| {
+        let ctrl_r = |h: &mut Harness<'_, NoteWaraqApp>| {
             h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::R);
             settle(h);
         };
         ctrl_r(&mut h);
-        assert_eq!(saved(), Some(notecraft_model::justify::Align::Right), "{format:?}: Ctrl+R");
+        assert_eq!(saved(), Some(notewaraq_model::justify::Align::Right), "{format:?}: Ctrl+R");
         ctrl_r(&mut h);
         assert_eq!(saved(), None, "{format:?}: the same again takes it off");
 
@@ -11759,25 +11759,25 @@ fn paragraph_alignment_moves_the_line_saves_and_undoes() {
 #[test]
 fn paragraph_spacing_opens_room_around_a_paragraph_saves_and_undoes() {
     use egui_kittest::kittest::NodeT as _;
-    use notecraft_model::justify::Spacing;
+    use notewaraq_model::justify::Spacing;
     for (format, body) in [
-        (notecraft_model::PageFormat::Html, "<p>alpha</p><p>bravo</p><p>مرحبا</p><p>charlie</p>"),
-        (notecraft_model::PageFormat::Cmgfm, "alpha\n\nbravo\n\nمرحبا\n\ncharlie"),
+        (notewaraq_model::PageFormat::Html, "<p>alpha</p><p>bravo</p><p>مرحبا</p><p>charlie</p>"),
+        (notewaraq_model::PageFormat::Cmgfm, "alpha\n\nbravo\n\nمرحبا\n\ncharlie"),
     ] {
         let (_t, app, s) = sample_app("ui-paragraph-spacing");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
-        let page = if format == notecraft_model::PageFormat::Html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        let page = if format == notewaraq_model::PageFormat::Html { &s.html_page } else { &s.md_page };
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let top_of = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().expect("drawn").y0 as f32;
-        let saved = |block: usize| notecraft_store::page::justified(page).expect("read").spacing_of(block);
-        let caret = |h: &mut Harness<'_, NoteCraftApp>, block: usize| {
+        let top_of = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).accesskit_node().bounding_box().expect("drawn").y0 as f32;
+        let saved = |block: usize| notewaraq_store::page::justified(page).expect("read").spacing_of(block);
+        let caret = |h: &mut Harness<'_, NoteWaraqApp>, block: usize| {
             ask(h, "ui.caret", json!({"block": block})).expect("caret");
             settle(h);
         };
         // Opens the dialog from the ribbon for the caret's paragraph and types the three values.
-        let give = |h: &mut Harness<'_, NoteCraftApp>, block: usize, before: &str, after: &str, line: &str| {
+        let give = |h: &mut Harness<'_, NoteWaraqApp>, block: usize, before: &str, after: &str, line: &str| {
             caret(h, block);
             h.get_by_label("Alignment and direction").click();
             h.run_steps(2);
@@ -11874,7 +11874,7 @@ fn paragraph_spacing_opens_room_around_a_paragraph_saves_and_undoes() {
         h.get_by_label("OK").click();
         settle(&mut h);
         assert_eq!(saved(0), None, "{format:?}: Reset takes the room off");
-        assert!(notecraft_store::page::justified(page).expect("read").is_empty(), "{format:?}");
+        assert!(notewaraq_store::page::justified(page).expect("read").is_empty(), "{format:?}");
         caret(&mut h, 2);
         assert!((top_of(&h, "charlie") - charlie0).abs() < 1.5, "{format:?}: the page is back as it was: {charlie0} vs {}", top_of(&h, "charlie"));
     }
@@ -11891,22 +11891,22 @@ fn a_least_line_height_opens_up_right_to_left_and_inline_math_paragraphs() {
     let long = [ARABIC; 6].join(" ");
     let mixed = format!("{ARABIC} 123 and some English words {ARABIC}");
     for (format, body, label) in [
-        (notecraft_model::PageFormat::Html, format!("<p>{long}</p><p>tail</p><p>end</p>"), "Arabic"),
-        (notecraft_model::PageFormat::Cmgfm, format!("{long}\n\ntail\n\nend"), "Arabic"),
-        (notecraft_model::PageFormat::Html, format!("<p>{mixed}</p><p>tail</p><p>end</p>"), "mixed"),
-        (notecraft_model::PageFormat::Cmgfm, format!("{mixed}\n\ntail\n\nend"), "mixed"),
-        (notecraft_model::PageFormat::Cmgfm, "alpha $x$ bravo $y$ charlie\n\ntail\n\nend".to_string(), "inline maths"),
-        (notecraft_model::PageFormat::Cmgfm, "$x$\n\ntail\n\nend".to_string(), "formula only"),
+        (notewaraq_model::PageFormat::Html, format!("<p>{long}</p><p>tail</p><p>end</p>"), "Arabic"),
+        (notewaraq_model::PageFormat::Cmgfm, format!("{long}\n\ntail\n\nend"), "Arabic"),
+        (notewaraq_model::PageFormat::Html, format!("<p>{mixed}</p><p>tail</p><p>end</p>"), "mixed"),
+        (notewaraq_model::PageFormat::Cmgfm, format!("{mixed}\n\ntail\n\nend"), "mixed"),
+        (notewaraq_model::PageFormat::Cmgfm, "alpha $x$ bravo $y$ charlie\n\ntail\n\nend".to_string(), "inline maths"),
+        (notewaraq_model::PageFormat::Cmgfm, "$x$\n\ntail\n\nend".to_string(), "formula only"),
     ] {
         let (_t, app, s) = sample_app("ui-spacing-bidi");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
-        let page = if format == notecraft_model::PageFormat::Html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, &body).expect("fixture");
+        let page = if format == notewaraq_model::PageFormat::Html { &s.html_page } else { &s.md_page };
+        notewaraq_store::page::save_body(page, &body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let tail_of = |h: &Harness<'_, NoteCraftApp>| h.get_by_label("tail").accesskit_node().bounding_box().expect("drawn").y0 as f32;
+        let tail_of = |h: &Harness<'_, NoteWaraqApp>| h.get_by_label("tail").accesskit_node().bounding_box().expect("drawn").y0 as f32;
         // The caret in the last paragraph, so the first two are shown finished, the way they are read.
-        let caret = |h: &mut Harness<'_, NoteCraftApp>, block: usize| {
+        let caret = |h: &mut Harness<'_, NoteWaraqApp>, block: usize| {
             ask(h, "ui.caret", json!({"block": block})).expect("caret");
             settle(h);
         };
@@ -11924,7 +11924,7 @@ fn a_least_line_height_opens_up_right_to_left_and_inline_math_paragraphs() {
         h.get_by_label("OK").click();
         settle(&mut h);
         assert_eq!(
-            notecraft_store::page::justified(page).expect("read").spacing_of(0).map(|s| s.line),
+            notewaraq_store::page::justified(page).expect("read").spacing_of(0).map(|s| s.line),
             Some(60),
             "{format:?} {label}: the file says so"
         );
@@ -11958,20 +11958,20 @@ fn a_least_line_height_opens_up_right_to_left_and_inline_math_paragraphs() {
 fn home_mark_buttons_show_the_marks_at_the_caret_and_of_the_selection() {
     use egui_kittest::kittest::NodeT as _;
     for (format, body) in [
-        (notecraft_model::PageFormat::Html, "<p>alpha <strong>bravo</strong> <em>omega</em></p>"),
-        (notecraft_model::PageFormat::Cmgfm, "alpha **bravo** *omega*"),
+        (notewaraq_model::PageFormat::Html, "<p>alpha <strong>bravo</strong> <em>omega</em></p>"),
+        (notewaraq_model::PageFormat::Cmgfm, "alpha **bravo** *omega*"),
     ] {
         let (_t, app, s) = sample_app("ui-mark-state");
         let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-        let page = if format == notecraft_model::PageFormat::Html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        let page = if format == notewaraq_model::PageFormat::Html { &s.html_page } else { &s.md_page };
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         let on =
-            |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).accesskit_node().toggled() == Some(egui::accesskit::Toggled::True);
+            |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).accesskit_node().toggled() == Some(egui::accesskit::Toggled::True);
         // Puts the caret `right` characters into the line and selects `select` more. The line
         // being written in shows only its words (issue #242), and the caret counts them.
-        let place = |h: &mut Harness<'_, NoteCraftApp>, right: usize, select: usize| {
+        let place = |h: &mut Harness<'_, NoteWaraqApp>, right: usize, select: usize| {
             ask(h, "ui.caret", json!({"block": 0})).expect("caret");
             pump(h);
             ask(h, "ui.key", json!({"key": "Home"})).expect("home");
@@ -12008,16 +12008,16 @@ fn home_mark_buttons_show_the_marks_at_the_caret_and_of_the_selection() {
 mod formatting_shortcuts_match_ribbon_and_keep_selection_history_and_storage {
     use super::*;
 
-    fn run_case(theme: Theme, format: notecraft_model::PageFormat, key: egui::Key, label: &str, mac: bool) {
+    fn run_case(theme: Theme, format: notewaraq_model::PageFormat, key: egui::Key, label: &str, mac: bool) {
         let (_t, app, s) = sample_app("ui-formatting-shortcuts");
         let mut h = sized_harness(app, theme, egui::vec2(2000.0, 900.0));
         let page = match format {
-            notecraft_model::PageFormat::Cmgfm => &s.md_page,
-            notecraft_model::PageFormat::Html => &s.html_page,
+            notewaraq_model::PageFormat::Cmgfm => &s.md_page,
+            notewaraq_model::PageFormat::Html => &s.html_page,
         };
-        notecraft_store::page::save_body(
+        notewaraq_store::page::save_body(
             page,
-            if format == notecraft_model::PageFormat::Html { "<p>alpha bravo omega</p>" } else { "alpha bravo omega" },
+            if format == notewaraq_model::PageFormat::Html { "<p>alpha bravo omega</p>" } else { "alpha bravo omega" },
         )
         .expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
@@ -12035,7 +12035,7 @@ mod formatting_shortcuts_match_ribbon_and_keep_selection_history_and_storage {
             ask(&mut h, "ui.key", json!({"key": "ArrowRight", "shift": true})).expect("select");
             pump(&mut h);
         }
-        let press = |h: &mut Harness<'_, NoteCraftApp>| {
+        let press = |h: &mut Harness<'_, NoteWaraqApp>| {
             let modifiers = egui::Modifiers { ctrl: !mac, mac_cmd: mac, command: true, ..egui::Modifiers::NONE };
             h.input_mut().events.push(egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers });
             pump(h);
@@ -12047,17 +12047,17 @@ mod formatting_shortcuts_match_ribbon_and_keep_selection_history_and_storage {
         if key == egui::Key::B && !mac {
             review(&mut h, &format!("shortcut_{format:?}_{}", theme.id()));
         }
-        let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
-        let active = |s: &notecraft_formats::markdown::Span| match key {
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let active = |s: &notewaraq_formats::markdown::Span| match key {
             egui::Key::B => s.bold,
             egui::Key::I => s.italic,
             _ => s.underline,
         };
         assert_eq!(spans.iter().filter(|s| active(s)).map(|s| s.text.as_str()).collect::<String>(), "bravo", "{label}, mac={mac}: {after}");
         press(&mut h);
-        let (blocks, _) = notecraft_formats::boxes::read(format, h.state().body().unwrap_or_default());
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, h.state().body().unwrap_or_default());
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert!(spans.iter().all(|s| !active(s)), "second shortcut toggles the same selection");
         ask(&mut h, "ui.undo", json!({})).expect("undo toggle");
         settle(&mut h);
@@ -12101,7 +12101,7 @@ mod formatting_shortcuts_match_ribbon_and_keep_selection_history_and_storage {
         ($name:ident, $theme:ident, $format:ident, $key:ident, $label:literal, $mac:literal) => {
             #[test]
             fn $name() {
-                run_case($theme, notecraft_model::PageFormat::$format, egui::Key::$key, $label, $mac);
+                run_case($theme, notewaraq_model::PageFormat::$format, egui::Key::$key, $label, $mac);
             }
         };
     }
@@ -12137,12 +12137,12 @@ mod formatting_shortcuts_match_ribbon_and_keep_selection_history_and_storage {
 #[test]
 fn replacing_a_formatted_full_selection_keeps_only_the_replacement_in_both_formats() {
     for (format, body) in
-        [(notecraft_model::PageFormat::Html, "<p>Alpha beta gamma delta.</p>"), (notecraft_model::PageFormat::Cmgfm, "Alpha beta gamma delta.")]
+        [(notewaraq_model::PageFormat::Html, "<p>Alpha beta gamma delta.</p>"), (notewaraq_model::PageFormat::Cmgfm, "Alpha beta gamma delta.")]
     {
         let (_t, app, s) = sample_app("ui-format-selection-replacement");
         let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-        let page = if format == notecraft_model::PageFormat::Html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        let page = if format == notewaraq_model::PageFormat::Html { &s.html_page } else { &s.md_page };
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -12157,8 +12157,8 @@ fn replacing_a_formatted_full_selection_keeps_only_the_replacement_in_both_forma
         settle(&mut h);
 
         let saved = h.state().body().unwrap_or_default().to_string();
-        let (blocks, _) = notecraft_formats::boxes::read(format, &saved);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &saved);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert_eq!(spans.iter().map(|span| span.text.as_str()).collect::<String>(), "Replacement", "{format:?}: {saved}");
         assert!(spans.iter().all(|span| span.bold == spans[0].bold), "{format:?}: replacement has one consistent formatting state: {saved}");
     }
@@ -12168,11 +12168,11 @@ fn replacing_a_formatted_full_selection_keeps_only_the_replacement_in_both_forma
 fn legacy_font_marks_toggle_partial_selection_without_losing_other_styles() {
     let (_t, app, s) = sample_app("ui-partial-legacy-marks");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
         for label in ["Bold", "Italic", "Strikethrough"] {
-            notecraft_store::page::save_body(
+            notewaraq_store::page::save_body(
                 page,
-                if format == notecraft_model::PageFormat::Html { "<p><u>alpha bravo omega</u></p>" } else { "<u>alpha bravo omega</u>" },
+                if format == notewaraq_model::PageFormat::Html { "<p><u>alpha bravo omega</u></p>" } else { "<u>alpha bravo omega</u>" },
             )
             .expect("fixture");
             h.state_mut().open_path(&page.to_string_lossy());
@@ -12193,9 +12193,9 @@ fn legacy_font_marks_toggle_partial_selection_without_losing_other_styles() {
             h.get_by_label(label).click();
             settle(&mut h);
             let after = h.state().body().unwrap_or_default().to_string();
-            let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-            let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
-            let active = |s: &notecraft_formats::markdown::Span| match label {
+            let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+            let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+            let active = |s: &notewaraq_formats::markdown::Span| match label {
                 "Bold" => s.bold,
                 "Italic" => s.italic,
                 _ => s.strike,
@@ -12205,8 +12205,8 @@ fn legacy_font_marks_toggle_partial_selection_without_losing_other_styles() {
             h.get_by_label(label).click();
             settle(&mut h);
             let toggled = h.state().body().unwrap_or_default().to_string();
-            let (blocks, _) = notecraft_formats::boxes::read(format, &toggled);
-            let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+            let (blocks, _) = notewaraq_formats::boxes::read(format, &toggled);
+            let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
             assert!(spans.iter().all(|s| !active(s) && s.underline), "{label} toggles only the selection: {toggled}");
             ask(&mut h, "ui.undo", json!({})).expect("undo toggle");
             settle(&mut h);
@@ -12222,10 +12222,10 @@ fn legacy_font_marks_toggle_partial_selection_without_losing_other_styles() {
 fn underline_applies_only_to_a_partial_selection_and_undoes_in_both_formats() {
     let (_t, app, s) = sample_app("ui-partial-underline");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
-        notecraft_store::page::save_body(
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
+        notewaraq_store::page::save_body(
             page,
-            if format == notecraft_model::PageFormat::Html { "<p>alpha bravo omega</p>" } else { "alpha bravo omega" },
+            if format == notewaraq_model::PageFormat::Html { "<p>alpha bravo omega</p>" } else { "alpha bravo omega" },
         )
         .expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
@@ -12246,15 +12246,15 @@ fn underline_applies_only_to_a_partial_selection_and_undoes_in_both_formats() {
         h.get_by_label("Underline").click();
         settle(&mut h);
         let after = h.state().body().unwrap_or_default().to_string();
-        let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert_eq!(spans.iter().filter(|s| s.underline).map(|s| s.text.as_str()).collect::<String>(), "bravo", "{after}");
         assert_eq!(spans.iter().filter(|s| !s.underline).map(|s| s.text.as_str()).collect::<String>(), "alpha  omega", "{after}");
         h.get_by_label("Underline").click();
         settle(&mut h);
         let toggled = h.state().body().unwrap_or_default().to_string();
-        let (blocks, _) = notecraft_formats::boxes::read(format, &toggled);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &toggled);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert!(spans.iter().all(|s| !s.underline), "selection remains active for toggle: {toggled}");
         ask(&mut h, "ui.undo", json!({})).expect("undo toggle");
         settle(&mut h);
@@ -12271,7 +12271,7 @@ fn underline_applies_only_to_a_partial_selection_and_undoes_in_both_formats() {
 #[test]
 fn font_size_replaces_only_the_partial_selection_inside_an_existing_size() {
     let (_t, app, s) = sample_app("ui-partial-resize");
-    notecraft_store::page::save_body(&s.md_page, "<span style=\"font-size: 18pt\">alpha bravo omega</span>").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "<span style=\"font-size: 18pt\">alpha bravo omega</span>").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -12292,8 +12292,8 @@ fn font_size_replaces_only_the_partial_selection_inside_an_existing_size() {
     h.get_by_label("24").click();
     settle(&mut h);
     let body = h.state().body().unwrap_or_default();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, body);
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, body);
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
     assert_eq!(spans.iter().filter(|s| s.font_size == Some(24)).map(|s| s.text.as_str()).collect::<String>(), "bravo", "{body}");
     assert_eq!(spans.iter().filter(|s| s.font_size == Some(18)).map(|s| s.text.as_str()).collect::<String>(), "alpha  omega", "{body}");
 }
@@ -12301,7 +12301,7 @@ fn font_size_replaces_only_the_partial_selection_inside_an_existing_size() {
 #[test]
 fn font_size_replaces_mixed_sizes_in_a_partial_selection() {
     let (_t, app, s) = sample_app("ui-partial-mixed-size");
-    notecraft_store::page::save_body(&s.md_page, "alpha <span style=\"font-size: 18pt\">bravo</span> omega").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "alpha <span style=\"font-size: 18pt\">bravo</span> omega").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -12320,8 +12320,8 @@ fn font_size_replaces_mixed_sizes_in_a_partial_selection() {
     h.get_by_label("24").click();
     settle(&mut h);
     let body = h.state().body().unwrap_or_default();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, body);
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, body);
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
     assert_eq!(spans.iter().filter(|s| s.font_size == Some(24)).map(|s| s.text.as_str()).collect::<String>(), "alpha bravo", "{body}");
     assert!(spans.iter().all(|s| s.font_size != Some(18)), "{body}");
 }
@@ -12329,7 +12329,7 @@ fn font_size_replaces_mixed_sizes_in_a_partial_selection() {
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 #[test]
 fn partial_selection_keeps_font_family_when_script_is_added() {
-    let catalog = match notecraft_ui_egui::fonts::system::Catalog::discover() {
+    let catalog = match notewaraq_ui_egui::fonts::system::Catalog::discover() {
         Ok(catalog) => catalog,
         Err(error) => {
             eprintln!("System font discovery unavailable: {error}");
@@ -12338,7 +12338,7 @@ fn partial_selection_keeps_font_family_when_script_is_added() {
     };
     let family = catalog.families().first().expect("non-empty catalog").clone();
     let (_t, app, s) = sample_app("ui-partial-family-script");
-    notecraft_store::page::save_body(&s.md_page, "alpha bravo omega").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "alpha bravo omega").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -12364,12 +12364,12 @@ fn partial_selection_keeps_font_family_when_script_is_added() {
     h.get_by_label("Subscript").click();
     settle(&mut h);
     let body = h.state().body().unwrap_or_default();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, body);
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, body);
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
     assert!(
         spans.iter().any(|span| span.text == "bravo"
             && span.font_family.as_deref() == Some(family.as_str())
-            && span.script == Some(notecraft_formats::markdown::Script::Subscript)),
+            && span.script == Some(notewaraq_formats::markdown::Script::Subscript)),
         "{body}"
     );
     assert!(spans.iter().filter(|s| s.text != "bravo").all(|s| s.font_family.is_none() && s.script.is_none()), "{body}");
@@ -12379,8 +12379,8 @@ fn partial_selection_keeps_font_family_when_script_is_added() {
 fn pending_marks_combine_with_size_for_unicode_typing_in_both_formats() {
     let (_t, app, s) = sample_app("ui-inline-marks-caret");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
-        notecraft_store::page::save_body(page, if format == notecraft_model::PageFormat::Html { "<p>tail</p>" } else { "tail" }).expect("fixture");
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
+        notewaraq_store::page::save_body(page, if format == notewaraq_model::PageFormat::Html { "<p>tail</p>" } else { "tail" }).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -12400,12 +12400,12 @@ fn pending_marks_combine_with_size_for_unicode_typing_in_both_formats() {
         ask(&mut h, "ui.text", json!({"text": "مرحبا"})).expect("typing");
         settle(&mut h);
         let after = h.state().body().unwrap_or_default().to_string();
-        let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert!(
             spans.iter().any(|span| span.text.contains("مرحبا")
                 && span.underline
-                && span.script == Some(notecraft_formats::markdown::Script::Subscript)
+                && span.script == Some(notewaraq_formats::markdown::Script::Subscript)
                 && span.font_size == Some(18)),
             "{after}"
         );
@@ -12422,7 +12422,7 @@ fn pending_marks_combine_with_size_for_unicode_typing_in_both_formats() {
 #[test]
 fn pending_marks_toggle_and_cancel_when_the_caret_moves() {
     let (_t, app, s) = sample_app("ui-pending-marks-cancel");
-    notecraft_store::page::save_body(&s.md_page, "plain").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "plain").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -12434,9 +12434,9 @@ fn pending_marks_toggle_and_cancel_when_the_caret_moves() {
     }
     ask(&mut h, "ui.text", json!({"text": "X"})).expect("typing");
     settle(&mut h);
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
-    assert!(spans.iter().any(|s| s.text == "X" && !s.underline && s.script == Some(notecraft_formats::markdown::Script::Superscript)));
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    assert!(spans.iter().any(|s| s.text == "X" && !s.underline && s.script == Some(notewaraq_formats::markdown::Script::Superscript)));
 
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
     pump(&mut h);
@@ -12446,15 +12446,15 @@ fn pending_marks_toggle_and_cancel_when_the_caret_moves() {
     settle(&mut h);
     ask(&mut h, "ui.text", json!({"text": "Y"})).expect("typing after moving");
     settle(&mut h);
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
-    let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, h.state().body().unwrap_or_default());
+    let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
     assert!(spans.iter().any(|s| s.text.contains('Y') && !s.underline), "{spans:?}");
 }
 
 #[test]
 fn turning_off_an_inherited_mark_is_reported_without_changing_page() {
     let (_t, app, s) = sample_app("ui-inherited-mark");
-    notecraft_store::page::save_body(&s.md_page, "<u>words</u>").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "<u>words</u>").expect("fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -12478,27 +12478,27 @@ fn turning_off_an_inherited_mark_is_reported_without_changing_page() {
 #[test]
 fn selected_line_script_switch_is_exclusive_and_can_be_toggled_off() {
     let (_t, app, s) = sample_app("ui-inline-script-switch");
-    notecraft_store::page::save_body(&s.md_page, "<u>H<sub>2</sub>O</u>").expect("write fixture");
+    notewaraq_store::page::save_body(&s.md_page, "<u>H<sub>2</sub>O</u>").expect("write fixture");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let select = |h: &mut Harness<'_, NoteCraftApp>| {
+    let select = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.caret", json!({"block": 0})).expect("caret");
         pump(h);
         ask(h, "ui.key", json!({"key": "A", "ctrl": true})).expect("select text");
         pump(h);
     };
     for (button, expected) in [
-        ("Superscript", Some(notecraft_formats::markdown::Script::Superscript)),
+        ("Superscript", Some(notewaraq_formats::markdown::Script::Superscript)),
         ("Superscript", None),
-        ("Subscript", Some(notecraft_formats::markdown::Script::Subscript)),
+        ("Subscript", Some(notewaraq_formats::markdown::Script::Subscript)),
     ] {
         select(&mut h);
         h.get_by_label(button).click();
         settle(&mut h);
         let body = h.state().body().unwrap_or_default();
-        let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, body);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, body);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert_eq!(spans.iter().map(|s| s.text.as_str()).collect::<String>(), "H2O");
         assert!(spans.iter().all(|s| s.underline && s.script == expected), "{button}: {body}");
     }
@@ -12515,10 +12515,10 @@ fn selected_container_font_size_is_undoable_and_leaves_other_boxes_alone() {
     settle(&mut h);
     assert_eq!(h.get_by_label("Font Size").value().as_deref(), Some("18"), "the selected container reports its size");
     let after = h.state().body().unwrap_or_default().to_string();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, &after);
-    fn spans(block: &notecraft_formats::Block) -> &[notecraft_formats::markdown::Span] {
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, &after);
+    fn spans(block: &notewaraq_formats::Block) -> &[notewaraq_formats::markdown::Span] {
         match block {
-            notecraft_formats::Block::Heading { spans, .. } | notecraft_formats::Block::Paragraph(spans, _) => spans,
+            notewaraq_formats::Block::Heading { spans, .. } | notewaraq_formats::Block::Paragraph(spans, _) => spans,
             _ => panic!("expected text block"),
         }
     }
@@ -12556,7 +12556,7 @@ fn selected_container_new_marks_are_independent_undo_steps() {
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 #[test]
 fn selected_container_font_family_is_undoable_and_leaves_other_boxes_alone() {
-    let catalog = match notecraft_ui_egui::fonts::system::Catalog::discover() {
+    let catalog = match notewaraq_ui_egui::fonts::system::Catalog::discover() {
         Ok(catalog) => catalog,
         Err(error) => {
             eprintln!("System font discovery unavailable: {error}");
@@ -12575,10 +12575,10 @@ fn selected_container_font_family_is_undoable_and_leaves_other_boxes_alone() {
     h.get_by_label(&family).click();
     settle(&mut h);
     let after = h.state().body().unwrap_or_default().to_string();
-    let (blocks, _) = notecraft_formats::boxes::read(notecraft_model::PageFormat::Cmgfm, &after);
-    fn spans(block: &notecraft_formats::Block) -> &[notecraft_formats::markdown::Span] {
+    let (blocks, _) = notewaraq_formats::boxes::read(notewaraq_model::PageFormat::Cmgfm, &after);
+    fn spans(block: &notewaraq_formats::Block) -> &[notewaraq_formats::markdown::Span] {
         match block {
-            notecraft_formats::Block::Heading { spans, .. } | notecraft_formats::Block::Paragraph(spans, _) => spans,
+            notewaraq_formats::Block::Heading { spans, .. } | notewaraq_formats::Block::Paragraph(spans, _) => spans,
             _ => panic!("expected text block"),
         }
     }
@@ -12600,7 +12600,7 @@ fn missing_page_fonts_are_visible_in_both_formats() {
         (&s.md_page, "<span style=\"font-family: NoteWaraq Missing Font 928474\">words</span>"),
         (&s.html_page, "<p><span style=\"font-family: NoteWaraq Missing Font 928474\">words</span></p>"),
     ] {
-        notecraft_store::page::save_body(page, body).expect("write fixture");
+        notewaraq_store::page::save_body(page, body).expect("write fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         // The font is looked up on a background thread, so the notice appears a few frames later.
@@ -12624,11 +12624,11 @@ fn missing_page_fonts_are_visible_in_both_formats() {
 fn legacy_font_marks_apply_to_next_typed_text_without_changing_page_first() {
     let (_t, app, s) = sample_app("ui-pending-legacy-marks");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
         for label in ["Bold", "Italic", "Strikethrough"] {
             // Finish the previous case before replacing its real on-disk fixture.
             h.state_mut().save();
-            notecraft_store::page::save_body(page, if format == notecraft_model::PageFormat::Html { "<p>plain</p>" } else { "plain" })
+            notewaraq_store::page::save_body(page, if format == notewaraq_model::PageFormat::Html { "<p>plain</p>" } else { "plain" })
                 .expect("fixture");
             h.state_mut().open_path(&page.to_string_lossy());
             settle(&mut h);
@@ -12641,9 +12641,9 @@ fn legacy_font_marks_apply_to_next_typed_text_without_changing_page_first() {
             ask(&mut h, "ui.text", json!({"text": "words"})).expect("type");
             settle(&mut h);
             let after = h.state().body().unwrap_or_default().to_string();
-            let (blocks, _) = notecraft_formats::boxes::read(format, &after);
-            let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
-            let marked = |s: &notecraft_formats::markdown::Span| match label {
+            let (blocks, _) = notewaraq_formats::boxes::read(format, &after);
+            let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+            let marked = |s: &notewaraq_formats::markdown::Span| match label {
                 "Bold" => s.bold,
                 "Italic" => s.italic,
                 _ => s.strike,
@@ -12667,8 +12667,8 @@ fn legacy_font_marks_apply_to_next_typed_text_without_changing_page_first() {
 fn pending_font_marks_combine_and_can_be_switched_off_before_typing() {
     let (_t, app, s) = sample_app("ui-pending-marks-combined");
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
-    for (page, format) in [(&s.md_page, notecraft_model::PageFormat::Cmgfm), (&s.html_page, notecraft_model::PageFormat::Html)] {
-        notecraft_store::page::save_body(page, if format == notecraft_model::PageFormat::Html { "<p>plain</p>" } else { "plain" }).expect("fixture");
+    for (page, format) in [(&s.md_page, notewaraq_model::PageFormat::Cmgfm), (&s.html_page, notewaraq_model::PageFormat::Html)] {
+        notewaraq_store::page::save_body(page, if format == notewaraq_model::PageFormat::Html { "<p>plain</p>" } else { "plain" }).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -12680,8 +12680,8 @@ fn pending_font_marks_combine_and_can_be_switched_off_before_typing() {
         ask(&mut h, "ui.text", json!({"text": "words"})).expect("type");
         settle(&mut h);
         let body = h.state().body().unwrap_or_default();
-        let (blocks, _) = notecraft_formats::boxes::read(format, body);
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
+        let (blocks, _) = notewaraq_formats::boxes::read(format, body);
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph expected") };
         assert!(
             spans.iter().any(|span| span.text == "words" && span.bold && span.italic && span.underline && !span.strike),
             "combined pending styles: {body}"
@@ -12788,8 +12788,8 @@ fn pending_font_size_can_change_in_a_typing_run() {
     settle(&mut h);
     ask(&mut h, "ui.text", json!({"text": "second"})).expect("second size");
     settle(&mut h);
-    let blocks = notecraft_formats::markdown::parse(h.state().body().unwrap_or_default());
-    let Some(notecraft_formats::Block::Paragraph(spans, _)) = blocks.get(1) else { panic!("paragraph") };
+    let blocks = notewaraq_formats::markdown::parse(h.state().body().unwrap_or_default());
+    let Some(notewaraq_formats::Block::Paragraph(spans, _)) = blocks.get(1) else { panic!("paragraph") };
     assert!(spans.iter().any(|span| span.text.contains("first") && span.font_size == Some(18)), "{spans:?}");
     assert!(spans.iter().any(|span| span.text.contains("second") && span.font_size == Some(24)), "{spans:?}");
 }
@@ -12839,7 +12839,7 @@ fn a_large_font_size_matches_an_independently_authored_page() {
         } else {
             "<span style=\"font-size: 72pt\">**Sample**</span>\n\nOutside the selection."
         };
-        notecraft_store::page::save_body(page, original).expect("fixture");
+        notewaraq_store::page::save_body(page, original).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -12852,15 +12852,15 @@ fn a_large_font_size_matches_an_independently_authored_page() {
         assert_eq!(h.get_by_label("Font Size").value().as_deref(), Some("72"));
         h.state_mut().save_page_now();
 
-        let open = |h: &mut Harness<'_, NoteCraftApp>| {
+        let open = |h: &mut Harness<'_, NoteWaraqApp>| {
             h.state_mut().open_path(&page.to_string_lossy());
             settle(h);
         };
-        let leave = |h: &mut Harness<'_, NoteCraftApp>| {
+        let leave = |h: &mut Harness<'_, NoteWaraqApp>| {
             h.state_mut().open_path(&sample.deep_page.to_string_lossy());
             settle(h);
         };
-        let capture = |h: &mut Harness<'_, NoteCraftApp>| {
+        let capture = |h: &mut Harness<'_, NoteWaraqApp>| {
             let canvas = h.state().page_rect().expect("page canvas");
             let image = support::gui::render(h).expect("render");
             image::imageops::crop_imm(&image, canvas.left() as u32, canvas.top() as u32, canvas.width() as u32, 330).to_image()
@@ -12871,7 +12871,7 @@ fn a_large_font_size_matches_an_independently_authored_page() {
         let actual = capture(&mut h);
         review(&mut h, &format!("font-size-72-{html}"));
         leave(&mut h);
-        notecraft_store::page::save_body(page, expected).expect("independent reference");
+        notewaraq_store::page::save_body(page, expected).expect("independent reference");
         open(&mut h);
         let reference = capture(&mut h);
         assert!(actual == reference, "the saved formatting renders like the authored reference, HTML={html}");
@@ -12884,12 +12884,12 @@ fn a_large_font_size_matches_an_independently_authored_page() {
 fn the_format_painter_puts_the_formatting_on_the_words_picked_next() {
     for html in [false, true] {
         let (_t, app, s) = sample_app("ui-format-painter");
-        let spans_of = |body: &str| -> Vec<notecraft_formats::Span> {
-            let md = if html { notecraft_formats::html::to_markdown(body) } else { body.to_string() };
-            notecraft_formats::markdown::parse(&md)
+        let spans_of = |body: &str| -> Vec<notewaraq_formats::Span> {
+            let md = if html { notewaraq_formats::html::to_markdown(body) } else { body.to_string() };
+            notewaraq_formats::markdown::parse(&md)
                 .into_iter()
                 .flat_map(|b| match b {
-                    notecraft_formats::Block::Paragraph(s, _) => s,
+                    notewaraq_formats::Block::Paragraph(s, _) => s,
                     _ => Vec::new(),
                 })
                 .collect()
@@ -12897,7 +12897,7 @@ fn the_format_painter_puts_the_formatting_on_the_words_picked_next() {
         let mut h = harness(app, LIGHT);
         h.run();
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p><b><i>Big</i></b> plain words</p>" } else { "***Big*** plain words" }).expect("fixture");
+        notewaraq_store::page::save_body(page, if html { "<p><b><i>Big</i></b> plain words</p>" } else { "***Big*** plain words" }).expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -12927,7 +12927,7 @@ fn the_format_painter_puts_the_formatting_on_the_words_picked_next() {
         ask(&mut h, "ui.release", json!({"x": line.max.x - 4.0, "y": line.max.y - 4.0})).expect("let go");
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         let spans = spans_of(&body);
         assert!(spans.iter().any(|s| s.text.contains("words") && s.bold && s.italic), "html={html}: the picked words took the formatting:\n{body}");
         assert!(spans.iter().any(|s| s.text.contains("plain") && !s.bold && !s.italic), "html={html}: and nothing else did:\n{body}");
@@ -12984,14 +12984,14 @@ fn font_size_undo_and_redo_preserve_page_content_in_both_formats() {
         settle(&mut h);
         let resized = h.state().body().unwrap_or_default().to_string();
         assert!(resized.contains("font-size: 24pt"), "the second size was applied for {path}: {resized}");
-        let format = if page == &s.md_page { notecraft_model::PageFormat::Cmgfm } else { notecraft_model::PageFormat::Html };
-        let (before_blocks, _) = notecraft_formats::boxes::read(format, &formatted);
-        let (after_blocks, _) = notecraft_formats::boxes::read(format, &resized);
-        let spans = |block: &notecraft_formats::Block| match block {
-            notecraft_formats::Block::Heading { spans, .. }
-            | notecraft_formats::Block::Paragraph(spans, _)
-            | notecraft_formats::Block::Quote(spans, _)
-            | notecraft_formats::Block::Item { spans, .. } => spans.clone(),
+        let format = if page == &s.md_page { notewaraq_model::PageFormat::Cmgfm } else { notewaraq_model::PageFormat::Html };
+        let (before_blocks, _) = notewaraq_formats::boxes::read(format, &formatted);
+        let (after_blocks, _) = notewaraq_formats::boxes::read(format, &resized);
+        let spans = |block: &notewaraq_formats::Block| match block {
+            notewaraq_formats::Block::Heading { spans, .. }
+            | notewaraq_formats::Block::Paragraph(spans, _)
+            | notewaraq_formats::Block::Quote(spans, _)
+            | notewaraq_formats::Block::Item { spans, .. } => spans.clone(),
             _ => panic!("expected a block of text"),
         };
         let before = spans(&before_blocks[1]);
@@ -13083,7 +13083,7 @@ fn a_code_block_looks_the_same_when_the_caret_arrives() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 1400.0));
     settle(&mut h);
     let blocks = ask(&mut h, "ui.inspect", json!({})).expect("inspect").pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0) as usize;
-    let words = |h: &Harness<'_, NoteCraftApp>| -> egui::Rect {
+    let words = |h: &Harness<'_, NoteWaraqApp>| -> egui::Rect {
         let n = h.query_all_by_label("hello code").next().or_else(|| h.query_all_by_value("hello code").next());
         n.expect("the code is on the page").rect()
     };
@@ -13541,13 +13541,13 @@ fn a_selected_box_takes_direction_tags_and_lists_as_a_whole() {
     app.open_path(&page);
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     settle(&mut h);
-    let look = |h: &mut Harness<'_, NoteCraftApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
+    let look = |h: &mut Harness<'_, NoteWaraqApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
     let blocks = look(&mut h).pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
     ask(&mut h, "engine.execute", json!({"command": "page.containers", "params": {"path": page.clone(), "boxes": format!("40,20,320,{blocks}")}}))
         .expect("arrange");
     ask(&mut h, "ui.open", json!({"path": page.clone()})).expect("open");
     settle(&mut h);
-    let click = |h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32| {
+    let click = |h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32| {
         ask(h, "ui.click", json!({"x": x, "y": y})).expect("click");
         for _ in 0..6 {
             pump(h);
@@ -13572,7 +13572,7 @@ fn a_selected_box_takes_direction_tags_and_lists_as_a_whole() {
     assert!(!body.contains("\u{200F}graph TD") && !body.contains("\u{200F}\\int"), "a diagram and an equation are left alone:\n{body}");
 
     // A tag goes on every line, and the same button takes it off every line.
-    let tagged = |h: &Harness<'_, NoteCraftApp>| h.state().body().unwrap_or_default().lines().filter(|l| l.contains("#important")).count();
+    let tagged = |h: &Harness<'_, NoteWaraqApp>| h.state().body().unwrap_or_default().lines().filter(|l| l.contains("#important")).count();
     let r = h.get_by_label("Important (Ctrl+2)").rect();
     click(&mut h, r.center().x, r.center().y);
     settle(&mut h);
@@ -13619,7 +13619,7 @@ fn a_picture_in_each_of_two_stacked_boxes_can_be_selected_and_resized() {
         assert!(selected, "picture block {block} was never selected: {}", look_at(&mut h));
         let index = (block / 2) as usize;
         let width =
-            |h: &mut Harness<'_, NoteCraftApp>| look_at(h).pointer(&format!("/page/containers/{index}/width")).and_then(Value::as_f64).unwrap_or(0.0);
+            |h: &mut Harness<'_, NoteWaraqApp>| look_at(h).pointer(&format!("/page/containers/{index}/width")).and_then(Value::as_f64).unwrap_or(0.0);
         let before = width(&mut h);
         let mut grew = false;
         for dy in (0..10).map(|n| 30.0 + 8.0 * f64::from(n)) {
@@ -13643,20 +13643,20 @@ fn a_picture_in_each_of_two_stacked_boxes_can_be_selected_and_resized() {
 }
 
 /// A sample app whose settings give the paper `rules` and say whether boxes snap to its grid.
-fn snapping_app(label: &str, rules: &str, snap: bool) -> (TempDir, NoteCraftApp, Sample) {
+fn snapping_app(label: &str, rules: &str, snap: bool) -> (TempDir, NoteWaraqApp, Sample) {
     let t = TempDir::new(label);
     let mut s = session(&t);
     s.settings.set("rule_lines", rules).expect("paper setting");
     s.settings.set("snap_to_grid", if snap { "true" } else { "false" }).expect("snap setting");
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     (t, app, sample)
 }
 
 /// The sample's Markdown page in one box at 40,20 and 320 wide, open in a window, with the
 /// page's origin on screen.
-fn one_box_page(app: NoteCraftApp, s: &Sample) -> (Harness<'static, NoteCraftApp>, egui::Pos2) {
+fn one_box_page(app: NoteWaraqApp, s: &Sample) -> (Harness<'static, NoteWaraqApp>, egui::Pos2) {
     let page = s.md_page.to_string_lossy().to_string();
     let mut app = app;
     app.open_path(&page);
@@ -13671,7 +13671,7 @@ fn one_box_page(app: NoteCraftApp, s: &Sample) -> (Harness<'static, NoteCraftApp
     (h, origin)
 }
 
-fn page_origin(h: &mut Harness<'_, NoteCraftApp>) -> egui::Pos2 {
+fn page_origin(h: &mut Harness<'_, NoteWaraqApp>) -> egui::Pos2 {
     let v = ask(h, "ui.inspect", json!({})).expect("inspect");
     let origin = v.pointer("/page/origin").and_then(Value::as_array).cloned().unwrap_or_default();
     let at = |i: usize| origin.get(i).and_then(Value::as_f64).unwrap_or(0.0) as f32;
@@ -13681,19 +13681,19 @@ fn page_origin(h: &mut Harness<'_, NoteCraftApp>) -> egui::Pos2 {
 /// The first box as the page keeps it: x, y, width.
 /// The height, in points, the page's text and boxes sit below the top of a box: the header row.
 /// A box's bar is the strip right under that row, so a click that means the bar goes here.
-fn bar_y(h: &mut Harness<'_, NoteCraftApp>, oy: f64) -> f64 {
+fn bar_y(h: &mut Harness<'_, NoteWaraqApp>, oy: f64) -> f64 {
     let (_x, box_y, _w) = first_box(h);
     oy + box_y as f64 + HEADER_ROW as f64 + 6.0
 }
 
-fn first_box(h: &mut Harness<'_, NoteCraftApp>) -> (f32, f32, f32) {
+fn first_box(h: &mut Harness<'_, NoteWaraqApp>) -> (f32, f32, f32) {
     let b = ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/page/containers/0").cloned().unwrap_or(Value::Null);
     let n = |k: &str| b.get(k).and_then(Value::as_f64).unwrap_or(-1.0) as f32;
     (n("x"), n("y"), n("width"))
 }
 
 /// Presses at `from`, moves by `by` in two steps, and lets go there.
-fn drag_by(h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, by: egui::Vec2) {
+fn drag_by(h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, by: egui::Vec2) {
     ask(h, "ui.press", json!({"x": from.x, "y": from.y})).expect("press");
     pump(h);
     let mid = from + by * 0.5;
@@ -13870,7 +13870,7 @@ fn the_view_tab_has_one_window_group_and_one_entry_per_action() {
 }
 
 /// Every straight line painted in the last frame, as its two ends.
-fn painted_segments(h: &Harness<'_, NoteCraftApp>) -> Vec<[egui::Pos2; 2]> {
+fn painted_segments(h: &Harness<'_, NoteWaraqApp>) -> Vec<[egui::Pos2; 2]> {
     fn walk(shape: &egui::Shape, out: &mut Vec<[egui::Pos2; 2]>) {
         match shape {
             egui::Shape::LineSegment { points, .. } => out.push(*points),
@@ -14043,7 +14043,7 @@ fn a_box_widened_by_its_table_resizes_from_its_drawn_edge() {
     app.open_path(&page);
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 800.0));
     settle(&mut h);
-    let look = |h: &mut Harness<'_, NoteCraftApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
+    let look = |h: &mut Harness<'_, NoteWaraqApp>| -> Value { ask(h, "ui.inspect", json!({})).expect("inspect") };
     let blocks = look(&mut h).pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
     // 300 points wide, holding the sample's three-column table, which is 480 points wide.
     ask(&mut h, "engine.execute", json!({"command": "page.containers", "params": {"path": page.clone(), "boxes": format!("40,20,300,{blocks}")}}))
@@ -14121,18 +14121,18 @@ fn table_cells_are_aligned_from_the_table_tab_and_the_page_keeps_it() {
     ask(&mut h, "ui.open", json!({"path": page})).expect("open");
     settle(&mut h);
 
-    fn into(h: &mut Harness<'_, NoteCraftApp>, word: &str) {
+    fn into(h: &mut Harness<'_, NoteWaraqApp>, word: &str) {
         let cell = h.get_by_label(word).rect().center();
         ask(h, "ui.click", json!({"x": cell.x, "y": cell.y})).expect("into the cell");
         settle(h);
         h.get_by_label("Table").click();
         settle(h);
     }
-    fn kept(h: &mut Harness<'_, NoteCraftApp>, page: &str) -> String {
+    fn kept(h: &mut Harness<'_, NoteWaraqApp>, page: &str) -> String {
         let line = ask(h, "engine.execute", json!({"command": "page.columns", "params": {"path": page}})).expect("layout");
         line.as_str().unwrap_or_default().to_string()
     }
-    let widths = |h: &mut Harness<'_, NoteCraftApp>| h.get_by_label("Name").rect().width() + h.get_by_label("Amount").rect().width();
+    let widths = |h: &mut Harness<'_, NoteWaraqApp>| h.get_by_label("Name").rect().width() + h.get_by_label("Amount").rect().width();
     assert_eq!(kept(&mut h, &page), "", "no cell is aligned to begin with");
     let left = h.get_by_label("12").rect();
     let names = widths(&mut h);
@@ -14192,19 +14192,19 @@ fn table_cells_are_shaded_from_the_table_tab_and_the_page_keeps_it() {
     ask(&mut h, "ui.open", json!({"path": page})).expect("open");
     settle(&mut h);
 
-    fn into(h: &mut Harness<'_, NoteCraftApp>, word: &str) {
+    fn into(h: &mut Harness<'_, NoteWaraqApp>, word: &str) {
         let cell = h.get_by_label(word).rect().center();
         ask(h, "ui.click", json!({"x": cell.x, "y": cell.y})).expect("into the cell");
         settle(h);
         h.get_by_label("Table").click();
         settle(h);
     }
-    fn kept(h: &mut Harness<'_, NoteCraftApp>, page: &str) -> String {
+    fn kept(h: &mut Harness<'_, NoteWaraqApp>, page: &str) -> String {
         let line = ask(h, "engine.execute", json!({"command": "page.columns", "params": {"path": page}})).expect("layout");
         line.as_str().unwrap_or_default().to_string()
     }
     // The colour just left of a cell's words, where the cell's background shows.
-    fn behind(h: &mut Harness<'_, NoteCraftApp>, word: &str) -> [u8; 4] {
+    fn behind(h: &mut Harness<'_, NoteWaraqApp>, word: &str) -> [u8; 4] {
         let at = h.get_by_label(word).rect();
         let image = support::gui::render(h).expect("render");
         let ppp = h.ctx.pixels_per_point();
@@ -14261,7 +14261,7 @@ fn find_tags_lists_tagged_notes_and_goes_to_them() {
     assert!(h.query_all_by_label_contains("is not built yet").next().is_none(), "Find Tags no longer says it is missing");
 
     // It starts in the open page's section, which is not where the checklist is.
-    let lines = |h: &mut Harness<'_, NoteCraftApp>| {
+    let lines = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         v.pointer("/tagsSummary/lines").and_then(Value::as_array).cloned().unwrap_or_default()
     };
@@ -14311,8 +14311,8 @@ fn find_tags_lists_tagged_notes_and_goes_to_them() {
 #[test]
 fn the_open_tags_summary_tracks_the_current_section_without_resetting_its_filter() {
     let (_t, mut app, sample) = sample_app("ui-find-tags-navigation");
-    notecraft_store::page::save_body(&sample.html_page, "<p>Sample section</p>").expect("save");
-    notecraft_store::page::save_body(&sample.md_page, "- [ ] New section task\n\n- [x] Done in new section\n").expect("save");
+    notewaraq_store::page::save_body(&sample.html_page, "<p>Sample section</p>").expect("save");
+    notewaraq_store::page::save_body(&sample.md_page, "- [ ] New section task\n\n- [x] Done in new section\n").expect("save");
     assert_ne!(sample.html_page.parent(), sample.md_page.parent());
     app.open_path(&sample.html_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 900.0));
@@ -14321,7 +14321,7 @@ fn the_open_tags_summary_tracks_the_current_section_without_resetting_its_filter
     settle(&mut h);
     h.get_by_label("Only unchecked To Do items").click();
     settle(&mut h);
-    let summary = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspector")["tagsSummary"].clone();
+    let summary = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspector")["tagsSummary"].clone();
     assert!(summary(&mut h)["lines"].as_array().expect("tags lines").is_empty());
     h.state_mut().open_path(&sample.md_page.to_string_lossy());
     settle(&mut h);
@@ -14334,7 +14334,7 @@ fn the_open_tags_summary_tracks_the_current_section_without_resetting_its_filter
 }
 
 /// The page's sideways scroll bar as `ui.inspect` reports it: the track and the thumb, or `None`.
-fn horizontal_bar(h: &mut Harness<'_, NoteCraftApp>) -> Option<(egui::Rect, egui::Rect)> {
+fn horizontal_bar(h: &mut Harness<'_, NoteWaraqApp>) -> Option<(egui::Rect, egui::Rect)> {
     let v = ask(h, "ui.inspect", json!({})).expect("inspect");
     let rect = |key: &str| {
         let a = v.pointer(&format!("/canvas/{key}")).and_then(Value::as_array)?;
@@ -14344,7 +14344,7 @@ fn horizontal_bar(h: &mut Harness<'_, NoteCraftApp>) -> Option<(egui::Rect, egui
     rect("horizontalBar").zip(rect("horizontalThumb"))
 }
 
-fn view_offset_x(h: &mut Harness<'_, NoteCraftApp>) -> f64 {
+fn view_offset_x(h: &mut Harness<'_, NoteWaraqApp>) -> f64 {
     let v = ask(h, "ui.inspect", json!({})).expect("inspect");
     v.pointer("/canvas/viewOffset/0").and_then(Value::as_f64).expect("horizontal view offset")
 }
@@ -14360,7 +14360,7 @@ fn content_wider_than_the_view_gets_a_horizontal_scroll_bar() {
         let mut h = harness(app, LIGHT);
         settle(&mut h);
         let blocks = ask(&mut h, "ui.inspect", json!({})).expect("inspect").pointer("/page/blocks").and_then(Value::as_u64).unwrap_or(0);
-        let arrange = |h: &mut Harness<'_, NoteCraftApp>, x: u32| {
+        let arrange = |h: &mut Harness<'_, NoteWaraqApp>, x: u32| {
             ask(
                 h,
                 "engine.execute",
@@ -14422,7 +14422,7 @@ fn a_pen_on_the_page_picks_up_the_last_pen_and_typing_puts_it_down() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 1000.0));
     settle(&mut h);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| {
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         (
             v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string(),
@@ -14444,7 +14444,7 @@ fn a_pen_on_the_page_picks_up_the_last_pen_and_typing_puts_it_down() {
     // the words would put the caret there, which is not what this test is about.
     let header_row = h.query_all_by_label_contains("Add emoji to block").next().expect("the header of the box's top block").rect();
     let at = egui::pos2(header_row.center().x + 60.0, header_row.top() + 2.0);
-    let stroke = |h: &mut Harness<'_, NoteCraftApp>, force: Option<f32>| {
+    let stroke = |h: &mut Harness<'_, NoteWaraqApp>, force: Option<f32>| {
         let contact = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force };
         h.input_mut().events.push(contact(egui::TouchPhase::Start, at));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
@@ -14512,13 +14512,13 @@ fn a_trackpad_click_puts_down_the_pen_the_pen_picked_up() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 1000.0));
     settle(&mut h);
-    let pointer = |h: &mut Harness<'_, NoteCraftApp>| {
+    let pointer = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string()
     };
     let at = page_origin(&mut h) + egui::vec2(500.0, 420.0);
     // A pen: a touch that reports a force, with the pointer the platform moves along with it.
-    let pen = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let pen = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         let contact = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force: Some(0.6) };
         h.input_mut().events.push(contact(egui::TouchPhase::Start, at));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
@@ -14544,7 +14544,7 @@ fn a_trackpad_click_puts_down_the_pen_the_pen_picked_up() {
         settle(h);
     };
     // A click with the trackpad: the pointer moves there and presses, and no touch comes with it.
-    let trackpad = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let trackpad = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         h.input_mut().events.push(egui::Event::MouseMoved(egui::vec2(3.0, 1.0)));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
         h.step();
@@ -14599,11 +14599,11 @@ fn the_trackpad_switch_follows_the_shown_page_and_the_rack() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 1000.0));
     settle(&mut h);
-    let pointer = |h: &mut Harness<'_, NoteCraftApp>| {
+    let pointer = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string()
     };
-    let pen = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let pen = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         let contact = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force: Some(0.6) };
         h.input_mut().events.push(contact(egui::TouchPhase::Start, at));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
@@ -14624,7 +14624,7 @@ fn the_trackpad_switch_follows_the_shown_page_and_the_rack() {
         h.step();
         settle(h);
     };
-    let trackpad = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let trackpad = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         h.input_mut().events.push(egui::Event::MouseMoved(egui::vec2(3.0, 1.0)));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
         h.step();
@@ -14670,7 +14670,7 @@ fn the_trackpad_switch_follows_the_shown_page_and_the_rack() {
     assert_eq!(pointer(&mut h), "draw");
     h.get_by_label("Draw").click();
     settle(&mut h);
-    let add = |h: &mut Harness<'_, NoteCraftApp>| {
+    let add = |h: &mut Harness<'_, NoteWaraqApp>| {
         h.get_by_label("Add").click();
         settle(h);
         h.get_by_label("Add Pen").click();
@@ -14688,15 +14688,15 @@ fn an_add_the_full_rack_turns_down_leaves_the_pen_to_the_trackpad() {
     let t = TempDir::new("ui-auto-pen-full-rack");
     let mut s = session(&t);
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let full: Vec<notecraft_ink::rack::Nib> =
-        (0..notecraft_ink::rack::MAX_NIBS).map(|_| notecraft_ink::rack::new_nib(notecraft_ink::Tool::Pen)).collect();
-    s.settings.set("pen_rack", &notecraft_ink::rack::write(&full)).expect("a full rack");
-    let mut app = NoteCraftApp::new(s);
+    let full: Vec<notewaraq_ink::rack::Nib> =
+        (0..notewaraq_ink::rack::MAX_NIBS).map(|_| notewaraq_ink::rack::new_nib(notewaraq_ink::Tool::Pen)).collect();
+    s.settings.set("pen_rack", &notewaraq_ink::rack::write(&full)).expect("a full rack");
+    let mut app = NoteWaraqApp::new(s);
     app.set_redact_paths(true);
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 1000.0));
     settle(&mut h);
-    let pointer = |h: &mut Harness<'_, NoteCraftApp>| {
+    let pointer = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string()
     };
@@ -14777,7 +14777,7 @@ fn page_templates_add_pages_and_keep_this_page_as_one() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 950.0));
     settle(&mut h);
     let before = h.state().body().unwrap_or_default().to_string();
-    let page = |h: &mut Harness<'_, NoteCraftApp>| {
+    let page = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         let path = v.pointer("/page/path").and_then(Value::as_str).unwrap_or_default().to_string();
         let title = v.pointer("/page/title").and_then(Value::as_str).unwrap_or_default().to_string();
@@ -14870,13 +14870,13 @@ fn insert_space_drags_room_into_the_page_and_out_again() {
     .expect("two boxes");
     ask(&mut h, "ui.open", json!({"path": page.clone()})).expect("open");
     settle(&mut h);
-    let boxes = |h: &mut Harness<'_, NoteCraftApp>| {
+    let boxes = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         let y = |i: usize| v.pointer(&format!("/page/containers/{i}/y")).and_then(Value::as_f64).unwrap_or(-1.0);
         (y(0), y(1))
     };
     let tool =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/canvas/insertSpace").and_then(Value::as_bool);
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/canvas/insertSpace").and_then(Value::as_bool);
     assert_eq!(boxes(&mut h), (20.0, 500.0));
     let origin = page_origin(&mut h);
 
@@ -14886,7 +14886,7 @@ fn insert_space_drags_room_into_the_page_and_out_again() {
     h.get_by_label("Pen red").click();
     settle(&mut h);
     drag_by(&mut h, origin + egui::vec2(500.0, 420.0), egui::vec2(80.0, 0.0));
-    let ink_top = |h: &mut Harness<'_, NoteCraftApp>| {
+    let ink_top = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.inspect", json!({})).expect("inspect").pointer("/ink/bounds/1").and_then(Value::as_f64).expect("ink bounds")
     };
     let ink_before = ink_top(&mut h);
@@ -14940,7 +14940,7 @@ fn alt_and_a_number_pick_up_a_pen_and_alt_zero_goes_back_to_typing() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
     settle(&mut h);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| {
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         (v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string(), v.pointer("/ink/nib").and_then(Value::as_u64))
     };
@@ -14981,7 +14981,7 @@ fn alt_and_a_number_pick_up_a_pen_and_alt_zero_goes_back_to_typing() {
 // ---------- phone-width windows (issue #12) ----------
 
 /// A phone held upright: 390 by 800 points, as on a common Android phone.
-fn phone_harness(app: NoteCraftApp) -> Harness<'static, NoteCraftApp> {
+fn phone_harness(app: NoteWaraqApp) -> Harness<'static, NoteWaraqApp> {
     sized_harness(app, LIGHT, egui::vec2(390.0, 800.0))
 }
 
@@ -15028,7 +15028,7 @@ fn a_phone_keeps_everything_between_the_status_bar_and_the_navigation_bar() {
     review(&mut h, "phone_system_bars");
 }
 
-fn panes(h: &mut Harness<'_, NoteCraftApp>) -> Value {
+fn panes(h: &mut Harness<'_, NoteWaraqApp>) -> Value {
     ask(h, "ui.inspect", json!({})).expect("inspect")["panes"].clone()
 }
 
@@ -15142,7 +15142,7 @@ fn the_ruler_lays_a_shaky_stroke_straight_and_moves_without_drawing() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let state = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
+    let state = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect");
     let body = h.state().body().unwrap_or_default().to_string();
     h.get_by_label("Draw").click();
     pump(&mut h);
@@ -15157,7 +15157,7 @@ fn the_ruler_lays_a_shaky_stroke_straight_and_moves_without_drawing() {
 
     // A wobbly line drawn just above the upper edge.
     let origin = page_origin(&mut h);
-    let edge = ry - notecraft_ink::ruler::WIDTH / 2.0;
+    let edge = ry - notewaraq_ink::ruler::WIDTH / 2.0;
     let at = |x: f32, y: f32| origin + egui::vec2(x, y);
     let from = at(rx - 120.0, edge - 5.0);
     ask(&mut h, "ui.press", json!({"x": from.x, "y": from.y})).expect("press");
@@ -15216,7 +15216,7 @@ fn the_ruler_lays_a_shaky_stroke_straight_and_moves_without_drawing() {
     settle(&mut h);
     assert_eq!(state(&mut h)["ink"]["ruler"], Value::Null);
     h.state_mut().save();
-    let saved = notecraft_store::page::load_page(&s.html_page).expect("load").body;
+    let saved = notewaraq_store::page::load_page(&s.html_page).expect("load").body;
     assert!(!saved.to_ascii_lowercase().contains("ruler"), "the ruler is not page content:\n{saved}");
     assert!(h.state().body().unwrap_or_default().len() >= body.len());
 }
@@ -15231,7 +15231,7 @@ fn online_video_puts_a_link_to_the_video_at_the_caret() {
         let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 900.0));
         h.run();
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p>Watch this: </p>" } else { "Watch this: " }).expect("fixture");
+        notewaraq_store::page::save_body(page, if html { "<p>Watch this: </p>" } else { "Watch this: " }).expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -15259,7 +15259,7 @@ fn online_video_puts_a_link_to_the_video_at_the_caret() {
         h.get_by_label("OK").click();
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         let address = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
         let made = if html { format!("href=\"{address}\"") } else { format!("]({address})") };
         assert!(body.contains(&made), "html={html}: a link to the video is in the page:\n{body}");
@@ -15280,7 +15280,7 @@ fn the_immersive_reader_shows_the_page_as_reading_and_changes_nothing() {
     let (_t, app, s) = sample_app("ui-immersive-reader");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 900.0));
     h.run();
-    notecraft_store::page::save_body(&s.md_page, "# Plan\n\nFirst **thing** to read.\n\n- an item\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "# Plan\n\nFirst **thing** to read.\n\n- an item\n").expect("fixture");
     ask(&mut h, "ui.open", json!({"path": s.md_page.to_string_lossy()})).expect("open");
     settle(&mut h);
     let body = h.state().body().unwrap_or_default().to_string();
@@ -15339,7 +15339,7 @@ fn ink_help_opens_the_drawing_page_of_the_welcome_notebook() {
 }
 
 /// Picks up the first pen on the rack, as Alt+1 does.
-fn pick_up_first_pen(h: &mut Harness<'_, NoteCraftApp>) {
+fn pick_up_first_pen(h: &mut Harness<'_, NoteWaraqApp>) {
     let alt = egui::Modifiers { alt: true, ..Default::default() };
     h.input_mut().events.push(egui::Event::Key { key: egui::Key::Num1, physical_key: None, pressed: true, repeat: false, modifiers: alt });
     h.step();
@@ -15347,7 +15347,7 @@ fn pick_up_first_pen(h: &mut Harness<'_, NoteCraftApp>) {
 }
 
 /// Draws one stroke through `points`, in page points from the page's origin.
-fn draw_through(h: &mut Harness<'_, NoteCraftApp>, points: &[(f32, f32)]) {
+fn draw_through(h: &mut Harness<'_, NoteWaraqApp>, points: &[(f32, f32)]) {
     let origin = page_origin(h);
     let at = |p: &(f32, f32)| origin + egui::vec2(p.0, p.1);
     let Some(first) = points.first() else { return };
@@ -15365,7 +15365,7 @@ fn draw_through(h: &mut Harness<'_, NoteCraftApp>, points: &[(f32, f32)]) {
 }
 
 /// The readings of the newest stroke, as `ui.inspect` reports them.
-fn last_stroke(h: &mut Harness<'_, NoteCraftApp>) -> Vec<(f32, f32)> {
+fn last_stroke(h: &mut Harness<'_, NoteWaraqApp>) -> Vec<(f32, f32)> {
     let v = ask(h, "ui.inspect", json!({})).expect("inspect");
     v["ink"]["lastStroke"]
         .as_array()
@@ -15393,7 +15393,7 @@ fn automatic_shapes_redraws_a_hand_drawn_box_and_undo_brings_it_back() {
     assert_eq!(ask(&mut h, "ui.inspect", json!({})).expect("inspect")["ink"]["autoShapes"], json!(true));
     assert_eq!(h.state().session().settings.get("auto_shapes").as_deref(), Some("true"), "the choice is kept");
     pick_up_first_pen(&mut h);
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64().unwrap_or(0);
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["strokes"].as_u64().unwrap_or(0);
     let before = strokes(&mut h);
 
     // A wobbly box, corner to corner.
@@ -15460,7 +15460,7 @@ fn ink_replay_plays_the_strokes_in_order_and_changes_nothing() {
     draw_through(&mut h, &[(200.0, 420.0), (260.0, 430.0), (320.0, 420.0)]);
     let ink_file = s.html_page.join("ink.svg");
     let saved = std::fs::read_to_string(&ink_file).expect("ink saved");
-    let replay = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["replay"].clone();
+    let replay = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["replay"].clone();
 
     h.get_by_label("Ink Replay").click();
     settle(&mut h);
@@ -15515,7 +15515,7 @@ fn tabs_layout_shows_sections_as_tabs_and_opens_them() {
     assert_eq!(h.state().session().settings.get("tabs_layout").as_deref(), Some("true"));
     review(&mut h, "tabs_layout");
     let page =
-        |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["path"].as_str().unwrap_or("").to_string();
+        |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["path"].as_str().unwrap_or("").to_string();
     assert!(page(&mut h).ends_with("projects/project-x") || page(&mut h).contains("project"), "{}", page(&mut h));
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "Ideas").last().expect("an Ideas tab").click();
     settle(&mut h);
@@ -15536,7 +15536,7 @@ fn font_colour_and_highlight_colour_the_selected_words_in_both_formats() {
         let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 900.0));
         h.run();
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p>colour these words</p>" } else { "colour these words" }).expect("fixture");
+        notewaraq_store::page::save_body(page, if html { "<p>colour these words</p>" } else { "colour these words" }).expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -15567,11 +15567,11 @@ fn font_colour_and_highlight_colour_the_selected_words_in_both_formats() {
         settle(&mut h);
         review(&mut h, &format!("highlight_after_pick_{html}"));
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         assert!(body.contains("color: #c00000") && body.contains("background-color: #ffff00"), "html={html}: both colours saved:\n{body}");
         assert!(body.contains("these"), "html={html}:\n{body}");
-        let blocks = notecraft_formats::markdown::parse(&if html { notecraft_formats::html::to_markdown(&body) } else { body.clone() });
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("html={html}: a paragraph") };
+        let blocks = notewaraq_formats::markdown::parse(&if html { notewaraq_formats::html::to_markdown(&body) } else { body.clone() });
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("html={html}: a paragraph") };
         let coloured: String = spans.iter().filter(|s| s.colour.as_deref() == Some("#c00000")).map(|s| s.text.as_str()).collect();
         assert_eq!(coloured, "these", "html={html}: only the picked word");
         assert!(spans.iter().filter(|s| s.colour.is_some()).all(|s| s.highlight.as_deref() == Some("#ffff00")));
@@ -15621,7 +15621,7 @@ fn window_capture_shortcuts_queue_independent_views_and_quick_notes_persist() {
         child.set_body("<p>captured in child</p>");
         child.save();
         assert!(!child.is_dirty());
-        assert!(notecraft_store::page::load_page(&requests[0].path).expect("reopen").body.contains("captured in child"));
+        assert!(notewaraq_store::page::load_page(&requests[0].path).expect("reopen").body.contains("captured in child"));
         child.open_path(&sample.md_page.to_string_lossy());
         assert_eq!(h.state().current_page(), Some(sample.html_page.as_path()));
         drop(child);
@@ -15636,7 +15636,7 @@ fn window_capture_keeps_conflicting_unsaved_edits_as_a_separate_page() {
         let page = if html { &sample.html_page } else { &sample.md_page };
         first.open_path(&page.to_string_lossy());
         let mut second =
-            first.child_window(&notecraft_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
+            first.child_window(&notewaraq_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
         first.set_body(if html { "<p>first view</p>" } else { "first view\n" });
         second.set_body(if html { "<p>second view</p>" } else { "second view\n" });
         first.save();
@@ -15644,11 +15644,11 @@ fn window_capture_keeps_conflicting_unsaved_edits_as_a_separate_page() {
         assert!(second.has_page_conflict());
         assert!(second.is_dirty());
         assert!(second.body().expect("input kept").contains("second view"));
-        assert!(notecraft_store::page::load_page(page).expect("newer").body.contains("first view"));
+        assert!(notewaraq_store::page::load_page(page).expect("newer").body.contains("first view"));
         let copy = second.keep_conflicted_copy().expect("keep copy");
         assert_ne!(&copy, page);
-        assert!(notecraft_store::page::load_page(&copy).expect("copy").body.contains("second view"));
-        assert!(notecraft_store::page::load_page(page).expect("original").body.contains("first view"));
+        assert!(notewaraq_store::page::load_page(&copy).expect("copy").body.contains("second view"));
+        assert!(notewaraq_store::page::load_page(page).expect("original").body.contains("first view"));
         assert!(!second.has_page_conflict());
         assert!(!second.is_dirty());
     }
@@ -15659,7 +15659,7 @@ fn window_capture_clean_view_reloads_changes_and_missing_pages_keep_unsaved_inpu
     let (_t, mut first, sample) = sample_app("window-reload");
     first.open_path(&sample.html_page.to_string_lossy());
     let mut second =
-        first.child_window(&notecraft_ui_egui::windows::Request { path: sample.html_page.clone(), quick: false, docked: false }).expect("second");
+        first.child_window(&notewaraq_ui_egui::windows::Request { path: sample.html_page.clone(), quick: false, docked: false }).expect("second");
     first.set_body("<p>new shared words</p>");
     first.save();
     second.check_page_changes();
@@ -15677,11 +15677,11 @@ fn window_capture_clean_view_reloads_changes_and_missing_pages_keep_unsaved_inpu
 /// A second view of a page whose words, and ink or title, were edited when the page was changed
 /// on disk. Returns it in a harness, with the page in conflict. The edited title still has the
 /// keyboard, so it is not saved yet.
-fn conflicted_second_view(name: &str, ink: bool, title: bool) -> (TempDir, Harness<'static, NoteCraftApp>, Sample) {
+fn conflicted_second_view(name: &str, ink: bool, title: bool) -> (TempDir, Harness<'static, NoteWaraqApp>, Sample) {
     let (t, mut first, sample) = sample_app(name);
     let page = sample.html_page.clone();
     first.open_path(&page.to_string_lossy());
-    let second = first.child_window(&notecraft_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
+    let second = first.child_window(&notewaraq_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
     drop(first);
     let mut h = sized_harness(second, LIGHT, egui::vec2(1500.0, 900.0));
     settle(&mut h);
@@ -15710,7 +15710,7 @@ fn conflicted_second_view(name: &str, ink: bool, title: bool) -> (TempDir, Harne
         ask(&mut h, "ui.release", json!({"x": body.min.x + 220.0, "y": y})).expect("up");
         pump(&mut h);
     }
-    notecraft_store::page::save_body(&page, "<p>words saved elsewhere</p>").expect("a change from elsewhere");
+    notewaraq_store::page::save_body(&page, "<p>words saved elsewhere</p>").expect("a change from elsewhere");
     h.state_mut().save();
     assert!(h.state().has_page_conflict());
     assert!(h.state().is_dirty());
@@ -15730,19 +15730,19 @@ fn keep_a_copy_opens_the_copy_with_its_ink_and_title_and_leaves_the_page_alone()
         assert_eq!(h.state().current_page(), Some(copy.as_path()), "the copy is the page shown (ink {ink}, title {title})");
         assert!(!h.state().has_page_conflict());
         assert!(!h.state().is_dirty());
-        assert!(notecraft_store::page::load_page(&copy).expect("copy").body.contains("second view words"));
+        assert!(notewaraq_store::page::load_page(&copy).expect("copy").body.contains("second view words"));
         if ink {
             assert!(copy.join("ink.svg").exists(), "the ink went with the copy");
         }
         if title {
-            assert_eq!(notecraft_store::tree::read_node(&copy).expect("copy").title, "Title edited in the second view");
+            assert_eq!(notewaraq_store::tree::read_node(&copy).expect("copy").title, "Title edited in the second view");
         }
         for _ in 0..10 {
             settle(&mut h);
         }
         assert!(!page.join("ink.svg").exists(), "nothing of the second view is written into the original later");
-        assert_eq!(notecraft_store::page::load_page(&page).expect("original").body, "<p>words saved elsewhere</p>");
-        assert_ne!(notecraft_store::tree::read_node(&page).expect("original").title, "Title edited in the second view");
+        assert_eq!(notewaraq_store::page::load_page(&page).expect("original").body, "<p>words saved elsewhere</p>");
+        assert_ne!(notewaraq_store::tree::read_node(&page).expect("original").title, "Title edited in the second view");
     }
 }
 
@@ -15755,7 +15755,7 @@ fn reload_after_a_conflict_drops_an_edited_title_and_lets_the_page_be_left() {
     assert!(!h.state().has_page_conflict());
     assert!(!h.state().is_dirty(), "the reloaded page has nothing unsaved");
     assert!(h.state().body().expect("reloaded").contains("words saved elsewhere"));
-    assert_ne!(notecraft_store::tree::read_node(&page).expect("page").title, "Title edited in the second view");
+    assert_ne!(notewaraq_store::tree::read_node(&page).expect("page").title, "Title edited in the second view");
     ask(&mut h, "ui.open", json!({"path": sample.md_page.to_string_lossy()})).expect("open another page");
     assert_eq!(h.state().current_page(), Some(sample.md_page.as_path()), "the page can be left");
 }
@@ -15768,7 +15768,7 @@ fn window_capture_refreshed_caret_uses_the_new_pages_formatting() {
         first.open_path(&page.to_string_lossy());
         first.set_body(if html { "<p>seed</p>" } else { "seed\n" });
         first.save();
-        let second = first.child_window(&notecraft_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
+        let second = first.child_window(&notewaraq_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second");
         let mut h = sized_harness(second, LIGHT, egui::vec2(1500.0, 900.0));
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block":0})).expect("caret");
@@ -15780,9 +15780,9 @@ fn window_capture_refreshed_caret_uses_the_new_pages_formatting() {
         assert!(!h.state().has_page_conflict());
         ask(&mut h, "ui.text", json!({"text":"!"})).expect("continue typing after refresh");
         h.state_mut().save();
-        let loaded = notecraft_store::page::load_page(page).expect("saved page");
-        let blocks = notecraft_formats::boxes::read(loaded.format, &loaded.body).0;
-        let notecraft_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph") };
+        let loaded = notewaraq_store::page::load_page(page).expect("saved page");
+        let blocks = notewaraq_formats::boxes::read(loaded.format, &loaded.body).0;
+        let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[0] else { panic!("paragraph") };
         assert!(spans.iter().any(|span| span.bold && span.text.contains("seedx")), "typing after refresh must retain the peer's formatting");
     }
 }
@@ -15790,8 +15790,8 @@ fn window_capture_refreshed_caret_uses_the_new_pages_formatting() {
 #[test]
 fn window_capture_stale_ink_cannot_replace_another_views_drawing() {
     let t = TempDir::new("window-ink-conflict");
-    let mut first = notecraft_ui_egui::inkpad::Pad::of_page(t.path());
-    let mut second = notecraft_ui_egui::inkpad::Pad::of_page(t.path());
+    let mut first = notewaraq_ui_egui::inkpad::Pad::of_page(t.path());
+    let mut second = notewaraq_ui_egui::inkpad::Pad::of_page(t.path());
     let drawing = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/demo/DemoNotebook/html");
     fn find_ink(dir: &std::path::Path) -> Option<PathBuf> {
         for entry in std::fs::read_dir(dir).ok()?.flatten() {
@@ -15807,7 +15807,7 @@ fn window_capture_stale_ink_cannot_replace_another_views_drawing() {
         None
     }
     let ink = std::fs::read_to_string(find_ink(&drawing).expect("real ink fixture")).expect("ink");
-    first.drawing = notecraft_ink::svg::read(&ink).expect("drawing").0;
+    first.drawing = notewaraq_ink::svg::read(&ink).expect("drawing").0;
     first.dirty = true;
     first.save().expect("first view");
     let before = std::fs::read(t.path().join("ink.svg")).expect("saved ink");
@@ -15832,7 +15832,7 @@ fn window_capture_saves_the_focused_title_before_a_window_transition() {
     ask(&mut h, "ui.text", json!({"text":"A retained window title"})).expect("title text");
     pump(&mut h);
     h.state_mut().save();
-    assert_eq!(notecraft_store::tree::read_node(&sample.html_page).expect("saved title").title, "A retained window title");
+    assert_eq!(notewaraq_store::tree::read_node(&sample.html_page).expect("saved title").title, "A retained window title");
     assert!(!h.state().is_dirty());
 }
 
@@ -15840,17 +15840,17 @@ fn window_capture_saves_the_focused_title_before_a_window_transition() {
 fn window_capture_queued_autosave_refuses_newer_disk_content() {
     let (_t, app, sample) = sample_app("window-queued-conflict");
     let page = &sample.html_page;
-    let original = notecraft_store::page::load_page(page).expect("load").body;
-    let writer = notecraft_store::coordination::writer(app.session().root()).expect("root writer");
+    let original = notewaraq_store::page::load_page(page).expect("load").body;
+    let writer = notewaraq_store::coordination::writer(app.session().root()).expect("root writer");
     let guard = writer.lock().expect("pause controller writes");
-    let mut saver = notecraft_ui_egui::saver::Saver::default();
+    let mut saver = notewaraq_ui_egui::saver::Saver::default();
     assert!(saver.submit_checked(app.session().root(), page, "<p>queued older words</p>", &original));
-    notecraft_store::page::save_body(page, "<p>new external words</p>").expect("external write");
+    notewaraq_store::page::save_body(page, "<p>new external words</p>").expect("external write");
     drop(guard);
     let results = saver.wait();
     assert_eq!(results.len(), 1);
     assert!(results[0].result.is_err());
-    assert!(notecraft_store::page::load_page(page).expect("kept").body.contains("new external words"));
+    assert!(notewaraq_store::page::load_page(page).expect("kept").body.contains("new external words"));
     drop(app);
 }
 
@@ -15858,13 +15858,13 @@ fn window_capture_queued_autosave_refuses_newer_disk_content() {
 fn window_capture_metadata_commands_and_background_body_saves_keep_both_edits() {
     let (_t, mut app, sample) = sample_app("window-metadata-save");
     let page = sample.md_page;
-    notecraft_store::page::save_body(&page, "seed words\n").expect("body without a matching title heading");
-    let original = notecraft_store::page::load_page(&page).expect("load").body;
-    let mut saver = notecraft_ui_egui::saver::Saver::default();
+    notewaraq_store::page::save_body(&page, "seed words\n").expect("body without a matching title heading");
+    let original = notewaraq_store::page::load_page(&page).expect("load").body;
+    let mut saver = notewaraq_ui_egui::saver::Saver::default();
     assert!(saver.submit_checked(app.session().root(), &page, "background words\n", &original));
     app.session_mut().run("node.title", &params(&[("path", &page.to_string_lossy()), ("title", "Retained title")])).expect("metadata command");
     assert!(saver.wait().iter().all(|r| r.result.is_ok()));
-    let saved = notecraft_store::page::load_page(&page).expect("page");
+    let saved = notewaraq_store::page::load_page(&page).expect("page");
     assert_eq!(saved.title, "Retained title");
     assert!(saved.body.contains("background words"));
 }
@@ -15907,19 +15907,19 @@ fn a_name_kept_in_account_marks_saves_and_find_by_author_lists_them() {
         pump(&mut h);
         h.state_mut().save_page_now();
         settle(&mut h);
-        let who = notecraft_store::authors::of(&page);
+        let who = notewaraq_store::authors::of(&page);
         assert_eq!(who.names, ["Ada Lovelace"], "html={html}: the save noted the name");
         assert_eq!(who.last.as_deref(), Some("Ada Lovelace"));
         assert!(h.query_by_label("Changed by Ada Lovelace").is_some(), "html={html}: shown under the title");
         let other = if html { s.md_page.clone() } else { s.html_page.clone() };
-        assert!(notecraft_store::authors::of(&other).unknown(), "html={html}: a page not changed keeps no name");
+        assert!(notewaraq_store::authors::of(&other).unknown(), "html={html}: a page not changed keeps no name");
 
         h.get_by_label("History").click();
         settle(&mut h);
         h.get_by_label("Hide Authors").click();
         settle(&mut h);
         assert!(h.query_by_label("Changed by Ada Lovelace").is_none(), "html={html}: hidden");
-        assert_eq!(notecraft_store::authors::of(&page).names, ["Ada Lovelace"], "html={html}: hiding keeps the names in the page");
+        assert_eq!(notewaraq_store::authors::of(&page).names, ["Ada Lovelace"], "html={html}: hiding keeps the names in the page");
 
         h.get_by_label("Find by Author").click();
         settle(&mut h);
@@ -15928,7 +15928,7 @@ fn a_name_kept_in_account_marks_saves_and_find_by_author_lists_them() {
         assert!(h.query_all_by_label_contains("Unknown author").count() > 0, "html={html}: the rest are unknown");
         h.get_by_role_and_label(egui::accesskit::Role::Link, "Ada Lovelace (1)").click();
         settle(&mut h);
-        let title = notecraft_store::tree::read_node(&page).expect("node").title;
+        let title = notewaraq_store::tree::read_node(&page).expect("node").title;
         h.get_by_role_and_label(egui::accesskit::Role::Link, &title).click();
         settle(&mut h);
         let open = ask(&mut h, "ui.inspect", json!({})).expect("inspect")["page"]["title"].clone();
@@ -15940,7 +15940,7 @@ fn a_name_kept_in_account_marks_saves_and_find_by_author_lists_them() {
         pump(&mut h);
         h.state_mut().save_page_now();
         settle(&mut h);
-        assert_eq!(notecraft_store::authors::of(&page).names, ["Ada Lovelace"], "html={html}");
+        assert_eq!(notewaraq_store::authors::of(&page).names, ["Ada Lovelace"], "html={html}");
     }
 }
 
@@ -15966,12 +15966,12 @@ fn a_sticker_from_the_gallery_goes_on_the_page_as_a_picture_it_owns() {
         assert!(h.query_by_label("Heart sticker").is_some(), "html={html}: each sticker is named");
         h.get_by_label("Star sticker").click();
         settle(&mut h);
-        let images = |h: &Harness<'_, NoteCraftApp>| {
+        let images = |h: &Harness<'_, NoteWaraqApp>| {
             h.state()
                 .editor_blocks()
                 .into_iter()
                 .filter_map(|b| match b {
-                    notecraft_formats::Block::Image { src, alt, .. } => Some((src, alt)),
+                    notewaraq_formats::Block::Image { src, alt, .. } => Some((src, alt)),
                     _ => None,
                 })
                 .collect::<Vec<_>>()
@@ -16001,7 +16001,7 @@ fn a_sticker_from_the_gallery_goes_on_the_page_as_a_picture_it_owns() {
 fn meeting_details_from_a_calendar_file_go_on_the_page_as_lines() {
     use egui_kittest::kittest::Queryable as _;
     let (t, app, s) = sample_app("ui-meeting-details");
-    let today = notecraft_model::time::iso_now()[..10].replace('-', "");
+    let today = notewaraq_model::time::iso_now()[..10].replace('-', "");
     let ics = t.path().join("work.ics");
     let text = format!(
         "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Budget review\r\nDTSTART:{today}T150000Z\r\nDTEND:{today}T160000Z\r\nLOCATION:Room 4\r\nATTENDEE;CN=Ada:mailto:ada@example.org\r\nDESCRIPTION:Numbers\\nPlans\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
@@ -16030,7 +16030,7 @@ fn meeting_details_from_a_calendar_file_go_on_the_page_as_lines() {
     assert!(h.query_by_label("Where: Room 4").is_some(), "what will go on the page is shown first");
     h.get_by_label("Insert details").click();
     settle(&mut h);
-    let lines: Vec<String> = h.state().editor_blocks().iter().map(notecraft_ui_egui::meeting::plain_text).collect();
+    let lines: Vec<String> = h.state().editor_blocks().iter().map(notewaraq_ui_egui::meeting::plain_text).collect();
     let at = lines.iter().position(|l| l == "Budget review").expect("the title is on the page");
     assert!(lines[at + 1].starts_with("When: ") && lines[at + 1].ends_with("15:00 to 16:00"), "{lines:?}");
     assert_eq!(&lines[at + 2..at + 7], ["Where: Room 4", "Participants: Ada", "Agenda", "Numbers", "Plans"]);
@@ -16039,7 +16039,7 @@ fn meeting_details_from_a_calendar_file_go_on_the_page_as_lines() {
 }
 
 /// Steps a few frames and gives every window command the app sent in them, as text.
-fn steps_with_commands(h: &mut Harness<'_, NoteCraftApp>) -> Vec<String> {
+fn steps_with_commands(h: &mut Harness<'_, NoteWaraqApp>) -> Vec<String> {
     let mut out = Vec::new();
     for _ in 0..4 {
         h.step();
@@ -16104,15 +16104,15 @@ fn a_merged_cell_is_drawn_across_its_columns_without_a_line_through_it() {
         } else {
             "Alpha\n\n| A | B | C |\n|---|---|---|\n| merged words |  | z |\n"
         };
-        notecraft_store::page::save_body(&page, body).expect("fixture");
+        notewaraq_store::page::save_body(&page, body).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 800.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let table = h.state().editor_blocks().iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
+        let table = h.state().editor_blocks().iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
         let other = if html { s.md_page.clone() } else { s.html_page.clone() };
         h.state_mut().open_path(&other.to_string_lossy());
         settle(&mut h);
-        notecraft_store::page::set_table_columns(&page, &notecraft_model::tablecols::parse(&format!("{table}:120,120,120; {table}+1.0=1x2")))
+        notewaraq_store::page::set_table_columns(&page, &notewaraq_model::tablecols::parse(&format!("{table}:120,120,120; {table}+1.0=1x2")))
             .expect("layout");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -16132,13 +16132,13 @@ fn a_merged_cell_is_drawn_across_its_columns_without_a_line_through_it() {
 /// "Arabic" rather than by scrolling to it.
 #[test]
 fn typing_a_script_name_lists_its_fonts() {
-    let Ok(catalog) = notecraft_ui_egui::fonts::system_catalog() else { return };
+    let Ok(catalog) = notewaraq_ui_egui::fonts::system_catalog() else { return };
     let Some(name) = catalog
         .families()
         .iter()
         .find(|n| {
-            notecraft_formats::markdown::valid_font_family(n)
-                && catalog.scripts(n).contains(&notecraft_ui_egui::font_picker::Script::Arabic)
+            notewaraq_formats::markdown::valid_font_family(n)
+                && catalog.scripts(n).contains(&notewaraq_ui_egui::font_picker::Script::Arabic)
                 && !n.to_lowercase().contains("arabic")
         })
         .cloned()
@@ -16167,7 +16167,7 @@ fn notebooks_sections_and_pages_are_dragged_where_they_go() {
     let (_t, app, s) = sample_app("ui-nav-drag");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
     settle(&mut h);
-    let run = |h: &mut Harness<'_, NoteCraftApp>, command: &str, p: Value| -> String {
+    let run = |h: &mut Harness<'_, NoteWaraqApp>, command: &str, p: Value| -> String {
         ask(h, "engine.execute", json!({"command": command, "params": p})).expect(command).as_str().expect("a path").to_string()
     };
     let root = s.notebook.parent().expect("the notebooks folder").to_path_buf();
@@ -16178,20 +16178,20 @@ fn notebooks_sections_and_pages_are_dragged_where_they_go() {
         ["Alpha", "Beta", "Gamma"].iter().map(|t| run(&mut h, "node.create", json!({"parent": lectures, "kind": "page", "title": t}))).collect();
     ask(&mut h, "ui.open", json!({"path": pages[0]})).expect("open Alpha");
     settle(&mut h);
-    let titles = |h: &Harness<'_, NoteCraftApp>, parent: &str| -> Vec<String> {
-        fn find<'a>(nodes: &'a [notecraft_store::tree::Node], p: &std::path::Path) -> Option<&'a notecraft_store::tree::Node> {
+    let titles = |h: &Harness<'_, NoteWaraqApp>, parent: &str| -> Vec<String> {
+        fn find<'a>(nodes: &'a [notewaraq_store::tree::Node], p: &std::path::Path) -> Option<&'a notewaraq_store::tree::Node> {
             nodes.iter().find_map(|n| if n.path == p { Some(n) } else { find(&n.children, p) })
         }
         let p = std::fs::canonicalize(parent).unwrap_or_else(|_| PathBuf::from(parent));
         find(h.state().session().tree(), &p)
-            .map(|n| n.children.iter().filter(|c| c.info.kind == notecraft_model::NodeKind::Page).map(|c| c.info.title.clone()).collect())
+            .map(|n| n.children.iter().filter(|c| c.info.kind == notewaraq_model::NodeKind::Page).map(|c| c.info.title.clone()).collect())
             .unwrap_or_default()
     };
     // The rows a title names, last first: the pages column is drawn after the organisers.
-    let row = |h: &Harness<'_, NoteCraftApp>, title: &str| -> egui::Rect {
+    let row = |h: &Harness<'_, NoteWaraqApp>, title: &str| -> egui::Rect {
         h.get_all_by_label(title).last().unwrap_or_else(|| panic!("a row for {title}")).rect()
     };
-    let drag = |h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, to: egui::Pos2, escape: bool| {
+    let drag = |h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, to: egui::Pos2, escape: bool| {
         ask(h, "ui.press", json!({"x": from.x, "y": from.y})).expect("press");
         pump(h);
         for step in 1..=8 {
@@ -16232,7 +16232,7 @@ fn notebooks_sections_and_pages_are_dragged_where_they_go() {
     assert_eq!(titles(&h, &lectures), ["Alpha"]);
 
     // Sections among sections: Old lectures dragged above Lectures.
-    let sections = |h: &Harness<'_, NoteCraftApp>| {
+    let sections = |h: &Harness<'_, NoteWaraqApp>| {
         let c = std::fs::canonicalize(&course).expect("course");
         h.state()
             .session()
@@ -16248,7 +16248,7 @@ fn notebooks_sections_and_pages_are_dragged_where_they_go() {
     assert_eq!(sections(&h), ["New Section 1", "Old lectures", "Lectures"], "the section went above");
 
     // The notebooks: Course dragged above the sample notebook goes first, and stays first.
-    let notebooks = |h: &Harness<'_, NoteCraftApp>| h.state().session().tree().iter().map(|n| n.info.title.clone()).collect::<Vec<_>>();
+    let notebooks = |h: &Harness<'_, NoteWaraqApp>| h.state().session().tree().iter().map(|n| n.info.title.clone()).collect::<Vec<_>>();
     let first = notebooks(&h)[0].clone();
     assert_ne!(first, "Course");
     let (course_row, first_row) =
@@ -16270,7 +16270,7 @@ fn notebooks_sections_and_pages_are_dragged_where_they_go() {
 fn the_font_list_stays_inside_its_popup_in_the_app() {
     let (_t, app, s) = sample_app("ui-font-list-inside");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1280.0, 760.0));
-    notecraft_store::page::save_body(
+    notewaraq_store::page::save_body(
         &s.md_page,
         "Format ideas
 
@@ -16298,13 +16298,13 @@ A short page.",
 // ---------- UI polish: issues #365 to #384 ----------
 
 /// Whether a control reports itself as on (egui reports a selected button as toggled).
-fn is_on(h: &Harness<'_, NoteCraftApp>, label: &str) -> Option<bool> {
+fn is_on(h: &Harness<'_, NoteWaraqApp>, label: &str) -> Option<bool> {
     use egui_kittest::kittest::NodeT as _;
     h.get_by_label(label).accesskit_node().toggled().map(|t| t == egui::accesskit::Toggled::True)
 }
 
 fn pages_in(section: &std::path::Path) -> usize {
-    notecraft_store::tree::load_tree(section).map_or(0, |n| n.children.iter().filter(|c| c.info.kind == notecraft_model::NodeKind::Page).count())
+    notewaraq_store::tree::load_tree(section).map_or(0, |n| n.children.iter().filter(|c| c.info.kind == notewaraq_model::NodeKind::Page).count())
 }
 
 /// Issue #366: Add page is one full-width row across the page list, about 32 points tall, and
@@ -16363,7 +16363,7 @@ fn the_recycle_bin_selects_restores_and_guards_permanent_deletion() {
         assert_eq!(h.query_all_by_label("Back to notes").count(), 1, "the workspace has a way back");
         let heard = h.get_by_label_contains("Project X, Page, Deleted").accesskit_node().label().unwrap_or_default();
         assert!(heard.ends_with("from Work > Projects"), "the row is heard with its kind, time and place: {heard}");
-        let row_on = |h: &Harness<'_, NoteCraftApp>| {
+        let row_on = |h: &Harness<'_, NoteWaraqApp>| {
             h.get_by_label_contains("Project X, Page").accesskit_node().toggled().map(|t| t == egui::accesskit::Toggled::True)
         };
         assert_eq!(row_on(&h), Some(true), "the only item starts selected");
@@ -16397,7 +16397,7 @@ fn the_delete_confirmation_names_what_happens_and_escape_cancels_it() {
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     let section = s.md_page.parent().expect("section").to_path_buf();
-    let title = notecraft_store::tree::read_node(&section).expect("section").title;
+    let title = notewaraq_store::tree::read_node(&section).expect("section").title;
     h.get_all_by_label(&title).next().expect("section row").click_secondary();
     settle(&mut h);
     h.get_by_label("Delete...").click();
@@ -16570,7 +16570,7 @@ fn view_page_setup_rows_show_and_change_their_values() {
     settle(&mut h);
     h.get_by_label("View").click();
     settle(&mut h);
-    let value = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).accesskit_node().value();
+    let value = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).accesskit_node().value();
     assert_eq!(value(&h, "Page colour").as_deref(), Some("No colour"));
     assert_eq!(value(&h, "Rule lines").as_deref(), Some("None"));
     assert_eq!(value(&h, "Paper size").as_deref(), Some("Auto"));
@@ -16608,10 +16608,10 @@ fn view_zoom_cluster_and_full_page_follow_the_page() {
     settle(&mut h);
     h.get_by_label("View").click();
     settle(&mut h);
-    let shown = |h: &Harness<'_, NoteCraftApp>| h.get_by_label("Zoom level").accesskit_node().value();
+    let shown = |h: &Harness<'_, NoteWaraqApp>| h.get_by_label("Zoom level").accesskit_node().value();
     assert_eq!(shown(&h).as_deref(), Some("100%"));
     // Zoom Out, the percentage and Zoom In read left to right, in that order.
-    let x = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).rect().center().x;
+    let x = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).rect().center().x;
     assert!(x(&h, "Zoom Out") < x(&h, "Zoom level") && x(&h, "Zoom level") < x(&h, "Zoom In"), "Zoom Out, the zoom now, Zoom In");
     h.get_by_label("Zoom In").click();
     settle(&mut h);
@@ -16677,12 +16677,12 @@ fn view_paper_and_zoom_are_reachable_by_keyboard_when_narrow_and_long() {
     let mut s = session(&t);
     s.settings.set("ui_language", "en-XA").expect("pseudo-locale");
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut h = sized_harness(NoteCraftApp::new(s), LIGHT, egui::vec2(1000.0, 820.0));
+    let mut h = sized_harness(NoteWaraqApp::new(s), LIGHT, egui::vec2(1000.0, 820.0));
     h.state_mut().open_path(&sample.md_page.to_string_lossy());
     settle(&mut h);
     h.get_by_label("$$$View@@@").click();
     settle(&mut h);
-    let focused = |h: &Harness<'_, NoteCraftApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
+    let focused = |h: &Harness<'_, NoteWaraqApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
     for target in ["$$$Paper size@@@", "$$$Zoom level@@@"] {
         h.get_by_label_contains("Normal").focus();
         settle(&mut h);
@@ -16711,7 +16711,7 @@ fn view_paper_and_zoom_are_reachable_by_keyboard_when_narrow_and_long() {
 fn view_shows_a_page_s_own_paper_and_its_keys_wait_for_customize_tags() {
     use egui_kittest::kittest::NodeT as _;
     let (_t, app, s) = sample_app("ui-view-own-paper");
-    notecraft_store::page::set_appearance(&s.md_page, Some("college"), None).expect("the page's own paper");
+    notewaraq_store::page::set_appearance(&s.md_page, Some("college"), None).expect("the page's own paper");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 800.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -16824,7 +16824,7 @@ fn deleting_a_tool_asks_first_and_its_properties_open_from_the_keyboard() {
     settle(&mut h);
     h.get_by_label("Pen blue").click();
     settle(&mut h);
-    let count = |h: &mut Harness<'_, NoteCraftApp>| {
+    let count = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.inspect", json!({})).expect("inspect")["ink"]["rack"].as_str().unwrap_or_default().split('|').count()
     };
     let before = count(&mut h);
@@ -16859,7 +16859,7 @@ fn the_pressure_control_names_its_state_and_explains_it_on_request() {
     let t = TempDir::new("ui-pressure-control");
     let mut s = pressure_session(&t);
     let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(s);
+    let mut app = NoteWaraqApp::new(s);
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 820.0));
     settle(&mut h);
@@ -16895,14 +16895,14 @@ fn insert_table_grid_answers_the_keyboard_and_keeps_its_readout() {
     use egui_kittest::kittest::NodeT as _;
     let (_t, app, s) = sample_app("ui-insert-table-keys");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 820.0));
-    notecraft_store::page::save_body(&s.md_page, "Before the table\n").expect("page");
+    notewaraq_store::page::save_body(&s.md_page, "Before the table\n").expect("page");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
     settle(&mut h);
     h.get_by_label("Insert").click();
     settle(&mut h);
-    let focused = |h: &Harness<'_, NoteCraftApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
+    let focused = |h: &Harness<'_, NoteWaraqApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
     // Escape from the grid returns to the Table button.
     h.get_by_label("Table").focus();
     h.step();
@@ -16955,11 +16955,11 @@ fn insert_time_stamps_are_one_stack_and_reachable_when_narrow() {
     settle(&mut h);
     h.get_by_label("Insert").click();
     settle(&mut h);
-    let x = |h: &Harness<'_, NoteCraftApp>, label: &str| h.get_by_label(label).rect();
+    let x = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.get_by_label(label).rect();
     let (date, time, both) = (x(&h, "Date"), x(&h, "Time"), x(&h, "Date & Time"));
     assert!((date.min.x - time.min.x).abs() < 1.0 && (time.min.x - both.min.x).abs() < 1.0, "one column: {date:?} {time:?} {both:?}");
     assert!(date.max.y <= time.min.y && time.max.y <= both.min.y, "stacked in order");
-    let focused = |h: &Harness<'_, NoteCraftApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
+    let focused = |h: &Harness<'_, NoteWaraqApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
     h.get_by_label("Insert Space").focus();
     h.step();
     let mut seen = std::collections::BTreeSet::new();
@@ -16988,9 +16988,9 @@ fn a_row_menu_opens_from_the_keyboard_at_its_row_and_escape_returns() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1200.0, 760.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let row = h.get_all_by_label(&title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
-    let focused = |h: &Harness<'_, NoteCraftApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
+    let focused = |h: &Harness<'_, NoteWaraqApp>| h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label());
     for (modifiers, key) in [(egui::Modifiers::SHIFT, egui::Key::F10), (egui::Modifiers::NONE, egui::Key::Menu)] {
         h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").focus();
         h.step();
@@ -17013,7 +17013,7 @@ fn a_row_menu_opens_from_the_keyboard_at_its_row_and_escape_returns() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(900.0, 420.0));
     h.state_mut().open_path(&s2.md_page.to_string_lossy());
     settle(&mut h);
-    let title = notecraft_store::tree::read_node(&s2.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s2.md_page).expect("page").title;
     let row = h.get_all_by_label(&title).map(|n| n.rect()).max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
     h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
     settle(&mut h);
@@ -17055,7 +17055,7 @@ fn a_row_menu_acts_on_its_own_page_when_two_share_a_title() {
     settle(&mut h);
     h.get_by_label("Lock read only").click();
     settle(&mut h);
-    let locked = |p: &std::path::Path| notecraft_store::page::read_only(p).expect("read");
+    let locked = |p: &std::path::Path| notewaraq_store::page::read_only(p).expect("read");
     assert!(locked(&made[1]) && !locked(&made[0]), "the menu locked the row it was opened on and not its twin");
 }
 
@@ -17066,7 +17066,7 @@ fn the_page_menu_names_new_page_without_its_shortcut() {
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let row = h.get_all_by_label(&title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
     h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
     settle(&mut h);
@@ -17084,7 +17084,7 @@ fn ctrl_page_down_does_not_change_the_page_under_a_dialog() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let title = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["title"].clone();
+    let title = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["title"].clone();
     assert_eq!(title(&mut h), json!("Project X"));
     h.get_by_label("History").click();
     settle(&mut h);
@@ -17108,11 +17108,11 @@ fn a_pen_on_a_folded_ribbon_over_the_page_picks_up_no_pen() {
     app.open_path(&s.md_page.to_string_lossy());
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 1000.0));
     settle(&mut h);
-    let pointer = |h: &mut Harness<'_, NoteCraftApp>| {
+    let pointer = |h: &mut Harness<'_, NoteWaraqApp>| {
         let v = ask(h, "ui.inspect", json!({})).expect("inspect");
         v.pointer("/ink/pointer").and_then(Value::as_str).unwrap_or_default().to_string()
     };
-    let pen = |h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2| {
+    let pen = |h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2| {
         let contact = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(0), phase, pos, force: Some(0.6) };
         h.input_mut().events.push(contact(egui::TouchPhase::Start, at));
         h.input_mut().events.push(egui::Event::PointerMoved(at));
@@ -17161,11 +17161,11 @@ fn the_page_and_empty_space_menus_lock_a_page_read_only_and_unlock_it() {
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let writable = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect").to_string().contains("\"writable\":true");
+    let writable = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect").to_string().contains("\"writable\":true");
     assert!(writable(&mut h), "a new page is editable");
 
     // The page's own row: Lock read only, then Unlock once it is locked.
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let row = h.get_all_by_label(&title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
     h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
     settle(&mut h);
@@ -17173,7 +17173,7 @@ fn the_page_and_empty_space_menus_lock_a_page_read_only_and_unlock_it() {
     assert_eq!(h.query_all_by_label("Lock read only").count(), 1, "the page menu offers the lock");
     h.get_by_label("Lock read only").click();
     settle(&mut h);
-    assert!(notecraft_store::page::read_only(&s.md_page).expect("read"), "the lock is written in the page file");
+    assert!(notewaraq_store::page::read_only(&s.md_page).expect("read"), "the lock is written in the page file");
     assert!(!writable(&mut h), "the open page refuses edits once it is locked");
 
     // The navigator's empty space under the page's row: Unlock, then the page takes edits again.
@@ -17185,7 +17185,7 @@ fn the_page_and_empty_space_menus_lock_a_page_read_only_and_unlock_it() {
     assert_eq!(h.query_all_by_label(&unlock).count(), 1, "the empty-space menu offers the unlock, naming the page");
     h.get_by_label(&unlock).click();
     settle(&mut h);
-    assert!(!notecraft_store::page::read_only(&s.md_page).expect("read"), "the unlock is written in the page file");
+    assert!(!notewaraq_store::page::read_only(&s.md_page).expect("read"), "the unlock is written in the page file");
     assert!(writable(&mut h), "the open page takes edits again");
     review(&mut h, "read-only-unlocked");
 }
@@ -17195,11 +17195,11 @@ fn the_page_and_empty_space_menus_lock_a_page_read_only_and_unlock_it() {
 #[test]
 fn a_locked_page_title_cannot_be_typed_over() {
     let (_t, app, s) = sample_app("ui-locked-title");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let before = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let before = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     ask(&mut h, "ui.inspect", json!({})).expect("inspect");
     let title = h
         .get_all_by_role(egui::accesskit::Role::MultilineTextInput)
@@ -17212,7 +17212,7 @@ fn a_locked_page_title_cannot_be_typed_over() {
     settle(&mut h);
     let shown = ask(&mut h, "ui.inspect", json!({})).expect("inspect");
     assert_eq!(shown.pointer("/page/titleArea").and_then(Value::as_str), Some(before.as_str()), "the title box kept its text");
-    assert_eq!(notecraft_store::tree::read_node(&s.md_page).expect("page").title, before, "and the file did too");
+    assert_eq!(notewaraq_store::tree::read_node(&s.md_page).expect("page").title, before, "and the file did too");
 }
 
 /// Issue #441: the page body's own right-click menu offers the lock too, reading Lock read only
@@ -17229,14 +17229,14 @@ fn the_page_body_menu_locks_and_unlocks_the_page() {
     assert_eq!(h.query_all_by_label("Lock read only").count(), 1, "the body menu offers the lock");
     h.get_by_label("Lock read only").click();
     settle(&mut h);
-    assert!(notecraft_store::page::read_only(&s.md_page).expect("read"), "the body menu locked the page");
+    assert!(notewaraq_store::page::read_only(&s.md_page).expect("read"), "the body menu locked the page");
 
     ask(&mut h, "ui.click", json!({"x": body_at.0, "y": body_at.1, "button": "right"})).expect("right-click the body again");
     settle(&mut h);
     assert_eq!(h.query_all_by_label("Unlock").count(), 1, "a locked page's body menu offers Unlock");
     h.get_by_label("Unlock").click();
     settle(&mut h);
-    assert!(!notecraft_store::page::read_only(&s.md_page).expect("read"), "and unlocks it again");
+    assert!(!notewaraq_store::page::read_only(&s.md_page).expect("read"), "and unlocks it again");
     review(&mut h, "body-menu-lock");
 }
 
@@ -17246,14 +17246,14 @@ fn the_page_body_menu_locks_and_unlocks_the_page() {
 #[test]
 fn a_locked_page_body_menu_offers_only_unlock() {
     let (_t, app, s) = sample_app("ui-locked-body-menu");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     ask(&mut h, "ui.click", json!({"x": 820.0, "y": 470.0, "button": "right"})).expect("right-click the body");
     settle(&mut h);
     // The ribbon has buttons with the same words, so only entries drawn where the menu opened count.
-    let in_menu = |h: &mut Harness<'_, NoteCraftApp>, label: &str| h.query_all_by_label(label).filter(|n| n.rect().min.y >= 470.0 - 4.0).count();
+    let in_menu = |h: &mut Harness<'_, NoteWaraqApp>, label: &str| h.query_all_by_label(label).filter(|n| n.rect().min.y >= 470.0 - 4.0).count();
     assert_eq!(in_menu(&mut h, "Unlock"), 1, "the menu opens and offers Unlock");
     for other in ["Copy", "Paste", "Cut", "Table", "Link", "Equation", "Date and time", "Picture from a file", "Attach a file"] {
         assert_eq!(in_menu(&mut h, other), 0, "{other} is not in a locked page's menu");
@@ -17266,11 +17266,11 @@ fn a_locked_page_body_menu_offers_only_unlock() {
 fn a_locked_page_navigator_menu_greys_out_its_edits_and_keeps_the_rest() {
     use egui_kittest::kittest::NodeT as _;
     let (_t, app, s) = sample_app("ui-locked-nav-menu");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let row = h
         .get_all_by_label(&title)
         .map(|n| n.rect())
@@ -17303,7 +17303,7 @@ fn locking_a_page_saves_its_unsaved_edits_first() {
     ask(&mut h, "ui.text", json!({"text": "unsaved words"})).expect("type");
     assert!(ask(&mut h, "ui.inspect", json!({})).expect("inspect").to_string().contains("unsaved words"), "the edit is in the page, not saved yet");
     // The page's own row in the navigator: Lock read only, with no save in between.
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let row = h
         .get_all_by_label(&title)
         .map(|n| n.rect())
@@ -17314,7 +17314,7 @@ fn locking_a_page_saves_its_unsaved_edits_first() {
     settle_menu(&mut h);
     h.get_by_label("Lock read only").click();
     settle(&mut h);
-    assert!(notecraft_store::page::read_only(&s.md_page).expect("read"), "the page is locked");
+    assert!(notewaraq_store::page::read_only(&s.md_page).expect("read"), "the page is locked");
     let on_disk =
         std::fs::read_to_string(s.md_page.join("index.md")).or_else(|_| std::fs::read_to_string(s.md_page.join("index.html"))).expect("page file");
     assert!(on_disk.contains("unsaved words"), "the edit was saved before the lock took effect");
@@ -17322,7 +17322,7 @@ fn locking_a_page_saves_its_unsaved_edits_first() {
 
 /// Steps a few frames so an open menu is drawn before it is looked up, without the settling
 /// that waits out an autosave.
-fn settle_menu(h: &mut Harness<'_, NoteCraftApp>) {
+fn settle_menu(h: &mut Harness<'_, NoteWaraqApp>) {
     for _ in 0..3 {
         pump(h);
     }
@@ -17369,7 +17369,7 @@ static RECORDED: std::sync::Mutex<Vec<(String, Vec<(String, String)>)>> = std::s
 fn record_usage_events() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
-        notecraft_ui_egui::usage::install(Box::new(|_level, event, fields| {
+        notewaraq_ui_egui::usage::install(Box::new(|_level, event, fields| {
             let owned = fields.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
             RECORDED.lock().unwrap_or_else(|e| e.into_inner()).push((event.to_string(), owned));
         }));
@@ -17555,14 +17555,14 @@ fn long_page_title_stays_clear_of_the_band_controls_at_1280_and_150_percent() {
         let mut s = session(&t);
         let sample = create_sample(&mut s, Some(LOGO_PNG)).expect("sample");
         s.run("node.title", &params(&[("path", sample.html_page.to_str().expect("utf8")), ("title", long)])).expect("rename");
-        let mut app = NoteCraftApp::new(s);
+        let mut app = NoteWaraqApp::new(s);
         app.set_redact_paths(true);
         app.open_path(&sample.html_page.to_string_lossy());
         let mut h = Harness::builder()
             .with_size(egui::vec2(1280.0, 760.0))
             .with_pixels_per_point(scale)
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+            .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
         settle(&mut h);
         let title = h.get_by_label(&format!("{long} - NoteWaraq")).rect();
         assert!(title.width() > 0.0, "the title is drawn at scale {scale}");
@@ -17612,7 +17612,7 @@ fn a_locked_page_shows_a_lock_in_the_navigator() {
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     assert_eq!(h.query_all_by_label("This page is locked read only").count(), 0, "an unlocked page shows no lock");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     ask(&mut h, "ui.inspect", json!({})).expect("inspect");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -17626,7 +17626,7 @@ fn a_locked_page_shows_a_lock_in_the_navigator() {
 #[test]
 fn a_locked_page_menu_opens_on_empty_space_and_the_lock_mark_keeps_the_row_menu() {
     let (_t, app, s) = sample_app("ui-locked-empty-space");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -17647,8 +17647,8 @@ fn a_locked_page_menu_opens_on_empty_space_and_the_lock_mark_keeps_the_row_menu(
 #[test]
 fn a_short_locked_page_menu_opens_on_its_empty_area() {
     let (_t, app, s) = sample_app("ui-short-locked-empty");
-    notecraft_store::page::save_body(&s.md_page, "Only line\n").expect("a short body");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
+    notewaraq_store::page::save_body(&s.md_page, "Only line\n").expect("a short body");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock the page on disk");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -17665,15 +17665,15 @@ fn the_navigator_lock_mark_follows_lock_and_unlock_at_once() {
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
-    let row = |h: &mut Harness<'_, NoteCraftApp>| {
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
+    let row = |h: &mut Harness<'_, NoteWaraqApp>| {
         h.get_all_by_label(&title)
             .map(|n| n.rect())
             .filter(|r| r.max.x < 300.0)
             .min_by(|a, b| a.min.y.total_cmp(&b.min.y))
             .expect("page row in the navigator")
     };
-    let marks = |h: &mut Harness<'_, NoteCraftApp>| h.query_all_by_label("This page is locked read only").filter(|n| n.rect().max.x < 300.0).count();
+    let marks = |h: &mut Harness<'_, NoteWaraqApp>| h.query_all_by_label("This page is locked read only").filter(|n| n.rect().max.x < 300.0).count();
     assert_eq!(marks(&mut h), 0, "an unlocked page has no mark");
 
     let r = row(&mut h);
@@ -17815,7 +17815,7 @@ fn the_pointer_shows_the_move_cursor_over_a_new_blocks_bar() {
 fn a_paragraph_emoji_header_sits_under_the_paragraph() {
     let (_t, app, s) = sample_app("ui-paragraph-emoji-below");
     let body = "<h2 data-nc-emoji=\"\u{1F929}\">Heading</h2><p data-nc-emoji=\"\u{1F631}\">Paragraph words</p>";
-    notecraft_store::page::save_body(&s.html_page, body).expect("a heading and a paragraph with emoji");
+    notewaraq_store::page::save_body(&s.html_page, body).expect("a heading and a paragraph with emoji");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -17833,7 +17833,7 @@ fn a_paragraph_emoji_header_sits_under_the_paragraph() {
 fn paragraphs_draw_no_plus_and_keep_the_box_top_header() {
     let (_t, app, s) = sample_app("ui-paragraph-no-plus");
     let body = "<h2>Plain heading</h2><p>Plain paragraph</p><div class=\"nc-box\" data-x=\"0\" data-y=\"0\" data-width=\"400\"><h2>Boxed heading</h2><p>Boxed paragraph</p></div><ul><li>Listed item</li></ul>";
-    notecraft_store::page::save_body(&s.html_page, body).expect("a heading, a paragraph and a box");
+    notewaraq_store::page::save_body(&s.html_page, body).expect("a heading, a paragraph and a box");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -17850,14 +17850,14 @@ fn paragraphs_draw_no_plus_and_keep_the_box_top_header() {
 fn a_paragraph_and_a_list_item_hide_their_emoji_but_keep_the_data() {
     let (_t, app, s) = sample_app("ui-hidden-emoji-data");
     let body = "<div class=\"nc-box\" data-x=\"0\" data-y=\"0\" data-width=\"400\"><h2>Box heading</h2><p data-nc-emoji=\"\u{1F600}\">Hidden paragraph</p><ul><li data-nc-emoji=\"\u{1F3AF}\">Hidden item</li></ul></div>";
-    notecraft_store::page::save_body(&s.html_page, body).expect("a box with a heading, a paragraph and a list item");
+    notewaraq_store::page::save_body(&s.html_page, body).expect("a box with a heading, a paragraph and a list item");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
     assert_eq!(h.query_all_by_label("Add emoji to block 1").count(), 1, "the box's top block keeps its +");
     assert_eq!(h.query_all_by_label("Add emoji to block 2").count(), 0, "a paragraph with emoji draws no +");
     assert_eq!(h.query_all_by_label("Add emoji to block 3").count(), 0, "a list item with emoji draws no +");
-    let on_disk = notecraft_store::page::load_page(&s.html_page).expect("the page").body;
+    let on_disk = notewaraq_store::page::load_page(&s.html_page).expect("the page").body;
     assert!(on_disk.contains("\u{1F600}"), "the paragraph's emoji stay in the file: {on_disk}");
     assert!(on_disk.contains("\u{1F3AF}"), "the list item's emoji stay in the file: {on_disk}");
 }
@@ -17867,7 +17867,7 @@ fn a_paragraph_and_a_list_item_hide_their_emoji_but_keep_the_data() {
 #[test]
 fn a_heading_below_the_top_block_draws_no_plus() {
     let (_t, app, s) = sample_app("ui-later-heading");
-    notecraft_store::page::save_body(&s.html_page, "<p>Some words</p><h2>Later heading</h2>").expect("a paragraph and a heading");
+    notewaraq_store::page::save_body(&s.html_page, "<p>Some words</p><h2>Later heading</h2>").expect("a paragraph and a heading");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -17880,7 +17880,7 @@ fn a_heading_below_the_top_block_draws_no_plus() {
 fn a_box_whose_top_block_is_a_table_keeps_its_plus() {
     let (_t, app, s) = sample_app("ui-table-top-plus");
     let body = "<div class=\"nc-box\" data-x=\"0\" data-y=\"0\" data-width=\"400\"><table><tr><td>Cell</td></tr></table><p>After the table</p></div>";
-    notecraft_store::page::save_body(&s.html_page, body).expect("a box whose first block is a table");
+    notewaraq_store::page::save_body(&s.html_page, body).expect("a box whose first block is a table");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -17901,7 +17901,7 @@ fn a_colour_emoji_is_drawn_in_colour() {
     let _pixel_test = support::gui::pixel_test();
     let coloured = |body: &str, name: &str| -> usize {
         let (_t, app, s) = sample_app(name);
-        notecraft_store::page::save_body(&s.html_page, body).expect("a box with a heading");
+        notewaraq_store::page::save_body(&s.html_page, body).expect("a box with a heading");
         let mut h = harness(app, LIGHT);
         h.state_mut().open_path(&s.html_page.to_string_lossy());
         settle(&mut h);
@@ -17927,7 +17927,7 @@ fn a_finger_swipe_scrolls_the_ribbon() {
     h.get_by_label("Draw").click();
     settle(&mut h);
     let finger = |phase, pos| egui::Event::Touch { device_id: egui::TouchDeviceId(1), id: egui::TouchId(3), phase, pos, force: None };
-    let swipe = |h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, by: f32| {
+    let swipe = |h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, by: f32| {
         h.input_mut().events.push(finger(egui::TouchPhase::Start, from));
         h.input_mut().events.push(egui::Event::PointerMoved(from));
         h.input_mut().events.push(egui::Event::PointerButton {
@@ -18046,7 +18046,7 @@ fn emoji_picker_escape_clear_and_outside_click_are_local_to_one_opening() {
     let (_t, app, s) = sample_app("ui-emoji-picker-dismiss");
     let html = r#"<div class="nc-box" data-x="0" data-y="0" data-width="220"><h2>First heading</h2></div>
 <div class="nc-box" data-x="350" data-y="140" data-width="220"><h2>Second heading</h2></div>"#;
-    notecraft_store::page::save_body(&s.html_page, html).expect("two boxes with independent emoji pickers");
+    notewaraq_store::page::save_body(&s.html_page, html).expect("two boxes with independent emoji pickers");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -18090,8 +18090,8 @@ fn emoji_picker_escape_clear_and_outside_click_are_local_to_one_opening() {
 fn restyling_a_badged_block_keeps_the_badge_after_save_and_reload() {
     let (_t, app, s) = sample_app("ui-restyle-keeps-badge");
     let badge = "\u{1F4CC}";
-    notecraft_store::page::save_body(&s.md_page, &format!("<!-- nc-emoji: {badge} -->\nStyled text.\n")).expect("Markdown fixture");
-    notecraft_store::page::save_body(&s.html_page, &format!("<p data-nc-emoji=\"{badge}\">Styled text.</p>")).expect("HTML fixture");
+    notewaraq_store::page::save_body(&s.md_page, &format!("<!-- nc-emoji: {badge} -->\nStyled text.\n")).expect("Markdown fixture");
+    notewaraq_store::page::save_body(&s.html_page, &format!("<p data-nc-emoji=\"{badge}\">Styled text.</p>")).expect("HTML fixture");
     let mut h = harness(app, LIGHT);
     for (page, file, heading) in [
         (&s.md_page, "index.md", format!("<!-- nc-emoji: {badge} -->\n## Styled text.")),
@@ -18122,7 +18122,7 @@ fn one_backspace_removes_one_grapheme_in_each_page_caret_without_joining_blocks(
     let coder = "\u{1F469}\u{200D}\u{1F4BB}";
     let rtl = "\u{633}\u{64E}";
     let fixture = format!("Earlier paragraph.\n\n{coder}follow\n\n{accent}follow\n\nfollow{rtl}\n");
-    notecraft_store::page::save_body(&s.md_page, &fixture).expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, &fixture).expect("fixture");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -18174,7 +18174,7 @@ fn ctrl_v_with_search_focused_pastes_into_search_and_not_the_page() {
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("page caret");
     settle(&mut h);
     let before = h.state().body().expect("page body").to_owned();
-    let search_text = |h: &Harness<'_, NoteCraftApp>| {
+    let search_text = |h: &Harness<'_, NoteWaraqApp>| {
         h.get_all_by_role(egui::accesskit::Role::TextInput).find_map(|node| node.value().filter(|v| v.contains("needle"))).unwrap_or_default()
     };
     for path in ["key-only", "queued", "queued-with-event"] {
@@ -18221,7 +18221,7 @@ fn ctrl_v_with_search_focused_pastes_into_search_and_not_the_page() {
 #[test]
 fn a_right_to_left_caret_leaves_the_keyboard_to_the_search_box() {
     let (_t, app, s) = sample_app("ui-search-rtl-caret");
-    notecraft_store::page::save_body(&s.html_page, "<p>\u{645}\u{631}\u{62d}\u{628}\u{627} hello</p>").expect("an Arabic line");
+    notewaraq_store::page::save_body(&s.html_page, "<p>\u{645}\u{631}\u{62d}\u{628}\u{627} hello</p>").expect("an Arabic line");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -18257,7 +18257,7 @@ fn emoji_picker_paste_stays_in_search_then_page_paste_resumes() {
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-emoji-picker-paste");
     let html = r#"<div class="nc-box" data-x="0" data-y="0" data-width="220"><h2>Heading before edits</h2></div>"#;
-    notecraft_store::page::save_body(&s.html_page, html).expect("a box with a picker");
+    notewaraq_store::page::save_body(&s.html_page, html).expect("a box with a picker");
     let mut h = harness(app.with_clipboard(Box::new(board.clone())), LIGHT);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
@@ -18313,7 +18313,7 @@ fn emoji_picker_paste_stays_in_search_then_page_paste_resumes() {
 #[test]
 fn global_search_keyboard_does_not_undo_or_add_rows_behind_it() {
     let (_t, mut app, s) = sample_app("ui-search-page-key-ownership");
-    notecraft_store::page::save_body(&s.html_page, "<table><tr><th>Fruit</th><th>Count</th></tr><tr><td>apple</td><td>Two</td></tr></table>")
+    notewaraq_store::page::save_body(&s.html_page, "<table><tr><th>Fruit</th><th>Count</th></tr><tr><td>apple</td><td>Two</td></tr></table>")
         .expect("fixture");
     app.open_path(&s.html_page.to_string_lossy());
     let mut h = harness(app, LIGHT);
@@ -18338,14 +18338,14 @@ fn global_search_keyboard_does_not_undo_or_add_rows_behind_it() {
 
 #[test]
 fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
-    use notecraft_engine::Output;
+    use notewaraq_engine::Output;
     for (mode, replace_old) in [("clean", false), ("clean", true), ("copy", false), ("reload", true)] {
         let (_t, mut first, sample) = sample_app("window-moved");
         let page = sample.md_page;
         let destination = sample.html_page.parent().expect("destination section").to_path_buf();
         first.open_path(&page.to_string_lossy());
         let mut second =
-            first.child_window(&notecraft_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second view");
+            first.child_window(&notewaraq_ui_egui::windows::Request { path: page.clone(), quick: false, docked: false }).expect("second view");
         if mode != "clean" {
             second.set_body("Unsaved second window\n");
         }
@@ -18354,7 +18354,7 @@ fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
         let Output::Path(moved) = first.session_mut().run("node.move", &params(&[("path", &old), ("to", &to)])).expect("move") else {
             panic!("move returned no path");
         };
-        let body = notecraft_store::page::load_page(&moved).expect("original").body;
+        let body = notewaraq_store::page::load_page(&moved).expect("original").body;
         if replace_old {
             let parent = page.parent().expect("old section").to_string_lossy();
             let Output::Path(replacement) = first
@@ -18365,7 +18365,7 @@ fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
                 panic!("missing replacement");
             };
             assert_eq!(replacement, page);
-            notecraft_store::page::save_body(&replacement, "A completely different note\n").expect("save replacement");
+            notewaraq_store::page::save_body(&replacement, "A completely different note\n").expect("save replacement");
         }
         second.check_page_changes();
         if mode == "copy" {
@@ -18373,7 +18373,7 @@ fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
             assert!(second.is_dirty());
             let copy = second.keep_conflicted_copy().expect("recover local changes after move");
             assert_ne!(copy, moved);
-            assert!(notecraft_store::page::load_page(&copy).expect("copy").body.contains("Unsaved second window"));
+            assert!(notewaraq_store::page::load_page(&copy).expect("copy").body.contains("Unsaved second window"));
         } else {
             if mode == "reload" {
                 assert!(second.has_page_conflict());
@@ -18384,9 +18384,9 @@ fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
             assert_eq!(second.current_page(), Some(moved.as_path()));
             assert_eq!(second.body(), Some(body.as_str()));
         }
-        assert_eq!(notecraft_store::page::load_page(&moved).expect("original unchanged").body, body);
+        assert_eq!(notewaraq_store::page::load_page(&moved).expect("original unchanged").body, body);
         if replace_old {
-            assert_eq!(notecraft_store::page::load_page(&page).expect("replacement untouched").body, "A completely different note\n");
+            assert_eq!(notewaraq_store::page::load_page(&page).expect("replacement untouched").body, "A completely different note\n");
         }
     }
 }
@@ -18394,9 +18394,9 @@ fn window_capture_follows_a_moved_page_and_can_recover_unsaved_edits() {
 #[test]
 fn a_small_fixed_sheet_recenters_when_the_window_grows() {
     let (_t, mut app, s) = sample_app("ui-paper-recenter");
-    notecraft_store::page::set_paper_size(&s.html_page, notecraft_model::paper::Paper::parse("a6 portrait 19.05,19.05,19.05,19.05")).expect("paper");
+    notewaraq_store::page::set_paper_size(&s.html_page, notewaraq_model::paper::Paper::parse("a6 portrait 19.05,19.05,19.05,19.05")).expect("paper");
     app.open_path(&s.html_page.to_string_lossy());
-    let origin = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["origin"][0].as_f64().expect("page x");
+    let origin = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["page"]["origin"][0].as_f64().expect("page x");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1280.0, 900.0));
     settle(&mut h);
     let before = origin(&mut h);
@@ -18428,7 +18428,7 @@ fn file_search_reports_empty_results_and_opens_a_matching_page() {
 #[test]
 fn new_notebook_name_does_not_recapture_tab_focus() {
     let t = TempDir::new("ui-new-notebook-tab");
-    let mut h = harness(NoteCraftApp::new(session(&t)), LIGHT);
+    let mut h = harness(NoteWaraqApp::new(session(&t)), LIGHT);
     settle(&mut h);
     h.get_by_label("New notebook").click();
     settle(&mut h);
@@ -18447,8 +18447,8 @@ fn new_notebook_name_does_not_recapture_tab_focus() {
 fn locked_pages_explain_the_lock_and_keep_version_preview_available() {
     use egui_kittest::kittest::NodeT as _;
     let (_t, app, s) = sample_app("ui-locked-version-preview");
-    notecraft_store::page::save_body(&s.md_page, "Current words.\n").expect("save a version");
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock");
+    notewaraq_store::page::save_body(&s.md_page, "Current words.\n").expect("save a version");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock");
     let file = s.md_page.join("index.md");
     let before = std::fs::read(&file).expect("locked page");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
@@ -18493,7 +18493,7 @@ fn file_copy_and_account_controls_are_reachable_at_large_interface_sizes() {
 #[test]
 fn the_notebook_recycle_bin_is_available_when_its_last_content_is_deleted() {
     use egui_kittest::kittest::NodeT as _;
-    use notecraft_engine::Output;
+    use notewaraq_engine::Output;
     for kind in ["page", "section", "group"] {
         let t = TempDir::new("ui-empty-bin");
         let mut se = session(&t);
@@ -18511,7 +18511,7 @@ fn the_notebook_recycle_bin_is_available_when_its_last_content_is_deleted() {
             "section" => (&section, "Test section"),
             _ => (&group, "Test group"),
         };
-        let mut h = sized_harness(NoteCraftApp::new(se), LIGHT, egui::vec2(1600.0, 900.0));
+        let mut h = sized_harness(NoteWaraqApp::new(se), LIGHT, egui::vec2(1600.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
         h.get_all_by_label(label).next().expect("tree row").click_secondary();
@@ -18526,7 +18526,7 @@ fn the_notebook_recycle_bin_is_available_when_its_last_content_is_deleted() {
         assert!(!h.get_by_label("Notebook Recycle Bin").accesskit_node().is_disabled(), "{kind} after deletion");
         drop(h);
 
-        let mut h = sized_harness(NoteCraftApp::new(session(&t)), LIGHT, egui::vec2(1600.0, 900.0));
+        let mut h = sized_harness(NoteWaraqApp::new(session(&t)), LIGHT, egui::vec2(1600.0, 900.0));
         settle(&mut h);
         h.get_by_label("History").click();
         settle(&mut h);
@@ -18535,7 +18535,7 @@ fn the_notebook_recycle_bin_is_available_when_its_last_content_is_deleted() {
         settle(&mut h);
         h.get_by_label("Restore").click();
         settle(&mut h);
-        assert!(notecraft_store::page::load_page(&page).expect("restored original").body.contains("Saved content"));
+        assert!(notewaraq_store::page::load_page(&page).expect("restored original").body.contains("Saved content"));
     }
 }
 
@@ -18603,7 +18603,7 @@ fn a_click_on_open_paper_puts_the_caret_under_the_pointer() {
 }
 
 /// The label of the control that has the keyboard, if any.
-fn focused_label(h: &Harness<'_, NoteCraftApp>) -> Option<String> {
+fn focused_label(h: &Harness<'_, NoteWaraqApp>) -> Option<String> {
     use egui_kittest::kittest::NodeT as _;
     h.query_by(|n| n.is_focused()).and_then(|n| n.accesskit_node().label())
 }
@@ -18736,7 +18736,7 @@ fn menu_rows_share_one_shape_and_a_submenu_opens_from_the_keyboard() {
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let section = notecraft_store::tree::read_node(s.md_page.parent().expect("section")).expect("section").title;
+    let section = notewaraq_store::tree::read_node(s.md_page.parent().expect("section")).expect("section").title;
     let row = h.get_all_by_label(&section).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("section row");
     h.get_all_by_label(&section).find(|n| n.rect() == row).expect("row").click_secondary();
     settle(&mut h);
@@ -18755,7 +18755,7 @@ fn menu_rows_share_one_shape_and_a_submenu_opens_from_the_keyboard() {
     settle(&mut h);
 
     // The navigator's blank space: the same rows, and the lock names the page it acts on.
-    let title = notecraft_store::tree::read_node(&s.md_page).expect("page").title;
+    let title = notewaraq_store::tree::read_node(&s.md_page).expect("page").title;
     let page_row = h.get_all_by_label(&title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
     let blank = egui::pos2(page_row.center().x, page_row.max.y + 60.0);
     ask(&mut h, "ui.click", json!({"x": blank.x, "y": blank.y, "button": "right"})).expect("right-click the empty space");
@@ -18837,7 +18837,7 @@ fn home_text_controls_are_unavailable_without_words_to_format() {
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     // Font Colour names both the split button and its glyph, so the first match is the button.
-    let disabled = |h: &Harness<'_, NoteCraftApp>, label: &str| h.query_all_by_label(label).next().expect(label).accesskit_node().is_disabled();
+    let disabled = |h: &Harness<'_, NoteWaraqApp>, label: &str| h.query_all_by_label(label).next().expect(label).accesskit_node().is_disabled();
     ask(&mut h, "ui.caret", json!({"block": 1})).expect("caret");
     settle(&mut h);
     for label in ["Bold", "Italic", "Underline", "Bullets", "Font Family", "Font Size", "Font Colour"] {
@@ -18845,7 +18845,7 @@ fn home_text_controls_are_unavailable_without_words_to_format() {
     }
     assert_eq!(h.get_by_label("Font Family").value().as_deref(), Some("Default"), "the page's own font reads Default");
 
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     for label in ["Bold", "Italic", "Underline", "Bullets", "Font Family", "Font Size", "Font Colour"] {
@@ -18954,12 +18954,12 @@ fn same_dir(a: &std::path::Path, b: &std::path::Path) -> bool {
 }
 
 /// The page shown, canonical.
-fn shown_page(h: &Harness<'_, NoteCraftApp>) -> Option<PathBuf> {
+fn shown_page(h: &Harness<'_, NoteWaraqApp>) -> Option<PathBuf> {
     h.state().current_page().and_then(|p| std::fs::canonicalize(p).ok())
 }
 
 /// Clicks the topmost row (or tab) named `title`.
-fn click_named(h: &mut Harness<'_, NoteCraftApp>, title: &str) {
+fn click_named(h: &mut Harness<'_, NoteWaraqApp>, title: &str) {
     let at = h.get_all_by_label(title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("a row of that name");
     ask(h, "ui.click", json!({"x": at.center().x, "y": at.center().y})).expect("click the row");
     settle(h);
@@ -19003,7 +19003,7 @@ fn choosing_a_section_opens_its_page_and_remembers_where_it_was_left() {
     h.get_by_label("Add the first page").click();
     settle(&mut h);
     let page = h.state().current_page().map(std::path::Path::to_path_buf).expect("a page was made and opened");
-    assert_eq!(notecraft_store::tree::read_node(page.parent().expect("parent")).map(|n| n.title).as_deref(), Some("Empty"), "in the empty section");
+    assert_eq!(notewaraq_store::tree::read_node(page.parent().expect("parent")).map(|n| n.title).as_deref(), Some("Empty"), "in the empty section");
 }
 
 /// Issue #570: a new section starts with a page, opened, so it is ready to write in.
@@ -19019,11 +19019,11 @@ fn a_new_section_starts_with_an_open_page() {
     settle(&mut h);
     ask(&mut h, "ui.key", json!({"key": "Enter"})).expect("Enter");
     settle(&mut h);
-    let section = notecraft_store::tree::child_dirs(&s.notebook)
+    let section = notewaraq_store::tree::child_dirs(&s.notebook)
         .into_iter()
-        .find(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Plans"))
+        .find(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Plans"))
         .expect("the section");
-    let pages: Vec<_> = notecraft_store::tree::child_dirs(&section).into_iter().filter(|d| notecraft_store::tree::page_file(d).is_some()).collect();
+    let pages: Vec<_> = notewaraq_store::tree::child_dirs(&section).into_iter().filter(|d| notewaraq_store::tree::page_file(d).is_some()).collect();
     assert_eq!(pages.len(), 1, "the new section has one page");
     assert!(shown_page(&h).is_some_and(|p| same_dir(&p, &pages[0])), "and that page is open");
 }
@@ -19039,7 +19039,7 @@ fn ctrl_tab_goes_between_sections_and_alt_home_end_between_pages() {
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": 1})).expect("caret in the words");
     settle(&mut h);
-    let on_disk = |p: &std::path::Path| notecraft_store::page::load_page(p).map(|p| p.body).unwrap_or_default();
+    let on_disk = |p: &std::path::Path| notewaraq_store::page::load_page(p).map(|p| p.body).unwrap_or_default();
     let before = on_disk(&s.md_page);
     let canon = |p: &std::path::Path| std::fs::canonicalize(p).ok();
     // Ideas is the last section: Ctrl+Tab goes round to Projects, the first (inside Work).
@@ -19071,7 +19071,7 @@ fn ctrl_tab_goes_between_sections_and_alt_home_end_between_pages() {
     }
     h.key_press_modifiers(egui::Modifiers::ALT, egui::Key::End);
     settle(&mut h);
-    let last = h.state().current_page().and_then(notecraft_store::tree::read_node).map(|n| n.title).unwrap_or_default();
+    let last = h.state().current_page().and_then(notewaraq_store::tree::read_node).map(|n| n.title).unwrap_or_default();
     assert!(last.starts_with("Level"), "with the subpages listed, Alt+End reaches the last of them: {last}");
 }
 
@@ -19105,7 +19105,7 @@ fn ctrl_t_asks_for_a_new_section_where_the_open_section_is() {
     settle(&mut h);
     let group = s.html_page.parent().and_then(std::path::Path::parent).expect("the Work group");
     assert!(
-        notecraft_store::tree::child_dirs(group).iter().any(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Later")),
+        notewaraq_store::tree::child_dirs(group).iter().any(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Later")),
         "the section was made in the group"
     );
 }
@@ -19193,8 +19193,8 @@ fn stamp_and_heading_keys_act_as_the_ribbon_does() {
     settle(&mut h);
 
     // A locked page: nothing is written, and the status says why.
-    let on_disk = |p: &std::path::Path| notecraft_store::page::load_page(p).map(|p| p.body).unwrap_or_default();
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("lock");
+    let on_disk = |p: &std::path::Path| notewaraq_store::page::load_page(p).map(|p| p.body).unwrap_or_default();
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("lock");
     let locked_body = on_disk(&s.md_page);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -19256,7 +19256,7 @@ fn ctrl_g_switches_notebooks_from_the_keyboard() {
     let page = PathBuf::from(page.pointer("/path").and_then(Value::as_str).or(page.as_str()).unwrap_or_default());
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let notebook = notecraft_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
+    let notebook = notewaraq_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::G);
     settle(&mut h);
     assert_eq!(focused_label(&h).as_deref(), Some(notebook.as_str()), "the open notebook has the keyboard");
@@ -19286,12 +19286,12 @@ fn ctrl_g_switches_notebooks_from_the_keyboard() {
 fn notebooks_come_back_where_left_and_ctrl_t_follows_the_chosen_group() {
     let (_t, app, s) = sample_app("ui-notebook-left");
     let mut h = harness(app, LIGHT);
-    let made = |h: &mut Harness<'_, NoteCraftApp>, command: &str, params: Value| -> PathBuf {
+    let made = |h: &mut Harness<'_, NoteWaraqApp>, command: &str, params: Value| -> PathBuf {
         let out = ask(h, "engine.execute", json!({"command": command, "params": params})).expect(command);
         PathBuf::from(out.pointer("/path").and_then(Value::as_str).or(out.as_str()).unwrap_or_default())
     };
     let canon = |p: &std::path::Path| std::fs::canonicalize(p).ok();
-    let switch_to = |h: &mut Harness<'_, NoteCraftApp>, name: &str| {
+    let switch_to = |h: &mut Harness<'_, NoteWaraqApp>, name: &str| {
         h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::G);
         settle(h);
         let rows: Vec<egui::Rect> = h.get_all_by_label(name).map(|n| n.rect()).collect();
@@ -19301,7 +19301,7 @@ fn notebooks_come_back_where_left_and_ctrl_t_follows_the_chosen_group() {
         h.key_press(egui::Key::Enter);
         settle(h);
     };
-    let notebook = notecraft_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
+    let notebook = notewaraq_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     h.state_mut().open_path(&s.html_page.to_string_lossy());
@@ -19320,7 +19320,7 @@ fn notebooks_come_back_where_left_and_ctrl_t_follows_the_chosen_group() {
 
     // A notebook with nothing in it: the page is closed rather than left showing.
     let bare = made(&mut h, "notebook.create", json!({"name": "Bare"}));
-    for child in notecraft_store::tree::child_dirs(&bare) {
+    for child in notewaraq_store::tree::child_dirs(&bare) {
         ask(&mut h, "engine.execute", json!({"command": "node.delete", "params": {"path": child.to_string_lossy()}})).expect("empty it");
     }
     settle(&mut h);
@@ -19341,7 +19341,7 @@ fn notebooks_come_back_where_left_and_ctrl_t_follows_the_chosen_group() {
     ask(&mut h, "ui.key", json!({"key": "Enter"})).expect("Enter");
     settle(&mut h);
     assert!(
-        notecraft_store::tree::child_dirs(&group).iter().any(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Old")),
+        notewaraq_store::tree::child_dirs(&group).iter().any(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Old")),
         "the section was made in the chosen group"
     );
 }
@@ -19355,7 +19355,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
     let (_t, app, s) = sample_app("ui-node-links");
     let app = app.with_clipboard(Box::new(board.clone()));
     let mut h = harness(app, LIGHT);
-    let title = notecraft_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
+    let title = notewaraq_store::tree::read_node(&s.notebook).map(|n| n.title).unwrap_or_default();
     // A second notebook with the same name, holding one section and page.
     let twin = ask(&mut h, "engine.execute", json!({"command": "notebook.create", "params": {"name": title.clone()}})).expect("twin");
     let twin = PathBuf::from(twin.pointer("/path").and_then(Value::as_str).or(twin.as_str()).unwrap_or_default());
@@ -19376,7 +19376,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
 
-    let copied = |h: &mut Harness<'_, NoteCraftApp>| {
+    let copied = |h: &mut Harness<'_, NoteWaraqApp>| {
         for _ in 0..8 {
             pump(h);
             forward_copies(h, &board);
@@ -19390,7 +19390,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
     settle(&mut h);
     h.get_by_label("Copy link to section").click();
     let section_link = copied(&mut h);
-    assert!(section_link.starts_with("notecraft:"), "a section link: {section_link:?}");
+    assert!(section_link.starts_with("notewaraq:"), "a section link: {section_link:?}");
     // The twin notebook's menu.
     let rows: Vec<egui::Rect> = h.get_all_by_label(&title).map(|n| n.rect()).collect();
     let lowest = rows.iter().copied().max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("twin row");
@@ -19398,7 +19398,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
     settle(&mut h);
     h.get_by_label("Copy link to notebook").click();
     let notebook_link = copied(&mut h);
-    assert!(notebook_link.starts_with("notecraft:") && notebook_link != section_link, "a notebook link: {notebook_link:?}");
+    assert!(notebook_link.starts_with("notewaraq:") && notebook_link != section_link, "a notebook link: {notebook_link:?}");
 
     // Followed from a page elsewhere, each opens its own place.
     h.state_mut().open_path(&s.html_page.to_string_lossy());
@@ -19407,7 +19407,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
     h.state_mut().follow_link(&ctx, &section_link);
     settle(&mut h);
     assert!(shown_page(&h).is_some_and(|p| same_dir(&p, &s.md_page)), "the section link opened Ideas at its page");
-    let (lowest_is_twin, ctx) = (notecraft_store::tree::read_node(&twin).is_some(), h.ctx.clone());
+    let (lowest_is_twin, ctx) = (notewaraq_store::tree::read_node(&twin).is_some(), h.ctx.clone());
     assert!(lowest_is_twin);
     h.state_mut().follow_link(&ctx, &notebook_link);
     settle(&mut h);
@@ -19434,7 +19434,7 @@ fn sections_and_notebooks_copy_links_and_a_tab_has_the_section_menu() {
 /// behind, and one Undo takes it back. Ctrl+V still pastes with the formatting.
 #[test]
 fn ctrl_shift_v_pastes_the_text_only() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-paste-plain");
     let app = app.with_clipboard(Box::new(board.clone()));
@@ -19485,7 +19485,7 @@ fn ctrl_shift_v_pastes_the_text_only() {
 /// structure, emphasis and links, but in the page's own fonts and colours; one Undo takes it back.
 #[test]
 fn merge_formatting_pastes_in_the_pages_own_typography() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-paste-merge");
     let mut h = harness(app.with_clipboard(Box::new(board.clone())), LIGHT);
@@ -19514,19 +19514,19 @@ fn merge_formatting_pastes_in_the_pages_own_typography() {
 /// queued before egui sees it, pastes the text only too.
 #[test]
 fn the_text_only_paste_keeps_markup_as_words() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let words = |body: &str| -> Vec<String> {
-        notecraft_formats::markdown::parse(body)
+        notewaraq_formats::markdown::parse(body)
             .iter()
             .filter_map(|b| match b {
-                notecraft_formats::Block::Paragraph(spans, _) => Some(spans.iter().map(|s| s.text.as_str()).collect::<String>()),
+                notewaraq_formats::Block::Paragraph(spans, _) => Some(spans.iter().map(|s| s.text.as_str()).collect::<String>()),
                 _ => None,
             })
             .collect()
     };
     let spans_plain = |body: &str, text: &str| -> bool {
-        notecraft_formats::markdown::parse(body).iter().any(|b| match b {
-            notecraft_formats::Block::Paragraph(spans, _) => {
+        notewaraq_formats::markdown::parse(body).iter().any(|b| match b {
+            notewaraq_formats::Block::Paragraph(spans, _) => {
                 spans.iter().map(|s| s.text.as_str()).collect::<String>().contains(text)
                     && spans.iter().all(|s| !s.bold && s.link.is_none() && !s.code)
             }
@@ -19598,7 +19598,7 @@ fn the_text_only_paste_keeps_markup_as_words() {
 /// take their paragraphs out of the page, and a table after them keeps its column widths.
 #[test]
 fn a_selection_across_paragraphs_replaced_or_cut_keeps_the_table_widths() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-paste-across-widths");
     let app = app.with_clipboard(Box::new(board.clone()));
@@ -19606,14 +19606,14 @@ fn a_selection_across_paragraphs_replaced_or_cut_keeps_the_table_widths() {
     let body = "First line\n\nSecond line\n\nThird line\n\n| a | b |\n|---|---|\n| 1 | 2 |";
     let page = page_of(&mut h, &s, "Widths", body);
     let page_dir = PathBuf::from(&page);
-    notecraft_store::page::set_table_columns(&page_dir, &notecraft_model::tablecols::parse("3:110,130")).expect("widths");
-    let reopen = |h: &mut Harness<'_, NoteCraftApp>| {
+    notewaraq_store::page::set_table_columns(&page_dir, &notewaraq_model::tablecols::parse("3:110,130")).expect("widths");
+    let reopen = |h: &mut Harness<'_, NoteWaraqApp>| {
         h.state_mut().open_path(&s.md_page.to_string_lossy());
         settle(h);
         h.state_mut().open_path(&page);
         settle(h);
     };
-    let pick = |h: &mut Harness<'_, NoteCraftApp>, from: &str, to: &str| {
+    let pick = |h: &mut Harness<'_, NoteWaraqApp>, from: &str, to: &str| {
         let (a, b) = (h.get_by_label(from).rect(), h.get_by_label(to).rect());
         ask(h, "ui.press", json!({"x": a.center().x, "y": a.center().y})).expect("press");
         settle(h);
@@ -19627,7 +19627,7 @@ fn a_selection_across_paragraphs_replaced_or_cut_keeps_the_table_widths() {
     pick(&mut h, "First line", "Second line");
     h.key_press_modifiers(egui::Modifiers::COMMAND | egui::Modifiers::SHIFT, egui::Key::V);
     settle(&mut h);
-    let kept = notecraft_store::page::table_columns(&page_dir).expect("widths");
+    let kept = notewaraq_store::page::table_columns(&page_dir).expect("widths");
     assert_eq!(kept.of(2), Some([110.0, 130.0].as_slice()), "the widths moved up with the table: {kept:?}");
     assert_eq!(kept.of(3), None, "and nothing is kept where the table was: {kept:?}");
 
@@ -19642,13 +19642,13 @@ fn a_selection_across_paragraphs_replaced_or_cut_keeps_the_table_widths() {
     settle(&mut h);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::X);
     settle(&mut h);
-    let kept = notecraft_store::page::table_columns(&page_dir).expect("widths");
+    let kept = notewaraq_store::page::table_columns(&page_dir).expect("widths");
     assert_eq!(kept.of(1), Some([110.0, 130.0].as_slice()), "the widths moved up with the table after a cut: {kept:?}");
     // One Undo puts the paragraphs back, and the widths back with the table.
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
     settle(&mut h);
     assert!(h.state().body().unwrap_or_default().contains("Third line"), "Undo put the cut words back");
-    let kept = notecraft_store::page::table_columns(&page_dir).expect("widths");
+    let kept = notewaraq_store::page::table_columns(&page_dir).expect("widths");
     assert_eq!(kept.of(2), Some([110.0, 130.0].as_slice()), "the widths went back with the table: {kept:?}");
     assert_eq!(kept.of(1), None, "and none is left where the table was not: {kept:?}");
 }
@@ -19659,10 +19659,10 @@ fn a_selection_across_paragraphs_replaced_or_cut_keeps_the_table_widths() {
 #[test]
 fn alt_shift_arrows_move_a_paragraph_within_its_box() {
     let (_t, app, s) = sample_app("ui-move-paragraph");
-    let blocks = notecraft_formats::markdown::parse(notecraft_engine::sample::MD_BODY);
-    let table = blocks.iter().position(|b| matches!(b, notecraft_formats::Block::Table { .. })).expect("a table");
-    let widths = notecraft_model::tablecols::parse(&format!("{table}:110,130,150"));
-    notecraft_store::page::set_table_columns(&s.md_page, &widths).expect("table widths");
+    let blocks = notewaraq_formats::markdown::parse(notewaraq_engine::sample::MD_BODY);
+    let table = blocks.iter().position(|b| matches!(b, notewaraq_formats::Block::Table { .. })).expect("a table");
+    let widths = notewaraq_model::tablecols::parse(&format!("{table}:110,130,150"));
+    notewaraq_store::page::set_table_columns(&s.md_page, &widths).expect("table widths");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -19672,8 +19672,8 @@ fn alt_shift_arrows_move_a_paragraph_within_its_box() {
     let item = blocks
         .iter()
         .position(|b| {
-            matches!(b, notecraft_formats::Block::Item { .. })
-                && notecraft_formats::render::blocks_to_text(std::slice::from_ref(b)).contains("Add sections")
+            matches!(b, notewaraq_formats::Block::Item { .. })
+                && notewaraq_formats::render::blocks_to_text(std::slice::from_ref(b)).contains("Add sections")
         })
         .expect("the item");
     ask(&mut h, "ui.caret", json!({"block": item})).expect("caret");
@@ -19701,20 +19701,20 @@ fn alt_shift_arrows_move_a_paragraph_within_its_box() {
     settle(&mut h);
     h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::S);
     settle(&mut h);
-    let kept = notecraft_store::page::table_columns(&s.md_page).expect("widths");
+    let kept = notewaraq_store::page::table_columns(&s.md_page).expect("widths");
     assert_eq!(kept.of(table - 1), Some([110.0, 130.0, 150.0].as_slice()), "the widths went with the table: {kept:?}");
     assert_eq!(kept.of(table), None);
 }
 
 /// Clicks the lowest control named `label`: a menu's row, below the ribbon's button of that name.
-fn click_lowest(h: &mut Harness<'_, NoteCraftApp>, label: &str) {
+fn click_lowest(h: &mut Harness<'_, NoteWaraqApp>, label: &str) {
     let at = h.get_all_by_label(label).map(|n| n.rect()).max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("a control of that name");
     h.get_all_by_label(label).find(|n| n.rect() == at).expect("it").click();
     settle(h);
 }
 
 /// Opens the menu of the topmost row named `title`.
-fn row_menu_of(h: &mut Harness<'_, NoteCraftApp>, title: &str) {
+fn row_menu_of(h: &mut Harness<'_, NoteWaraqApp>, title: &str) {
     let at = h.get_all_by_label(title).map(|n| n.rect()).min_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("a row of that name");
     h.get_all_by_label(title).find(|n| n.rect() == at).expect("row").click_secondary();
     settle(h);
@@ -19735,9 +19735,9 @@ fn page_rows_cut_copy_and_paste_pages() {
     settle(&mut h);
     let ideas = s.md_page.parent().expect("Ideas").to_path_buf();
     let pages_in = |dir: &std::path::Path| -> Vec<PathBuf> {
-        let mut v: Vec<(u32, PathBuf)> = notecraft_store::tree::child_dirs(dir)
+        let mut v: Vec<(u32, PathBuf)> = notewaraq_store::tree::child_dirs(dir)
             .into_iter()
-            .filter_map(|d| notecraft_store::tree::read_node(&d).filter(|n| n.kind == notecraft_model::NodeKind::Page).map(|n| (n.order, d)))
+            .filter_map(|d| notewaraq_store::tree::read_node(&d).filter(|n| n.kind == notewaraq_model::NodeKind::Page).map(|n| (n.order, d)))
             .collect();
         v.sort();
         v.into_iter().map(|(_, d)| d).collect()
@@ -19756,7 +19756,7 @@ fn page_rows_cut_copy_and_paste_pages() {
     assert_eq!(listed.len(), 2, "Ideas has the copy: {listed:?}");
     assert!(same_dir(&listed[0], &s.md_page), "after Format ideas");
     let copy = &listed[1];
-    assert_eq!(notecraft_store::tree::read_node(copy).map(|n| n.title).as_deref(), Some("Deep page"));
+    assert_eq!(notewaraq_store::tree::read_node(copy).map(|n| n.title).as_deref(), Some("Deep page"));
     assert!(copy.join("ink.svg").is_file() && copy.join("assets").join("note.txt").is_file(), "with its ink and files");
     assert!(!pages_in(copy).is_empty(), "and its subpages");
     assert!(s.deep_page.is_dir(), "the original stays");
@@ -19783,7 +19783,7 @@ fn page_rows_cut_copy_and_paste_pages() {
     let projects = s.html_page.parent().expect("Projects");
     let moved = pages_in(projects);
     assert!(
-        moved.last().and_then(|p| notecraft_store::tree::read_node(p)).is_some_and(|n| n.title == "Format ideas"),
+        moved.last().and_then(|p| notewaraq_store::tree::read_node(p)).is_some_and(|n| n.title == "Format ideas"),
         "moved last into Projects: {moved:?}"
     );
     assert!(!s.md_page.exists(), "and gone from Ideas");
@@ -19796,7 +19796,7 @@ fn page_rows_cut_copy_and_paste_pages() {
 fn search_looks_in_the_section_group_and_sorts_its_results() {
     let (_t, app, s) = sample_app("ui-search-group-sort");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 860.0));
-    let hits = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<(String, String)> {
+    let hits = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<(String, String)> {
         let v = look_at(h);
         v.pointer("/search/hits")
             .and_then(Value::as_array)
@@ -19841,12 +19841,12 @@ fn search_looks_in_the_section_group_and_sorts_its_results() {
 
     // The page outside the group was changed last: the page open is left alone, as a change to
     // it on disk would read it again.
-    let level_notes = notecraft_store::tree::child_dirs(s.md_page.parent().expect("section"))
+    let level_notes = notewaraq_store::tree::child_dirs(s.md_page.parent().expect("section"))
         .into_iter()
-        .find(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Level notes"))
+        .find(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Level notes"))
         .expect("the page made");
     // Its own stamp says so, which is what counts: a copied folder's file times say nothing.
-    let (_, file) = notecraft_store::tree::page_file(&level_notes).expect("its file");
+    let (_, file) = notewaraq_store::tree::page_file(&level_notes).expect("its file");
     let text = std::fs::read_to_string(&file).expect("read");
     let restamped: String = text
         .lines()
@@ -19930,7 +19930,7 @@ fn a_search_result_opens_with_its_words_selected_in_view() {
 /// whole page; a page of one container goes from the paragraph to the page.
 #[test]
 fn ctrl_a_again_takes_the_container_and_then_the_page() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-ctrl-a-widen");
     let app = app.with_clipboard(Box::new(board.clone()));
@@ -19945,7 +19945,7 @@ fn ctrl_a_again_takes_the_container_and_then_the_page() {
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": first_beta})).expect("caret");
     settle(&mut h);
-    let press = |h: &mut Harness<'_, NoteCraftApp>| {
+    let press = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.key", json!({"key": "A", "ctrl": true})).expect("Ctrl+A");
         settle(h);
         look_at(h)
@@ -20009,8 +20009,8 @@ fn alt_down_and_up_go_between_note_containers() {
     ask(&mut h, "ui.open", json!({"path": page.clone()})).expect("open");
     settle(&mut h);
     let caret_text =
-        |h: &mut Harness<'_, NoteCraftApp>| look_at(h).pointer("/page/caret/text").and_then(Value::as_str).unwrap_or_default().to_string();
-    let key = |h: &mut Harness<'_, NoteCraftApp>, down: bool| {
+        |h: &mut Harness<'_, NoteWaraqApp>| look_at(h).pointer("/page/caret/text").and_then(Value::as_str).unwrap_or_default().to_string();
+    let key = |h: &mut Harness<'_, NoteWaraqApp>, down: bool| {
         ask(h, "ui.key", json!({"key": if down { "ArrowDown" } else { "ArrowUp" }, "alt": true})).expect("Alt+arrow");
         settle(h);
     };
@@ -20046,7 +20046,7 @@ fn alt_down_and_up_go_between_note_containers() {
 fn the_quick_access_toolbar_can_hold_print_and_print_preview() {
     let (t, mut h, _) = three_pages("ui-qat-print");
     let settings = |t: &TempDir| std::fs::read_to_string(t.path().join("settings.toml")).unwrap_or_default();
-    let on_strip = |h: &mut Harness<'_, NoteCraftApp>, i: usize| look_at(h).pointer(&format!("/quickAccess/shown/{i}")).and_then(Value::as_bool);
+    let on_strip = |h: &mut Harness<'_, NoteWaraqApp>, i: usize| look_at(h).pointer(&format!("/quickAccess/shown/{i}")).and_then(Value::as_bool);
     assert_eq!((on_strip(&mut h, 4), on_strip(&mut h, 5)), (Some(false), Some(false)), "not shown until chosen");
     for name in ["Print", "Print preview"] {
         h.get_by_label("Customize Quick Access Toolbar").click();
@@ -20104,21 +20104,21 @@ fn find_tags_groups_by_place_and_makes_a_summary_page() {
     assert_eq!(v.pointer("/page/title").and_then(Value::as_str), Some("Tags Summary"), "the summary page opened: {v}");
     let body = h.state().body().unwrap_or_default().to_string();
     assert!(body.contains("Try attaching a picture"), "{body}");
-    assert!(body.contains("notecraft:/"), "with a link back to each line's page: {body}");
-    let blocks = notecraft_formats::markdown::parse(&body);
+    assert!(body.contains("notewaraq:/"), "with a link back to each line's page: {body}");
+    let blocks = notewaraq_formats::markdown::parse(&body);
     assert!(
         blocks.iter().any(
-            |b| matches!(b, notecraft_formats::Block::Item { task: Some(false), spans, .. } if spans.iter().any(|s| s.text.contains("Try attaching")))
+            |b| matches!(b, notewaraq_formats::Block::Item { task: Some(false), spans, .. } if spans.iter().any(|s| s.text.contains("Try attaching")))
         ),
         "an unticked To Do stays an unticked To Do: {blocks:?}"
     );
     let summary = std::fs::read_dir(s.md_page.parent().expect("section"))
         .expect("section")
         .filter_map(Result::ok)
-        .any(|e| notecraft_store::tree::read_node(&e.path()).is_some_and(|n| n.title == "Tags Summary"));
+        .any(|e| notewaraq_store::tree::read_node(&e.path()).is_some_and(|n| n.title == "Tags Summary"));
     assert!(summary, "made in the open section");
     // The pages it lists are as they were.
-    let original = std::fs::read_to_string(notecraft_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
+    let original = std::fs::read_to_string(notewaraq_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
     assert!(original.contains("Try attaching a picture"));
 }
 
@@ -20135,9 +20135,9 @@ fn a_section_group_tab_goes_into_the_group() {
     settle(&mut h);
     h.get_by_label("Tabs layout").click();
     settle(&mut h);
-    let title = |h: &mut Harness<'_, NoteCraftApp>| look_at(h).pointer("/page/title").and_then(Value::as_str).unwrap_or_default().to_string();
+    let title = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h).pointer("/page/title").and_then(Value::as_str).unwrap_or_default().to_string();
     // Tabs in the row of tabs: on the line the Work group's tab is on, or the way back up.
-    let tab = |h: &Harness<'_, NoteCraftApp>, name: &str| {
+    let tab = |h: &Harness<'_, NoteWaraqApp>, name: &str| {
         let row = h
             .query_all_by_label_contains("(group)")
             .chain(h.query_all_by_label_contains("Up to "))
@@ -20157,11 +20157,11 @@ fn a_section_group_tab_goes_into_the_group() {
     assert_eq!(tab(&h, "Up to My Notebook"), 1, "inside the group a tab goes back up");
     assert!(tab(&h, "Projects") >= 1 && tab(&h, "Ideas") == 0, "the row shows the group's sections, not the notebook's");
     // Another page of the group, then out and back: that page comes back.
-    let deep = notecraft_store::tree::child_dirs(s.html_page.parent().expect("section"))
+    let deep = notewaraq_store::tree::child_dirs(s.html_page.parent().expect("section"))
         .into_iter()
-        .find(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title != first && n.kind == notecraft_model::NodeKind::Page))
+        .find(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title != first && n.kind == notewaraq_model::NodeKind::Page))
         .expect("another page");
-    let deep_title = notecraft_store::tree::read_node(&deep).map(|n| n.title).unwrap_or_default();
+    let deep_title = notewaraq_store::tree::read_node(&deep).map(|n| n.title).unwrap_or_default();
     h.state_mut().open_path(&deep.to_string_lossy());
     settle(&mut h);
     h.get_by_role_and_label(egui::accesskit::Role::Button, "Up to My Notebook").click();
@@ -20195,7 +20195,7 @@ fn a_section_group_tab_goes_into_the_group() {
     ask(&mut h, "ui.key", json!({"key": "Enter"})).expect("Enter");
     settle(&mut h);
     assert!(
-        notecraft_store::tree::child_dirs(&empty).iter().any(|d| notecraft_store::tree::read_node(d).is_some_and(|n| n.title == "Someday")),
+        notewaraq_store::tree::child_dirs(&empty).iter().any(|d| notewaraq_store::tree::read_node(d).is_some_and(|n| n.title == "Someday")),
         "the first section is made in the group"
     );
 }
@@ -20213,7 +20213,7 @@ fn section_tabs_can_be_dragged_to_a_new_place() {
     h.get_by_label("Tabs layout").click();
     settle(&mut h);
     let order = |s: &Sample| -> Vec<String> {
-        notecraft_store::tree::child_dirs(&s.notebook).iter().filter_map(|d| notecraft_store::tree::read_node(d)).map(|n| n.title).collect()
+        notewaraq_store::tree::child_dirs(&s.notebook).iter().filter_map(|d| notewaraq_store::tree::read_node(d)).map(|n| n.title).collect()
     };
     let before = order(&s);
     let ideas_at = before.iter().position(|t| t == "Ideas").expect("Ideas");
@@ -20255,7 +20255,7 @@ fn the_page_list_can_be_on_the_right_in_the_tabs_layout() {
     settle(&mut h);
     h.get_by_label("View").click();
     settle(&mut h);
-    let add_page_x = |h: &Harness<'_, NoteCraftApp>| h.get_by_label("Add page").rect().center().x;
+    let add_page_x = |h: &Harness<'_, NoteWaraqApp>| h.get_by_label("Add page").rect().center().x;
     h.get_by_label("Tabs layout").click();
     settle(&mut h);
     // The list of pages is the navigation's second column: choosing its side shows it.
@@ -20285,7 +20285,7 @@ fn quick_notes_open_from_the_navigator_and_their_section_is_chosen_in_options() 
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let row = |h: &mut Harness<'_, NoteCraftApp>| {
+    let row = |h: &mut Harness<'_, NoteWaraqApp>| {
         h.get_by_label("Open Quick Notes").click();
         settle(h);
         look_at(h)
@@ -20356,7 +20356,7 @@ fn a_section_can_keep_a_template_for_its_new_pages() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 950.0));
     settle(&mut h);
     let section = s.md_page.parent().expect("section").to_path_buf();
-    let before = std::fs::read_to_string(notecraft_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
+    let before = std::fs::read_to_string(notewaraq_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
     h.get_by_label("Insert").click();
     settle(&mut h);
     h.get_by_label("Page Templates").click();
@@ -20365,7 +20365,7 @@ fn a_section_can_keep_a_template_for_its_new_pages() {
     h.run();
     h.query_all_by_label("To Do List").last().expect("in the list").click();
     settle(&mut h);
-    assert_eq!(notecraft_store::ops::default_template(&section).as_deref(), Some("builtin:to-do-list"));
+    assert_eq!(notewaraq_store::ops::default_template(&section).as_deref(), Some("builtin:to-do-list"));
     assert!(look_at(&mut h)["status"]["text"].as_str().unwrap_or_default().contains("start from To Do List"));
     // Add page.
     ask(&mut h, "ui.key", json!({"key": "N", "ctrl": true})).expect("Ctrl+N");
@@ -20383,17 +20383,17 @@ fn a_section_can_keep_a_template_for_its_new_pages() {
     )
     .expect("page at the top");
     let made = PathBuf::from(made.as_str().or_else(|| made.pointer("/path").and_then(Value::as_str)).unwrap_or_default());
-    let first = notecraft_store::tree::child_dirs(&section).into_iter().next().expect("a page");
+    let first = notewaraq_store::tree::child_dirs(&section).into_iter().next().expect("a page");
     assert_eq!(std::fs::canonicalize(&first).ok(), std::fs::canonicalize(&made).ok(), "first in the section, where it was asked for");
-    let text = std::fs::read_to_string(notecraft_store::tree::page_file(&made).expect("page").1).expect("read");
+    let text = std::fs::read_to_string(notewaraq_store::tree::page_file(&made).expect("page").1).expect("read");
     assert!(text.contains("This week"), "from the template: {text}");
-    let after = std::fs::read_to_string(notecraft_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
+    let after = std::fs::read_to_string(notewaraq_store::tree::page_file(&s.md_page).expect("page").1).expect("read");
     assert_eq!(before, after, "the page already there is as it was");
     // A subpage, made under a page of the section, starts from the section's template too.
     let sub = ask(&mut h, "engine.execute", json!({"command": "node.create", "params": {"parent": s.md_page.to_string_lossy(), "kind": "page"}}))
         .expect("subpage");
     let sub = PathBuf::from(sub.as_str().or_else(|| sub.pointer("/path").and_then(Value::as_str)).unwrap_or_default());
-    let text = std::fs::read_to_string(notecraft_store::tree::page_file(&sub).expect("page").1).expect("read");
+    let text = std::fs::read_to_string(notewaraq_store::tree::page_file(&sub).expect("page").1).expect("read");
     assert!(text.contains("This week"), "the subpage is from the template: {text}");
     // Ctrl+N on that subpage makes another beside it, and says the section's template.
     ask(&mut h, "ui.open", json!({"path": sub.to_string_lossy()})).expect("open the subpage");
@@ -20411,7 +20411,7 @@ fn a_section_can_keep_a_template_for_its_new_pages() {
     )
     .expect("titled subpage");
     let titled = PathBuf::from(titled.as_str().or_else(|| titled.pointer("/path").and_then(Value::as_str)).unwrap_or_default());
-    let text = std::fs::read_to_string(notecraft_store::tree::page_file(&titled).expect("page").1).expect("read");
+    let text = std::fs::read_to_string(notewaraq_store::tree::page_file(&titled).expect("page").1).expect("read");
     assert!(!text.contains("This week"), "{text}");
 
     // A saved template, then removed: a blank page, and a word about it.
@@ -20444,7 +20444,7 @@ fn a_section_can_keep_a_template_for_its_new_pages() {
     h.run();
     h.query_all_by_label("No template: blank pages").last().expect("in the list").click();
     settle(&mut h);
-    assert_eq!(notecraft_store::ops::default_template(&section), None);
+    assert_eq!(notewaraq_store::ops::default_template(&section), None);
 }
 
 /// Issue #533: pages can be picked with Ctrl and Shift, by pointer or keyboard, the count said,
@@ -20458,7 +20458,7 @@ fn several_pages_are_picked_and_moved_together() {
     }
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
-    let picked = |h: &mut Harness<'_, NoteCraftApp>| -> Vec<String> {
+    let picked = |h: &mut Harness<'_, NoteWaraqApp>| -> Vec<String> {
         look_at(h)["pickedPages"].as_array().map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect()).unwrap_or_default()
     };
     // Ctrl+click picks Beta beside the page open; Shift+click runs from Beta to Delta.
@@ -20496,7 +20496,7 @@ fn several_pages_are_picked_and_moved_together() {
     h.query_all_by_label("Move").last().expect("Move").click();
     settle(&mut h);
     let titles: Vec<String> =
-        notecraft_store::tree::child_dirs(&projects).iter().filter_map(|d| notecraft_store::tree::read_node(d)).map(|n| n.title).collect();
+        notewaraq_store::tree::child_dirs(&projects).iter().filter_map(|d| notewaraq_store::tree::read_node(d)).map(|n| n.title).collect();
     let tail: Vec<&str> = titles.iter().rev().take(3).rev().map(String::as_str).collect();
     assert_eq!(tail, ["Format ideas", "Beta page", "Delta page"], "moved together, in order: {titles:?}");
     assert!(look_at(&mut h)["status"]["text"].as_str().unwrap_or_default().contains("Pages moved: 3"));
@@ -20507,7 +20507,7 @@ fn several_pages_are_picked_and_moved_together() {
     let ideas = s.md_page.parent().expect("Ideas").to_path_buf();
     ask(&mut h, "engine.execute", json!({"command": "node.demote", "params": {"path": ideas.join("gamma-page").to_string_lossy()}}))
         .expect("subpage");
-    let gamma = notecraft_store::tree::child_dirs(&ideas.join("alpha-page")).into_iter().next().expect("Gamma under Alpha");
+    let gamma = notewaraq_store::tree::child_dirs(&ideas.join("alpha-page")).into_iter().next().expect("Gamma under Alpha");
     ask(&mut h, "ui.open", json!({"path": gamma.to_string_lossy()})).expect("open");
     settle(&mut h);
     h.get_by_label("Alpha page").click_modifiers(egui::Modifiers::COMMAND);
@@ -20520,7 +20520,7 @@ fn several_pages_are_picked_and_moved_together() {
     h.query_all_by_label("Copy").last().expect("Copy").click();
     settle(&mut h);
     let copies: Vec<String> =
-        notecraft_store::tree::child_dirs(&projects).iter().filter_map(|d| notecraft_store::tree::read_node(d)).map(|n| n.title).collect();
+        notewaraq_store::tree::child_dirs(&projects).iter().filter_map(|d| notewaraq_store::tree::read_node(d)).map(|n| n.title).collect();
     assert_eq!(copies.iter().filter(|t| *t == "Alpha page").count(), 1, "{copies:?}");
     assert!(!copies.iter().any(|t| t == "Gamma page"), "Gamma went inside Alpha, not beside it: {copies:?}");
 }
@@ -20534,7 +20534,7 @@ fn the_link_dialog_links_to_a_place_in_the_notebooks() {
         let (_t, app, s) = sample_app("ui-link-place");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p>start </p>" } else { "start " }).expect("fixture");
+        notewaraq_store::page::save_body(page, if html { "<p>start </p>" } else { "start " }).expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
         ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -20553,16 +20553,16 @@ fn the_link_dialog_links_to_a_place_in_the_notebooks() {
         h.get_by_label("OK").click();
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
-        let start = body.find("notecraft:/").expect("a local link");
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
+        let start = body.find("notewaraq:/").expect("a local link");
         let address: String = body[start..].chars().take_while(|c| !matches!(c, ')' | '"' | ' ')).collect();
-        assert!(address.starts_with("notecraft:/my-notebook/work/projects/deep-page"), "html={html}: a local link: {body}");
+        assert!(address.starts_with("notewaraq:/my-notebook/work/projects/deep-page"), "html={html}: a local link: {body}");
         let made = if html { format!("<a href=\"{address}\">Deep page</a>") } else { format!("[Deep page]({address})") };
         assert!(body.contains(&made), "html={html}: named for the page it leads to: {body}");
         // It leads there.
         let root = s.notebook.parent().expect("the notebooks folder").to_path_buf();
-        let link = notecraft_store::links::resolve(&root, page, &address);
-        assert!(matches!(link, notecraft_store::links::Link::Node(ref p) if p.ends_with("deep-page")), "html={html}: {link:?}");
+        let link = notewaraq_store::links::resolve(&root, page, &address);
+        assert!(matches!(link, notewaraq_store::links::Link::Node(ref p) if p.ends_with("deep-page")), "html={html}: {link:?}");
     }
 }
 
@@ -20575,7 +20575,7 @@ fn a_typed_web_address_becomes_a_link() {
         let (_t, app, s) = sample_app("ui-autolink");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1400.0, 900.0));
         let page = if html { &s.html_page } else { &s.md_page };
-        notecraft_store::page::save_body(page, if html { "<p>Read </p><pre><code>x</code></pre>" } else { "Read \n\n```\nx\n```\n" })
+        notewaraq_store::page::save_body(page, if html { "<p>Read </p><pre><code>x</code></pre>" } else { "Read \n\n```\nx\n```\n" })
             .expect("fixture");
         ask(&mut h, "ui.open", json!({"path": page.to_string_lossy()})).expect("open");
         settle(&mut h);
@@ -20592,7 +20592,7 @@ fn a_typed_web_address_becomes_a_link() {
         ask(&mut h, "ui.key", json!({"key": "Enter"})).expect("Enter");
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         let (first, second) = if html {
             ("<a href=\"https://example.test/a_b\">https://example.test/a_b</a>.", "<a href=\"https://www.example.org\">www.example.org</a>")
         } else {
@@ -20606,7 +20606,7 @@ fn a_typed_web_address_becomes_a_link() {
         h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::Z);
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         assert!(body.contains("www.example.org") && !body.contains("https://www.example.org"), "html={html}: Undo took the link off: {body}");
 
         // In a code block an address stays as it is.
@@ -20619,7 +20619,7 @@ fn a_typed_web_address_becomes_a_link() {
         ask(&mut h, "ui.text", json!({"text": " https://code.test "})).expect("type");
         settle(&mut h);
         h.state_mut().save();
-        let body = notecraft_store::page::load_page(page).expect("load").body;
+        let body = notewaraq_store::page::load_page(page).expect("load").body;
         assert!(
             body.contains("https://code.test") && !body.contains("(https://code.test)") && !body.contains("href=\"https://code.test"),
             "html={html}: {body}"
@@ -20671,7 +20671,7 @@ fn search_results_can_be_pinned_beside_the_page() {
 }
 
 /// Draws one stroke across the page from (x, y), 80 points to the right, with the pen in hand.
-fn draw_across(h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32) {
+fn draw_across(h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32) {
     ask(h, "ui.press", json!({"x": x, "y": y})).expect("down");
     pump(h);
     for step in 1..=8 {
@@ -20699,7 +20699,7 @@ fn held_ink_is_turned_and_mirrored_from_the_draw_tab() {
     let body = h.state().page_rect().expect("the page");
     let (x, y) = (body.min.x + 40.0, body.min.y + 160.0);
     draw_across(&mut h, x, y);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["ink"].clone();
     let size = |v: &Value| {
         let b: Vec<f64> = v["bounds"].as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default();
         (b[2] - b[0], b[3] - b[1], (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
@@ -20764,7 +20764,7 @@ fn the_eraser_rubs_out_points_or_whole_strokes() {
     let body = h.state().page_rect().expect("the page");
     let (x, y) = (body.min.x + 40.0, body.min.y + 160.0);
     draw_across(&mut h, x, y);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["ink"].clone();
     assert_eq!(ink(&mut h)["strokes"].as_u64(), Some(1));
     assert_eq!(ink(&mut h)["eraser"].as_str(), Some("stroke"), "the eraser it always was");
     h.get_by_label("Eraser").click();
@@ -20778,7 +20778,7 @@ fn the_eraser_rubs_out_points_or_whole_strokes() {
     settle(&mut h);
     assert_eq!(ink(&mut h)["eraser"].as_str(), Some("medium"));
     assert_eq!(ink(&mut h)["pointer"].as_str(), Some("erase"));
-    let rub = |h: &mut Harness<'_, NoteCraftApp>, at: f32| {
+    let rub = |h: &mut Harness<'_, NoteWaraqApp>, at: f32| {
         ask(h, "ui.press", json!({"x": at, "y": y})).expect("down");
         pump(h);
         ask(h, "ui.move", json!({"x": at + 1.0, "y": y})).expect("move");
@@ -20806,7 +20806,7 @@ fn the_eraser_rubs_out_points_or_whole_strokes() {
     h.run();
     h.get_by_label("Large Eraser").click();
     settle(&mut h);
-    let again = NoteCraftApp::new(session(&t));
+    let again = NoteWaraqApp::new(session(&t));
     let mut h2 = harness(again, LIGHT);
     h2.run();
     assert_eq!(look_at(&mut h2)["ink"]["eraser"].as_str(), Some("large"));
@@ -20864,7 +20864,7 @@ fn a_section_is_merged_into_another_from_its_menu() {
     let ideas = s.md_page.parent().expect("Ideas").to_path_buf();
     let projects = s.html_page.parent().expect("Projects").to_path_buf();
     let titles = |dir: &std::path::Path| -> Vec<String> {
-        notecraft_store::tree::child_dirs(dir).iter().filter_map(|d| notecraft_store::tree::read_node(d)).map(|n| n.title).collect()
+        notewaraq_store::tree::child_dirs(dir).iter().filter_map(|d| notewaraq_store::tree::read_node(d)).map(|n| n.title).collect()
     };
     let moving = titles(&ideas);
     let before = titles(&projects);
@@ -20892,7 +20892,7 @@ fn a_section_is_merged_into_another_from_its_menu() {
     assert_eq!(v.pointer("/page/title").and_then(Value::as_str), Some("Format ideas"), "the page open is open where it went");
     assert!(v.pointer("/page/path").and_then(Value::as_str).unwrap_or_default().contains("projects"), "{}", v["page"]);
     let notebook = ideas.parent().expect("notebook");
-    let bin = notecraft_store::recycle::list(notebook).expect("bin");
+    let bin = notewaraq_store::recycle::list(notebook).expect("bin");
     assert!(bin.iter().any(|r| r.title == "Ideas"), "a copy in the recycle bin: {bin:?}");
     // The page held is held where it went: pasting it makes a copy.
     h.get_all_by_label("Projects").next().expect("section row").click_secondary();
@@ -20910,7 +20910,7 @@ fn a_section_is_merged_into_another_from_its_menu() {
 fn find_on_this_page_lights_and_goes_through_every_place() {
     let (_t, app, s) = sample_app("ui-find-on-page");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
-    notecraft_store::page::save_body(
+    notewaraq_store::page::save_body(
         &s.md_page,
         "First parity marker here.\n\nA **parity** marker in bold, and another parity\nmarker after it.\n\n| Col | Note |\n|---|---|\n| a | parity marker |\n\nNothing to see.\n",
     )
@@ -20922,7 +20922,7 @@ fn find_on_this_page_lights_and_goes_through_every_place() {
     settle(&mut h);
     h.get_by_label_contains("Format ideas (My Notebook > Ideas)").click();
     settle(&mut h);
-    let find = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["pageFind"].clone();
+    let find = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["pageFind"].clone();
     let f = find(&mut h);
     assert_eq!(f["count"].as_u64(), Some(4), "across bold, a line break and in a table cell: {f}");
     assert_eq!(f["current"].as_u64(), Some(0));
@@ -20995,7 +20995,7 @@ fn a_paste_in_the_find_bar_goes_into_its_field_and_not_the_page() {
     let board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-find-paste");
     let mut h = sized_harness(app.with_clipboard(Box::new(board.clone())), LIGHT, egui::vec2(1500.0, 900.0));
-    notecraft_store::page::save_body(&s.md_page, "Some words here.\n\nMore words.\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "Some words here.\n\nMore words.\n").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     search_for(&mut h, "words");
@@ -21069,13 +21069,13 @@ fn the_ribbon_boundary_spans_the_window_at_different_scales() {
                 .with_pixels_per_point(scale)
                 .with_accessibility_check(false)
                 .renderer(support::gui::renderer())
-                .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+                .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
             settle(&mut h);
             let options = h.get_by_label("Ribbon display options").rect();
             let bottom = h.state().page_rect().expect("page below the ribbon").top();
             let tokens = theme.tokens();
-            let ink = notecraft_ui_egui::theme::mix(tokens.panel, tokens.text, 0.45).to_array();
-            let boundary = |h: &mut Harness<'_, NoteCraftApp>| {
+            let ink = notewaraq_ui_egui::theme::mix(tokens.panel, tokens.text, 0.45).to_array();
+            let boundary = |h: &mut Harness<'_, NoteWaraqApp>| {
                 let picture = support::gui::render(h).expect("render the ribbon");
                 let near_bottom = options.center().y * scale;
                 ((near_bottom as u32)..((bottom * scale) as u32).min(picture.height())).find(|&y| {
@@ -21137,7 +21137,7 @@ fn simplified_ribbon_switches_layout_and_persists_on_restart() {
     drop(h);
 
     let restarted = Session::new(&t.path().join("notebooks"), Settings::at(t.path().join("settings.toml"))).expect("restart");
-    let mut app = NoteCraftApp::new(restarted);
+    let mut app = NoteWaraqApp::new(restarted);
     app.open_path(&sample.md_page.to_string_lossy());
     let mut h = sized_harness(app, DARK, egui::vec2(1450.0, 900.0));
     settle(&mut h);
@@ -21193,7 +21193,7 @@ fn simplified_ribbon_commands_work_from_the_keyboard_and_overflow() {
 }
 
 /// The ribbon's tab row with its display options button, and the menu it opens. Set
-/// NOTECRAFT_UI_VISUAL_DIR to save the pictures; without it this checks the menu is there.
+/// NOTEWARAQ_UI_VISUAL_DIR to save the pictures; without it this checks the menu is there.
 #[test]
 fn the_ribbon_display_menu_is_drawn_and_opens() {
     let (_t, app, s) = sample_app("ui-ribbon-display-menu");
@@ -21232,9 +21232,9 @@ fn a_scratch_out_rubs_out_the_ink_under_it_when_turned_on() {
     let body = h.state().page_rect().expect("the page");
     let (x, y) = (body.min.x + 40.0, body.min.y + 160.0);
     draw_across(&mut h, x, y);
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["ink"]["strokes"].as_u64();
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["ink"]["strokes"].as_u64();
     assert_eq!(strokes(&mut h), Some(1));
-    let scratch = |h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32| {
+    let scratch = |h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32| {
         ask(h, "ui.press", json!({"x": x + 20.0, "y": y - 7.0})).expect("down");
         pump(h);
         for pass in 0..8 {
@@ -21285,10 +21285,10 @@ fn the_date_and_time_below_the_title_can_be_changed_or_hidden() {
         } else {
             "<p>Thursday, 26 November 2026, 11:40</p><p>Words here.</p>"
         };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let open_menu = |h: &mut Harness<'_, NoteCraftApp>, words: &str| {
+        let open_menu = |h: &mut Harness<'_, NoteWaraqApp>, words: &str| {
             h.get_by_label_contains(words).click_secondary();
             settle(h);
             h.get_by_label("Change date and time…").click();
@@ -21299,7 +21299,7 @@ fn the_date_and_time_below_the_title_can_be_changed_or_hidden() {
         settle(&mut h);
         h.get_by_label("OK").click();
         settle(&mut h);
-        let saved = || notecraft_store::page::load_page(page).expect("page").body;
+        let saved = || notewaraq_store::page::load_page(page).expect("page").body;
         h.state_mut().save_page_now();
         assert!(saved().contains("Thursday, 26 November 2026") && !saved().contains("11:40"), "the time hidden: {}", saved());
         // The time shown again and the date hidden: the line is a time alone, still the stamp.
@@ -21312,7 +21312,7 @@ fn the_date_and_time_below_the_title_can_be_changed_or_hidden() {
         h.state_mut().save_page_now();
         let first = saved().lines().next().unwrap_or_default().to_string();
         let words = first.trim_start_matches("<p>").split('<').next().unwrap_or_default().to_string();
-        let stamp = notecraft_model::time::parse_stamp(&words).unwrap_or_else(|| panic!("a time alone: {first}"));
+        let stamp = notewaraq_model::time::parse_stamp(&words).unwrap_or_else(|| panic!("a time alone: {first}"));
         assert!(stamp.date.is_none() && stamp.time.is_some(), "{first}");
         // Neither: the line is taken off; Undo puts it back.
         open_menu(&mut h, &words);
@@ -21328,7 +21328,7 @@ fn the_date_and_time_below_the_title_can_be_changed_or_hidden() {
         assert!(saved().contains(&words), "Undo puts it back: {}", saved());
     }
     // A first line that only starts like a date is not offered: it would be read as neither.
-    notecraft_store::page::save_body(&s.md_page, "Thursday, planning notes\n\nWords here.\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "Thursday, planning notes\n\nWords here.\n").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     h.get_by_label_contains("planning notes").click_secondary();
@@ -21342,7 +21342,7 @@ fn the_date_and_time_below_the_title_can_be_changed_or_hidden() {
 fn check_accessibility_lists_findings_and_goes_to_each() {
     let (_t, app, s) = sample_app("ui-accessibility");
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
-    notecraft_store::page::save_body(
+    notewaraq_store::page::save_body(
         &s.md_page,
         "# Plan\n\n![](assets/chart.png)\n\nSee [click here](https://a.test) for it.\n\n### Too deep\n\nThe end.\n",
     )
@@ -21353,7 +21353,7 @@ fn check_accessibility_lists_findings_and_goes_to_each() {
     settle(&mut h);
     h.get_by_label("Check Accessibility").click();
     settle(&mut h);
-    let a11y = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["accessibility"].clone();
+    let a11y = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["accessibility"].clone();
     let v = a11y(&mut h);
     assert_eq!(v["open"], json!(true));
     let kinds: Vec<String> = v["findings"].as_array().expect("findings").iter().map(|f| f["kind"].as_str().unwrap_or_default().to_string()).collect();
@@ -21381,13 +21381,13 @@ fn check_accessibility_lists_findings_and_goes_to_each() {
 
 /// A window that looks for dictionaries only in the small English one the tests carry, and takes
 /// the system's language as American English, so nothing depends on what the machine has.
-fn proofing_app(label: &str) -> (TempDir, NoteCraftApp, Sample) {
+fn proofing_app(label: &str) -> (TempDir, NoteWaraqApp, Sample) {
     let (t, app, s) = sample_app(label);
     let dicts = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../proofing/tests/fixtures/dicts");
     (t, app.with_dictionary_folders(vec![dicts], Some("en-US")), s)
 }
 
-fn misspelt(h: &mut Harness<'_, NoteCraftApp>) -> Vec<String> {
+fn misspelt(h: &mut Harness<'_, NoteWaraqApp>) -> Vec<String> {
     look_at(h)["proofing"]["spelling"]["words"]
         .as_array()
         .map(|w| w.iter().filter_map(|w| w["word"].as_str().map(str::to_string)).collect())
@@ -21407,7 +21407,7 @@ fn spelling_lists_words_spelt_wrong_and_changes_them_keeping_their_format() {
         } else {
             "The quick brown fox jumpped over teh lazy dog.\n\nThis `teh` code is **speling**.\n\n| Word |\n|---|\n| catt |\n"
         };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -21453,7 +21453,7 @@ fn spelling_lists_words_spelt_wrong_and_changes_them_keeping_their_format() {
 #[test]
 fn spelling_ignore_add_and_change_all() {
     let (_t, app, s) = proofing_app("ui-spelling-ignore");
-    notecraft_store::page::save_body(&s.md_page, "teh cat sat on teh mat.\n\nMy cat is Mittens and my dog is Rex.\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "teh cat sat on teh mat.\n\nMy cat is Mittens and my dog is Rex.\n").expect("fixture");
     let settings = app.session().settings.path().to_path_buf();
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
@@ -21481,7 +21481,7 @@ fn spelling_ignore_add_and_change_all() {
 #[test]
 fn the_page_menu_offers_corrections_for_a_word_spelt_wrong() {
     let (_t, app, s) = proofing_app("ui-spelling-menu");
-    notecraft_store::page::save_body(&s.md_page, "teh cat sat.\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "teh cat sat.\n").expect("fixture");
     let mut h = harness(app, LIGHT);
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
@@ -21505,7 +21505,7 @@ fn the_page_menu_offers_corrections_for_a_word_spelt_wrong() {
 #[test]
 fn the_proofing_language_is_chosen_and_kept_and_a_missing_one_says_so() {
     let (_t, app, s) = proofing_app("ui-proofing-language");
-    notecraft_store::page::save_body(&s.md_page, "teh cat.\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "teh cat.\n").expect("fixture");
     let settings = app.session().settings.clone();
     let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
     h.state_mut().open_path(&s.md_page.to_string_lossy());
@@ -21535,7 +21535,7 @@ fn the_thesaurus_offers_synonyms_and_inserts_one() {
         let (_t, app, s) = proofing_app("ui-thesaurus");
         let page = if html { &s.html_page } else { &s.md_page };
         let body = if html { "<p><i>happy</i> cat today.</p>" } else { "*happy* cat today.\n" };
-        notecraft_store::page::save_body(page, body).expect("fixture");
+        notewaraq_store::page::save_body(page, body).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -21590,7 +21590,7 @@ fn every_tab_can_be_reached_in_a_narrow_window() {
 }
 
 /// Issue #603 follow-up: the Font Colour popup shows OneNote's Theme Colors grid and Standard row.
-/// Set NOTECRAFT_UI_VISUAL_DIR to save the picture.
+/// Set NOTEWARAQ_UI_VISUAL_DIR to save the picture.
 #[test]
 fn the_font_colour_popup_shows_the_theme_grid_and_standard_row() {
     let (_t, app, s) = sample_app("ui-font-colour-popup");
@@ -21605,12 +21605,12 @@ fn the_font_colour_popup_shows_the_theme_grid_and_standard_row() {
 }
 
 /// #543: the bullet library styles the list items in the selection, saves the style with the page,
-/// and its menu lists the styles. Set NOTECRAFT_UI_VISUAL_DIR to save the picture.
+/// and its menu lists the styles. Set NOTEWARAQ_UI_VISUAL_DIR to save the picture.
 #[test]
 fn the_bullet_library_styles_the_list_items_and_saves_the_style() {
     let (_t, app, s) = sample_app("ui-bullet-library");
     let mut h = harness(app, LIGHT);
-    notecraft_store::page::save_body(&s.md_page, "- one\n- two\n").expect("fixture");
+    notewaraq_store::page::save_body(&s.md_page, "- one\n- two\n").expect("fixture");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
@@ -21624,7 +21624,7 @@ fn the_bullet_library_styles_the_list_items_and_saves_the_style() {
     h.query_all_by_label("\u{25A0}").next().expect("the square tile").click();
     settle(&mut h);
     h.state_mut().save();
-    let body = notecraft_store::page::load_page(&s.md_page).expect("load").body;
+    let body = notewaraq_store::page::load_page(&s.md_page).expect("load").body;
     assert!(body.contains("<!--list:square--> one"), "the chosen style is saved with its item: {body}");
     assert!(!body.contains("<!--list:square--> two"), "only the caret's item takes the style: {body}");
     // The page shows the square on the chosen item, and the disc on the other.
@@ -21635,15 +21635,15 @@ fn the_bullet_library_styles_the_list_items_and_saves_the_style() {
 /// #543: a bullet separates two numbered lists, while a nested bullet leaves its parents alone.
 #[test]
 fn numbering_styles_keep_nested_items_and_restart_after_a_bullet() {
-    use notecraft_formats::Block;
-    use notecraft_model::PageFormat;
+    use notewaraq_formats::Block;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (_t, app, sample) = sample_app("ui-numbering-list-boundary");
         let page = if format == PageFormat::Html { &sample.html_page } else { &sample.md_page };
         let fixture = "1. First\n   - Detail\n2. Second\n\n- Divider\n\n1. Restart\n2. Finish\n";
-        let original = notecraft_formats::markdown::parse(fixture);
+        let original = notewaraq_formats::markdown::parse(fixture);
         assert_eq!(original.len(), 6);
-        notecraft_store::page::save_body(page, &notecraft_formats::boxes::write(format, &original, None)).expect("fixture");
+        notewaraq_store::page::save_body(page, &notewaraq_formats::boxes::write(format, &original, None)).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -21653,7 +21653,7 @@ fn numbering_styles_keep_nested_items_and_restart_after_a_bullet() {
         h.get_by_label("i.\nii.\niii.").click_accesskit();
         settle(&mut h);
 
-        let read = |h: &Harness<'_, NoteCraftApp>| notecraft_formats::boxes::read(format, h.state().body().expect("page")).0;
+        let read = |h: &Harness<'_, NoteWaraqApp>| notewaraq_formats::boxes::read(format, h.state().body().expect("page")).0;
         let blocks = read(&h);
         let numbers: Vec<usize> = blocks
             .iter()
@@ -21693,7 +21693,7 @@ fn numbering_styles_keep_nested_items_and_restart_after_a_bullet() {
 /// #547: the whole printout becomes a background without moving, and the keyboard can unlock it.
 #[test]
 fn a_printout_can_be_pinned_and_made_editable_from_the_page_menu() {
-    use notecraft_model::{PageFormat, container::Container};
+    use notewaraq_model::{PageFormat, container::Container};
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let t = TempDir::new("ui-printout-background");
         let mut session = session(&t);
@@ -21707,20 +21707,20 @@ fn a_printout_can_be_pinned_and_made_editable_from_the_page_menu() {
         for name in ["a.pdf.printout-001.png", "a.pdf.printout-002.png"] {
             session.attach_bytes(&path, name, LOGO_PNG).expect("printout page");
         }
-        let attachment = notecraft_ui_egui::snippets::attachment(format, "assets/a.pdf", "a.pdf");
+        let attachment = notewaraq_ui_egui::snippets::attachment(format, "assets/a.pdf", "a.pdf");
         let pages = "<img src=\"assets/a.pdf.printout-001.png\" alt=\"Printout page 1\" width=\"200\" height=\"100\">\n\n<img src=\"assets/a.pdf.printout-002.png\" alt=\"Printout page 2\" width=\"200\" height=\"100\">";
         let foreground = if format == PageFormat::Html { "<p>Foreground</p>" } else { "Foreground" };
         let fixture = format!("{attachment}\n\n{pages}\n\n{foreground}\n");
-        let (original, _) = notecraft_formats::boxes::read(format, &fixture);
+        let (original, _) = notewaraq_formats::boxes::read(format, &fixture);
         assert_eq!(original.len(), 4, "{format:?}: {original:?}");
         let layout = [Container::new(20.0, 15.0, 280.0, 3), Container::new(360.0, 15.0, 230.0, 1)];
-        notecraft_store::page::save_body(page, &notecraft_formats::boxes::write(format, &original, Some(&layout))).expect("fixture");
-        let mut app = NoteCraftApp::new(session);
+        notewaraq_store::page::save_body(page, &notewaraq_formats::boxes::write(format, &original, Some(&layout))).expect("fixture");
+        let mut app = NoteWaraqApp::new(session);
         app.open_path(&path);
         let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
         settle(&mut h);
-        use notecraft_ui_egui::preview::{RenderedImage, rendered_images_id};
-        let picture = |h: &Harness<'_, NoteCraftApp>, block| {
+        use notewaraq_ui_egui::preview::{RenderedImage, rendered_images_id};
+        let picture = |h: &Harness<'_, NoteWaraqApp>, block| {
             h.ctx
                 .data(|d| d.get_temp::<Vec<RenderedImage>>(rendered_images_id()))
                 .unwrap_or_default()
@@ -21736,7 +21736,7 @@ fn a_printout_can_be_pinned_and_made_editable_from_the_page_menu() {
         h.get_by_label("Set Picture as Background").click();
         settle(&mut h);
 
-        let read = |h: &Harness<'_, NoteCraftApp>| notecraft_formats::boxes::read(format, h.state().body().expect("page"));
+        let read = |h: &Harness<'_, NoteWaraqApp>| notewaraq_formats::boxes::read(format, h.state().body().expect("page"));
         let mut pinned = layout;
         pinned[0].background = true;
         let status = look_at(&mut h)["status"].clone();
@@ -21773,7 +21773,7 @@ fn a_printout_can_be_pinned_and_made_editable_from_the_page_menu() {
         assert_eq!(&with_text[..original.len()], &original);
         assert_eq!(layout.expect("arranged page")[0], pinned[0]);
         assert!(
-            matches!(with_text.last(), Some(notecraft_formats::Block::Paragraph(spans, _))
+            matches!(with_text.last(), Some(notewaraq_formats::Block::Paragraph(spans, _))
             if spans.iter().any(|span| span.text == "Overlay")),
             "text was not drawn above the printout: {with_text:?}"
         );
@@ -21798,7 +21798,7 @@ fn a_printout_can_be_pinned_and_made_editable_from_the_page_menu() {
 }
 
 /// Issue #603 follow-up: More Colors... opens a colour picker, and its OK applies the chosen colour.
-/// Set NOTECRAFT_UI_VISUAL_DIR to save the picture.
+/// Set NOTEWARAQ_UI_VISUAL_DIR to save the picture.
 #[test]
 fn more_colors_opens_a_colour_picker_that_applies_its_colour() {
     let (_t, app, s) = sample_app("ui-more-colors");
@@ -21817,7 +21817,7 @@ fn more_colors_opens_a_colour_picker_that_applies_its_colour() {
 }
 
 /// Ticks one of the page layout preferences in File > Options, then goes back to the page.
-fn toggle_page_pref(h: &mut Harness<'_, NoteCraftApp>, label: &str) {
+fn toggle_page_pref(h: &mut Harness<'_, NoteWaraqApp>, label: &str) {
     h.state_mut().open_backstage_page("Options");
     pump(h);
     h.get_by_label(label).click();
@@ -21833,9 +21833,9 @@ fn toggle_page_pref(h: &mut Harness<'_, NoteCraftApp>, label: &str) {
 fn the_page_layout_preferences_start_as_they_were_and_are_kept() {
     let t = TempDir::new("ui-page-prefs");
     let s = session(&t);
-    let mut h = sized_harness(NoteCraftApp::new(s), LIGHT, egui::vec2(1400.0, 1400.0));
+    let mut h = sized_harness(NoteWaraqApp::new(s), LIGHT, egui::vec2(1400.0, 1400.0));
     pump(&mut h);
-    let prefs = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["pagePrefs"].clone();
+    let prefs = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["pagePrefs"].clone();
     assert_eq!(prefs(&mut h), json!({"centrePage": true, "fitDateBox": false, "outlineNewBoxes": true}), "the window's own way to begin with");
     for label in ["Centre the page", "Fit the date box", "Outline new boxes"] {
         toggle_page_pref(&mut h, label);
@@ -21846,7 +21846,7 @@ fn the_page_layout_preferences_start_as_they_were_and_are_kept() {
     let settings = Settings::at(t.path().join("settings.toml"));
     let kept = ["centre_page", "fit_date_box", "outline_new_boxes"].map(|k| settings.get(k));
     assert_eq!(kept, [Some("false".into()), Some("true".into()), Some("false".into())], "all three are saved");
-    let restored = NoteCraftApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
+    let restored = NoteWaraqApp::new(Session::new(&t.path().join("notebooks"), settings).expect("reopen session"));
     let mut restored = sized_harness(restored, LIGHT, egui::vec2(1400.0, 1400.0));
     pump(&mut restored);
     assert_eq!(prefs(&mut restored), json!({"centrePage": false, "fitDateBox": true, "outlineNewBoxes": false}), "and read again at start");
@@ -21860,7 +21860,7 @@ fn the_page_starts_near_the_left_when_it_is_not_centred() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1800.0, 900.0));
     ask(&mut h, "ui.open", json!({"path": s.md_page.to_string_lossy()})).expect("open");
     settle(&mut h);
-    let left = |h: &mut Harness<'_, NoteCraftApp>| look_at(h).pointer("/page/origin/0").and_then(Value::as_f64).expect("page origin") as f32;
+    let left = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h).pointer("/page/origin/0").and_then(Value::as_f64).expect("page origin") as f32;
     let centred = left(&mut h);
     toggle_page_pref(&mut h, "Centre the page");
     let at_left = left(&mut h);
@@ -21943,7 +21943,7 @@ fn file_info_backs_up_notebooks_and_restores_a_copy_from_a_backup() {
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
-    let before: Vec<_> = notecraft_store::tree::load_tree(&s.notebook).expect("notebook").children.iter().map(|c| c.info.clone()).collect();
+    let before: Vec<_> = notewaraq_store::tree::load_tree(&s.notebook).expect("notebook").children.iter().map(|c| c.info.clone()).collect();
 
     h.get_by_label("File").click();
     settle(&mut h);
@@ -21962,22 +21962,22 @@ fn file_info_backs_up_notebooks_and_restores_a_copy_from_a_backup() {
     let deadline = std::time::Instant::now() + Duration::from_secs(30);
     let snapshot = loop {
         settle(&mut h);
-        if let Some(found) = notecraft_store::backup::list_all(&folder).ok().and_then(|l| l.into_iter().next()) {
+        if let Some(found) = notewaraq_store::backup::list_all(&folder).ok().and_then(|l| l.into_iter().next()) {
             break found;
         }
         assert!(std::time::Instant::now() < deadline, "the backup was not written");
         std::thread::sleep(Duration::from_millis(50));
     };
-    while notecraft_ui_egui::backups::running() {
+    while notewaraq_ui_egui::backups::running() {
         settle(&mut h);
         std::thread::sleep(Duration::from_millis(20));
     }
-    let config = notecraft_store::backup::Config::read(&h.state().session().settings);
+    let config = notewaraq_store::backup::Config::read(&h.state().session().settings);
     assert_eq!(config.folder.as_deref(), Some(folder.as_path()), "the folder is saved");
     h.get_by_label("Refresh").click();
     settle(&mut h);
     review(&mut h, "backups_list");
-    let title = notecraft_store::tree::read_node(&s.notebook).expect("notebook").title;
+    let title = notewaraq_store::tree::read_node(&s.notebook).expect("notebook").title;
     h.get_by_label(&format!("Look inside {title}")).click();
     settle(&mut h);
     review(&mut h, "backups_inspect");
@@ -21985,7 +21985,7 @@ fn file_info_backs_up_notebooks_and_restores_a_copy_from_a_backup() {
     let first = snapshot.tree().expect("the backup reads as a notebook").children[0].info.clone();
     h.query_all_by_label("Restore a copy").next().expect("a row to restore").click();
     settle(&mut h);
-    let after: Vec<_> = notecraft_store::tree::load_tree(&s.notebook).expect("notebook").children.iter().map(|c| c.info.clone()).collect();
+    let after: Vec<_> = notewaraq_store::tree::load_tree(&s.notebook).expect("notebook").children.iter().map(|c| c.info.clone()).collect();
     assert_eq!(after.len(), before.len() + 1, "a copy was added");
     assert!(before.iter().all(|b| after.contains(b)), "and nothing that was there changed");
     let copy = after.iter().find(|a| !before.contains(a)).expect("the copy");
@@ -22007,18 +22007,18 @@ fn follow_up_task_turns_the_line_into_a_reviewed_calendar_task() {
     ask(&mut h, "ui.caret", json!({"block": 0})).expect("caret");
     pump(&mut h);
     let before = h.state().editor_blocks();
-    let page_file = notecraft_store::tree::page_file(&s.md_page).expect("page file").1;
+    let page_file = notewaraq_store::tree::page_file(&s.md_page).expect("page file").1;
     let on_disk = std::fs::read_to_string(&page_file).expect("read");
 
     h.get_by_label("Follow-up Task").click();
     settle(&mut h);
     review(&mut h, "follow_up_task");
-    let today = notecraft_ui_egui::followup::today();
+    let today = notewaraq_ui_egui::followup::today();
     {
         let choice = h.state_mut().follow_up_choice().expect("the task is shown for review");
         assert!(choice.title.starts_with("NoteWaraq pages are plain files"), "the caret's line is the task: {}", choice.title);
-        assert_eq!(choice.due, notecraft_formats::ics::format_date(today), "the button makes a task due today");
-        assert!(choice.link && choice.uri.starts_with("notecraft:/"), "with a link back to the page: {}", choice.uri);
+        assert_eq!(choice.due, notewaraq_formats::ics::format_date(today), "the button makes a task due today");
+        assert!(choice.link && choice.uri.starts_with("notewaraq:/"), "with a link back to the page: {}", choice.uri);
     }
     assert!(h.query_by_label("Open in Task List").is_some() && h.query_by_label("Save as File...").is_some());
     h.get_by_label("Cancel").click();
@@ -22030,7 +22030,7 @@ fn follow_up_task_turns_the_line_into_a_reviewed_calendar_task() {
     settle(&mut h);
     h.get_by_label("Next Week").click();
     settle(&mut h);
-    let next_week = notecraft_ui_egui::followup::Due::NextWeek.day(today).map(notecraft_formats::ics::format_date).expect("a day");
+    let next_week = notewaraq_ui_egui::followup::Due::NextWeek.day(today).map(notewaraq_formats::ics::format_date).expect("a day");
     {
         let choice = h.state_mut().follow_up_choice().expect("open again");
         assert_eq!(choice.due, next_week);
@@ -22039,10 +22039,10 @@ fn follow_up_task_turns_the_line_into_a_reviewed_calendar_task() {
     }
     let folder = t.path().join("tasks");
     let file = h.state_mut().write_follow_up(&folder).expect("the task file is written");
-    let todo = notecraft_formats::ics::parse_todos(&std::fs::read_to_string(&file).expect("read")).pop().expect("a task");
+    let todo = notewaraq_formats::ics::parse_todos(&std::fs::read_to_string(&file).expect("read")).pop().expect("a task");
     assert_eq!(todo.summary, "Try the folders");
-    assert_eq!(todo.due, notecraft_formats::ics::parse_date(&next_week));
-    assert!(todo.url.starts_with("notecraft:/") && todo.description.starts_with("Both formats"));
+    assert_eq!(todo.due, notewaraq_formats::ics::parse_date(&next_week));
+    assert!(todo.url.starts_with("notewaraq:/") && todo.description.starts_with("Both formats"));
     assert_eq!(std::fs::read_to_string(&page_file).expect("read"), on_disk, "the page is not changed");
 
     h.state_mut().follow_up_choice().expect("still open").due = "someday".into();
@@ -22053,8 +22053,8 @@ fn follow_up_task_turns_the_line_into_a_reviewed_calendar_task() {
 /// #631: committing the title must keep the empty body line the caret just entered.
 #[test]
 fn new_subpage_keeps_the_first_body_edit_on_close() {
-    use notecraft_engine::Output;
-    use notecraft_store::page::load_page;
+    use notewaraq_engine::Output;
+    use notewaraq_store::page::load_page;
 
     for format in ["html", "cmgfm"] {
         let t = TempDir::new("ui-new-subpage-save");
@@ -22070,7 +22070,7 @@ fn new_subpage_keeps_the_first_body_edit_on_close() {
         };
         let settings = s.settings.clone();
         let root = s.root().to_path_buf();
-        let mut app = NoteCraftApp::new(s);
+        let mut app = NoteWaraqApp::new(s);
         app.open_path(&page.to_string_lossy());
         let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
         settle(&mut h);
@@ -22093,7 +22093,7 @@ fn new_subpage_keeps_the_first_body_edit_on_close() {
         drop(h);
 
         let fresh = Session::new(&root, settings).expect("restart");
-        let mut restarted = NoteCraftApp::new(fresh);
+        let mut restarted = NoteWaraqApp::new(fresh);
         restarted.open_path(&page.to_string_lossy());
         let saved = load_page(&page).expect("saved page");
         assert_eq!(saved.title, "Autosave check title", "{format}");
@@ -22107,7 +22107,7 @@ fn new_subpage_keeps_the_first_body_edit_on_close() {
 fn transcribe_ribbon_shows_the_audio_source_and_keeps_the_page_on_cancel() {
     let (temp, mut app, sample) = sample_app("ui-transcribe");
     let audio = temp.path().join("Interview.wav");
-    let wav = craft_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
+    let wav = waraq_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
     std::fs::write(&audio, wav).expect("audio source");
     let page = sample.html_page.to_str().expect("page path");
     app.session_mut().run("page.attach", &params(&[("path", page), ("source", audio.to_str().expect("source path"))])).expect("attachment");
@@ -22134,7 +22134,7 @@ fn transcribe_ribbon_shows_the_audio_source_and_keeps_the_page_on_cancel() {
 #[ignore = "requires the staged release transcription bundle and the public JFK recording"]
 fn bundled_transcription_inserts_real_speech_without_setup() {
     let (_temp, mut app, sample) = sample_app("ui-transcribe-bundled");
-    let source = std::env::var("NOTECRAFT_TRANSCRIPTION_SAMPLE").expect("path to jfk.wav");
+    let source = std::env::var("NOTEWARAQ_TRANSCRIPTION_SAMPLE").expect("path to jfk.wav");
     let page = sample.html_page.to_str().expect("page path");
     app.session_mut().run("page.attach", &params(&[("path", page), ("source", &source)])).expect("attach public recording");
     app.open_path(page);
@@ -22164,7 +22164,7 @@ fn bundled_transcription_inserts_real_speech_without_setup() {
 #[cfg(not(target_os = "android"))]
 #[test]
 fn a_timestamped_transcript_matches_between_html_and_cmgfm() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
 
     let _pixels = support::gui::pixel_test();
     for theme in [LIGHT, DARK] {
@@ -22176,7 +22176,7 @@ fn a_timestamped_transcript_matches_between_html_and_cmgfm() {
             let path = page.to_str().expect("page path");
             session.run("node.title", &params(&[("path", path), ("title", "Interview")])).expect("title");
             let source = temp.path().join("Interview.wav");
-            let wav = craft_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
+            let wav = waraq_voice_runtime::audio::PcmAudio::new(vec![0; 16000]).expect("audio").wav();
             std::fs::write(&source, wav).expect("source");
             let output = session
                 .run(
@@ -22188,9 +22188,9 @@ fn a_timestamped_transcript_matches_between_html_and_cmgfm() {
                     ]),
                 )
                 .expect("transcript");
-            let notecraft_engine::Output::Text(body) = output else { panic!("transcript body") };
+            let notewaraq_engine::Output::Text(body) = output else { panic!("transcript body") };
             session.run("page.save", &params(&[("path", path), ("body", &body)])).expect("save");
-            let mut h = sized_harness(NoteCraftApp::new(session), theme, egui::vec2(1200.0, 800.0));
+            let mut h = sized_harness(NoteWaraqApp::new(session), theme, egui::vec2(1200.0, 800.0));
             settle(&mut h);
             h.state_mut().open_path(path);
             settle(&mut h);
@@ -22221,7 +22221,7 @@ fn a_link_to_a_paragraph_finds_it_after_the_page_changes_and_says_when_it_is_gon
         let body = |lines: &[&str]| {
             if html { lines.iter().map(|l| format!("<p>{l}</p>")).collect::<Vec<_>>().join("\n") } else { lines.join("\n\n") + "\n" }
         };
-        notecraft_store::page::save_body(page, &body(&["Alpha line", "Bravo line", "Charlie line"])).expect("fixture");
+        notewaraq_store::page::save_body(page, &body(&["Alpha line", "Bravo line", "Charlie line"])).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -22239,7 +22239,7 @@ fn a_link_to_a_paragraph_finds_it_after_the_page_changes_and_says_when_it_is_gon
         let text = board.read_text();
         assert!(text.starts_with("Bravo line ("), "html={html}: the paragraph's words name the link: {text}");
         let uri = text.rsplit_once('(').and_then(|(_, r)| r.strip_suffix(')')).map(str::to_owned).unwrap_or_default();
-        assert!(uri.starts_with("notecraft:") && uri.contains("p="), "html={html}: {uri}");
+        assert!(uri.starts_with("notewaraq:") && uri.contains("p="), "html={html}: {uri}");
         // Two lines are written above it, and the page saved.
         let mut moved = h.state().body().unwrap_or_default().to_string();
         moved = if html {
@@ -22286,7 +22286,7 @@ fn linked_notes_tie_what_is_written_to_the_chosen_source() {
         let (t, app, s) = sample_app("ui-linked-notes");
         let (page, other) = if html { (&s.html_page, &s.md_page) } else { (&s.md_page, &s.html_page) };
         let body = if html { "<p>Read before</p>".to_string() } else { "Read before\n".to_string() };
-        notecraft_store::page::save_body(page, &body).expect("fixture");
+        notewaraq_store::page::save_body(page, &body).expect("fixture");
         let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -22380,18 +22380,18 @@ fn a_password_protected_section_locks_unlocks_and_is_locked_again_on_close() {
 
         h.state_mut().unlock_section(&section, "correct horse").expect("unlock");
         settle(&mut h);
-        assert!(std::fs::read_to_string(notecraft_store::tree::page_file(&page).expect("page").1).expect("read").contains(word));
+        assert!(std::fs::read_to_string(notewaraq_store::tree::page_file(&page).expect("page").1).expect("read").contains(word));
         assert_eq!(look_at(&mut h)["sectionLocks"]["unlockedHere"], json!(1));
 
         // Closing the window locks what it unlocked.
         h.state_mut().before_close();
         assert!(!page.exists(), "html={html}: locked again on close");
-        assert_eq!(notecraft_store::protect::state(&section), Some(notecraft_store::protect::State::Locked));
+        assert_eq!(notewaraq_store::protect::state(&section), Some(notewaraq_store::protect::State::Locked));
 
         // A run that stopped with the section unlocked: the next window asks to lock it.
-        drop(notecraft_store::protect::unlock(&section, "correct horse").expect("unlock elsewhere"));
+        drop(notewaraq_store::protect::unlock(&section, "correct horse").expect("unlock elsewhere"));
         drop(h);
-        let mut h = sized_harness(NoteCraftApp::new(session(&t)), LIGHT, egui::vec2(1500.0, 900.0));
+        let mut h = sized_harness(NoteWaraqApp::new(session(&t)), LIGHT, egui::vec2(1500.0, 900.0));
         settle(&mut h);
         assert_eq!(look_at(&mut h)["sectionLocks"]["asking"]["ask"], json!("LockLeftOpen"), "html={html}");
         assert!(h.query_all_by_label("Lock Protected Section").count() >= 1);
@@ -22406,7 +22406,7 @@ fn a_password_protected_section_locks_unlocks_and_is_locked_again_on_close() {
 /// not show; Reset takes the ribbon back to how it comes; File > Options opens the editor.
 #[test]
 fn custom_ribbon_groups_show_on_their_tab_and_work_like_the_ribbon() {
-    use notecraft_ui_egui::ribbon_custom::{Command, Group};
+    use notewaraq_ui_egui::ribbon_custom::{Command, Group};
     for theme in [LIGHT, DARK] {
         let (_t, app, s) = sample_app("ui-custom-ribbon-groups");
         let mut h = harness(app, theme);
@@ -22469,7 +22469,7 @@ fn spoken_words_are_found_in_approved_transcripts_when_audio_search_is_on() {
         } else {
             "Notes\n\n[Meeting.wav](assets/Meeting.wav)\n\n\\[00:00:01.520 - 00:00:05.321\\] The zebra budget for the quarter\n\n\\[00:01:05.000 - 00:01:09.800\\] Ship it\n".to_string()
         };
-        notecraft_store::page::save_body(page, &body).expect("fixture");
+        notewaraq_store::page::save_body(page, &body).expect("fixture");
         let mut h = harness(app, if html { DARK } else { LIGHT });
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -22530,7 +22530,7 @@ fn png_of(width: u32, height: u32, colour: [u8; 4]) -> Vec<u8> {
     png
 }
 
-fn wait_for_clip(h: &mut Harness<'_, NoteCraftApp>) -> serde_json::Value {
+fn wait_for_clip(h: &mut Harness<'_, NoteWaraqApp>) -> serde_json::Value {
     let end = std::time::Instant::now() + std::time::Duration::from_secs(30);
     loop {
         h.run_steps(2);
@@ -22549,7 +22549,7 @@ fn wait_for_clip(h: &mut Harness<'_, NoteCraftApp>) -> serde_json::Value {
 /// tool does once an area is picked.
 #[test]
 fn screen_clipping_puts_the_picked_area_in_the_page_and_cancel_leaves_it_unchanged() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (t, app, s) = sample_app("ui-screen-clipping");
         let page = if format == PageFormat::Html { &s.html_page } else { &s.md_page };
@@ -22582,12 +22582,12 @@ fn screen_clipping_puts_the_picked_area_in_the_page_and_cancel_leaves_it_unchang
             .collect();
         assert_eq!(saved.len(), 1, "{format:?}: one file beside the page");
         assert_eq!(std::fs::read(saved[0].path()).expect("clipping"), png, "the picture is the area picked");
-        let (original, _) = notecraft_formats::boxes::read(format, &before);
-        let (inserted, _) = notecraft_formats::boxes::read(format, &body);
+        let (original, _) = notewaraq_formats::boxes::read(format, &before);
+        let (inserted, _) = notewaraq_formats::boxes::read(format, &body);
         assert_eq!(inserted.len(), original.len() + 1);
         assert_eq!(&inserted[..index], &original[..index], "the blocks through the caret are unchanged");
         assert!(
-            matches!(&inserted[index], notecraft_formats::markdown::Block::Image { alt, .. } if alt == "Screen clipping"),
+            matches!(&inserted[index], notewaraq_formats::markdown::Block::Image { alt, .. } if alt == "Screen clipping"),
             "{format:?}: the clipping follows the caret: {:?}",
             inserted[index]
         );
@@ -22623,7 +22623,7 @@ fn screen_clipping_puts_the_picked_area_in_the_page_and_cancel_leaves_it_unchang
 
 #[test]
 fn screen_clipping_pastes_the_command_only_into_its_dialog() {
-    use notecraft_ui_egui::clipboard::Board as _;
+    use notewaraq_ui_egui::clipboard::Board as _;
     let mut board = MemoryBoard::new();
     let (_t, app, s) = sample_app("ui-screen-clip-dialog-paste");
     let mut h = harness(app.with_clipboard(Box::new(board.clone())), LIGHT);
@@ -22644,14 +22644,14 @@ fn screen_clipping_pastes_the_command_only_into_its_dialog() {
 fn screen_clipping_refuses_read_only_pages_and_cancels_on_reload() {
     let (_t, app, s) = sample_app("ui-screen-clip-page-lifetime");
     let mut h = harness(app, LIGHT);
-    notecraft_store::page::set_read_only(&s.md_page, true).expect("mark read only");
+    notewaraq_store::page::set_read_only(&s.md_page, true).expect("mark read only");
     h.state_mut().open_path(&s.md_page.to_string_lossy());
     settle(&mut h);
     h.state_mut().session_mut().settings.set("screen_clip_tool", capture_command_still_picking()).expect("capture command");
     h.state_mut().start_screen_clip();
     assert!(!h.state().screen_clipping(), "do not start a capture for a read-only page");
 
-    notecraft_store::page::set_read_only(&s.md_page, false).expect("unlock");
+    notewaraq_store::page::set_read_only(&s.md_page, false).expect("unlock");
     assert!(h.state_mut().reload_conflicted_page());
     h.state_mut().start_screen_clip();
     assert!(h.state().screen_clipping());
@@ -22725,7 +22725,7 @@ fn pdf_of_pages(texts: &[&str]) -> Vec<u8> {
 }
 
 /// Steps frames until the code view's document preview is no longer rendering.
-fn wait_for_preview(h: &mut Harness<'_, NoteCraftApp>, name: &str) -> Value {
+fn wait_for_preview(h: &mut Harness<'_, NoteWaraqApp>, name: &str) -> Value {
     let deadline = std::time::Instant::now() + Duration::from_secs(12);
     while std::time::Instant::now() < deadline {
         pump(h);
@@ -22745,7 +22745,7 @@ fn wait_for_preview(h: &mut Harness<'_, NoteCraftApp>, name: &str) -> Value {
 /// both page formats.
 #[test]
 fn a_pdf_attachment_is_previewed_page_by_page_in_the_code_view() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (_t, app, s) = sample_app("ui-document-preview");
         let page = if format == PageFormat::Html { &s.html_page } else { &s.md_page };
@@ -22764,10 +22764,10 @@ fn a_pdf_attachment_is_previewed_page_by_page_in_the_code_view() {
         }
         let links = format!(
             "{}\n\n{}\n",
-            notecraft_ui_egui::snippets::attachment(format, "assets/report.pdf", "report.pdf"),
-            notecraft_ui_egui::snippets::attachment(format, "assets/broken.pdf", "broken.pdf")
+            notewaraq_ui_egui::snippets::attachment(format, "assets/report.pdf", "report.pdf"),
+            notewaraq_ui_egui::snippets::attachment(format, "assets/broken.pdf", "broken.pdf")
         );
-        notecraft_store::page::save_body(page, &links).expect("fixture");
+        notewaraq_store::page::save_body(page, &links).expect("fixture");
         let mut h = harness(app, if format == PageFormat::Html { DARK } else { LIGHT });
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
@@ -22827,14 +22827,14 @@ fn a_pdf_attachment_is_previewed_page_by_page_in_the_code_view() {
 /// the recogniser says, and its errors, are tested with the real runtime in `app::live_captions`.
 #[test]
 fn live_captions_bar_says_what_it_hears_and_opens_the_microphone_only_on_start() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (_t, app, s) = sample_app("ui-live-captions");
         let page = if format == PageFormat::Html { &s.html_page } else { &s.md_page };
         let mut h = sized_harness(app, if format == PageFormat::Html { DARK } else { LIGHT }, egui::vec2(1400.0, 900.0));
         h.state_mut().open_path(&page.to_string_lossy());
         settle(&mut h);
-        let captions = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["liveCaptions"].clone();
+        let captions = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["liveCaptions"].clone();
 
         h.get_by_label("View").click();
         settle(&mut h);
@@ -22853,7 +22853,7 @@ fn live_captions_bar_says_what_it_hears_and_opens_the_microphone_only_on_start()
         assert_eq!(captions(&mut h)["listening"], "off", "nothing listens without a recogniser");
         assert!(captions(&mut h)["problem"].is_string(), "{format:?}: it says why");
         assert_eq!(h.query_all_by_label_contains("Captions stopped:").count(), 1);
-        assert_eq!(h.state().captions_listening(), notecraft_ui_egui::app::Listening::Off);
+        assert_eq!(h.state().captions_listening(), notewaraq_ui_egui::app::Listening::Off);
 
         h.state_mut().toggle_live_captions();
         settle(&mut h);
@@ -22872,7 +22872,7 @@ fn video_command_recording(sample: &std::path::Path) -> String {
     }
 }
 
-fn wait_for_recording(h: &mut Harness<'_, NoteCraftApp>, done: impl Fn(&Value) -> bool) -> Value {
+fn wait_for_recording(h: &mut Harness<'_, NoteWaraqApp>, done: impl Fn(&Value) -> bool) -> Value {
     let end = std::time::Instant::now() + std::time::Duration::from_secs(30);
     loop {
         h.run_steps(2);
@@ -22890,7 +22890,7 @@ fn wait_for_recording(h: &mut Harness<'_, NoteCraftApp>, done: impl Fn(&Value) -
 /// in both formats. The command is a real program that writes its file and runs until stopped.
 #[test]
 fn record_video_records_parts_beside_the_page_and_links_them_at_stop() {
-    use notecraft_model::PageFormat;
+    use notewaraq_model::PageFormat;
     for format in [PageFormat::Html, PageFormat::Cmgfm] {
         let (t, app, s) = sample_app("ui-record-video");
         let page = if format == PageFormat::Html { &s.html_page } else { &s.md_page };
@@ -22983,7 +22983,7 @@ fn a_recording_that_cannot_start_says_why_and_changes_nothing() {
 
 /// One frame of contacts as the window layer (egui-winit) sends them, put through the app's
 /// touch routing as the window's host does before egui reads the frame (issues #667, #670).
-fn routed_frame(h: &mut Harness<'_, NoteCraftApp>, events: Vec<egui::Event>) {
+fn routed_frame(h: &mut Harness<'_, NoteWaraqApp>, events: Vec<egui::Event>) {
     let ctx = h.ctx.clone();
     let time = ctx.input(|i| i.time);
     let mut raw = egui::RawInput { events, time: Some(time), viewport_id: egui::ViewportId::ROOT, ..Default::default() };
@@ -23016,12 +23016,12 @@ fn contact_events(id: u64, phase: egui::TouchPhase, pos: egui::Pos2, force: Opti
     events
 }
 
-fn finger_tap(h: &mut Harness<'_, NoteCraftApp>, at: egui::Pos2) {
+fn finger_tap(h: &mut Harness<'_, NoteWaraqApp>, at: egui::Pos2) {
     routed_frame(h, contact_events(1, egui::TouchPhase::Start, at, None, true));
     routed_frame(h, contact_events(1, egui::TouchPhase::End, at, None, true));
 }
 
-fn finger_drag(h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, by: egui::Vec2) {
+fn finger_drag(h: &mut Harness<'_, NoteWaraqApp>, from: egui::Pos2, by: egui::Vec2) {
     routed_frame(h, contact_events(1, egui::TouchPhase::Start, from, None, true));
     for n in 1..=5 {
         routed_frame(h, contact_events(1, egui::TouchPhase::Move, from + by * (n as f32 / 5.0), None, true));
@@ -23029,7 +23029,7 @@ fn finger_drag(h: &mut Harness<'_, NoteCraftApp>, from: egui::Pos2, by: egui::Ve
     routed_frame(h, contact_events(1, egui::TouchPhase::End, from + by, None, true));
 }
 
-fn long_page(h: &mut Harness<'_, NoteCraftApp>, s: &Sample) {
+fn long_page(h: &mut Harness<'_, NoteWaraqApp>, s: &Sample) {
     let mut body = String::new();
     for i in 0..60 {
         body.push_str(&format!("Filler paragraph number {i} with nothing in it.\n\n"));
@@ -23075,7 +23075,7 @@ fn draw_with_touch_decides_whether_a_finger_draws() {
     long_page(&mut h, &s);
     h.get_by_label("Draw").click();
     settle(&mut h);
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| look_at(h).pointer("/ink/strokes").and_then(Value::as_u64).unwrap_or(0);
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h).pointer("/ink/strokes").and_then(Value::as_u64).unwrap_or(0);
     let words = h.state().page_rect().expect("the page's words");
     let at = words.min + egui::vec2(200.0, 200.0);
 
@@ -23120,7 +23120,7 @@ fn tablet_finger_inking_survives_pen_and_type_tool_changes() {
     settle(&mut h);
     h.get_by_label("Pen red").click();
     settle(&mut h);
-    let strokes = |h: &mut Harness<'_, NoteCraftApp>| look_at(h)["ink"]["strokes"].as_u64().expect("stroke count");
+    let strokes = |h: &mut Harness<'_, NoteWaraqApp>| look_at(h)["ink"]["strokes"].as_u64().expect("stroke count");
     let blank = h.state().page_rect().expect("page").min + egui::vec2(500.0, 150.0);
     finger_drag(&mut h, blank, egui::vec2(60.0, 12.0));
     settle(&mut h);
@@ -23202,7 +23202,7 @@ fn tablet_finger_tap_enters_type_but_drag_keeps_its_tool() {
 
 #[test]
 fn tablet_taps_the_words_but_not_the_picture_in_a_mixed_paragraph() {
-    use notecraft_ui_egui::preview::{RenderedImage, rendered_images_id};
+    use notewaraq_ui_egui::preview::{RenderedImage, rendered_images_id};
     let t = TempDir::new("tablet-mixed-paragraph");
     let mut session = session(&t);
     let sample = create_sample(&mut session, Some(LOGO_PNG)).expect("sample");
@@ -23210,7 +23210,7 @@ fn tablet_taps_the_words_but_not_the_picture_in_a_mixed_paragraph() {
     session.attach_bytes(&path, "mixed.png", LOGO_PNG).expect("picture");
     let body = "Words before ![picture](assets/mixed.png) and after.\n";
     session.run("page.save", &params(&[("path", &path), ("body", body)])).expect("page");
-    let mut app = NoteCraftApp::new(session);
+    let mut app = NoteWaraqApp::new(session);
     app.open_path(&path);
     let mut h = sized_harness(app, LIGHT, egui::vec2(1600.0, 1000.0));
     // Use the production fallback for the editor's inline object character (U+FFFC).
@@ -23254,7 +23254,7 @@ fn a_finger_opens_add_and_picks_one_tool() {
     settle(&mut h);
     h.get_by_label("Draw").click();
     settle(&mut h);
-    let rack = |h: &Harness<'_, NoteCraftApp>| h.query_all_by_label("Pencil grey").count();
+    let rack = |h: &Harness<'_, NoteWaraqApp>| h.query_all_by_label("Pencil grey").count();
     let before = rack(&h);
     let add = h.get_by_label("Add").rect().center();
     finger_tap(&mut h, add);
@@ -23319,7 +23319,7 @@ fn a_cut_status_message_opens_whole() {
     h.get_by_label("OK").click();
     settle(&mut h);
     // The footer keeps the whole line as its name, for a screen reader, but shows it cut short.
-    let shown = |h: &Harness<'_, NoteCraftApp>| h.query_all_by_label_contains("grant access and try again").count();
+    let shown = |h: &Harness<'_, NoteWaraqApp>| h.query_all_by_label_contains("grant access and try again").count();
     let footer = shown(&h);
     h.get_by_label_contains("The folder could not be opened").click();
     settle(&mut h);
@@ -23347,7 +23347,7 @@ fn lasso_delete_of_ink_is_undone_and_redone() {
     h.run();
 
     let body = h.state().page_rect().expect("the page");
-    let draw = |h: &mut Harness<'_, NoteCraftApp>, x: f32, y: f32| {
+    let draw = |h: &mut Harness<'_, NoteWaraqApp>, x: f32, y: f32| {
         ask(h, "ui.press", json!({"x": x, "y": y})).expect("down");
         pump(h);
         for step in 1..=4 {
@@ -23359,7 +23359,7 @@ fn lasso_delete_of_ink_is_undone_and_redone() {
     };
     draw(&mut h, body.min.x + 40.0, body.min.y + 120.0);
     draw(&mut h, body.min.x + 40.0, body.min.y + 260.0);
-    let ink = |h: &mut Harness<'_, NoteCraftApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
+    let ink = |h: &mut Harness<'_, NoteWaraqApp>| ask(h, "ui.inspect", json!({})).expect("inspect")["ink"].clone();
     for _ in 0..20 {
         settle(&mut h);
         if ink(&mut h)["strokes"].as_u64() == Some(2) {
@@ -23369,7 +23369,7 @@ fn lasso_delete_of_ink_is_undone_and_redone() {
     assert_eq!(ink(&mut h)["strokes"].as_u64(), Some(2), "two strokes on the page");
 
     // Keep the pointer and tool the same in each render, and exclude the rest of the window.
-    let render_strokes = |h: &mut Harness<'_, NoteCraftApp>| {
+    let render_strokes = |h: &mut Harness<'_, NoteWaraqApp>| {
         ask(h, "ui.move", json!({"x": body.min.x + 205.0, "y": body.min.y + 300.0})).expect("park pointer");
         settle(h);
         let image = support::gui::render(h).expect("render ink");

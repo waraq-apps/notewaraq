@@ -1,4 +1,4 @@
-# NoteCraft v0.0.10 Release Notes
+# NoteWaraq v0.0.10 Release Notes
 
 **Status:** Draft. No release scope or shipped changes have been confirmed.
 
@@ -7,9 +7,9 @@
 To be completed from changes included in the final release candidate. Do not list
 planned or wishlist items as shipped features.
 
-## About NoteCraft
+## About NoteWaraq
 
-NoteCraft keeps notebooks in local folders and pages in ordinary files. Users choose
+NoteWaraq keeps notebooks in local folders and pages in ordinary files. Users choose
 their own tools to sync or back up those folders.
 
 ## Compatibility and known limitations

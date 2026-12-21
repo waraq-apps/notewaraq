@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# NoteCraft Android development prerequisites (Linux/WSL2).
+# NoteWaraq Android development prerequisites (Linux/WSL2).
 # Run from any directory: bash SKILLS/nc-devx/scripts/setup.android.sh [--check-only]
 set -Eeuo pipefail
 
@@ -17,9 +17,9 @@ cd "$ROOT"
 
 ANDROID_TARGET="aarch64-linux-android"
 CARGO_NDK_VERSION="${CARGO_NDK_VERSION:-4.1.2}"
-ANDROID_API="${ARTCRAFT_TARGET_SDK:-35}"
-BUILD_TOOLS_VERSION="${ARTCRAFT_BUILD_TOOLS_VERSION:-35.0.0}"
-NDK_VERSION="${ARTCRAFT_NDK_VERSION:-27.2.12479018}"
+ANDROID_API="${ARTWARAQ_TARGET_SDK:-35}"
+BUILD_TOOLS_VERSION="${ARTWARAQ_BUILD_TOOLS_VERSION:-35.0.0}"
+NDK_VERSION="${ARTWARAQ_NDK_VERSION:-27.2.12479018}"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
 FAILED=()
 TEMP_DIRS=()
@@ -310,7 +310,7 @@ step "Result"
 if [[ "${#FAILED[@]}" -eq 0 ]]; then
     ok "Android build prerequisites are ready"
     echo "SDK: $SDK_ROOT"
-    echo "Build: RUSTUP_TOOLCHAIN=$channel bash <android-builder>/build.sh -notecraft"
+    echo "Build: RUSTUP_TOOLCHAIN=$channel bash <android-builder>/build.sh -notewaraq"
     echo "Device: adb devices -l"
     echo "For future shells, export ANDROID_HOME and ANDROID_SDK_ROOT to the SDK path and add platform-tools to PATH."
     exit 0

@@ -215,7 +215,7 @@ If you need to modify RTL test image generation:
 ## Related
 
 - [[09-image-reference-rendering]] - RTL test image rendering gotcha
-- Wordcraft gap #16 - RTL completeness testing
-- NoteCraft gaps #1-#5 - Bidi implementation
+- Wordwaraq gap #16 - RTL completeness testing
+- NoteWaraq gaps #1-#5 - Bidi implementation
 - [[existing-test-resources.md]] - How other projects handle RTL testing
 

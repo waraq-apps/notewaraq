@@ -25,7 +25,7 @@
 
 use crate::error::{Result, StoreError};
 use crate::tree::{self, read_node};
-use notecraft_model::{NodeKind, kv};
+use notewaraq_model::{NodeKind, kv};
 use std::fs;
 use std::path::{Path, PathBuf};
 

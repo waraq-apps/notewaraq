@@ -47,10 +47,10 @@ Microsoft's MS-ONESTORE as its own source. Not checked against the spec.
 - How to open or convert a `.one` file.
 - A version history of OneNote itself.
 
-## Relevance to NoteCraft
+## Relevance to NoteWaraq
 
-- Confirms the structure NoteCraft wants to flatten: notebook, section, page,
+- Confirms the structure NoteWaraq wants to flatten: notebook, section, page,
   sub-page, plus binary attachments stored as separate objects.
-- A section file is one container for many pages. NoteCraft's folder-per-node
+- A section file is one container for many pages. NoteWaraq's folder-per-node
   layout is the opposite, so an importer must unpack a section into folders.
 - The page offers no byte-level detail. An importer needs MS-ONESTORE and MS-ONE.

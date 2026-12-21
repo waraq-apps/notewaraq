@@ -1,7 +1,7 @@
-# Agents contract: NoteCraft
+# Agents contract: NoteWaraq
 
 Rules for AI agents working in this folder. The project-wide contract is one level up
-(`p-NoteCraft/AGENTS.md`); this file adds what is specific to the code.
+(`p-NoteWaraq/AGENTS.md`); this file adds what is specific to the code.
 
 ## Hard rule
 
@@ -21,7 +21,7 @@ Rules for AI agents working in this folder. The project-wide contract is one lev
 - **Plan before implementation.** Share scope, acceptance criteria, likely
   files, risks and verification. For substantial work, include the estimate
   required by the host guide and wait for the owner's CHECKPOINT nod.
-- **Track work.** NoteCraft planning, progress, decisions, handoffs and
+- **Track work.** NoteWaraq planning, progress, decisions, handoffs and
   remaining work belong in the private host repo's `work/` folder. Add to
   existing notes without replacing another session's work. Keep public repo
   issues and pull requests clear enough for external review.
@@ -44,7 +44,7 @@ Rules for AI agents working in this folder. The project-wide contract is one lev
   `feat/ocr/agent-3`, `fix/attachment-caret/mameen`. The `check-branch` hook warns
   on other prefixes; it does not refuse them.
 - **Keep repositories distinct.** Planning and discussion belong in the
-  private host; NoteCraft implementation and its design docs belong here.
+  private host; NoteWaraq implementation and its design docs belong here.
   Other repositories in the workspace remain separate projects.
 - **Quality and delivery.** For every sizable change, after the final edit and
   before claiming completion, run the relevant lint, link, build, and test
@@ -70,12 +70,12 @@ Rules for AI agents working in this folder. The project-wide contract is one lev
 
 ## What this is
 
-NoteCraft is an open-source, clean-room recreation of the OneNote notebook experience, built around local files. Keep your notes on your device and sync or back them up with the tools you choose. Notebooks, section groups, sections and pages are plain folders. See [`docs/architecture.md`](docs/architecture.md).
+NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience, built around local files. Keep your notes on your device and sync or back them up with the tools you choose. Notebooks, section groups, sections and pages are plain folders. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Harmony, reuse and platforms
 
 - Prioritize compatibility with established interaction patterns and
-  conventions in related suite apps where they fit NoteCraft's requirements.
+  conventions in related suite apps where they fit NoteWaraq's requirements.
   Inspect available references and shared libraries before implementing a new
   capability. Prefer reusable shared code over one-off duplication when the
   dependency and repository boundaries allow it. Keep app-specific behavior at
@@ -91,7 +91,7 @@ NoteCraft is an open-source, clean-room recreation of the OneNote notebook exper
   folder, and desktop code stays where it is until the owner approves a move. Rust
   must select these files explicitly through `cfg`-gated module wiring; the
   suffix alone does not select a file.
-- **Union, not intersection.** NoteCraft does not reduce every platform to what they
+- **Union, not intersection.** NoteWaraq does not reduce every platform to what they
   all share. Each platform branch uses what that platform does best, and a shared
   fallback is only for a platform with no specialized branch yet. Any missing
   feature says so in the UI; it is never silently dropped. The full rules are in
@@ -116,7 +116,7 @@ NoteCraft is an open-source, clean-room recreation of the OneNote notebook exper
   `packaging/installation artifacts.md` contract
   defines how each platform bundles the generated User Assistance notebook and
   how the app refreshes its dedicated per-user Welcome folder at startup. The
-  app replaces only `welcome-to-notecraft`; sibling user notebooks stay intact.
+  app replaces only `welcome-to-notewaraq`; sibling user notebooks stay intact.
   Edit the authored content, regenerate the notebook, and use `cargo xtask demo-check`
   to confirm the checked-in bundle matches its source. Inspect Git status first
   and preserve unrelated edits to the source or generated notebook.
@@ -128,19 +128,19 @@ NoteCraft is an open-source, clean-room recreation of the OneNote notebook exper
   settings, both notebooks MUST render nearly pixel-for-pixel alike. Every
   demo or rendering change must pass
   `cargo xtask demo-check` and
-  `cargo test -p notecraft-formats --test format_parity`, plus a visual
+  `cargo test -p notewaraq-formats --test format_parity`, plus a visual
   side-by-side check at matching settings. The automated parity test compares
   page metadata, shared files and semantic page blocks; it does not compare
   rendered pixels, so record visual verification separately.
 - The owner's OpenPlayground fork is checked out at `../openplayground` from
   this repository. Use it to inspect browser deployment and integration.
-  `tools.yaml` currently identifies NoteCraft as slug `onenote`, builds from
-  `AlienTechSoftware/notecraft` on the head channel, watches
+  `tools.yaml` currently identifies NoteWaraq as slug `onenote`, builds from
+  `AlienTechSoftware/notewaraq` on the head channel, watches
   `docs/demo/DemoNotebook` among its rebuild paths, and applies
   `patches/onenote.yaml` for the web build. Regenerate the notebook after
   content changes so the watched output is current. For browser-only behavior,
   inspect the patch rules and coordinate changes in the OpenPlayground repo
-  with the upstream NoteCraft source they target. Check status in both repos
+  with the upstream NoteWaraq source they target. Check status in both repos
   before editing; never push or publish without an explicit GO.
 
 ## Commands
@@ -156,7 +156,7 @@ git config core.hooksPath .githooks   # once per clone: turn the hooks on
 
 ## Local skills
 
-The reusable NoteCraft skills are stored under [`SKILLS/`](SKILLS). Use the smallest set that
+The reusable NoteWaraq skills are stored under [`SKILLS/`](SKILLS). Use the smallest set that
 covers the task. The skill files are the detailed references; this table is the inventory and
 purpose summary.
 
@@ -165,8 +165,8 @@ purpose summary.
 | `nc-arch` | Level 1: architecture authority | System architecture, MVC boundaries, crate layering, ownership, data flow, and cross-platform constraints. | Does not define feature details or UI polish. Routes feature design to `nc-hl-design`. |
 | `nc-arch-x-plat` | Architecture rule: platforms | Union, not intersection: each platform branch uses what that platform does best, `<feature>.<platform>.<ext>` files, `cfg`-gated wiring, and a visible note for anything missing. | Does not own a feature's design. Applies inside `nc-arch` and every feature that touches a platform service. |
 | `nc-hl-design` | Level 2: design router | Feature scope, architecture handoff, state and data-flow design, decisions, risks, and acceptance criteria. | Does not replace `nc-arch` or implement MVC details. Routes the detailed design to the relevant specialist below. |
-| `nc-design-artcraft-integration` | Design specialist: ArtCraft integration | Reuse and adapt established ArtCraft suite patterns, shared tools, and Android integration guidance while preserving NoteCraft product and architecture boundaries. | Does not override NoteCraft requirements, repository boundaries, licenses, or platform rules. |
-| `nc-design-egui-integration` | Design specialist: egui integration | egui and winit input boundaries, semantic events, raw input adapters, clipboard behavior, and ArtCraft egui interaction patterns. | Does not own commands, product behavior, or platform service implementation. Consult `nc-design-controller` and `nc-arch-x-plat`. |
+| `nc-design-artwaraq-integration` | Design specialist: ArtWaraq integration | Reuse and adapt established ArtWaraq suite patterns, shared tools, and Android integration guidance while preserving NoteWaraq product and architecture boundaries. | Does not override NoteWaraq requirements, repository boundaries, licenses, or platform rules. |
+| `nc-design-egui-integration` | Design specialist: egui integration | egui and winit input boundaries, semantic events, raw input adapters, clipboard behavior, and ArtWaraq egui interaction patterns. | Does not own commands, product behavior, or platform service implementation. Consult `nc-design-controller` and `nc-arch-x-plat`. |
 | `nc-prod` | Product authority | Product requirements, non-negotiable behavior, local-file model, OneNote behavior, import, and format parity. | Does not design crate APIs or implement features. |
 | `nc-dom-ser` | MVC specialist: DOM and persistence | HTML and CMGFM page model, DOM semantics, serialization, deserialization, asset references, round trips, and cross-format parity. | Does not own general architecture or UI styling. Consult with `nc-arch`; route feature design through `nc-hl-design`. |
 | `nc-code-rust` | Implementation specialist | Rust code quality, error handling, logging, tests, linting, and maintainable crate implementation. | Does not decide product scope or architecture. Implements the approved design. |
@@ -174,12 +174,12 @@ purpose summary.
 | `nc-uiux-controls` | MVC specialist: interaction controls | Buttons, menus, hit targets, hover states, keyboard behavior, object selection, and dragging. | Does not own dialog theming, DOM persistence, or product scope. Consult `nc-uiux-z-order` when surfaces overlap or compete for pointer input. |
 | `nc-uiux-dialogs` | MVC specialist: dialog view | Themed modal dialogs, confirmations, progress surfaces, privacy prompts, recovery prompts, and error states. | Does not own command behavior or persistence. Consult `nc-uiux-controls` for interaction details and `nc-uiux-z-order` for layer priority, modality, and focus. |
 | `nc-uiux-bidi` | MVC specialist: text interaction | Bidirectional text, RTL controls, caret placement, selection, mixed-script behavior, and mirrored layout. | Does not own general editor serialization. Consult `nc-dom-ser` for persisted page representation. |
-| `nc-uiux-i18n` | UI foundation specialist | Interface string extraction, locale catalogs, language preference, translation fallback, coverage audits, and localization verification using ArtCraft conventions. | Does not own notebook content translation or RTL interaction/mirroring. Consult `nc-uiux-bidi` for RTL behavior and `nc-ua` for localized help and demo content. |
+| `nc-uiux-i18n` | UI foundation specialist | Interface string extraction, locale catalogs, language preference, translation fallback, coverage audits, and localization verification using ArtWaraq conventions. | Does not own notebook content translation or RTL interaction/mirroring. Consult `nc-uiux-bidi` for RTL behavior and `nc-ua` for localized help and demo content. |
 | `nc-themes` | UI foundation specialist | Theme tokens, contrast, borders, typography, state colors, modal surfaces, and visual regression checks. | Does not own individual feature behavior or dialog flow. |
 | `nc-uiux-drawing` | MVC specialist: ink | Handwriting, drawing tools, stylus pressure, ink selection, and OneNote-compatible drawing workflows. | Does not own page serialization or theme tokens. Consult `nc-dom-ser` for stored ink and `nc-themes` for colours. Apply `nc-uiux-z-order` whenever ink, page content, or controls overlap. |
 | `nc-uiux-z-order` | MVC specialist: visual and interaction priority | Visual stacking, pointer ownership, modality, focus, and hit testing across page content, ink, controls, dialogs, and overlays. | Does not own individual control, dialog, drawing, or page-serialization behavior. Routes details to `nc-uiux-controls`, `nc-uiux-dialogs`, `nc-uiux-drawing`, and `nc-dom-ser`. |
 | `nc-uiux-icons` | UI foundation specialist | Licensed icon selection, local asset integration, semantic mapping, accessibility, and icon-state consistency. | Does not own Windows Shell asset extraction or page serialization. Consult `nc-dom-ser` and `nc-themes` where applicable. |
-| `nc-uiux-testing` | UI automation and visual verification specialist | NoteCraft UI automation, semantic interaction tests, headless and real-window screenshot capture, visual assertions, accessibility-test integration, platform automation boundaries, and test evidence. | Does not own product documentation or demo content. Routes User Assistance assets and public screenshot selection to `nc-ua`; routes release acceptance evidence to `nc-release-signoff`. |
+| `nc-uiux-testing` | UI automation and visual verification specialist | NoteWaraq UI automation, semantic interaction tests, headless and real-window screenshot capture, visual assertions, accessibility-test integration, platform automation boundaries, and test evidence. | Does not own product documentation or demo content. Routes User Assistance assets and public screenshot selection to `nc-ua`; routes release acceptance evidence to `nc-release-signoff`. |
 | `nc-runtime-diagnostics` | Runtime diagnostics specialist | Local application logs, telemetry sessions, settings and diagnostic paths, session correlation, event schemas, redaction, export/clear behavior, and troubleshooting evidence. | Does not set product privacy policy, implement logging, or own CI/machine setup. Routes privacy decisions to `nc-prod`, Rust implementation to `nc-code-rust`, architecture to `nc-arch`, and developer environment issues to `nc-devx`. |
 | `nc-ua` | Product coverage specialist | User assistance, product coverage, multilingual demo content, generated outputs, scratch copies, public documentation screenshots, and demo-notebook consistency. | Does not own screenshot capture mechanics or UI automation. Consumes `nc-uiux-testing` and does not replace implementation or design skills. |
 | `nc-release-signoff` | Release gate | Versioning, demo parity, tests, lint, packaging, installers, assets, and release evidence. | Does not implement features or waive failing gates. |
@@ -187,8 +187,8 @@ purpose summary.
 
 Use the smallest set that covers the work, in this order when the change is substantial:
 `nc-arch` -> `nc-hl-design` -> the relevant MVC or UI specialist -> `nc-code-rust`.
-When a change integrates with ArtCraft conventions or tooling, also consult
-`nc-design-artcraft-integration`. When it crosses egui, eframe, winit, or raw input
+When a change integrates with ArtWaraq conventions or tooling, also consult
+`nc-design-artwaraq-integration`. When it crosses egui, eframe, winit, or raw input
 boundaries, consult `nc-design-egui-integration`.
 Add `nc-prod` when product requirements are involved, `nc-dom-ser` when page or DOM
 representation is involved, `nc-runtime-diagnostics` when logs, telemetry, sessions, or
@@ -215,7 +215,7 @@ it takes minutes.
 
 ## Runtime environments and local diagnostics
 
-NoteCraft has three supported build environments:
+NoteWaraq has three supported build environments:
 
 - `debug`: local development and test builds; verbose local diagnostics are enabled by default.
 - `release`: optimized distributable builds.
@@ -223,14 +223,14 @@ NoteCraft has three supported build environments:
 
 The app has five local collection levels, in this order: `None`, `Usage`, `Warning`, `Error`,
 and `Debug`. `None` is the default for release and production unless the user chooses another
-level. `Debug` is the default for debug builds. Collection is local only; NoteCraft does not
+level. `Debug` is the default for debug builds. Collection is local only; NoteWaraq does not
 upload logs or telemetry automatically.
 
 Diagnostic paths depend on the active settings file, not just the build profile. In a development
-checkout, the app normally selects `local/settings.toml`; `notecraft.log` and the `telemetry`
+checkout, the app normally selects `local/settings.toml`; `notewaraq.log` and the `telemetry`
 directory are siblings there. The Options page's Folder value is the telemetry directory, not
-`notecraft.log`. An installed Windows build normally selects `%APPDATA%\\NoteCraft\\settings.toml`,
-with both diagnostics beside it. `NOTECRAFT_SETTINGS` overrides the default, and a release binary
+`notewaraq.log`. An installed Windows build normally selects `%APPDATA%\\NoteWaraq\\settings.toml`,
+with both diagnostics beside it. `NOTEWARAQ_SETTINGS` overrides the default, and a release binary
 launched from a development checkout may still use `local/settings.toml`. See
 [`SKILLS/nc-runtime-diagnostics/references/paths-and-files.md`](SKILLS/nc-runtime-diagnostics/references/paths-and-files.md).
 The first-run privacy dialog is an in-app themed modal and persists the user's choice in the
@@ -243,7 +243,7 @@ active settings file.
 - **Never crash.** No `unwrap`, `expect`, `panic`, `todo`, `unimplemented` or `unreachable`
   outside tests; the lints deny them. No `unsafe`.
 - **Everything is a command.** A new user action is a `CommandSpec` in the engine, with a test.
-  Refresh `docs/commands.md` with `UPDATE_DOCS=1 cargo test -p notecraft-engine commands_doc`.
+  Refresh `docs/commands.md` with `UPDATE_DOCS=1 cargo test -p notewaraq-engine commands_doc`.
 - **UI tests** follow the method in [`docs/testing.md`](docs/testing.md): paired comparisons
   and the control channel. Do not commit golden images.
 - **HARD RULE: no mocks. Prefer test data.** Test with the real code and real or checked-in
@@ -266,8 +266,8 @@ active settings file.
 - **Personal data.** No owner name, email or real notebook names in tracked files. Never copy
   the owner's `.one` files into the repository.
 - **Clean room.** Use only Microsoft's published specifications for the `.one` format.
-- **Versions.** The version on `main` matches the latest release. The `Nightly release` workflow takes the next patch number each night, lands the version bump on `main` through a pull request from the nightly GitHub App, merged once CI is green like any other change, and tags the merged commit (rule changed by the owner; the 2026-11-12 "never pushes to main" rule is withdrawn; see PR #421 and [`docs/releasing.md`](docs/releasing.md)). Any other change happens only when the owner says so, in words, for that change. No agent bumps it, runs `cargo xtask version set`, tags a release or starts a release with a version override on its own judgement, and an earlier approval does not cover the next bump. Semantic versioning, `MAJOR.MINOR.PATCH`, as the sibling Craft apps do. Still 0.x. A patch (0.1.0 to 0.1.1) is bug fixes only, or a rebuild after a packaging or workflow fix, and never changes the folder format. A minor (0.1.x to 0.2.0) adds features or changes behaviour, and resets the patch to 0. A pre-release adds a tag, `0.2.0-rc.1`. The version lives only in `[workspace.package]`; change it with `cargo xtask version set`. Tags are `v<version>`. Details in [`docs/releasing.md`](docs/releasing.md).
-- **Page model.** Read [`docs/dom_serialization/page-model.md`](docs/dom_serialization/page-model.md) before changing how a page is stored, edited on screen or shown as code. The page file names everything the page owns, and what the window shows and what the folder holds must never disagree. A new kind of page content is named in the page file, has a reader and writer in `notecraft_formats`, appears in the code view's list and has a round-trip test.
+- **Versions.** The version on `main` matches the latest release. The `Nightly release` workflow takes the next patch number each night, lands the version bump on `main` through a pull request from the nightly GitHub App, merged once CI is green like any other change, and tags the merged commit (rule changed by the owner; the 2026-11-12 "never pushes to main" rule is withdrawn; see PR #421 and [`docs/releasing.md`](docs/releasing.md)). Any other change happens only when the owner says so, in words, for that change. No agent bumps it, runs `cargo xtask version set`, tags a release or starts a release with a version override on its own judgement, and an earlier approval does not cover the next bump. Semantic versioning, `MAJOR.MINOR.PATCH`, as the sibling Waraq apps do. Still 0.x. A patch (0.1.0 to 0.1.1) is bug fixes only, or a rebuild after a packaging or workflow fix, and never changes the folder format. A minor (0.1.x to 0.2.0) adds features or changes behaviour, and resets the patch to 0. A pre-release adds a tag, `0.2.0-rc.1`. The version lives only in `[workspace.package]`; change it with `cargo xtask version set`. Tags are `v<version>`. Details in [`docs/releasing.md`](docs/releasing.md).
+- **Page model.** Read [`docs/dom_serialization/page-model.md`](docs/dom_serialization/page-model.md) before changing how a page is stored, edited on screen or shown as code. The page file names everything the page owns, and what the window shows and what the folder holds must never disagree. A new kind of page content is named in the page file, has a reader and writer in `notewaraq_formats`, appears in the code view's list and has a round-trip test.
 - **Page representation changes.** Apply [`SKILLS/nc-dom-ser/SKILL.md`](SKILLS/nc-dom-ser/SKILL.md) for changes crossing the page model, HTML/CMGFM, rendering, storage, or editor. `cargo xtask ci` must keep the cross-format and whole-demo parity checks green.
 - **One feature at a time.** One feature, one branch. Do not start a second branch, or work on a second feature, unless the owner asks for more than one. A request that arrives while a branch is open is answered or written down and waits; it does not start another branch. Land the branch before the next one begins: update it from `origin/main`, run `cargo xtask ci`, check out `main`, pull it, and integrate it. Merge commits are allowed when they preserve useful integration provenance. The owner says when to push. Delete the branch once it is merged.
 - **Git.** Do not commit, push or publish without explicit permission.

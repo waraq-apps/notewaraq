@@ -6,10 +6,10 @@ use crate::settings;
 use crate::telemetry::{self, Log, Timing};
 use eframe::egui;
 use egui::{Color32, CornerRadius, Pos2, Rect, Sense, Stroke, StrokeKind, Vec2};
-use notecraft_ink::{Dab, Drawing, Stroke as InkStroke, svg};
-use notecraft_ocr::{Line, OcrsReader};
-use notecraft_ui_egui::theme::Theme;
-use notecraft_ui_egui::{pageedit, ribbon};
+use notewaraq_ink::{Dab, Drawing, Stroke as InkStroke, svg};
+use notewaraq_ocr::{Line, OcrsReader};
+use notewaraq_ui_egui::theme::Theme;
+use notewaraq_ui_egui::{pageedit, ribbon};
 use std::path::{Path, PathBuf};
 
 const HANDLE_PX: f32 = 8.0;
@@ -211,7 +211,7 @@ pub struct Lab {
     /// How readily the pen answers pressure, 0 to 100, from the ribbon's slider.
     sensitivity: u8,
     /// The pen's pressure, from the window's touch events. A mouse reads as full pressure.
-    stylus: notecraft_ui_egui::stylus::Stylus,
+    stylus: notewaraq_ui_egui::stylus::Stylus,
     /// The ruled lines or squares shown over the picture, from the ribbon's View tab. A view only: the
     /// file is not changed, so OCR reads the picture as it is.
     rules: ribbon::RuleLines,
@@ -252,7 +252,7 @@ impl Lab {
             ),
             model_load_ms: None,
             models: None,
-            theme: Theme { mode: notecraft_ui_egui::theme::Mode::Dark, accent: notecraft_ui_egui::theme::Accent::Default },
+            theme: Theme { mode: notewaraq_ui_egui::theme::Mode::Dark, accent: notewaraq_ui_egui::theme::Accent::Default },
             follow_system: false,
             health: crate::models::Health::NotSet,
             metrics: crate::metrics::Metrics::new(),
@@ -660,7 +660,7 @@ impl Lab {
             table_borders: false,
             table_align: None,
             table_shade: None,
-            gridcraft: false,
+            sheetswaraq: false,
             page_colour: None,
             rule_colour: None,
             paper_size: None,
@@ -674,7 +674,7 @@ impl Lab {
             proofing_language: "",
             proofing_automatic: None,
             proofing_languages: None,
-            eraser: notecraft_ui_egui::inkpad::Eraser::Stroke,
+            eraser: notewaraq_ui_egui::inkpad::Eraser::Stroke,
             sensitivity: self.sensitivity,
             pressure_available: self.stylus.sample().pen,
             // The lab's canvas has no page to pan: a finger draws, as it always did, and the
@@ -774,15 +774,15 @@ impl Lab {
         let rack = &mut self.pen.rack;
         match edit {
             ribbon::RackEdit::Add(tool) => {
-                if rack.len() < notecraft_ink::rack::MAX_NIBS {
-                    rack.push(notecraft_ink::rack::new_nib(tool));
+                if rack.len() < notewaraq_ink::rack::MAX_NIBS {
+                    rack.push(notewaraq_ink::rack::new_nib(tool));
                 }
             }
             ribbon::RackEdit::Remove(i) => {
-                notecraft_ink::rack::remove(rack, i);
+                notewaraq_ink::rack::remove(rack, i);
             }
             ribbon::RackEdit::Move(i, left) => {
-                notecraft_ink::rack::shift(rack, i, left);
+                notewaraq_ink::rack::shift(rack, i, left);
             }
             ribbon::RackEdit::Set(i, nib) => {
                 if let Some(slot) = rack.get_mut(i) {
@@ -1060,9 +1060,9 @@ impl Lab {
             })
             .collect();
         let value = serde_json::json!({
-            "tool": "notecraft-ocr-lab",
+            "tool": "notewaraq-ocr-lab",
             "tool_version": env!("CARGO_PKG_VERSION"),
-            "engine": "ocrs 0.14 through notecraft-ocr",
+            "engine": "ocrs 0.14 through notewaraq-ocr",
             "platform": { "os": std::env::consts::OS, "arch": std::env::consts::ARCH },
             "picture": name,
             "size": loaded.size,
@@ -1128,7 +1128,7 @@ impl Lab {
         if self.follow_system
             && let Some(system) = ctx.system_theme()
         {
-            let mode = if system == egui::Theme::Dark { notecraft_ui_egui::theme::Mode::Dark } else { notecraft_ui_egui::theme::Mode::Light };
+            let mode = if system == egui::Theme::Dark { notewaraq_ui_egui::theme::Mode::Dark } else { notewaraq_ui_egui::theme::Mode::Light };
             self.theme = Theme { mode, accent: self.theme.accent };
         }
         if self.applied_theme != Some(self.theme) {
@@ -1205,7 +1205,7 @@ impl Lab {
         }
         ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), H), egui::Layout::left_to_right(egui::Align::Center), |ui| {
             ui.add_space(10.0);
-            ui.label(egui::RichText::new("NoteCraft OCR lab").size(13.0).strong());
+            ui.label(egui::RichText::new("NoteWaraq OCR lab").size(13.0).strong());
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.add_space(6.0);
                 ui.spacing_mut().item_spacing.x = 6.0;
@@ -1303,15 +1303,15 @@ impl Lab {
         }
         let icon_rect = Rect::from_center_size(rect.center(), egui::vec2(19.0, 19.0));
         if current.mode.is_dark() {
-            notecraft_ui_egui::icons::paint_moon(&painter, icon_rect, tokens.accent, if resp.hovered() { tokens.row_hover } else { tokens.panel });
+            notewaraq_ui_egui::icons::paint_moon(&painter, icon_rect, tokens.accent, if resp.hovered() { tokens.row_hover } else { tokens.panel });
         } else {
-            notecraft_ui_egui::icons::paint(&painter, icon_rect, notecraft_ui_egui::icons::Icon::Sun, tokens.accent);
+            notewaraq_ui_egui::icons::paint(&painter, icon_rect, notewaraq_ui_egui::icons::Icon::Sun, tokens.accent);
         }
         let resp = resp.on_hover_text(format!("Theme: {}. Click to change it.", current.label()));
-        let mut pick: Option<(notecraft_ui_egui::theme::Mode, notecraft_ui_egui::theme::Accent)> = None;
+        let mut pick: Option<(notewaraq_ui_egui::theme::Mode, notewaraq_ui_egui::theme::Accent)> = None;
         let mut follow = self.follow_system;
         egui::Popup::menu(&resp).show(|ui| {
-            notecraft_ui_egui::app::theme_grid(ui, current, &mut pick, &mut follow);
+            notewaraq_ui_egui::app::theme_grid(ui, current, &mut pick, &mut follow);
         });
         if let Some((mode, accent)) = pick {
             self.follow_system = false;
@@ -1650,7 +1650,7 @@ impl Lab {
                             text_changed |= edit.lost_focus();
                             let rgb = label.colour.unwrap_or(LABEL_DEFAULT_RGB);
                             let mut colour = egui::Color32::from_rgb(rgb[0], rgb[1], rgb[2]);
-                            if notecraft_ui_egui::colour_picker::edit_button(ui, &mut colour).changed() {
+                            if notewaraq_ui_egui::colour_picker::edit_button(ui, &mut colour).changed() {
                                 label.colour = Some([colour.r(), colour.g(), colour.b()]);
                                 text_changed = true;
                             }
@@ -1686,7 +1686,7 @@ impl Lab {
                     // The swatch is the box's colour on the picture: a click opens the picker for this line.
                     ui.horizontal(|ui| {
                         let mut colour = line_colour(loaded, i);
-                        if notecraft_ui_egui::colour_picker::edit_button(ui, &mut colour).on_hover_text("Colour of this line's box").changed() {
+                        if notewaraq_ui_egui::colour_picker::edit_button(ui, &mut colour).on_hover_text("Colour of this line's box").changed() {
                             recolour = Some((i, colour));
                         }
                         ui.label(format!("{}  [{conf}]", line.text));
@@ -2055,10 +2055,10 @@ fn save_run(picture: &Path, lines: &[Line], timings: &[Timing], log: &mut Log) {
     let name = picture.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let text = lines.iter().map(|l| l.text.as_str()).collect::<Vec<_>>().join("\n");
     let ocr = serde_json::json!({
-        "schema": "notecraft.ocr",
+        "schema": "notewaraq.ocr",
         "version": 1,
         "picture": { "name": name, "sha256": sha, "width": width, "height": height },
-        "produced": { "at": saved_at, "by": "ocrs 0.14 through notecraft-ocr" },
+        "produced": { "at": saved_at, "by": "ocrs 0.14 through notewaraq-ocr" },
         "text": text,
         "lines": lines.iter().map(|l| serde_json::json!({
             "text": l.text,
@@ -2123,7 +2123,7 @@ fn load_run(picture: &Path) -> Option<(Vec<Line>, Vec<Timing>)> {
         if quad_values.len() != 4 {
             return None;
         }
-        let mut quad = [notecraft_ocr::Point { x: 0.0, y: 0.0 }; 4];
+        let mut quad = [notewaraq_ocr::Point { x: 0.0, y: 0.0 }; 4];
         for (slot, point) in quad.iter_mut().zip(quad_values) {
             let xy = point.as_array()?;
             slot.x = xy.first()?.as_f64()? as f32;
@@ -2153,7 +2153,7 @@ fn ctx_repaint(ui: &egui::Ui) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_ocr::Point;
+    use notewaraq_ocr::Point;
 
     fn label(rect: [f32; 4]) -> Label {
         Label { text: String::new(), rect, colour: None }
@@ -2271,9 +2271,9 @@ mod tests {
         std::fs::remove_dir_all(&dir).expect("clean up");
     }
 
-    // P0 check, run only when asked: `cargo test -p notecraft-ocr-lab -- --ignored`.
+    // P0 check, run only when asked: `cargo test -p notewaraq-ocr-lab -- --ignored`.
     #[test]
-    #[ignore = "P0 check, run with: cargo test -p notecraft-ocr-lab -- --ignored"]
+    #[ignore = "P0 check, run with: cargo test -p notewaraq-ocr-lab -- --ignored"]
     fn p0_the_ribbon_sensitivity_reaches_the_lab() {
         let dir = std::env::temp_dir().join(format!("ocr-lab-p0-{}", crate::unique_suffix()));
         std::fs::create_dir_all(&dir).expect("dir");

@@ -1,7 +1,7 @@
 # Existing RTL/Arabic Test Resources - Candidates & Comparison
 
 **Date:** 2026-10-31  
-**Status:** Research findings - candidate resources for NoteCraft/Wordcraft RTL testing  
+**Status:** Research findings - candidate resources for NoteWaraq/Wordwaraq RTL testing  
 **Purpose:** Compare existing open-source test kits to understand landscape and gaps
 
 ---
@@ -29,7 +29,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Glyph shaping, rendering, UI behavior, caret/selection |
 | **Maintainer** | Unicode Consortium (active) |
 | **License** | Unicode License |
-| **Relevance to NoteCraft** | Useful as algorithm reference, not app-level testing |
+| **Relevance to NoteWaraq** | Useful as algorithm reference, not app-level testing |
 | **Integration** | Could validate bidi engine against standard |
 | **Link** | https://github.com/unicode-org/conformance |
 
@@ -49,9 +49,9 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | App UI behavior, caret, selection, copy/paste |
 | **Maintainers** | Behdad Esfahbod + community (very active) |
 | **License** | MIT |
-| **Relevance to NoteCraft** | Tests low-level shaping, good reference for expected output |
+| **Relevance to NoteWaraq** | Tests low-level shaping, good reference for expected output |
 | **Test Cases** | Arabic, Farsi, Urdu, Hebrew, mixed-script examples |
-| **Integration** | Could verify NoteCraft uses HarfBuzz correctly |
+| **Integration** | Could verify NoteWaraq uses HarfBuzz correctly |
 | **Link** | https://github.com/harfbuzz/harfbuzz/tree/main/test/shaping |
 
 ---
@@ -70,8 +70,8 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Bidi algorithm, glyph shaping, text editing behavior |
 | **Maintainers** | W3C + browser vendors (Chromium, Firefox, WebKit) |
 | **License** | Public Domain |
-| **Relevance to NoteCraft** | Good for HTML output format testing |
-| **Integration** | NoteCraft HTML export could validate against WPT |
+| **Relevance to NoteWaraq** | Good for HTML output format testing |
+| **Integration** | NoteWaraq HTML export could validate against WPT |
 | **Test Count** | 100+ RTL/direction-specific tests |
 | **Link** | https://github.com/web-platform-tests/wpt |
 
@@ -91,7 +91,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Text editing, app-level UI behavior |
 | **Maintainers** | W3C Internationalization WG (active) |
 | **License** | Public Domain |
-| **Relevance to NoteCraft** | Good for HTML/web rendering validation |
+| **Relevance to NoteWaraq** | Good for HTML/web rendering validation |
 | **Test Count** | 50+ i18n-specific tests (subset for RTL) |
 | **Link** | https://github.com/w3c/i18n-tests |
 
@@ -111,9 +111,9 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Visual rendering, UI behavior |
 | **Maintainers** | Unicode Consortium (very active) |
 | **License** | Unicode License (permissive) |
-| **Relevance to NoteCraft** | Good reference for algorithm correctness |
+| **Relevance to NoteWaraq** | Good reference for algorithm correctness |
 | **Arabic Support** | Excellent (collation, shaping, normalization) |
-| **Integration** | Could validate NoteCraft against ICU results |
+| **Integration** | Could validate NoteWaraq against ICU results |
 | **Link** | https://github.com/unicode-org/icu |
 
 ---
@@ -130,7 +130,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Text editing, rendering, app behavior |
 | **Maintainers** | Unicode Consortium (active) |
 | **License** | Unicode License |
-| **Relevance to NoteCraft** | Good for locale-specific text examples |
+| **Relevance to NoteWaraq** | Good for locale-specific text examples |
 | **Arabic Data** | Comprehensive (21 variants: ar, ar_AE, ar_BH, etc.) |
 | **Integration** | Could use as text example source |
 | **Link** | https://github.com/unicode-org/cldr |
@@ -151,9 +151,9 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It DOES Test** | User-facing RTL behavior (most comprehensive!) |
 | **Maintainers** | LibreOffice community (active) |
 | **License** | LGPL + MPL |
-| **Relevance to NoteCraft** | **MOST RELEVANT** - app-level RTL behavior |
+| **Relevance to NoteWaraq** | **MOST RELEVANT** - app-level RTL behavior |
 | **RTL Coverage** | Excellent (Writer has full RTL support) |
-| **Integration** | Could adapt LibreOffice tests for NoteCraft |
+| **Integration** | Could adapt LibreOffice tests for NoteWaraq |
 | **Test Count** | 100+ RTL/bidi-related tests in Writer |
 | **Link** | https://github.com/LibreOffice/core/tree/master/sw/qa |
 
@@ -180,9 +180,9 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Does NOT Test** | Text editing behavior (beyond input field) |
 | **Maintainers** | Google + Chromium community (very active) |
 | **License** | BSD |
-| **Relevance to NoteCraft** | Good for HTML rendering validation |
+| **Relevance to NoteWaraq** | Good for HTML rendering validation |
 | **RTL Coverage** | Good (direction, writing-mode, text-align) |
-| **Integration** | NoteCraft HTML could validate against Chromium rendering |
+| **Integration** | NoteWaraq HTML could validate against Chromium rendering |
 | **Link** | https://chromium.googlesource.com/chromium/src/ |
 
 ---
@@ -200,7 +200,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **What It Tests** | Text rendering, direction property, layout |
 | **Maintainers** | Mozilla + community (active) |
 | **License** | MPL 2.0 |
-| **Relevance to NoteCraft** | Similar to Chromium, good for HTML validation |
+| **Relevance to NoteWaraq** | Similar to Chromium, good for HTML validation |
 | **RTL Coverage** | Good (CSS direction, writing-mode) |
 | **Link** | https://hg.mozilla.org/mozilla-central/ |
 
@@ -219,7 +219,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 | **LibreOffice** | ❌ NO | ❌ NO | ⚠️ Partial | **✅ YES** | **✅ YES** | **✅ YES** | ❌ NO |
 | Chromium | ❌ NO | ❌ NO | ✅ YES | ⚠️ Partial | ❌ NO | ❌ NO | ❌ NO |
 | Firefox | ❌ NO | ❌ NO | ✅ YES | ⚠️ Partial | ❌ NO | ❌ NO | ❌ NO |
-| **NoteCraft Custom Kit** | ❌ NO | ❌ NO | ✅ YES | **✅ YES** | ❌ NO | ❌ NO | **✅ YES** |
+| **NoteWaraq Custom Kit** | ❌ NO | ❌ NO | ✅ YES | **✅ YES** | ❌ NO | ❌ NO | **✅ YES** |
 
 ---
 
@@ -232,23 +232,23 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 4. ❌ App-specific RTL features (kashida in Find & Replace)
 5. ❌ RTL + custom UI (embedded controls, custom layout)
 
-**This is why the NoteCraft custom kit was needed.**
+**This is why the NoteWaraq custom kit was needed.**
 
 ---
 
 ## Recommendations
 
-### For NoteCraft/Wordcraft
+### For NoteWaraq/Wordwaraq
 
 1. **Use existing resources for validation:**
    - Unicode Bidi suite → Validate algorithm correctness
    - HarfBuzz tests → Validate text shaping
    - WPT → Validate HTML rendering
-   - LibreOffice tests → Adapt for NoteCraft UI behavior
+   - LibreOffice tests → Adapt for NoteWaraq UI behavior
 
 2. **Keep custom kit for:**
    - App-specific behavior (caret, selection, cross-format)
-   - NoteCraft requirements (HTML vs CMGFM parity)
+   - NoteWaraq requirements (HTML vs CMGFM parity)
    - User-facing experience testing
 
 3. **Integration approach:**
@@ -276,7 +276,7 @@ Most existing test suites focus on **algorithm compliance** or **low-level rende
 
 ## Conclusion
 
-**Custom NoteCraft test kit fills a critical gap:**
+**Custom NoteWaraq test kit fills a critical gap:**
 - Existing suites test algorithms, rendering, or browser features
 - None test app-level user experience (caret, selection, cross-format)
 - LibreOffice is closest but designed for office doc use cases

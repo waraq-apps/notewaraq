@@ -50,7 +50,7 @@ impl Cancellation {
 /// cancellation can block its owner on drop. The bundled Whisper provider polls cancellation
 /// every 10 ms and enforces a timeout.
 pub trait Transcriber: Send + 'static {
-    fn capabilities(&self) -> craft_voice_core::Capabilities;
+    fn capabilities(&self) -> waraq_voice_core::Capabilities;
     fn prepare(&mut self, cancel: &Cancellation) -> Result<(), String>;
     fn transcribe(&mut self, audio: &audio::PcmAudio, cancel: &Cancellation) -> Result<String, String>;
 }

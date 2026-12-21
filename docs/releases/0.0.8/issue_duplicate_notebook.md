@@ -9,10 +9,10 @@
 
 ## Problem
 
-The "Welcome to NoteCraft" notebook appears **twice** in the sidebar notebook list.
+The "Welcome to NoteWaraq" notebook appears **twice** in the sidebar notebook list.
 
 **Screenshot evidence:**
-- Shows two "Welcome to NoteCraft" entries in NOTEBOOKS panel
+- Shows two "Welcome to NoteWaraq" entries in NOTEBOOKS panel
 - User sees duplicate, has to figure out which one to click
 - Breaks the assumption that each notebook appears once
 

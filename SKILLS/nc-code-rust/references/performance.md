@@ -8,14 +8,14 @@ Never optimize without evidence of a bottleneck.
 
 ```bash
 cargo install flamegraph
-cargo flamegraph -p notecraft -- [args]
+cargo flamegraph -p notewaraq -- [args]
 # View as SVG in browser
 ```
 
 ### Using cargo-bench
 
 ```bash
-cargo bench -p notecraft-engine
+cargo bench -p notewaraq-engine
 ```
 
 ### Measuring Latency
@@ -226,7 +226,7 @@ lto = "thin"
 codegen-units = 16
 ```
 
-Current NoteCraft settings (in `Cargo.toml`):
+Current NoteWaraq settings (in `Cargo.toml`):
 ```toml
 [profile.release]
 opt-level = 3       # Maximum optimization

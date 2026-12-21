@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-z-order
-description: Design and verify visual stacking, hit testing, modality, and focus for NoteCraft content, canvas, controls, popups, dialogs, and overlays.
+description: Design and verify visual stacking, hit testing, modality, and focus for NoteWaraq content, canvas, controls, popups, dialogs, and overlays.
 license: MIT
 metadata:
   version: "0.0.20261105"
@@ -11,7 +11,7 @@ metadata:
 
 ## Job to be done
 
-Set predictable visual and interaction priority whenever NoteCraft content, drawing, controls,
+Set predictable visual and interaction priority whenever NoteWaraq content, drawing, controls,
 menus, dialogs, tooltips, or other overlays can overlap.
 
 Use this skill for page ink, floating objects, canvases, ribbon galleries, context menus, popovers,
@@ -55,7 +55,7 @@ Persistent chrome normally gets its own layout area and should not overlap the p
 overlay crosses another area, use the semantic order above rather than incidental render-call order.
 Native operating-system dialogs are separate top-level windows; do not model them as in-app layers.
 
-For NoteCraft's document contract, page ink renders above page text. This does not authorize ink to
+For NoteWaraq's document contract, page ink renders above page text. This does not authorize ink to
 paint over or capture input from application controls, open menus, dialogs, or modal surfaces.
 
 ## Pointer ownership and hit testing
@@ -98,7 +98,7 @@ relying on API details. egui `Order` provides broad categories, not product-spec
 - `Debug`: last/topmost diagnostic layer.
 
 `egui::Modal` uses a foreground area and a blocking backdrop, and tracks the top modal. Prefer it for
-modal behavior where it fits the existing NoteCraft dialog styling. If a custom backdrop and window
+modal behavior where it fits the existing NoteWaraq dialog styling. If a custom backdrop and window
 are required, explicitly verify backdrop, panel, focus, Escape, and input blocking as one interaction.
 Do not create two dialog surfaces or two title treatments for one logical dialog.
 
@@ -113,15 +113,15 @@ content layer that renders above the page's text but remains beneath foreground 
 chosen egui order against the actual content and panel layers; do not assume the recommendation maps
 to one enum variant without a test.
 
-## Sibling Craft patterns
+## Sibling Waraq patterns
 
 When sibling checkouts are available, inspect and adapt their current interaction patterns before
-creating a new one. WordCraft's mini toolbar checks the layer under the pointer and uses a middle
-layer so it does not cover foreground ribbon menus (`wordcraft/crates/ui-egui/src/mini_toolbar.rs`).
+creating a new one. WordWaraq's mini toolbar checks the layer under the pointer and uses a middle
+layer so it does not cover foreground ribbon menus (`wordwaraq/crates/ui-egui/src/mini_toolbar.rs`).
 Its canvas also treats foreground and tooltip layers as UI for hit testing
-(`wordcraft/crates/ui-egui/src/canvas.rs`). MailCraft uses `egui::Modal` for modal surfaces and
+(`wordwaraq/crates/ui-egui/src/canvas.rs`). MailWaraq uses `egui::Modal` for modal surfaces and
 asserts that confirmation dialogs expose modal semantics in its accessibility tests
-(`mailcraft_2/crates/ui-egui/src/dialogs.rs`, `mailcraft_2/crates/ui-egui/src/tests/access.rs`).
+(`mailwaraq_2/crates/ui-egui/src/dialogs.rs`, `mailwaraq_2/crates/ui-egui/src/tests/access.rs`).
 These are useful precedents, not a shared numeric z-index system; verify the sibling revision and
 egui version before transferring a detail.
 
@@ -179,5 +179,5 @@ evidence. Do not commit generated golden screenshots.
 
 Microsoft's OneNote user documentation describes drawing, selecting, and editing ink. This skill
 does not claim that OneNote defines the same universal UI-layer table as Word's object arrange tools.
-Treat product-specific behavior as a reference to verify, and treat this semantic stack as NoteCraft's
+Treat product-specific behavior as a reference to verify, and treat this semantic stack as NoteWaraq's
 design contract.

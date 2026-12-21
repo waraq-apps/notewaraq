@@ -68,10 +68,10 @@ sections. The published property-ID table does not list the numeric ID used by
 existing parsers. The mapping `0x14001CBE` is corroborated by public source in
 [onenote.rs at commit de3a64e](https://github.com/msiemens/onenote.rs/blob/de3a64e8159c684b137ded89c3fef3c17272ec1d/crates/parser/src/one/property/mod.rs)
 and [OfficeIMO at commit 8e0c7f5](https://github.com/EvotecIT/OfficeIMO/blob/8e0c7f5d06c8ee7c2658c4e90eaa3c1bcd32d1f/OfficeIMO.OneNote/Internal/Semantic/OneNoteTocMapper.cs).
-NoteCraft uses this value only as a documented compatibility mapping; no parser
+NoteWaraq uses this value only as a documented compatibility mapping; no parser
 implementation code is copied.
 
-NoteCraft stores container colors as nine named palette choices. Imported OneNote
+NoteWaraq stores container colors as nine named palette choices. Imported OneNote
 colors are therefore mapped by hue to the nearest named hue; low-saturation
 values map to Gray and alpha is ignored. This is lossy and does not reproduce an
 arbitrary source color exactly. The undefined sentinel is left unset.

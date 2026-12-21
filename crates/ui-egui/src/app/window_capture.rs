@@ -2,7 +2,7 @@
 
 use super::*;
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Native viewports share one egui context; each view must restore its own widget theme.
     pub(crate) fn prepare_native_view(&mut self) {
         self.applied_theme = None;
@@ -97,7 +97,7 @@ impl NoteCraftApp {
             child.ribbon_collapsed = true;
         }
         child.dock_when_shown = request.docked.then_some(0);
-        if notecraft_store::tree::page_file(&request.path).is_some() {
+        if notewaraq_store::tree::page_file(&request.path).is_some() {
             child.open_path(&path_str(&request.path));
             if child.status_is_error {
                 return Err(child.status.clone());
@@ -120,13 +120,13 @@ impl NoteCraftApp {
             Ok((_, snapshot)) => {
                 if let Some(ed) = &mut self.editor {
                     ed.titled = !title.is_empty();
-                    ed.title = if title.is_empty() { notecraft_store::tree::UNTITLED_PAGE.to_string() } else { title };
+                    ed.title = if title.is_empty() { notewaraq_store::tree::UNTITLED_PAGE.to_string() } else { title };
                     if let Some(page) = &snapshot {
                         // A title-only write leaves the live blocks and caret intact. Reading
                         // the saved body back can discard the empty line the user just clicked.
                         if page.body != ed.saved_body {
                             ed.body = page.body.clone();
-                            ed.blocks = notecraft_formats::boxes::read(ed.format, &ed.body).0;
+                            ed.blocks = notewaraq_formats::boxes::read(ed.format, &ed.body).0;
                             if let Some(caret) = &mut ed.caret
                                 && caret.cell.is_none()
                                 && let Some(block) = ed.blocks.get(caret.block)
@@ -216,7 +216,7 @@ impl NoteCraftApp {
     }
 
     fn editor_matches_location(ed: &Editor) -> bool {
-        notecraft_store::tree::read_node(&ed.dir)
+        notewaraq_store::tree::read_node(&ed.dir)
             .is_some_and(|node| node.kind == NodeKind::Page && ed.page_id.as_ref().is_none_or(|id| id == &node.id))
     }
 
@@ -272,7 +272,7 @@ impl NoteCraftApp {
         let Some(dir) = self.live_page_location() else {
             return false;
         };
-        if notecraft_store::page::load_page(&dir).is_err() {
+        if notewaraq_store::page::load_page(&dir).is_err() {
             return false;
         }
         #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
@@ -301,7 +301,7 @@ impl NoteCraftApp {
             return Err("no page is open".into());
         };
         let body = ed.body_to_save();
-        notecraft_store::page::save_body(&copy, &body).map_err(|e| e.to_string())?;
+        notewaraq_store::page::save_body(&copy, &body).map_err(|e| e.to_string())?;
         self.session.run("node.title", &params(&[("path", &path_str(&copy)), ("title", ed.title_buf.trim())])).map_err(|e| e.to_string())?;
         if let Some(pad) = &self.pad {
             pad.save_copy_to(&copy).map_err(|e| e.to_string())?;

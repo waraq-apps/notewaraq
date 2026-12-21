@@ -20,7 +20,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	مخطط Mermaid، يُحفظ كمصدره
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	دفتر جديد هو مجلد في {folder}، يحتوي على قسم واحد وصفحة واحدة.
 @id	ui.a_new_page_in_this_section	صفحة جديدة في هذا القسم
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	جدول بيانات جديد بجانب الصفحة، يُفتح في «جداول ورق»
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	جدول بيانات جديد بجانب الصفحة، يُفتح في «جداول ورق»
 @id	ui.a_numbered_list	قائمة مرقمة
 @id	ui.a_page_here	صفحة هنا
 @id	ui.a_row_above_the_caret_s	صف فوق المؤشر
@@ -29,8 +29,8 @@
 @id	ui.a_table_pick_its_size	جدول: اختر حجمه
 @id	ui.a_tag_goes_on_a_line_of_text	وسم ينطبق على سطر نصي
 @id	ui.a_to_do_box_on_this_line_ctrl_1	صندوق مهام في هذا السطر (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	جولة في ملاحظات ورق، تُعرض في صفحاتها الخاصة. تُضاف إلى مجلد دفاتر فارغ عند أول تشغيل؛ هذا يضيفها مرة أخرى أو يفتحها إذا كانت لا تزال هنا.
-@id	ui.about_notecraft	حول ملاحظات ورق
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	جولة في ملاحظات ورق، تُعرض في صفحاتها الخاصة. تُضاف إلى مجلد دفاتر فارغ عند أول تشغيل؛ هذا يضيفها مرة أخرى أو يفتحها إذا كانت لا تزال هنا.
+@id	ui.about_notewaraq	حول ملاحظات ورق
 @id	ui.accent_accent	اللون المميز: {accent}
 @id	ui.accept	قبول
 @id	ui.add	إضافة
@@ -55,7 +55,7 @@
 @id	ui.all_of_them_live_in_folder	جميعها تعيش في {folder}
 @id	ui.always_on_top	دائماً في المقدمة
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	معادلة مكتوبة بـ TeX: اختر واحدة للبدء منها
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	تم إعادة تعيين تفضيلات التطبيق. أعد تشغيل ملاحظات ورق لتطبيق الإعدادات الافتراضية.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	تم إعادة تعيين تفضيلات التطبيق. أعد تشغيل ملاحظات ورق لتطبيق الإعدادات الافتراضية.
 @id	ui.appearance	المظهر
 @id	ui.append_link	إلحاق رابط
 @id	ui.application_preferences	تفضيلات التطبيق
@@ -88,8 +88,8 @@
 @id	ui.bullets	نقاط
 @id	ui.cancel	إلغاء
 @id	ui.cancel_import	إلغاء الاستيراد
-@id	ui.cannot_open_gridcraft_error	لا يمكن فتح «جداول ورق»: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	لا يمكن فتح الجدول في «جداول ورق»: {error}
+@id	ui.cannot_open_sheetswaraq_error	لا يمكن فتح «جداول ورق»: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	لا يمكن فتح الجدول في «جداول ورق»: {error}
 @id	ui.cannot_save_the_pasted_picture_error	لا يمكن حفظ الصورة الملصقة: {error}
 @id	ui.cannot_write_name_error	لا يمكن كتابة {name}: {error}
 @id	ui.cannot_write_the_drawing_error	لا يمكن كتابة الرسم: {error}
@@ -106,7 +106,7 @@
 @id	ui.choose_a_section_to_see_its_pages	اختر قسماً لرؤية صفحاته.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	اختر رمزاً للإدراج عند المؤشر
 @id	ui.choose_how_to_insert_a_picture	اختر كيفية إدراج صورة
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	اختر ما تسجله ملاحظات ورق محلياً. لا يتم رفع أي شيء تلقائياً.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	اختر ما تسجله ملاحظات ورق محلياً. لا يتم رفع أي شيء تلقائياً.
 @id	ui.chosen_for_this_page	مختار لهذه الصفحة
 @id	ui.circle	دائرة
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	مسح جميع جلسات التليمتري المحلية وملفات ZIP للتليمتري المصدرة؟
@@ -140,7 +140,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	اتصل
 @id	ui.convert	تحويل
-@id	ui.convert_to_gridcraft_2	التحويل إلى «جداول ورق»\n
+@id	ui.convert_to_sheetswaraq_2	التحويل إلى «جداول ورق»\n
 @id	ui.copied	تم النسخ
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	ينسخ الملف ويضع صورة واحدة لكل صفحة مطبوعة.
 @id	ui.copy	نسخ
@@ -265,7 +265,7 @@
 @id	ui.green	أخضر
 @id	ui.green_2	أخضر
 @id	ui.grey	رمادي
-@id	ui.gridcraft_is_not_installed	«جداول ورق» غير مثبت
+@id	ui.sheetswaraq_is_not_installed	«جداول ورق» غير مثبت
 @id	ui.help	المساعدة
 @id	ui.hide	إخفاء
 @id	ui.hide_everything_but_the_page	إخفاء كل شيء باستثناء الصفحة
@@ -346,7 +346,7 @@
 @id	ui.local_diagnostics	تشخيصات محلية
 @id	ui.local_diagnostics_and_usage	التشخيصات المحلية والاستخدام
 @id	ui.logging_folder_folder	مجلد التسجيل: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	تبقى السجلات وبيانات التليميتري على هذا الجهاز. لا ترسل ملاحظات ورقها تلقائيًا.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	تبقى السجلات وبيانات التليميتري على هذا الجهاز. لا ترسل ملاحظات ورقها تلقائيًا.
 @id	ui.magenta	أرجواني محمر
 @id	ui.make_subpage	اجعلها صفحة فرعية
 @id	ui.make_the_page_larger	تكبير الصفحة
@@ -389,12 +389,12 @@
 @id	ui.name_2	الاسم
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} لم يتم بناؤه بعد. انظر إلى خارطة الطريق لمعرفة ما هو قادم.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} هو الآن ملف في مجلد هذه الصفحة
-@id	ui.name_is_open_in_gridcraft	{name} مفتوح في «جداول ورق»
+@id	ui.name_is_open_in_sheetswaraq	{name} مفتوح في «جداول ورق»
 @id	ui.name_not_used_by_the_page	{name}: غير مستخدم من قبل الصفحة
 @id	ui.narrow	ضيق
 @id	ui.narrow_ruled	خطوط ضيقة
-@id	ui.new_gridcraft_spreadsheet	جدول «جداول ورق» جديد
-@id	ui.new_gridcraft_spreadsheet_not_installed	جدول «جداول ورق» جديد (غير مثبت)
+@id	ui.new_sheetswaraq_spreadsheet	جدول «جداول ورق» جديد
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	جدول «جداول ورق» جديد (غير مثبت)
 @id	ui.new_notebook	دفتر جديد
 @id	ui.new_notebook_2	دفتر جديد...
 @id	ui.new_page	صفحة جديدة
@@ -415,7 +415,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	لا توجد دفترة بعد. استخدم "دفتر جديد".
 @id	ui.no_pages_in_this_section_yet	لا توجد صفحات في هذا القسم بعد.
 @id	ui.no_pages_match	لا تطابق أي صفحة.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	لا توجد نسخ محفوظة بعد. يحتفظ ملاحظات ورق بنسخة عند تغيير الصفحة.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	لا توجد نسخ محفوظة بعد. يحتفظ ملاحظات ورق بنسخة عند تغيير الصفحة.
 @id	ui.none	لا شيء
 @id	ui.normal_view	عرض عادي\n
 @id	ui.not_built	غير مبنٍ
@@ -443,11 +443,11 @@
 @id	ui.notebooks_folder_folder	مجلد الدفاتر: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	ستظهر الدفاتر التي تفتحها هنا.
-@id	ui.notecraft	ملاحظات ورق
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	وجد ملاحظات ورق مرفقاً غير مرجع من قبل هذه الصفحة:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	وجد ملاحظات ورق مرفقاً بدون أيقونته المولدة:
-@id	ui.notecraft_ruled	خطوط ملاحظات ورق
-@id	ui.notecraft_squares	مربعات ملاحظات ورق
+@id	ui.notewaraq	ملاحظات ورق
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	وجد ملاحظات ورق مرفقاً غير مرجع من قبل هذه الصفحة:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	وجد ملاحظات ورق مرفقاً بدون أيقونته المولدة:
+@id	ui.notewaraq_ruled	خطوط ملاحظات ورق
+@id	ui.notewaraq_squares	مربعات ملاحظات ورق
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	الملاحظات كمجلدات عادية. افتح صفحة، أو أنشئ دفتراً للبدء.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	لا يوجد شيء في {path}: الرابط يشير إلى صفحة أو ملف غير موجود
 @id	ui.nothing_here_can_show_this_kind_of_file	لا يمكن لأي شيء هنا عرض هذا النوع من الملفات.
@@ -461,7 +461,7 @@
 @id	ui.office_text_inspection	فحص نص Office
 @id	ui.ok	موافق
 @id	ui.one_tree_of_notebooks	شجرة واحدة من الدفاتر
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	الدفاتر عبر الإنترنت: غير مبنية. وجِّه ملاحظات ورق إلى مجلد تراقبه أداة المزامنة لديك بالفعل، وسيكون الأمر نفسه.
+@id	ui.onedrive_and_sharepoint_not_built_point_notewaraq_at_584930dc1b	الدفاتر عبر الإنترنت: غير مبنية. وجِّه ملاحظات ورق إلى مجلد تراقبه أداة المزامنة لديك بالفعل، وسيكون الأمر نفسه.
 @id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	الدفاتر عبر الإنترنت غير مبنية. الدفتر الموجود في مجلد تراقبه أداة المزامنة لديك تتولى هي مزامنته.
 @id	ui.only_a_list_item_can_be_indented	يمكن فقط لعنصر قائمة أن يكون مسنداً
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	افتحه فقط إذا كنت تثق في الملف والشخص الذي أنشأه.
@@ -569,7 +569,7 @@
 @id	ui.replay	إعادة تشغيل
 @id	ui.reset_app_preferences	إعادة تعيين تفضيلات التطبيق
 @id	ui.reset_app_preferences_2	إعادة تعيين تفضيلات التطبيق…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	هل تريد إعادة تعيين تفضيلات ملاحظات ورق المحفوظة إلى إعداداتها الافتراضية المدمجة؟
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	هل تريد إعادة تعيين تفضيلات ملاحظات ورق المحفوظة إلى إعداداتها الافتراضية المدمجة؟
 @id	ui.reset_preferences	إعادة تعيين التفضيلات
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	إعادة تعيين السمات، التخطيط، خيارات الشريط، وتفضيلات ملاحظات ورق المحفوظة الأخرى إلى إعداداتها الافتراضية.
 @id	ui.restore	استعادة
@@ -650,7 +650,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	اتجاه سريان النص
-@id	ui.thank_you_for_trying_notecraft	شكراً لمحاولة ملاحظات ورق!
+@id	ui.thank_you_for_trying_notewaraq	شكراً لمحاولة ملاحظات ورق!
 @id	ui.that_file_has_nothing_in_it_to_put_back	هذا الملف لا يحتوي على شيء يمكن إعادته
 @id	ui.that_file_is_not_in_this_page_s_folder	هذا الملف ليس في مجلد هذه الصفحة
 @id	ui.that_is_not_something_a_page_can_hold	هذه ليست شيئاً يمكن للصفحة احتواؤه
@@ -662,7 +662,7 @@
 @id	ui.the_file_could_not_be_opened_error	تعذر فتح الملف: {{error}}
 @id	ui.the_file_is_gone	الملف مفقود
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	تم إزالة الملف من القرص. التراجع لا يعيد الملف.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	الملف آمن. يمكن لـ ملاحظات ورق إضافة رابط إليه في نهاية الصفحة.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	الملف آمن. يمكن لـ ملاحظات ورق إضافة رابط إليه في نهاية الصفحة.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	لم يتم إرفاق الملف: أرجعت أمر الإرفاق نتيجة غير متوقعة.
 @id	ui.the_folder_could_not_be_opened_error	تعذر فتح المجلد: {{error}}
 @id	ui.the_format_is_set_when_the_page_is_created	يتم تحديد التنسيق عند إنشاء الصفحة
@@ -670,7 +670,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	يبقى آخر أداة على الحامل
 @id	ui.the_notebook_could_not_be_deleted_error	تعذر حذف الدفتر: {{error}}
 @id	ui.the_notebook_or_section_setting	إعداد الدفتر أو القسم
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	الملف الأصلي لا يزال آمناً. يمكن لـ ملاحظات ورق إعادة توليد الأيقونة بجانبه.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	الملف الأصلي لا يزال آمناً. يمكن لـ ملاحظات ورق إعادة توليد الأيقونة بجانبه.
 @id	ui.the_page_beside_the_notebooks	الصفحة بجوار الدفاتر
 @id	ui.the_page_is_colour	لون الصفحة هو {{colour}}
 @id	ui.the_page_is_the_theme_s_own_colour	الصفحة بلون السمة الخاص بها
@@ -699,7 +699,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	سيتم فتح هذا الملف بواسطة التطبيق المرتبط به.
 @id	ui.this_notebook_s_recycle_bin_is_empty	سلة المحذوفات لهذا الدفتر فارغة.
 @id	ui.this_page	هذه الصفحة
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	تحتوي هذه الصفحة على ترميز لا تحرره ملاحظات ورق بعد، لذا تُعرض كما تقرأ.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	تحتوي هذه الصفحة على ترميز لا تحرره ملاحظات ورق بعد، لذا تُعرض كما تقرأ.
 @id	ui.this_page_reads_left_to_right	تقرأ هذه الصفحة من اليسار إلى اليمين
 @id	ui.this_page_reads_right_to_left	تقرأ هذه الصفحة من اليمين إلى اليسار
 @id	ui.this_paragraph_decides_from_its_own_first_letter	يقرر هذا الفقرة من حرفها الأول الخاص بها
@@ -739,7 +739,7 @@
 @id	ui.undo_stroke	تراجع عن\nالخط
 @id	ui.unread	غير مقروء
 @id	ui.updated_the_welcome_notebook	تم تحديث دفتر الترحيب
-@id	ui.use_notecraft_s_own_title_bar	استخدم شريط العنوان الخاص بـ ملاحظات ورق
+@id	ui.use_notewaraq_s_own_title_bar	استخدم شريط العنوان الخاص بـ ملاحظات ورق
 @id	ui.use_the_system_title_bar	استخدم شريط عنوان النظام
 @id	ui.version_version_alpha	الإصدار {version} (ألفا)
 @id	ui.very_large	كبير جداً
@@ -748,7 +748,7 @@
 @id	ui.views	العرض
 @id	ui.warn	تحذير
 @id	ui.web_site_to_visit	الموقع الإلكتروني لزيارته
-@id	ui.welcome_to_notecraft	مرحباً بك في ملاحظات ورق
+@id	ui.welcome_to_notewaraq	مرحباً بك في ملاحظات ورق
 @id	ui.what_should_happen_to_this_file	ماذا يجب أن يحدث لهذا الملف؟
 @id	ui.what_to_add	ما الذي يجب إضافته
 @id	ui.wide	واسع
@@ -756,7 +756,7 @@
 @id	ui.window	نافذة
 @id	ui.write_anywhere_on_the_page	اكتب في أي مكان على الصفحة
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	أعد كتابة الرسم بدون قراءات القلم فيه، للإرسال
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	اكتب الجدول وافتحه في «جداول ورق»
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	اكتب الجدول وافتحه في «جداول ورق»
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	أصفر
@@ -1318,7 +1318,7 @@
 @id	ui.insert_space_how	اسحب للأسفل حيث تريد مساحة أكبر، أو للأعلى لتقليل المساحة. يُنزل Esc الأداة.
 @id	ui.pen_keys_typing	الكتابة (Alt+0)
 @id	ui.pen_keys_picked	القلم {number} (Alt+{number})
-@id	ui.spreadsheet_gridcraft_is_not_installed	جدول بيانات: «جداول ورق» غير مثبّت
+@id	ui.spreadsheet_sheetswaraq_is_not_installed	جدول بيانات: «جداول ورق» غير مثبّت
 @id	ui.insert_table	إدراج جدول
 @id	ui.number_of_columns	عدد الأعمدة
 @id	ui.number_of_rows	عدد الصفوف
@@ -1560,8 +1560,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	لا يوجد صوت من الميكروفون حتى الآن. تحقق من اختيار الميكروفون الصحيح ومن أنه غير مكتوم.
 @id	voice.no_speech_was_recognized_7ff9a913	لم يُتعرّف على أي كلام.
 @id	voice.not_found_475c8486	غير موجود
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	«ملاحظات ورق» لا يسمع الميكروفون. تحقق من أنه موصول وغير مكتوم، ومن اختيار الميكروفون الصحيح في إعداد الإملاء، ومن أن {system} يسمح لتطبيقات سطح المكتب باستخدامه.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	تعذر على «ملاحظات ورق» حفظ الصفحة، لذلك لن يضيف الكلمات المُملاة إليها الآن.
+@id	voice.notewaraq_can_t_hear_your_microphone_check_that_it_5f82d9f8	«ملاحظات ورق» لا يسمع الميكروفون. تحقق من أنه موصول وغير مكتوم، ومن اختيار الميكروفون الصحيح في إعداد الإملاء، ومن أن {system} يسمح لتطبيقات سطح المكتب باستخدامه.
+@id	voice.notewaraq_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	تعذر على «ملاحظات ورق» حفظ الصفحة، لذلك لن يضيف الكلمات المُملاة إليها الآن.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	افتح صفحة للإملاء فيها.
 @id	voice.open_system_microphone_settings_11e3ebb5	فتح إعدادات الميكروفون في {system}
 @id	voice.page_view_6a49efac	عرض الصفحة

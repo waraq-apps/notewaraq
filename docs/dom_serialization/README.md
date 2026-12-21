@@ -1,15 +1,15 @@
 # DOM and serialization
 
-Status: started 2026-10-22. This folder collects the design documents for how NoteCraft's page
+Status: started 2026-10-22. This folder collects the design documents for how NoteWaraq's page
 content model relates to the formats it is saved in. The normative page contract is [page-model.md](page-model.md); the persisted layout is
 [../folder-format.md](../folder-format.md). Documents here explain, propose and record decisions,
 and are folded into those contracts when they are agreed.
 
 ## The principle
 
-NoteCraft's editor is egui and edits no browser DOM. "DOM" here means the **semantic page model**:
-an ordered `Vec<Block>` of `Span`s (`notecraft_formats::markdown`), plus the positioned `Container`s
-(`notecraft_model`). Every page format is only a serialization of that one model.
+NoteWaraq's editor is egui and edits no browser DOM. "DOM" here means the **semantic page model**:
+an ordered `Vec<Block>` of `Span`s (`notewaraq_formats::markdown`), plus the positioned `Container`s
+(`notewaraq_model`). Every page format is only a serialization of that one model.
 
 1. **One model, many formats.** HTML and CMGFM encode the same meaning. Converting may change
    syntax, never meaning, and no format is special.

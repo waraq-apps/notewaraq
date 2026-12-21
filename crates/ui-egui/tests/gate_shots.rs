@@ -4,13 +4,13 @@
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
-use notecraft_engine::Session;
-use notecraft_engine::sample::create_sample;
-use notecraft_store::Settings;
-use notecraft_store::testing::TempDir;
-use notecraft_ui_egui::i18n::t;
-use notecraft_ui_egui::theme::{Accent, Mode, Theme};
-use notecraft_ui_egui::{LOGO_PNG, NoteCraftApp};
+use notewaraq_engine::Session;
+use notewaraq_engine::sample::create_sample;
+use notewaraq_store::Settings;
+use notewaraq_store::testing::TempDir;
+use notewaraq_ui_egui::i18n::t;
+use notewaraq_ui_egui::theme::{Accent, Mode, Theme};
+use notewaraq_ui_egui::{LOGO_PNG, NoteWaraqApp};
 use std::path::PathBuf;
 
 mod support;
@@ -35,7 +35,7 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
     settings.set("pressure_unavailable_never", "true").expect("settings");
     let mut session = Session::new(&t_dir.path().join("notebooks"), settings).expect("session");
     let sample = create_sample(&mut session, Some(LOGO_PNG)).expect("sample");
-    let mut app = NoteCraftApp::new(session);
+    let mut app = NoteWaraqApp::new(session);
     app.set_redact_paths(true);
     app.set_theme(Theme { mode: if dark { Mode::Dark } else { Mode::Light }, accent: Accent::Default });
     app.open_path(&sample.md_page.to_string_lossy());
@@ -44,8 +44,8 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
         .with_pixels_per_point(scale)
         .with_accessibility_check(false)
         .renderer(support::gui::renderer())
-        .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
-    let settle = |h: &mut Harness<'_, NoteCraftApp>| {
+        .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
+    let settle = |h: &mut Harness<'_, NoteWaraqApp>| {
         for _ in 0..16 {
             h.step();
             std::thread::sleep(std::time::Duration::from_millis(25));
@@ -74,7 +74,7 @@ fn run(language: &str, dark: bool, scale: f32, tabs: &[&str], file_pages: &[&'st
         settle(&mut h);
     }
     if language == "ar" {
-        let misses = notecraft_ui_egui::i18n::arabic_misses();
+        let misses = notewaraq_ui_egui::i18n::arabic_misses();
         assert!(misses.is_empty(), "English texts drawn in the Arabic interface:\n{}", misses.join("\n"));
     }
 }

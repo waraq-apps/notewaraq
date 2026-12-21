@@ -6,9 +6,9 @@ title: Ouvrir une page depuis un lien
 
 ## Prévu : des liens qui ouvrent NoteWaraq
 
-NoteWaraq devrait permettre d'ouvrir une page précise d'un carnet depuis un navigateur, un courriel, une messagerie ou une autre application. Le système d'exploitation utilisera le type de lien `notecraft:` pour lancer NoteWaraq et lui indiquer la page à ouvrir. Selon votre système et votre navigateur, une confirmation peut vous être demandée avant l'ouverture de l'application.
+NoteWaraq devrait permettre d'ouvrir une page précise d'un carnet depuis un navigateur, un courriel, une messagerie ou une autre application. Le système d'exploitation utilisera le type de lien `notewaraq:` pour lancer NoteWaraq et lui indiquer la page à ouvrir. Selon votre système et votre navigateur, une confirmation peut vous être demandée avant l'ouverture de l'application.
 
-Cette fonctionnalité **n'est pas encore disponible**. NoteWaraq n'enregistre pas encore `notecraft:` auprès du système d'exploitation et n'ouvre pas la page demandée lorsqu'il reçoit un lien externe. Copier un lien vers une page NoteWaraq ne signifie donc pas qu'il est possible de l'ouvrir depuis un navigateur aujourd'hui.
+Cette fonctionnalité **n'est pas encore disponible**. NoteWaraq n'enregistre pas encore `notewaraq:` auprès du système d'exploitation et n'ouvre pas la page demandée lorsqu'il reçoit un lien externe. Copier un lien vers une page NoteWaraq ne signifie donc pas qu'il est possible de l'ouvrir depuis un navigateur aujourd'hui.
 
 ## Enregistrement des liens envisagé
 

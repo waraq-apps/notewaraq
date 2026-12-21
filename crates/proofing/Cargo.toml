@@ -1,5 +1,5 @@
 [package]
-name = "notecraft-proofing"
+name = "notewaraq-proofing"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

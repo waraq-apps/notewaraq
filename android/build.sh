@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds the NoteCraft Android APK: dist/android/notecraft-<version>-android-arm64.apk
+# Builds the NoteWaraq Android APK: dist/android/notewaraq-<version>-android-arm64.apk
 #
 #   bash android/build.sh [--skip-build]
 #
-# NOTECRAFT_ANDROID_ABI=x86_64 builds for an x86_64 emulator instead
-# (dist/android/notecraft-<version>-android-x86_64.apk): android/smoke.sh runs that one, because an
+# NOTEWARAQ_ANDROID_ABI=x86_64 builds for an x86_64 emulator instead
+# (dist/android/notewaraq-<version>-android-x86_64.apk): android/smoke.sh runs that one, because an
 # emulator's ARM translation cannot call the native methods the screen reader's bridge registers.
 # Releases are arm64.
 #
@@ -43,14 +43,14 @@ VERSION_CODE=$((MAJOR * 1000000 + MINOR * 1000 + PATCH))
 
 MIN_SDK=26
 TARGET_SDK=35
-ABI="${NOTECRAFT_ANDROID_ABI:-arm64-v8a}"
+ABI="${NOTEWARAQ_ANDROID_ABI:-arm64-v8a}"
 case "$ABI" in
     arm64-v8a) TARGET=aarch64-linux-android; ARCH=arm64 ;;
     x86_64) TARGET=x86_64-linux-android; ARCH=x86_64 ;;
-    *) echo "NOTECRAFT_ANDROID_ABI must be arm64-v8a or x86_64, not $ABI" >&2; exit 2 ;;
+    *) echo "NOTEWARAQ_ANDROID_ABI must be arm64-v8a or x86_64, not $ABI" >&2; exit 2 ;;
 esac
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-BUILD_TOOLS_VERSION="${ARTCRAFT_BUILD_TOOLS_VERSION:-35.0.0}"
+BUILD_TOOLS_VERSION="${ARTWARAQ_BUILD_TOOLS_VERSION:-35.0.0}"
 BUILD_TOOLS="$SDK/build-tools/$BUILD_TOOLS_VERSION"
 PLATFORM="$SDK/platforms/android-$TARGET_SDK/android.jar"
 for tool in aapt2 zipalign apksigner; do
@@ -63,7 +63,7 @@ done
 
 DIST="${DIST:-$ROOT/dist/android}"
 WORK="$ROOT/target/android-apk"
-NAME="notecraft-$VERSION-android-$ARCH"
+NAME="notewaraq-$VERSION-android-$ARCH"
 rm -rf "$WORK"
 mkdir -p "$WORK" "$DIST"
 
@@ -71,17 +71,17 @@ mkdir -p "$WORK" "$DIST"
 if [[ "$SKIP_BUILD" == 0 ]]; then
     command -v cargo-ndk >/dev/null || { echo "missing cargo-ndk; run SKILLS/nc-devx/scripts/setup.android.sh" >&2; exit 1; }
     if [[ -z "${ANDROID_NDK_HOME:-}" ]]; then
-        NDK_VERSION="${ARTCRAFT_NDK_VERSION:-27.2.12479018}"
+        NDK_VERSION="${ARTWARAQ_NDK_VERSION:-27.2.12479018}"
         export ANDROID_NDK_HOME="$SDK/ndk/$NDK_VERSION"
     fi
-    cargo ndk --target "$ABI" --platform "$MIN_SDK" build --release --locked -p notecraft-android
+    cargo ndk --target "$ABI" --platform "$MIN_SDK" build --release --locked -p notewaraq-android
 fi
-LIB="$ROOT/target/$TARGET/release/libnotecraft_android.so"
+LIB="$ROOT/target/$TARGET/release/libnotewaraq_android.so"
 [[ -s "$LIB" ]] || { echo "missing $LIB; build without --skip-build" >&2; exit 1; }
 
 # 2. The Welcome notebook payload: both generated editions in one asset (android/src/welcome.rs).
 mkdir -p "$WORK/assets"
-python3 - "$ROOT/docs/demo/DemoNotebook" "$WORK/assets/welcome-to-notecraft.zip" <<'PY'
+python3 - "$ROOT/docs/demo/DemoNotebook" "$WORK/assets/welcome-to-notewaraq.zip" <<'PY'
 import os, sys, zipfile
 demo, out = sys.argv[1], sys.argv[2]
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -100,11 +100,11 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
                     archive.writestr(info, source.read())
 PY
 
-# 3. Resources: the theme and the launcher icon (the app icon, assets/brand/notecraft-256.png).
+# 3. Resources: the theme and the launcher icon (the app icon, assets/brand/notewaraq-256.png).
 mkdir -p "$WORK/res"
 cp -R "$ROOT/android/res/." "$WORK/res/"
 mkdir -p "$WORK/res/mipmap-xxxhdpi"
-cp "$ROOT/assets/brand/notecraft-256.png" "$WORK/res/mipmap-xxxhdpi/ic_launcher.png"
+cp "$ROOT/assets/brand/notewaraq-256.png" "$WORK/res/mipmap-xxxhdpi/ic_launcher.png"
 "$BUILD_TOOLS/aapt2" compile --dir "$WORK/res" -o "$WORK/resources.zip"
 "$BUILD_TOOLS/aapt2" link \
     -o "$WORK/unaligned.apk" \
@@ -135,12 +135,12 @@ PY
 # 5. The library goes in as lib/<abi>/, without its symbol table (a fifth of its size) and
 # deflated: the manifest leaves extractNativeLibs at its default, so Android unpacks it on install
 # and the download stays small.
-NDK_HOME="${ANDROID_NDK_HOME:-$SDK/ndk/${ARTCRAFT_NDK_VERSION:-27.2.12479018}}"
+NDK_HOME="${ANDROID_NDK_HOME:-$SDK/ndk/${ARTWARAQ_NDK_VERSION:-27.2.12479018}}"
 STRIP="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
 [[ -x "$STRIP" ]] || { echo "missing $STRIP; set ANDROID_NDK_HOME" >&2; exit 1; }
 mkdir -p "$WORK/apk/lib/$ABI"
-"$STRIP" --strip-all -o "$WORK/apk/lib/$ABI/libnotecraft_android.so" "$LIB"
-(cd "$WORK/apk" && python3 - "$WORK/unaligned.apk" "lib/$ABI/libnotecraft_android.so" <<'PY'
+"$STRIP" --strip-all -o "$WORK/apk/lib/$ABI/libnotewaraq_android.so" "$LIB"
+(cd "$WORK/apk" && python3 - "$WORK/unaligned.apk" "lib/$ABI/libnotewaraq_android.so" <<'PY'
 import sys, zipfile
 apk, lib = sys.argv[1], sys.argv[2]
 with zipfile.ZipFile(apk, "a") as archive:
@@ -165,13 +165,13 @@ else
     KEY_PASS="$STORE_PASS"
     ALIAS_ARGS=(--ks-key-alias throwaway)
     keytool -genkeypair -keystore "$KEYSTORE" -storetype PKCS12 -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
-        -alias throwaway -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=NoteCraft build $VERSION" >/dev/null 2>&1
+        -alias throwaway -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=NoteWaraq build $VERSION" >/dev/null 2>&1
     echo "warning: no ANDROID_KEYSTORE; signed with a throwaway key made for this build only." >&2
     echo "warning: a build signed with any other key cannot update this one in place." >&2
 fi
 # Passwords go through the environment, never the command line.
-NOTECRAFT_STORE_PASS="$STORE_PASS" NOTECRAFT_KEY_PASS="$KEY_PASS" "$BUILD_TOOLS/apksigner" sign \
-    --ks "$KEYSTORE" --ks-pass env:NOTECRAFT_STORE_PASS --key-pass env:NOTECRAFT_KEY_PASS "${ALIAS_ARGS[@]}" \
+NOTEWARAQ_STORE_PASS="$STORE_PASS" NOTEWARAQ_KEY_PASS="$KEY_PASS" "$BUILD_TOOLS/apksigner" sign \
+    --ks "$KEYSTORE" --ks-pass env:NOTEWARAQ_STORE_PASS --key-pass env:NOTEWARAQ_KEY_PASS "${ALIAS_ARGS[@]}" \
     --min-sdk-version "$MIN_SDK" --v4-signing-enabled false --out "$DIST/$NAME.apk" "$WORK/aligned.apk"
 rm -f "$WORK/throwaway.p12"
 "$BUILD_TOOLS/apksigner" verify --min-sdk-version "$MIN_SDK" "$DIST/$NAME.apk"

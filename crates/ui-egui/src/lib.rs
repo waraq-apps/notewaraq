@@ -83,7 +83,7 @@ pub mod followup;
 pub mod font_install;
 pub mod font_picker;
 pub mod fonts;
-pub mod gridcraft;
+pub mod sheetswaraq;
 pub mod highlight;
 pub mod history;
 pub mod hscroll;
@@ -94,7 +94,7 @@ pub mod language_flag;
 pub mod turn;
 pub mod versions;
 pub mod input_language {
-    pub use notecraft_input_language::{Watcher, is_rtl, watch_changes};
+    pub use notewaraq_input_language::{Watcher, is_rtl, watch_changes};
 }
 pub mod image_text;
 pub mod ink_text;
@@ -134,7 +134,7 @@ pub mod textcolour;
 pub mod theme;
 pub mod touch;
 
-pub use app::NoteCraftApp;
+pub use app::NoteWaraqApp;
 
 /// Translate a source string supplied dynamically by an enum or a shared UI helper.
 #[macro_export]
@@ -153,10 +153,10 @@ macro_rules! tl_id {
 }
 
 /// The app icon (256 x 256, transparent corners). See ATTRIBUTION.md.
-pub const LOGO_PNG: &[u8] = include_bytes!("../../../assets/brand/notecraft-256.png");
+pub const LOGO_PNG: &[u8] = include_bytes!("../../../assets/brand/notewaraq-256.png");
 /// The brand banner for the first-use wizard, light and dark variants.
-pub const BANNER_LIGHT_PNG: &[u8] = include_bytes!("../../../assets/brand/notecraft-social-light.png");
-pub const BANNER_DARK_PNG: &[u8] = include_bytes!("../../../assets/brand/notecraft-social-dark.png");
+pub const BANNER_LIGHT_PNG: &[u8] = include_bytes!("../../../assets/brand/notewaraq-social-light.png");
+pub const BANNER_DARK_PNG: &[u8] = include_bytes!("../../../assets/brand/notewaraq-social-dark.png");
 pub mod meeting;
 pub mod stickers;
 pub mod windows;

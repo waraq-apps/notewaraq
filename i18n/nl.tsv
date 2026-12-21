@@ -17,7 +17,7 @@
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	Een nieuw notitieblok is een map in {folder}, met één sectie en één pagina erin.
 @id	ui.a_new_page_in_this_section	Een nieuwe pagina in deze sectie
 @id	ui.a_new_section_in_the_chosen_notebook	Een nieuwe sectie in het gekozen notitieblok
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	Een nieuw spreadsheet naast de pagina, geopend in GridCraft
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	Een nieuw spreadsheet naast de pagina, geopend in SheetsWaraq
 @id	ui.a_numbered_list	Een genummerde lijst
 @id	ui.a_page_here	Een pagina hier
 @id	ui.a_row_above_the_caret_s	Een rij boven de cursor
@@ -26,8 +26,8 @@
 @id	ui.a_table_pick_its_size	Een tabel: kies de grootte
 @id	ui.a_tag_goes_on_a_line_of_text	Een tag op een tekstregel
 @id	ui.a_to_do_box_on_this_line_ctrl_1	Een selectievakje voor een taak op deze regel (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	Een rondleiding door NoteWaraq op eigen pagina’s. Deze wordt bij de eerste start toegevoegd aan een lege map met notitieblokken. Hiermee voeg je de rondleiding opnieuw toe of open je deze als die er nog staat.
-@id	ui.about_notecraft	Over NoteWaraq
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	Een rondleiding door NoteWaraq op eigen pagina’s. Deze wordt bij de eerste start toegevoegd aan een lege map met notitieblokken. Hiermee voeg je de rondleiding opnieuw toe of open je deze als die er nog staat.
+@id	ui.about_notewaraq	Over NoteWaraq
 @id	ui.accent_accent	Accent: {accent}
 @id	ui.accept	Accepteren
 @id	ui.add	Toevoegen
@@ -47,7 +47,7 @@
 @id	ui.added_a_tool	Een {tool} toegevoegd
 @id	ui.address	Adres
 @id	ui.all_backups	Alle back-ups
-@id	ui.android_no_file_picker	Android kan dit bestandsvenster nog niet weergeven. De notitieblokken staan in Android/data/com.alientechsoftware.notecraft/files/NoteWaraq.
+@id	ui.android_no_file_picker	Android kan dit bestandsvenster nog niet weergeven. De notitieblokken staan in Android/data/com.alientechsoftware.notewaraq/files/NoteWaraq.
 @id	ui.browse_access_note	Android heeft NoteWaraq nog geen toegang gegeven tot de gedeelde opslag op de telefoon. Daarom kunnen alleen de eigen mappen van NoteWaraq worden gelezen. Geef toegang tot alle bestanden om notitieblokken overal te openen, bijvoorbeeld in een gesynchroniseerde map.
 @id	ui.browse_allow_access	Toegang verlenen…
 @id	ui.browse_empty	Deze map is leeg.
@@ -119,7 +119,7 @@
 @id	ui.all_of_them_live_in_folder	Ze staan allemaal in {folder}
 @id	ui.always_on_top	Altijd op voorgrond
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	Een vergelijking in TeX-notatie: kies een voorbeeld om mee te beginnen
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	Appvoorkeuren zijn teruggezet. Start NoteWaraq opnieuw om alle standaardinstellingen toe te passen.
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	Appvoorkeuren zijn teruggezet. Start NoteWaraq opnieuw om alle standaardinstellingen toe te passen.
 @id	ui.appearance	Weergave
 @id	ui.append_link	Koppeling toevoegen
 @id	ui.application_preferences	Applicatievoorkeuren
@@ -208,8 +208,8 @@
 @id	ui.bullets	Opsommingstekens
 @id	ui.cancel	Annuleren
 @id	ui.cancel_import	Importeren annuleren
-@id	ui.cannot_open_gridcraft_error	Kan GridCraft niet openen: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	Kan de tabel niet openen in GridCraft: {error}
+@id	ui.cannot_open_sheetswaraq_error	Kan SheetsWaraq niet openen: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	Kan de tabel niet openen in SheetsWaraq: {error}
 @id	ui.cannot_read_the_picture_error	Kan de afbeelding niet lezen: {error}
 @id	ui.cannot_save_the_pasted_picture_error	Kan de geplakte afbeelding niet opslaan: {error}
 @id	ui.cannot_write_name_error	Kan {name} niet schrijven: {error}
@@ -226,7 +226,7 @@
 @id	ui.choose_a_section_to_see_its_pages	Kies een sectie om de pagina’s ervan te bekijken.
 @id	ui.choose_a_symbol_to_insert_at_the_caret	Kies een symbool om op de plek van de cursor in te voegen
 @id	ui.choose_how_to_insert_a_picture	Kies hoe je een afbeelding wilt invoegen
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	Kies wat NoteWaraq lokaal registreert. Er wordt niets automatisch geüpload.
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	Kies wat NoteWaraq lokaal registreert. Er wordt niets automatisch geüpload.
 @id	ui.chosen_for_this_page	gekozen voor deze pagina
 @id	ui.circle	Cirkel
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	Alle lokale telemetriesessies en geëxporteerde telemetrie-zipbestanden wissen?
@@ -261,7 +261,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	Contact
 @id	ui.convert	Converteren
-@id	ui.convert_to_gridcraft_2	Converteren naar\nGridCraft
+@id	ui.convert_to_sheetswaraq_2	Converteren naar\nSheetsWaraq
 @id	ui.copied	Gekopieerd
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Kopieert het bestand en voegt één afbeelding in voor elke afgedrukte pagina.
 @id	ui.copy	Kopiëren
@@ -390,7 +390,7 @@
 @id	ui.green	Groen
 @id	ui.green_2	groen
 @id	ui.grey	grijs
-@id	ui.gridcraft_is_not_installed	GridCraft is niet geïnstalleerd
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq is niet geïnstalleerd
 @id	ui.help	Help
 @id	ui.hide	Verbergen
 @id	ui.hide_everything_but_the_page	Alles behalve de pagina verbergen
@@ -477,7 +477,7 @@
 @id	ui.local_diagnostics	Lokale diagnostiek
 @id	ui.local_diagnostics_and_usage	Lokale diagnostiek en gebruik
 @id	ui.logging_folder_folder	Logmap: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	Logboeken en telemetrie blijven op dit apparaat. NoteWaraq verstuurt ze niet automatisch.
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	Logboeken en telemetrie blijven op dit apparaat. NoteWaraq verstuurt ze niet automatisch.
 @id	ui.magenta	Magenta
 @id	ui.make_subpage	Subpagina maken
 @id	ui.make_the_page_larger	Pagina vergroten
@@ -522,12 +522,12 @@
 @id	ui.name_2	Naam
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} is nog niet beschikbaar. Bekijk de routekaart voor wat eraan komt.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} is nu een bestand in de map van deze pagina
-@id	ui.name_is_open_in_gridcraft	{name} is geopend in GridCraft
+@id	ui.name_is_open_in_sheetswaraq	{name} is geopend in SheetsWaraq
 @id	ui.name_not_used_by_the_page	{name}: niet gebruikt door de pagina
 @id	ui.narrow	Smal
 @id	ui.narrow_ruled	Smal gelijnd
-@id	ui.new_gridcraft_spreadsheet	Nieuw GridCraft-spreadsheet
-@id	ui.new_gridcraft_spreadsheet_not_installed	Nieuw GridCraft-spreadsheet (niet geïnstalleerd)
+@id	ui.new_sheetswaraq_spreadsheet	Nieuw SheetsWaraq-spreadsheet
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	Nieuw SheetsWaraq-spreadsheet (niet geïnstalleerd)
 @id	ui.new_notebook	Nieuw notitieblok
 @id	ui.new_notebook_2	Nieuw notitieblok…
 @id	ui.new_page	Nieuwe pagina
@@ -549,7 +549,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	Nog geen notitieblokken. Kies Nieuw notitieblok.
 @id	ui.no_pages_in_this_section_yet	Er staan nog geen pagina’s in deze sectie.
 @id	ui.no_pages_match	Geen overeenkomende pagina’s.
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	Er zijn nog geen opgeslagen versies. NoteWaraq bewaart een kopie wanneer de pagina verandert.
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	Er zijn nog geen opgeslagen versies. NoteWaraq bewaart een kopie wanneer de pagina verandert.
 @id	ui.none	Geen
 @id	ui.normal_view	Normale\nweergave
 @id	ui.not_built	Niet beschikbaar
@@ -577,11 +577,11 @@
 @id	ui.notebooks_folder_folder	Map met notitieblokken: {folder}
 @id	ui.notebooks_items_folder	{notebooks} notitieblokken · {items} items | {folder}
 @id	ui.notebooks_you_open_will_appear_here	Notitieblokken die je opent, verschijnen hier.
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq heeft een bijlage gevonden waarnaar deze pagina niet verwijst:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq heeft een bijlage zonder gegenereerd pictogram gevonden:
-@id	ui.notecraft_ruled	Gelijnd papier van NoteWaraq
-@id	ui.notecraft_squares	NoteWaraq-vierkanten
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq heeft een bijlage gevonden waarnaar deze pagina niet verwijst:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq heeft een bijlage zonder gegenereerd pictogram gevonden:
+@id	ui.notewaraq_ruled	Gelijnd papier van NoteWaraq
+@id	ui.notewaraq_squares	NoteWaraq-vierkanten
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	Notities als gewone mappen. Open een pagina of maak een notitieblok om te beginnen.
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	Niets op {path}: de koppeling verwijst naar een pagina of bestand dat niet bestaat
 @id	ui.nothing_here_can_show_this_kind_of_file	Er is hier niets waarmee dit bestandstype kan worden weergegeven.
@@ -711,7 +711,7 @@
 @id	ui.replay	Opnieuw afspelen
 @id	ui.reset_app_preferences	Appvoorkeuren terugzetten
 @id	ui.reset_app_preferences_2	Appvoorkeuren terugzetten…
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	De opgeslagen voorkeuren van NoteWaraq terugzetten naar de ingebouwde standaardwaarden?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	De opgeslagen voorkeuren van NoteWaraq terugzetten naar de ingebouwde standaardwaarden?
 @id	ui.reset_preferences	Voorkeuren terugzetten
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	Thema’s, indeling, lintkeuzes en andere opgeslagen voorkeuren van NoteWaraq terugzetten naar de standaardwaarden.
 @id	ui.restore	Herstellen
@@ -797,7 +797,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	Tekstrichting
-@id	ui.thank_you_for_trying_notecraft	Bedankt dat je NoteWaraq probeerd!
+@id	ui.thank_you_for_trying_notewaraq	Bedankt dat je NoteWaraq probeerd!
 @id	ui.that_file_has_nothing_in_it_to_put_back	Dit bestand bevat niets om terug te zetten
 @id	ui.that_file_is_not_in_this_page_s_folder	Dit bestand staat niet in de map van deze pagina
 @id	ui.that_is_not_something_a_page_can_hold	Dit kan niet op een pagina worden opgeslagen
@@ -809,7 +809,7 @@
 @id	ui.the_file_could_not_be_opened_error	Het bestand kon niet worden geopend: {error}
 @id	ui.the_file_is_gone	Het bestand bestaat niet meer
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	Het bestand is van de schijf verwijderd. Ongedaan maken zet het bestand niet terug.
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	Het bestand is veilig. NoteWaraq kan aan het einde van de pagina een koppeling ernaartoe toevoegen.
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	Het bestand is veilig. NoteWaraq kan aan het einde van de pagina een koppeling ernaartoe toevoegen.
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	Het bestand is niet bijgevoegd: de opdracht om het bij te voegen gaf een onverwacht resultaat.
 @id	ui.the_folder_could_not_be_opened_error	De map kon niet worden geopend: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	De indeling wordt ingesteld wanneer de pagina wordt gemaakt
@@ -817,7 +817,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	Het laatste hulpmiddel blijft op de werkbalk staan
 @id	ui.the_notebook_could_not_be_deleted_error	Het notitieblok kon niet worden verwijderd: {error}
 @id	ui.the_notebook_or_section_setting	de instelling van het notitieblok of de sectie
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	Het oorspronkelijke bestand is veilig. NoteWaraq kan het pictogram opnieuw genereren naast het bestand.
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	Het oorspronkelijke bestand is veilig. NoteWaraq kan het pictogram opnieuw genereren naast het bestand.
 @id	ui.the_page_beside_the_notebooks	De pagina naast de notitieblokken
 @id	ui.the_page_is_colour	De paginakleur is {colour}
 @id	ui.the_page_is_the_theme_s_own_colour	De pagina gebruikt de eigen kleur van het thema
@@ -848,7 +848,7 @@
 @id	ui.this_is_the_last_page	Dit is de laatste pagina
 @id	ui.this_notebook_s_recycle_bin_is_empty	De prullenbak van dit notitieblok is leeg.
 @id	ui.this_page	Deze pagina
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	Deze pagina bevat opmaak die NoteWaraq nog niet kan bewerken en wordt daarom weergegeven zoals die is.
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	Deze pagina bevat opmaak die NoteWaraq nog niet kan bewerken en wordt daarom weergegeven zoals die is.
 @id	ui.this_page_reads_left_to_right	Deze pagina loopt van links naar rechts
 @id	ui.this_page_reads_right_to_left	Deze pagina loopt van rechts naar links
 @id	ui.this_paragraph_decides_from_its_own_first_letter	De richting van deze alinea wordt bepaald door de eerste letter
@@ -888,7 +888,7 @@
 @id	ui.undo_stroke	Penstreek\nongedaan maken
 @id	ui.unread	Ongelezen
 @id	ui.updated_the_welcome_notebook	Welkomstnotitieblok bijgewerkt
-@id	ui.use_notecraft_s_own_title_bar	De eigen titelbalk van NoteWaraq gebruiken
+@id	ui.use_notewaraq_s_own_title_bar	De eigen titelbalk van NoteWaraq gebruiken
 @id	ui.use_the_system_title_bar	De systeemtitelbalk gebruiken
 @id	ui.version_version_alpha	Versie {version} (alfaversie)
 @id	ui.very_large	Zeer groot
@@ -897,7 +897,7 @@
 @id	ui.views	Weergaven
 @id	ui.warn	waarschuwen
 @id	ui.web_site_to_visit	Website om te bezoeken
-@id	ui.welcome_to_notecraft	Welkom bij NoteWaraq
+@id	ui.welcome_to_notewaraq	Welkom bij NoteWaraq
 @id	ui.what_should_happen_to_this_file	Wat moet er met dit bestand gebeuren?
 @id	ui.what_to_add	Wat toevoegen
 @id	ui.wide	Breed
@@ -905,7 +905,7 @@
 @id	ui.window	Venster
 @id	ui.write_anywhere_on_the_page	Overal op de pagina schrijven
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	De tekening opnieuw opslaan zonder pen-drukwaarnemingen, zodat je deze kunt versturen
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	De tabel opslaan en openen in GridCraft
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	De tabel opslaan en openen in SheetsWaraq
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	Geel
@@ -987,7 +987,7 @@
 @id	ui.insert_space_how	Sleep omlaag op de plek waar je meer ruimte wilt, of omhoog om ruimte weg te halen. Druk op Esc om het hulpmiddel neer te leggen.
 @id	ui.pen_keys_typing	Typen (Alt+0)
 @id	ui.pen_keys_picked	Pen {number} (Alt+{number})
-@id	ui.spreadsheet_gridcraft_is_not_installed	Spreadsheet: GridCraft is niet geïnstalleerd
+@id	ui.spreadsheet_sheetswaraq_is_not_installed	Spreadsheet: SheetsWaraq is niet geïnstalleerd
 @id	ui.redo_stroke	Penstreek\nopnieuw uitvoeren
 @id	ui.put_back_the_stroke_undo_stroke_took_back	De penstreek terugzetten die met Penstreek ongedaan maken is verwijderd
 @id	ui.version_and_updates	Versie en updates
@@ -1345,8 +1345,8 @@
 @id	voice.no_sound_from_the_microphone_yet_check_that_the_ri_84320e7b	Er komt nog geen geluid van de microfoon. Controleer of de juiste microfoon is geselecteerd en niet is gedempt.
 @id	voice.no_speech_was_recognized_7ff9a913	Er is geen spraak herkend.
 @id	voice.not_found_475c8486	Niet gevonden
-@id	voice.notecraft_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq kan je microfoon niet horen. Controleer of die is aangesloten en niet is gedempt, of de juiste microfoon is gekozen in de dicteerinstellingen en of {system} desktopapps toegang geeft.
-@id	voice.notecraft_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq kon de pagina niet opslaan en kan de gedicteerde woorden er daarom nog niet aan toevoegen.
+@id	voice.notewaraq_can_t_hear_your_microphone_check_that_it_5f82d9f8	NoteWaraq kan je microfoon niet horen. Controleer of die is aangesloten en niet is gedempt, of de juiste microfoon is gekozen in de dicteerinstellingen en of {system} desktopapps toegang geeft.
+@id	voice.notewaraq_couldn_t_save_the_page_so_it_won_t_add_d_5c189933	NoteWaraq kon de pagina niet opslaan en kan de gedicteerde woorden er daarom nog niet aan toevoegen.
 @id	voice.open_a_page_to_dictate_into_0300e9a6	Open een pagina om in te dicteren.
 @id	voice.open_system_microphone_settings_11e3ebb5	Microfooninstellingen van {system} openen
 @id	voice.page_view_6a49efac	Paginaview

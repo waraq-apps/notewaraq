@@ -60,8 +60,8 @@ pub fn create_sample(s: &mut Session, picture: Option<&[u8]>) -> Result<Sample, 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::Settings;
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::Settings;
+    use notewaraq_store::testing::TempDir;
 
     #[test]
     fn the_sample_has_the_expected_shape_and_is_clean() {

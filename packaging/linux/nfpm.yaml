@@ -1,4 +1,4 @@
-name: notecraft
+name: notewaraq
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -6,41 +6,41 @@ version_schema: semver
 release: 1
 section: utils
 priority: optional
-maintainer: NoteCraft maintainers <notecraft@example.invalid>
-homepage: https://github.com/AlienTechSoftware/notecraft
+maintainer: NoteWaraq maintainers <notewaraq@example.invalid>
+homepage: https://github.com/AlienTechSoftware/notewaraq
 license: MIT OR Apache-2.0
 description: |-
-  NoteCraft is a clean-room note taking app.
+  NoteWaraq is a clean-room note taking app.
   Notes live as plain files in plain folders.
 contents:
-  - src: ${STAGE}/usr/bin/notecraft
-    dst: /usr/bin/notecraft
+  - src: ${STAGE}/usr/bin/notewaraq
+    dst: /usr/bin/notewaraq
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/share/applications/com.alientechsoftware.notecraft.desktop
-    dst: /usr/share/applications/com.alientechsoftware.notecraft.desktop
-  - src: ${STAGE}/usr/share/metainfo/com.alientechsoftware.notecraft.metainfo.xml
-    dst: /usr/share/metainfo/com.alientechsoftware.notecraft.metainfo.xml
-  - src: ${STAGE}/usr/share/icons/hicolor/32x32/apps/com.alientechsoftware.notecraft.png
-    dst: /usr/share/icons/hicolor/32x32/apps/com.alientechsoftware.notecraft.png
-  - src: ${STAGE}/usr/share/icons/hicolor/64x64/apps/com.alientechsoftware.notecraft.png
-    dst: /usr/share/icons/hicolor/64x64/apps/com.alientechsoftware.notecraft.png
-  - src: ${STAGE}/usr/share/icons/hicolor/128x128/apps/com.alientechsoftware.notecraft.png
-    dst: /usr/share/icons/hicolor/128x128/apps/com.alientechsoftware.notecraft.png
-  - src: ${STAGE}/usr/share/icons/hicolor/256x256/apps/com.alientechsoftware.notecraft.png
-    dst: /usr/share/icons/hicolor/256x256/apps/com.alientechsoftware.notecraft.png
-  - src: ${STAGE}/usr/share/icons/hicolor/512x512/apps/com.alientechsoftware.notecraft.png
-    dst: /usr/share/icons/hicolor/512x512/apps/com.alientechsoftware.notecraft.png
-  - src: ${STAGE}/usr/share/doc/notecraft/LICENSE-MIT
-    dst: /usr/share/doc/notecraft/LICENSE-MIT
-  - src: ${STAGE}/usr/share/doc/notecraft/LICENSE-APACHE
-    dst: /usr/share/doc/notecraft/LICENSE-APACHE
-  - src: ${STAGE}/usr/share/doc/notecraft/NOTICE
-    dst: /usr/share/doc/notecraft/NOTICE
-  - src: ${STAGE}/usr/share/notecraft/demo/
-    dst: /usr/share/notecraft/demo/
+  - src: ${STAGE}/usr/share/applications/com.alientechsoftware.notewaraq.desktop
+    dst: /usr/share/applications/com.alientechsoftware.notewaraq.desktop
+  - src: ${STAGE}/usr/share/metainfo/com.alientechsoftware.notewaraq.metainfo.xml
+    dst: /usr/share/metainfo/com.alientechsoftware.notewaraq.metainfo.xml
+  - src: ${STAGE}/usr/share/icons/hicolor/32x32/apps/com.alientechsoftware.notewaraq.png
+    dst: /usr/share/icons/hicolor/32x32/apps/com.alientechsoftware.notewaraq.png
+  - src: ${STAGE}/usr/share/icons/hicolor/64x64/apps/com.alientechsoftware.notewaraq.png
+    dst: /usr/share/icons/hicolor/64x64/apps/com.alientechsoftware.notewaraq.png
+  - src: ${STAGE}/usr/share/icons/hicolor/128x128/apps/com.alientechsoftware.notewaraq.png
+    dst: /usr/share/icons/hicolor/128x128/apps/com.alientechsoftware.notewaraq.png
+  - src: ${STAGE}/usr/share/icons/hicolor/256x256/apps/com.alientechsoftware.notewaraq.png
+    dst: /usr/share/icons/hicolor/256x256/apps/com.alientechsoftware.notewaraq.png
+  - src: ${STAGE}/usr/share/icons/hicolor/512x512/apps/com.alientechsoftware.notewaraq.png
+    dst: /usr/share/icons/hicolor/512x512/apps/com.alientechsoftware.notewaraq.png
+  - src: ${STAGE}/usr/share/doc/notewaraq/LICENSE-MIT
+    dst: /usr/share/doc/notewaraq/LICENSE-MIT
+  - src: ${STAGE}/usr/share/doc/notewaraq/LICENSE-APACHE
+    dst: /usr/share/doc/notewaraq/LICENSE-APACHE
+  - src: ${STAGE}/usr/share/doc/notewaraq/NOTICE
+    dst: /usr/share/doc/notewaraq/NOTICE
+  - src: ${STAGE}/usr/share/notewaraq/demo/
+    dst: /usr/share/notewaraq/demo/
     type: tree
-  - src: ${STAGE}/usr/share/notecraft/voice/
-    dst: /usr/share/notecraft/voice/
+  - src: ${STAGE}/usr/share/notewaraq/voice/
+    dst: /usr/share/notewaraq/voice/
     type: tree
 overrides:
   deb:

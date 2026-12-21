@@ -9,9 +9,9 @@ tags: []
 
 ## Geplant: Links, die NoteWaraq öffnen
 
-NoteWaraq soll künftig eine bestimmte Notizbuchseite über einen Link aus einem Browser, einer E-Mail, einem Chat oder einer anderen Anwendung öffnen können. Das Betriebssystem soll den Linktyp `notecraft:` verwenden, um NoteWaraq zu starten und die gewünschte Seite zu öffnen. Je nach Betriebssystem und Browser musst du möglicherweise bestätigen, dass die Anwendung geöffnet werden darf.
+NoteWaraq soll künftig eine bestimmte Notizbuchseite über einen Link aus einem Browser, einer E-Mail, einem Chat oder einer anderen Anwendung öffnen können. Das Betriebssystem soll den Linktyp `notewaraq:` verwenden, um NoteWaraq zu starten und die gewünschte Seite zu öffnen. Je nach Betriebssystem und Browser musst du möglicherweise bestätigen, dass die Anwendung geöffnet werden darf.
 
-Diese Funktion ist **noch nicht verfügbar**. NoteWaraq registriert `notecraft:` derzeit nicht beim Betriebssystem und öffnet die angegebene Seite nicht, wenn ein externer Link aufgerufen wird. Einen NoteWaraq-Seitenlink zu kopieren bedeutet also nicht, dass er sich heute in einem Browser öffnen lässt.
+Diese Funktion ist **noch nicht verfügbar**. NoteWaraq registriert `notewaraq:` derzeit nicht beim Betriebssystem und öffnet die angegebene Seite nicht, wenn ein externer Link aufgerufen wird. Einen NoteWaraq-Seitenlink zu kopieren bedeutet also nicht, dass er sich heute in einem Browser öffnen lässt.
 
 ## Geplante Registrierung
 

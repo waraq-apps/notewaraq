@@ -228,11 +228,11 @@ record whether the image is inline text content or a standalone image block.
 The following checks passed before this issue document was created:
 
 - `cargo fmt --all -- --check`
-- `cargo clippy -p notecraft-ui-egui --all-targets -- -D warnings`
+- `cargo clippy -p notewaraq-ui-egui --all-targets -- -D warnings`
 - `cargo build --release`
-- `cargo test -p notecraft-ui-egui --lib pageedit::tests::inline_image`
-- `cargo test -p notecraft-ui-egui --test rtl_quality`
-- `cargo test -p notecraft-ui-egui --test ui -- --test-threads=1`
+- `cargo test -p notewaraq-ui-egui --lib pageedit::tests::inline_image`
+- `cargo test -p notewaraq-ui-egui --test rtl_quality`
+- `cargo test -p notewaraq-ui-egui --test ui -- --test-threads=1`
 - `git diff --check`
 
 The full UI suite result was 123 passed and 0 failed. These results do not

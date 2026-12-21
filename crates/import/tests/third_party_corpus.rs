@@ -2,14 +2,14 @@ use std::fs;
 use std::io::Read;
 use std::path::Path;
 
-use notecraft_import::{Options, run};
-use notecraft_model::PageFormat;
-use notecraft_store::testing::TempDir;
+use notewaraq_import::{Options, run};
+use notewaraq_model::PageFormat;
+use notewaraq_store::testing::TempDir;
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/3p");
 const LARGE_FIXTURE_NAMES: [&str; 2] = ["Large Desktop.one", "Large OneDrive.one"];
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 fn verify_source(
     source: &Path,
@@ -29,7 +29,7 @@ fn verify_source(
     assert_eq!(report.sections_planned, expected_sections, "{report}");
     assert_eq!(report.sections_imported, expected_imported, "{report}");
     assert_eq!(report.skipped.len(), expected_skipped, "{report}");
-    assert!(report.skipped.iter().all(|skipped| skipped.reason == notecraft_import::PACKAGED), "skips are explicit and bounded: {report}");
+    assert!(report.skipped.iter().all(|skipped| skipped.reason == notewaraq_import::PACKAGED), "skips are explicit and bounded: {report}");
     assert_eq!(report.ignored, expected_ignored, "{report}");
     assert_eq!((report.images, report.files, report.tables), expected_assets_and_tables, "{report}");
     assert!(report.pages > 0, "the source corpus contains pages: {report}");
@@ -251,14 +251,14 @@ fn sections_in_the_onedrive_packaging_read_with_their_pages() {
     let samples = Path::new(FIXTURES).join("onenote.rs").join("samples");
     let read = |path: &Path| {
         let data = fs::read(path).expect("fixture");
-        let store = notecraft_onenote::read(&data).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
-        notecraft_onenote::section(&store)
+        let store = notewaraq_onenote::read(&data).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        notewaraq_onenote::section(&store)
     };
-    let text_of = |page: &notecraft_onenote::Page| {
+    let text_of = |page: &notewaraq_onenote::Page| {
         page.blocks
             .iter()
             .filter_map(|b| match b {
-                notecraft_onenote::Content::Text { runs, .. } => Some(runs.iter().map(|r| r.text.as_str()).collect::<String>()),
+                notewaraq_onenote::Content::Text { runs, .. } => Some(runs.iter().map(|r| r.text.as_str()).collect::<String>()),
                 _ => None,
             })
             .collect::<Vec<_>>()
@@ -291,7 +291,7 @@ fn sections_in_the_onedrive_packaging_read_with_their_pages() {
     let page = section.pages.first().expect("a page");
     assert_eq!(page.title, "Test Page");
     assert!(text_of(page).starts_with("ABCDEF / ABCDEF"), "{}", text_of(page));
-    assert!(page.blocks.iter().any(|b| matches!(b, notecraft_onenote::Content::Picture { file: Some(_), .. })), "{:?}", page.blocks);
+    assert!(page.blocks.iter().any(|b| matches!(b, notewaraq_onenote::Content::Picture { file: Some(_), .. })), "{:?}", page.blocks);
 
     // A section saved by Office 365, from the OfficeIMO corpus.
     let section = read(&Path::new(FIXTURES).join("officeimo").join("testOneNoteFromOffice365.one"));
@@ -304,7 +304,7 @@ fn sections_in_the_onedrive_packaging_read_with_their_pages() {
     // A notebook's table of contents in the packaging: its colour and its sections in order,
     // section groups included.
     let toc = fs::read(samples.join("joplin/Notebook created on OneNote App/Abrir Bloco de Anota\u{e7}\u{f5}es.onetoc2")).expect("toc");
-    let toc = notecraft_onenote::read_toc(&toc).expect("read the table of contents");
+    let toc = notewaraq_onenote::read_toc(&toc).expect("read the table of contents");
     assert!(toc.color.is_some());
     let names: Vec<&str> = toc.sections.iter().map(|s| s.filename.as_str()).collect();
     assert_eq!(names, ["Section.one", "OneNote_RecycleBin", "Section A", "Section D"]);

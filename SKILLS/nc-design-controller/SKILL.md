@@ -1,9 +1,9 @@
 ---
 name: nc-design-controller
-description: Design and review NoteCraft user actions so they remain MVC-aligned, identify when behavior is a command, and recommend the correct command, model, controller, and view boundaries.
+description: Design and review NoteWaraq user actions so they remain MVC-aligned, identify when behavior is a command, and recommend the correct command, model, controller, and view boundaries.
 ---
 
-# NoteCraft design controller
+# NoteWaraq design controller
 
 Use this skill when a request adds or changes a user action, keyboard shortcut,
 context-menu item, ribbon action, toolbar action, or another interaction that
@@ -35,7 +35,7 @@ Before implementation:
 
 Paste is one application action even though the platform exposes different
 clipboard representations. Text, HTML, and image paste must converge on the
-same NoteCraft paste command. The command may choose image, HTML, then text
+same NoteWaraq paste command. The command may choose image, HTML, then text
 based on available clipboard data.
 
 egui's `Event::Paste(String)` is text-only. Image-only `Ctrl+V` may therefore

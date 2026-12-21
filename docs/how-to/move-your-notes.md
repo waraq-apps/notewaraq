@@ -1,6 +1,6 @@
 # Move your notes in
 
-NoteCraft imports the section files (`.one`) the Office note taking app writes on Windows,
+NoteWaraq imports the section files (`.one`) the Office note taking app writes on Windows,
 both the desktop app's own files and the ones downloaded from OneDrive or written by
 OneNote for Windows 10. It
 reads them, never changes them, and writes a tree of plain folders. Import only: exporting back
@@ -11,21 +11,21 @@ to `.one` is not planned, and your notes are already plain files you can copy.
 In the desktop window, open **File**, **Open**, then **Import notebook folder** for a
 notebook's folder of OneNote `.one` section files. Use **Import File** for one section, the
 notebook's `Open Notebook.onetoc2`, or a `.onepkg` package. The source is never changed.
-**Open notebooks folder** opens NoteCraft notebooks; it does not convert OneNote sections.
+**Open notebooks folder** opens NoteWaraq notebooks; it does not convert OneNote sections.
 
 The chosen folder becomes one new notebook of the same name (`Name (2)` if you already have
 one), its subfolders become section groups, and each `.one` file a section with its pages,
-sub-pages, pictures and attached files. NoteCraft's own reader does this, the same one as the
+sub-pages, pictures and attached files. NoteWaraq's own reader does this, the same one as the
 command line below. OneNote's `OneNote_RecycleBin` folder of deleted sections is left out, and
 of several backup copies of a section only the newest comes in.
 
-A section NoteCraft cannot read is given to the OfficeIMO bridge, when one is installed. A
+A section NoteWaraq cannot read is given to the OfficeIMO bridge, when one is installed. A
 notebook or section group is made only when a section arrives in it, so nothing empty appears.
 If no section can be imported, no notebook is made and the message names the files and why.
 If some cannot, the notebook holds the rest and lists the others in `import-errors.txt` inside
 it. The imported notebook opens when the import ends.
 
-Some installed bridges export a whole section as one combined page. NoteCraft keeps that
+Some installed bridges export a whole section as one combined page. NoteWaraq keeps that
 page and its assets together and reports this limitation after import; it cannot reconstruct
 the original page boundaries from that output. HTML that the editor cannot safely rewrite
 opens read-only. Each import creates a new notebook under the destination folder; existing
@@ -34,9 +34,9 @@ notebooks stay intact.
 The built-in command-line importer is also available:
 
 ```text
-notecraft-cli import onenote --dry-run          show what would be imported
-notecraft-cli import onenote                    import everything it finds
-notecraft-cli import onenote D:\my\backups --to D:\NoteCraft --format cmgfm
+notewaraq-cli import onenote --dry-run          show what would be imported
+notewaraq-cli import onenote                    import everything it finds
+notewaraq-cli import onenote D:\my\backups --to D:\NoteWaraq --format cmgfm
 ```
 
 With no source, on Windows it looks in the desktop app's backup folder:
@@ -54,7 +54,7 @@ works too.
   groups**. Each `.one` file becomes a **section**.
 - Each page becomes a **page folder**. A sub-page becomes a folder inside its page, so a
   sub-page of a sub-page of a sub-page is three folders deep. The file format stops at three
-  levels; NoteCraft does not stop there, it just has nothing deeper to import.
+  levels; NoteWaraq does not stop there, it just has nothing deeper to import.
 - Text keeps bold, italic, strikethrough and links. Bullet and numbered lists keep their depth.
   Tables become tables. Pictures and attached files are stored in the page's `assets` folder and
   linked by a relative path.
@@ -88,13 +88,13 @@ were imported, what was left out and why, and what could not be carried over.
 - **Section order.** It lives in the notebook's table of contents (`.onetoc2`), which the
   inspected backups do not contain. Sections come in by name. Notebook colors are read from
   `.onetoc2` when present; section colors are read from the TOC or section metadata.
-  Imported colors map to NoteCraft's named palette, so exact shades may differ.
+  Imported colors map to NoteWaraq's named palette, so exact shades may differ.
 - **Page layout.** A page is a free canvas of boxes. Boxes come in as blocks in reading order.
 - **Tags, creation dates and authors.** Not read yet.
 
 ## Keep your backups
 
-Nothing in NoteCraft writes to them. Keep them until you have looked through the result.
+Nothing in NoteWaraq writes to them. Keep them until you have looked through the result.
 
 The `cache` folder beside `Backup` is a different, undocumented format and is not read. A
 notebook that lives only in the cloud may not appear in `Backup` at all.

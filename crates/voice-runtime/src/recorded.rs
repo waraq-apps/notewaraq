@@ -26,7 +26,7 @@ pub fn bundled_config(app_executable: &Path, cache: PathBuf) -> Option<WhisperCo
         let contents = bin.parent()?;
         (contents.join("Helpers/whisper-cli"), contents.join("Resources/voice"))
     } else {
-        let voice = bin.parent()?.join("share/notecraft/voice");
+        let voice = bin.parent()?.join("share/notewaraq/voice");
         (voice.join("whisper-cli"), voice)
     };
     let model = resources.join("ggml-base-q5_1.bin");

@@ -9,8 +9,8 @@
 use crate::officeimo::{self, Format, Progress};
 use crate::package::Scratch;
 use crate::{Event, Options, Report, Skipped, child_by_title, clean_title, discover, notebook_and_groups, run};
-use notecraft_model::{NodeKind, PageFormat};
-use notecraft_store::{Settings, ops};
+use notewaraq_model::{NodeKind, PageFormat};
+use notewaraq_store::{Settings, ops};
 use std::fs;
 use std::path::Path;
 use std::sync::Arc;
@@ -228,9 +228,9 @@ fn summary(title: &str, report: &Report, bridged: usize, combined: usize) -> Str
 mod tests {
     #![allow(clippy::expect_used, clippy::unwrap_used, clippy::panic)]
     use super::*;
-    use notecraft_onenote::testing::OneNote;
-    use notecraft_store::testing::TempDir;
-    use notecraft_store::tree::{child_dirs, read_node};
+    use notewaraq_onenote::testing::OneNote;
+    use notewaraq_store::testing::TempDir;
+    use notewaraq_store::tree::{child_dirs, read_node};
     use std::path::PathBuf;
 
     fn section(dir: &Path, file: &str, pages: &[(&str, &str)]) {
@@ -316,7 +316,7 @@ mod tests {
     /// there too is reported with both reasons and still leaves no empty group. (The bridge
     /// converting a section is covered by the opt-in test with a real installed bridge.)
     #[test]
-    fn a_section_notecraft_cannot_read_is_offered_to_the_bridge() {
+    fn a_section_notewaraq_cannot_read_is_offered_to_the_bridge() {
         let t = TempDir::new("nb-import-bridge");
         let src = t.path().join("Life");
         let notebooks = t.path().join("notebooks");
@@ -338,7 +338,7 @@ mod tests {
         let notebooks = t.path().join("notebooks");
         section(&src, "Recipes.one", &[("Soup", "onion")]);
         let mut packaged = OneNote::new().with_page("Cloud", &[OneNote::line("x")]).finish();
-        packaged.splice(48..64, notecraft_onenote::FILE_FORMAT_PACKAGED.0);
+        packaged.splice(48..64, notewaraq_onenote::FILE_FORMAT_PACKAGED.0);
         fs::write(src.join("Cloud.one"), packaged).expect("write");
         let message = import_here(&src, &notebooks, None).expect("import");
         assert!(message.contains("Cloud") && message.contains("online format"), "{message}");

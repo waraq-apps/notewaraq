@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Repackage a NoteCraft Linux tarball as a single-file Flatpak bundle:
+# Repackage a NoteWaraq Linux tarball as a single-file Flatpak bundle:
 #
-#   $DIST/notecraft-<version>-linux-<arch>.flatpak
+#   $DIST/notewaraq-<version>-linux-<arch>.flatpak
 #
 # Usage: packaging/linux/flatpak-bundle.sh [--no-test] [--replace-installed] [TARBALL]
 #
 # Uses flatpak-builder when available, or falls back to native `flatpak build-init` +
 # `flatpak build-finish` + `flatpak build-export` + `flatpak build-bundle`.
 #
-# The smoke test installs the bundle in the user installation, runs it and uninstalls it again. If NoteCraft is
+# The smoke test installs the bundle in the user installation, runs it and uninstalls it again. If NoteWaraq is
 # already installed there, the test is skipped, so a test build never replaces it; --replace-installed runs the test
 # anyway and leaves the test build installed.
 set -euo pipefail
@@ -18,7 +18,7 @@ HERE="$ROOT/packaging/linux"
 VERSION="$(tr -d '\r' < "$ROOT/Cargo.toml" | sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\([^"]*\)"$/\1/p' | head -n 1)"
 [[ -n "$VERSION" ]] || { echo "could not read workspace package version from Cargo.toml" >&2; exit 1; }
 
-APP_ID="com.alientechsoftware.notecraft"
+APP_ID="com.alientechsoftware.notewaraq"
 FLATPAK_BRANCH="stable"
 MANIFEST="$HERE/flatpak/$APP_ID.bundle.yml"
 # One runtime for both build paths: the manifest's.
@@ -47,19 +47,19 @@ case "$ARCH" in
     *) echo "unsupported architecture: $ARCH" >&2; exit 2 ;;
 esac
 
-BASENAME="notecraft-$VERSION-linux-$ARCH"
+BASENAME="notewaraq-$VERSION-linux-$ARCH"
 TARBALL="${TARBALL:-$DIST/$BASENAME.tar.gz}"
 [[ -f "$TARBALL" ]] || { echo "error: $TARBALL not found (run packaging/linux/package.sh --formats tar first)" >&2; exit 1; }
 command -v flatpak >/dev/null 2>&1 || { echo "error: flatpak not found" >&2; exit 1; }
 
-echo "==> NoteCraft $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> NoteWaraq $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 mkdir -p "$DIST"
 
 WORK="${WORK:-${CARGO_TARGET_DIR:-$ROOT/target}/flatpak-bundle}"
 rm -rf "$WORK"
 mkdir -p "$WORK/stage"
 tar -xzf "$TARBALL" -C "$WORK/stage" --strip-components=1
-[[ -x "$WORK/stage/bin/notecraft" ]] || { echo "error: $TARBALL has no bin/notecraft" >&2; exit 1; }
+[[ -x "$WORK/stage/bin/notewaraq" ]] || { echo "error: $TARBALL has no bin/notewaraq" >&2; exit 1; }
 cp "$MANIFEST" "$WORK/$APP_ID.yml"
 
 flatpak remote-add --user --if-not-exists flathub "$FLATHUB"
@@ -75,17 +75,17 @@ else
     BUILD_DIR="$WORK/build"
     rm -rf "$BUILD_DIR"
     flatpak build-init "$BUILD_DIR" "$APP_ID" org.freedesktop.Platform org.freedesktop.Platform "$RUNTIME_VERSION"
-    install -Dm755 "$WORK/stage/bin/notecraft" "$BUILD_DIR/files/bin/notecraft"
+    install -Dm755 "$WORK/stage/bin/notewaraq" "$BUILD_DIR/files/bin/notewaraq"
     install -Dm644 "$WORK/stage/share/applications/$APP_ID.desktop" "$BUILD_DIR/files/share/applications/$APP_ID.desktop"
     install -Dm644 "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml" "$BUILD_DIR/files/share/metainfo/$APP_ID.metainfo.xml"
-    mkdir -p "$BUILD_DIR/files/share/icons" "$BUILD_DIR/files/share/doc" "$BUILD_DIR/files/share/notecraft"
+    mkdir -p "$BUILD_DIR/files/share/icons" "$BUILD_DIR/files/share/doc" "$BUILD_DIR/files/share/notewaraq"
     cp -R "$WORK/stage/share/icons/hicolor" "$BUILD_DIR/files/share/icons/"
-    cp -R "$WORK/stage/share/doc/notecraft" "$BUILD_DIR/files/share/doc/"
-    cp -R "$WORK/stage/share/notecraft/demo" "$BUILD_DIR/files/share/notecraft/"
-    cp -R "$WORK/stage/share/notecraft/voice" "$BUILD_DIR/files/share/notecraft/"
+    cp -R "$WORK/stage/share/doc/notewaraq" "$BUILD_DIR/files/share/doc/"
+    cp -R "$WORK/stage/share/notewaraq/demo" "$BUILD_DIR/files/share/notewaraq/"
+    cp -R "$WORK/stage/share/notewaraq/voice" "$BUILD_DIR/files/share/notewaraq/"
 
     flatpak build-finish "$BUILD_DIR" \
-        --command=notecraft \
+        --command=notewaraq \
         --socket=wayland \
         --socket=fallback-x11 \
         --share=ipc \
@@ -111,7 +111,7 @@ if [ "$TEST" = 1 ]; then
         fi
         flatpak install --user -y --noninteractive --reinstall "$OUT"
         flatpak info --user "$APP_ID"
-        flatpak run --command=notecraft "$APP_ID" --version
+        flatpak run --command=notewaraq "$APP_ID" --version
     fi
 fi
 echo "==> done"

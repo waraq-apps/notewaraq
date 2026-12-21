@@ -4,7 +4,7 @@
 //! way, so the shapes live here rather than in either of them.
 
 use crate::commands::{Output, Params, registry};
-use notecraft_store::tree::display_path;
+use notewaraq_store::tree::display_path;
 use serde_json::{Value, json};
 
 /// Every command: `id`, `label`, `params`, `changesTree`.
@@ -41,10 +41,10 @@ pub fn output_json(o: &Output) -> Value {
             h.iter()
                 .map(|x| {
                     let source = match x.source {
-                        notecraft_store::search::Source::Page => "page",
-                        notecraft_store::search::Source::Alt => "alt",
-                        notecraft_store::search::Source::Picture => "picture",
-                        notecraft_store::search::Source::Handwriting => "handwriting",
+                        notewaraq_store::search::Source::Page => "page",
+                        notewaraq_store::search::Source::Alt => "alt",
+                        notewaraq_store::search::Source::Picture => "picture",
+                        notewaraq_store::search::Source::Handwriting => "handwriting",
                     };
                     json!({
                         "path": display_path(&x.path),
@@ -71,7 +71,7 @@ pub fn output_json(o: &Output) -> Value {
                 "path": display_path(&c.page),
                 "title": c.title,
                 "recording": c.recording,
-                "start": notecraft_store::spoken::clock(c.start_ms),
+                "start": notewaraq_store::spoken::clock(c.start_ms),
                 "startMs": c.start_ms,
                 "endMs": c.end_ms,
                 "text": c.text,

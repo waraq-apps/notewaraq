@@ -11,13 +11,13 @@
 use crate::tree::read_node;
 use std::path::{Component, Path, PathBuf};
 
-/// The scheme a link to a page of one's own carries: `notecraft:/notebook/section/page`,
+/// The scheme a link to a page of one's own carries: `notewaraq:/notebook/section/page`,
 /// the path from the notebooks folder.
 ///
 /// OneNote has `onenote:` for the same job. A relative path cannot do it, because what it
 /// is relative to is the page the link is pasted into, which nobody knows when the link is
 /// copied; this names the page from the top and reads the same wherever it is pasted.
-pub const SCHEME: &str = "notecraft:";
+pub const SCHEME: &str = "notewaraq:";
 
 /// A link to this page, to paste into another one. `None` when the folder is not under any
 /// of the open notebooks.
@@ -45,7 +45,7 @@ pub fn page_uri(roots: &[PathBuf], dir: &Path) -> Option<String> {
 /// the page's link with `p=` and the paragraph's id (see [`crate::paragraphs`]). A link with an id
 /// the page no longer has still opens the page.
 pub fn paragraph_uri(roots: &[PathBuf], dir: &Path, paragraph: &str) -> Option<String> {
-    if !notecraft_model::anchors::valid_id(paragraph) {
+    if !notewaraq_model::anchors::valid_id(paragraph) {
         return None;
     }
     let page = page_uri(roots, dir)?;
@@ -53,12 +53,12 @@ pub fn paragraph_uri(roots: &[PathBuf], dir: &Path, paragraph: &str) -> Option<S
     Some(format!("{page}{joiner}p={paragraph}"))
 }
 
-/// The paragraph id a `notecraft:` link names, if it names one.
+/// The paragraph id a `notewaraq:` link names, if it names one.
 pub fn paragraph_of(href: &str) -> Option<String> {
     let href = href.trim();
     href.get(..SCHEME.len()).filter(|head| head.eq_ignore_ascii_case(SCHEME))?;
     let (_, query) = href.split('#').next()?.split_once('?')?;
-    query.split('&').find_map(|pair| pair.strip_prefix("p=")).map(percent_decode).filter(|id| notecraft_model::anchors::valid_id(id))
+    query.split('&').find_map(|pair| pair.strip_prefix("p=")).map(percent_decode).filter(|id| notewaraq_model::anchors::valid_id(id))
 }
 
 /// Where a link leads.
@@ -218,7 +218,7 @@ fn node_with_id(dir: &Path, id: &str, depth: usize) -> Option<PathBuf> {
 /// The folder a link of our own is written from: the notebooks folder, or, for a notebook
 /// opened from elsewhere, the folder holding it, so the link names the notebook.
 fn link_base(root: &Path) -> &Path {
-    let is_notebook = read_node(root).is_some_and(|n| n.kind == notecraft_model::NodeKind::Notebook);
+    let is_notebook = read_node(root).is_some_and(|n| n.kind == notewaraq_model::NodeKind::Notebook);
     match root.parent() {
         Some(parent) if is_notebook => parent,
         _ => root,
@@ -298,9 +298,9 @@ mod tests {
         let root = t.path().join("notebooks");
         let settings = crate::Settings::at(t.path().join("settings.toml"));
         let nb = crate::ops::create_notebook(&root, "Book", None, &settings).expect("notebook");
-        let section = crate::ops::create_node(&nb, "Section", notecraft_model::NodeKind::Section, None, &settings).expect("section");
-        let a = crate::ops::create_node(&section, "Page A", notecraft_model::NodeKind::Page, None, &settings).expect("a");
-        let b = crate::ops::create_node(&section, "Page B", notecraft_model::NodeKind::Page, None, &settings).expect("b");
+        let section = crate::ops::create_node(&nb, "Section", notewaraq_model::NodeKind::Section, None, &settings).expect("section");
+        let a = crate::ops::create_node(&section, "Page A", notewaraq_model::NodeKind::Page, None, &settings).expect("a");
+        let b = crate::ops::create_node(&section, "Page B", notewaraq_model::NodeKind::Page, None, &settings).expect("b");
         std::fs::create_dir_all(a.join("assets")).expect("assets");
         std::fs::write(a.join("assets").join("my notes.pdf"), b"%PDF").expect("pdf");
         (t, root, a, b)
@@ -329,9 +329,9 @@ mod tests {
         let settings = crate::Settings::at(t.path().join("settings.toml"));
         std::fs::create_dir_all(&root).expect("root");
         let nb = crate::ops::create_notebook(&away, "Away", None, &settings).expect("notebook");
-        let section = crate::ops::create_node(&nb, "Section", notecraft_model::NodeKind::Section, None, &settings).expect("section");
-        let a = crate::ops::create_node(&section, "Page A", notecraft_model::NodeKind::Page, None, &settings).expect("a");
-        let b = crate::ops::create_node(&section, "Page B", notecraft_model::NodeKind::Page, None, &settings).expect("b");
+        let section = crate::ops::create_node(&nb, "Section", notewaraq_model::NodeKind::Section, None, &settings).expect("section");
+        let a = crate::ops::create_node(&section, "Page A", notewaraq_model::NodeKind::Page, None, &settings).expect("a");
+        let b = crate::ops::create_node(&section, "Page B", notewaraq_model::NodeKind::Page, None, &settings).expect("b");
 
         // Knowing only the notebooks folder, every link in it is refused.
         assert_eq!(resolve(&root, &a, "../page-b/"), Link::Outside, "the fault, as it was");
@@ -386,7 +386,7 @@ mod tests {
         let (_t, root, a, b) = fixture("links-scheme");
         let roots = vec![root.clone()];
         let uri = page_uri(&roots, &b).expect("a link to the page");
-        assert!(uri.starts_with("notecraft:/"), "{uri}");
+        assert!(uri.starts_with("notewaraq:/"), "{uri}");
         assert!(!uri.contains('\\'), "written with forward slashes: {uri}");
 
         // It leads to that page from anywhere, not only from the page next door.
@@ -394,14 +394,14 @@ mod tests {
         assert_eq!(resolve_in(&roots, &b, &uri), Link::Node(b.clone()), "and from the page itself");
 
         // Upper case scheme, and a fragment on the end, are the same link.
-        let shouted = uri.replacen("notecraft:", "NoteCraft:", 1);
+        let shouted = uri.replacen("notewaraq:", "NoteWaraq:", 1);
         assert_eq!(resolve_in(&roots, &a, &shouted), Link::Node(b.clone()));
         assert_eq!(resolve_in(&roots, &a, &format!("{uri}#heading")), Link::Node(b.clone()));
 
         // A link of this kind cannot climb out of the notebooks folder.
-        assert_eq!(resolve_in(&roots, &a, "notecraft:/../secret"), Link::Outside);
-        assert_eq!(resolve_in(&roots, &a, "notecraft:/"), Link::Outside);
-        assert!(matches!(resolve_in(&roots, &a, "notecraft:/nothing/here"), Link::Missing(_)));
+        assert_eq!(resolve_in(&roots, &a, "notewaraq:/../secret"), Link::Outside);
+        assert_eq!(resolve_in(&roots, &a, "notewaraq:/"), Link::Outside);
+        assert!(matches!(resolve_in(&roots, &a, "notewaraq:/nothing/here"), Link::Missing(_)));
     }
 
     /// Issue #128: two notebooks opened from elsewhere, laid out alike, gave their matching
@@ -414,8 +414,8 @@ mod tests {
         std::fs::create_dir_all(&root).expect("root");
         let page_in = |away: &str, name: &str| {
             let nb = crate::ops::create_notebook(&t.path().join(away), name, None, &settings).expect("notebook");
-            let section = crate::ops::create_node(&nb, "Section", notecraft_model::NodeKind::Section, None, &settings).expect("section");
-            let page = crate::ops::create_node(&section, "Page", notecraft_model::NodeKind::Page, None, &settings).expect("page");
+            let section = crate::ops::create_node(&nb, "Section", notewaraq_model::NodeKind::Section, None, &settings).expect("section");
+            let page = crate::ops::create_node(&section, "Page", notewaraq_model::NodeKind::Page, None, &settings).expect("page");
             (nb, page)
         };
         let (nb_a, page_a) = page_in("away-a", "Book A");
@@ -425,16 +425,16 @@ mod tests {
             let uri_a = page_uri(&roots, &page_a).expect("a link to page A");
             let uri_b = page_uri(&roots, &page_b).expect("a link to page B");
             assert_ne!(uri_a, uri_b, "two pages, two links");
-            assert!(uri_b.starts_with("notecraft:/book-b/"), "the link names its notebook: {uri_b}");
+            assert!(uri_b.starts_with("notewaraq:/book-b/"), "the link names its notebook: {uri_b}");
             assert_eq!(resolve_in(&roots, &page_a, &uri_b), Link::Node(page_b.clone()));
             assert_eq!(resolve_in(&roots, &page_b, &uri_a), Link::Node(page_a.clone()));
         }
 
         // A link copied before the fix, without the notebook's name, still opens a page.
         let roots = vec![root.clone(), nb_a.clone()];
-        assert_eq!(resolve_in(&roots, &page_a, "notecraft:/section/page"), Link::Node(page_a.clone()));
+        assert_eq!(resolve_in(&roots, &page_a, "notewaraq:/section/page"), Link::Node(page_a.clone()));
         // And the folder above the notebook is not a way out of it.
-        assert_eq!(resolve_in(&roots, &page_a, "notecraft:/away-a-sibling/x"), Link::Missing(root.join("away-a-sibling").join("x")));
+        assert_eq!(resolve_in(&roots, &page_a, "notewaraq:/away-a-sibling/x"), Link::Missing(root.join("away-a-sibling").join("x")));
     }
 
     /// Issue #129: Make Subpage moved the page's folder, and a link copied before the move
@@ -466,7 +466,7 @@ mod tests {
         // Another page in the old place: the link is for page B, not for whatever is there now.
         let section = a.parent().expect("section").to_path_buf();
         let settings = crate::Settings::at(root.parent().expect("temp").join("settings2.toml"));
-        let other = crate::ops::create_node(&section, "Page B", notecraft_model::NodeKind::Page, None, &settings).expect("a new page B");
+        let other = crate::ops::create_node(&section, "Page B", notewaraq_model::NodeKind::Page, None, &settings).expect("a new page B");
         assert_eq!(other, b, "the new page took the old folder name");
         assert_eq!(node(resolve_in(&roots, &a, &uri)), moved_at, "the link still finds the page it was copied for");
 
@@ -475,7 +475,7 @@ mod tests {
         assert_eq!(resolve_in(&roots, &a, &bare), Link::Node(b), "legacy links still resolve by path");
 
         // A missing id is no way out of the notebooks.
-        assert_eq!(resolve_in(&roots, &a, "notecraft:/../secret?id=nothing"), Link::Outside);
+        assert_eq!(resolve_in(&roots, &a, "notewaraq:/../secret?id=nothing"), Link::Outside);
     }
 
     #[test]
@@ -487,7 +487,7 @@ mod tests {
     }
 
     /// Issue #102: a link whose first bytes end inside a character panicked on the check for
-    /// `notecraft:`. Each of these has a character across byte 10, the length of the scheme.
+    /// `notewaraq:`. Each of these has a character across byte 10, the length of the scheme.
     #[test]
     fn a_link_with_characters_across_the_scheme_length_does_not_panic() {
         let (_t, root, a, _b) = fixture("links-unicode");
@@ -513,7 +513,7 @@ mod tests {
         assert_eq!(paragraph_of(&format!("{uri}#x")).as_deref(), Some("a1b2c3d4"), "a fragment after it");
         assert_eq!(paragraph_of(&page_uri(&roots, &a).expect("page link")), None, "a page's link names no paragraph");
         assert_eq!(paragraph_of("https://example.test/?p=a1b2c3d4"), None, "only our own links");
-        assert_eq!(paragraph_of("notecraft:/a/b?p=bad!id"), None);
+        assert_eq!(paragraph_of("notewaraq:/a/b?p=bad!id"), None);
         assert_eq!(paragraph_uri(&roots, &a, "no good"), None);
     }
 

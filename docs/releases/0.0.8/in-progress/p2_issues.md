@@ -1,10 +1,10 @@
-# NoteCraft 0.0.8 P2 handoff
+# NoteWaraq 0.0.8 P2 handoff
 
 ## Handoff for the next model
 
 ### Repository and branch
 
-- Repository: `C:\dev\p-NoteCraft\.repos\o-NoteCraft_2`
+- Repository: `C:\dev\p-NoteWaraq\.repos\o-NoteWaraq_2`
 - Current branch: `0.0.8_p2s`
 - Baseline: `e051df177611e12973e0bd33c6077e409bf392b9`
 - Image resize remains excluded because Agent 1 owns that work elsewhere.
@@ -28,11 +28,11 @@ merge, delete, reset, clean, or stash unrelated work.
 The latest completed checks passed:
 
 - `cargo fmt --all -- --check`
-- `cargo clippy -p notecraft-ui-egui --all-targets -- -D warnings`
+- `cargo clippy -p notewaraq-ui-egui --all-targets -- -D warnings`
 - `cargo build --release`
-- `cargo test -p notecraft-ui-egui --lib pageedit::tests::inline_image`
-- `cargo test -p notecraft-ui-egui --test rtl_quality`
-- `cargo test -p notecraft-ui-egui --test ui -- --test-threads=1`
+- `cargo test -p notewaraq-ui-egui --lib pageedit::tests::inline_image`
+- `cargo test -p notewaraq-ui-egui --test rtl_quality`
+- `cargo test -p notewaraq-ui-egui --test ui -- --test-threads=1`
 - `git diff --check`
 
 The full UI suite result was 123 passed and 0 failed. This is automated
@@ -90,11 +90,11 @@ interaction path from inline image spans.
 The following folder is a real directory in the checkout, not merely a display
 artifact:
 
-`C:\dev\p-NoteCraft\.repos\o-NoteCraft_2\Cdevp-NoteCraft.reposo-NoteCraft_2my-notebooks`
+`C:\dev\p-NoteWaraq\.repos\o-NoteWaraq_2\Cdevp-NoteWaraq.reposo-NoteWaraq_2my-notebooks`
 
 It is ignored by the repository rule:
 
-`/.gitignore:18:/Cdevp-NoteCraft.reposo-NoteCraft_2my-notebooks/`
+`/.gitignore:18:/Cdevp-NoteWaraq.reposo-NoteWaraq_2my-notebooks/`
 
 The folder was observed with directory attributes and a creation timestamp
 from October 29, 2026. Its contents and creator are not yet established.
@@ -172,7 +172,7 @@ Acceptance:
 
 - [issue_first_launch_dialog.md](../done/issue_first_launch_dialog.md)
 - [issue_missing_privacy_dialog.md](../done/issue_missing_privacy_dialog.md)
-- [`apps/notecraft/src/main.rs`](../../../../apps/notecraft/src/main.rs)
+- [`apps/notewaraq/src/main.rs`](../../../../apps/notewaraq/src/main.rs)
 - [`crates/ui-egui/src/app.rs`](../../../../crates/ui-egui/src/app.rs)
 
 The Welcome notebook auto-deployment code is removed from startup, but the
@@ -208,7 +208,7 @@ the same pattern may still exist in clipboard, file, import, and save errors.
 
 Audit at least:
 
-- [`apps/notecraft/src/main.rs`](../../../../apps/notecraft/src/main.rs)
+- [`apps/notewaraq/src/main.rs`](../../../../apps/notewaraq/src/main.rs)
 - [`crates/ui-egui/src/app.rs`](../../../../crates/ui-egui/src/app.rs)
 - [`crates/ui-egui/src/backstage.rs`](../../../../crates/ui-egui/src/backstage.rs)
 - [`crates/store/`](../../../../crates/store/)
@@ -262,7 +262,7 @@ whether the cause is duplicate filesystem data, duplicate insertion during
 refresh, stale tree state, rendering duplication, or Welcome notebook
 creation behavior.
 
-The current checkout contains a normal `my-notebooks/welcome-to-notecraft`
+The current checkout contains a normal `my-notebooks/welcome-to-notewaraq`
 directory and separate malformed path-derived directories. First isolate those
 local setup artifacts and retry with a fresh notebooks folder. Do not change
 tree-loading code unless the duplicate reproduces with one physical notebook
@@ -287,7 +287,7 @@ Implement or explicitly scope:
 - HTML clipboard input;
 - formatted table paste;
 - rich text/RTF output;
-- NoteCraft-specific clipboard formats where useful.
+- NoteWaraq-specific clipboard formats where useful.
 
 Acceptance should use real clipboard test data and the repository's clipboard
 test exemption. Do not silently downgrade a rich paste to plain text without
@@ -403,8 +403,8 @@ analysis product unless the baseline identifies a need.
 The screenshot shows malformed-looking folder names in the repository root,
 including entries resembling:
 
-- `Zdevp-NoteCraftwork`
-- `Cdevp-NoteCraft.reposo-NoteCraft_2my-notebooks`
+- `Zdevp-NoteWaraqwork`
+- `Cdevp-NoteWaraq.reposo-NoteWaraq_2my-notebooks`
 
 The current checkout inspection confirms these are actual directory names, not
 only a screenshot rendering artifact. They appear to be path strings that were
@@ -460,7 +460,7 @@ repository gate before release:
 
 ```text
 cargo fmt --check
-cargo test -p notecraft-ui-egui --test ui
+cargo test -p notewaraq-ui-egui --test ui
 cargo test --workspace
 cargo xtask ci
 ```

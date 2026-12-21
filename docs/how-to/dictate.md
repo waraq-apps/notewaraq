@@ -3,13 +3,13 @@
 Dictation is an optional native feature. Build with:
 
 ```sh
-cargo build -p notecraft --features voice
+cargo build -p notewaraq --features voice
 ```
 
 Choose **Dictate** (the microphone beside the ribbon tabs) or press **F8**. The first
 time, **Dictation setup** opens: choose a local `whisper.cpp` `whisper-cli` executable
 and a model, then use **Test microphone** and **Test recognizer** to check both halves.
-The executable and model must already exist on your computer. NoteCraft does not
+The executable and model must already exist on your computer. NoteWaraq does not
 download them, contact a hosted provider, or require an account. Setup stays
 available from the `...` button beside **Dictate** and from **File > Options**.
 Linux builds need the CPAL/ALSA development dependencies. On macOS,
@@ -47,7 +47,7 @@ With review turned off, only a finished final pass for an unchanged page and sel
 goes in by itself. Moving the cursor or editing the page keeps the words for explicit
 review; Insert can then choose the current cursor position. Words left from a
 recording that failed (a disconnected microphone, say) wait for review. A held shortcut
-ends the recording when the key comes up or when NoteCraft loses focus.
+ends the recording when the key comes up or when NoteWaraq loses focus.
 
 Dictation inserts literal Span text and checks that the page format can save and reload
 it unchanged before applying an edit. Markdown-looking text such as `*literal*` can be dictated into both HTML and CMGFM.
@@ -137,7 +137,7 @@ An opt-in test checks actual CPAL callbacks, two seconds of non-silent sample da
 and reopening after cleanup. Speak during the test:
 
 ```sh
-cargo test -p craft-voice-runtime --features microphone actual_microphone_delivers_samples_and_releases_the_device -- --ignored --nocapture --test-threads=1
+cargo test -p waraq-voice-runtime --features microphone actual_microphone_delivers_samples_and_releases_the_device -- --ignored --nocapture --test-threads=1
 ```
 
 `VOICE_CAPTURE_DEVICE` can select an exact CPAL device name. Native virtual devices

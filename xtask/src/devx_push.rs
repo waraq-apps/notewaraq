@@ -74,7 +74,7 @@ mod tests {
 
     #[test]
     fn validation_requires_a_clean_worktree() {
-        let root = std::env::temp_dir().join(format!("notecraft-push-clean-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("notewaraq-push-clean-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(&root).expect("create temporary repository");
         git_ok(&root, &["init", "-q"]);

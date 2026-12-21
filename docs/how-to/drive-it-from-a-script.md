@@ -1,23 +1,23 @@
 # Drive it from a script
 
-Every user-visible action in NoteCraft is a command with an id. The window, the command line and
+Every user-visible action in NoteWaraq is a command with an id. The window, the command line and
 the control channel all dispatch the same ones, so anything you can click you can script, and a
 script is tested by the same code the window uses.
 
 ## The command line
 
 ```sh
-notecraft-cli commands                               # every command, with its parameters
-notecraft-cli run notebook.create name=Work
-notecraft-cli run node.create parent=work kind=section title=Projects format=cmgfm
-notecraft-cli run node.create parent=work/projects kind=page title="Kickoff"
-notecraft-cli run page.save path=work/projects/kickoff body="# Kickoff
+notewaraq-cli commands                               # every command, with its parameters
+notewaraq-cli run notebook.create name=Work
+notewaraq-cli run node.create parent=work kind=section title=Projects format=cmgfm
+notewaraq-cli run node.create parent=work/projects kind=page title="Kickoff"
+notewaraq-cli run page.save path=work/projects/kickoff body="# Kickoff
 
 Notes."
-notecraft-cli tree
-notecraft-cli search kickoff
-notecraft-cli check work
-notecraft-cli sample                                 # the sample notebooks, for trying things
+notewaraq-cli tree
+notewaraq-cli search kickoff
+notewaraq-cli check work
+notewaraq-cli sample                                 # the sample notebooks, for trying things
 ```
 
 `--notebooks FOLDER` points it at another notebooks folder. The exit status is 1 when a command
@@ -27,7 +27,7 @@ code, is in [../commands.md](../commands.md).
 ## The running window
 
 ```sh
-notecraft --control 0
+notewaraq --control 0
 ```
 
 The window then listens on a loopback port. The port and a random key are written next to the
@@ -52,7 +52,7 @@ The same methods drive a window drawn off screen, which is how this repository's
 made:
 
 ```sh
-cargo run -p notecraft-ui-egui --example ui_shot -- script.jsonl
+cargo run -p notewaraq-ui-egui --example ui_shot -- script.jsonl
 cargo xtask screenshots          # rebuilds docs/images from scripts/readme-screens.jsonl
 ```
 
@@ -62,8 +62,8 @@ A script is JSON lines: control requests as above, plus `{"shot": "out.png"}`, `
 ## An assistant, over MCP
 
 ```sh
-notecraft-cli mcp                  # opens the notebooks folder itself
-notecraft-cli mcp --connect 54321  # drives the running window instead
+notewaraq-cli mcp                  # opens the notebooks folder itself
+notewaraq-cli mcp --connect 54321  # drives the running window instead
 ```
 
 That speaks the Model Context Protocol on stdin and stdout, so an assistant can list the tree,
@@ -72,7 +72,7 @@ by id. Connected to a window it can also open a page, look at what is on screen 
 picture of it. Nothing goes over the network. In a client's configuration:
 
 ```json
-{"mcpServers": {"notecraft": {"command": "notecraft-cli", "args": ["mcp"]}}}
+{"mcpServers": {"notewaraq": {"command": "notewaraq-cli", "args": ["mcp"]}}}
 ```
 
 The tools, the resources and what the server does not do are in [../mcp.md](../mcp.md).

@@ -14,7 +14,7 @@ Users see raw OS errors with technical paths and error codes during normal app o
 ### Example Error Shown to User
 
 ```
-The Welcome notebook could not be deployed to \\?\UNC\VBoxSvr\C_DRIVE\dev\p-NoteCraft\.repos\o-NoteCraft_2\my-notebooks: 
+The Welcome notebook could not be deployed to \\?\UNC\VBoxSvr\C_DRIVE\dev\p-NoteWaraq\.repos\o-NoteWaraq_2\my-notebooks: 
 More data is available. (os error 234)
 ```
 
@@ -32,7 +32,7 @@ More data is available. (os error 234)
 ```
 Couldn't create the Welcome notebook in your notebooks folder.
 
-This might be a temporary issue. NoteCraft will continue without it, but you won't have the tutorial.
+This might be a temporary issue. NoteWaraq will continue without it, but you won't have the tutorial.
 
 [Retry]  [Continue Anyway]
 ```
@@ -67,7 +67,7 @@ Better behavior: Either:
 
 ## Root Cause
 
-Location: `apps/notecraft/src/main.rs` line 157
+Location: `apps/notewaraq/src/main.rs` line 157
 
 ```rust
 Err(e) => {
@@ -109,14 +109,14 @@ Err(e) => {
 
 ### For Notebook Deployment Specifically
 
-File: `apps/notecraft/src/main.rs` line 157
+File: `apps/notewaraq/src/main.rs` line 157
 
 Change to:
 ```rust
 Err(e) => {
     log::error!("Welcome notebook deployment failed: {e}");
     let user_msg = "Couldn't create the Welcome notebook in your notebooks folder. \
-                    You can create it later from the File menu. NoteCraft will continue.";
+                    You can create it later from the File menu. NoteWaraq will continue.";
     startup_alerts.push(("welcome-notebook-deploy", user_msg.to_string()));
 }
 ```
@@ -136,7 +136,7 @@ Err(e) => {
 
 ## Files to Audit
 
-- `apps/notecraft/src/main.rs` - startup errors (line 157+)
+- `apps/notewaraq/src/main.rs` - startup errors (line 157+)
 - `crates/ui-egui/src/app.rs` - dialog messages
 - `crates/ui-egui/src/backstage.rs` - file operation errors
 - Search for: `format!.*{e}` and `{error}` patterns that show to users

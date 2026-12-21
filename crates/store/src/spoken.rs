@@ -11,7 +11,7 @@
 
 use crate::page::load_page;
 use crate::tree::{child_dirs, page_file, read_node};
-use notecraft_formats::{Block, boxes, render};
+use notewaraq_formats::{Block, boxes, render};
 use std::path::{Path, PathBuf};
 
 /// The setting that turns searching spoken words on. Off unless it is `true`, as OneNote's
@@ -152,7 +152,7 @@ fn collect_pages(dir: &Path, out: &mut Vec<PathBuf>) {
 /// `query`, in page order, at most `limit`, and every recording there with no timed transcript.
 /// A word of the query matches a word of the line that starts with it, ignoring case.
 pub fn search(roots: impl IntoIterator<Item = PathBuf>, query: &str, limit: usize) -> Found {
-    let wanted = notecraft_search::tokenize(query);
+    let wanted = notewaraq_search::tokenize(query);
     let mut found = Found::default();
     let mut pages = Vec::new();
     for root in roots {
@@ -168,7 +168,7 @@ pub fn search(roots: impl IntoIterator<Item = PathBuf>, query: &str, limit: usiz
             if found.clips.len() >= limit {
                 break;
             }
-            let words = notecraft_search::tokenize(&clip.text);
+            let words = notewaraq_search::tokenize(&clip.text);
             if wanted.iter().all(|want| words.iter().any(|word| word.starts_with(want.as_str()))) {
                 found.clips.push(clip);
             }

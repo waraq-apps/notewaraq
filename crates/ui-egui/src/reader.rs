@@ -10,7 +10,7 @@
 
 use crate::theme::Tokens;
 use egui::{Key, Ui};
-use notecraft_formats::{Block, Span};
+use notewaraq_formats::{Block, Span};
 
 /// One line of the reading, as the reader lays it out.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -196,7 +196,7 @@ pub fn lines(title: &str, blocks: &[Block], has_ink: bool) -> Vec<Line> {
                 let mark = match task {
                     Some(true) => "[x] ".to_string(),
                     Some(false) => "[ ] ".to_string(),
-                    None if *ordered => format!("{} ", notecraft_formats::list_style::marker(true, *number, style.as_deref())),
+                    None if *ordered => format!("{} ", notewaraq_formats::list_style::marker(true, *number, style.as_deref())),
                     None => "- ".to_string(),
                 };
                 push(Kind::Item(*depth), format!("{mark}{}", words(spans)));
@@ -421,7 +421,7 @@ fn reading(ui: &mut Ui, reader: &mut Reader, t: &Tokens) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_formats::markdown::parse_inline;
+    use notewaraq_formats::markdown::parse_inline;
 
     #[test]
     fn a_page_reads_in_order_and_names_what_has_no_words() {

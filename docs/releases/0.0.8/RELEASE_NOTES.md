@@ -1,6 +1,6 @@
-![NoteCraft 0.0.8 animated release tour](https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.8/RELEASE_NOTES.gif)
+![NoteWaraq 0.0.8 animated release tour](https://github.com/AlienTechSoftware/notewaraq/releases/download/v0.0.8/RELEASE_NOTES.gif)
 
-NoteCraft 0.0.8 is an alpha release focused on making image-heavy and right-to-left notes more reliable, while improving the release and installation path.
+NoteWaraq 0.0.8 is an alpha release focused on making image-heavy and right-to-left notes more reliable, while improving the release and installation path.
 
 ## Highlights
 
@@ -24,7 +24,7 @@ This is an alpha release. Keep backups of notebooks that matter to you. Windows 
 
 ## Upgrade note
 
-NoteCraft stores notebooks as ordinary folders. Installing 0.0.8 does not remove notebook data, but keeping a backup before an alpha upgrade is recommended.
+NoteWaraq stores notebooks as ordinary folders. Installing 0.0.8 does not remove notebook data, but keeping a backup before an alpha upgrade is recommended.
 
 ## Verification
 

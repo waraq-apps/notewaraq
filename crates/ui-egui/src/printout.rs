@@ -292,7 +292,7 @@ impl Job {
         let (page, source) = (dir.to_path_buf(), file.to_path_buf());
         let name = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let job_name = name.clone();
-        let spawned = std::thread::Builder::new().name("notecraft-printout".into()).spawn({
+        let spawned = std::thread::Builder::new().name("notewaraq-printout".into()).spawn({
             let tell = tell.clone();
             move || {
                 let progress = std::sync::Mutex::new(tell.clone());
@@ -327,7 +327,7 @@ impl Job {
 /// folder, taking them back out again if any could not be stored.
 fn make(dir: &Path, source: &Path, name: &str, progress: &(dyn Fn(usize, usize) + Sync)) -> Result<Made, String> {
     let rendered = render_with(source, progress)?;
-    let link = notecraft_store::assets::attach_file(dir, source)
+    let link = notewaraq_store::assets::attach_file(dir, source)
         .map_err(|_| crate::i18n::format_message_id("ui.could_not_attach_name_before_rendering_its_pages", &[("name", name)]))?;
     let base = link
         .strip_prefix("assets/")
@@ -359,7 +359,7 @@ fn temporary_workspace() -> Result<PathBuf, String> {
     static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map_err(|e| format!("clock error: {e}"))?.as_nanos();
     let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    Ok(std::env::temp_dir().join(format!("notecraft-printout-{}-{stamp}-{n}", std::process::id())))
+    Ok(std::env::temp_dir().join(format!("notewaraq-printout-{}-{stamp}-{n}", std::process::id())))
 }
 
 #[cfg(test)]

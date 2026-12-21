@@ -1,6 +1,6 @@
 # Write equations
 
-NoteCraft draws TeX maths in real maths fonts, in the page, with no browser and no network. You
+NoteWaraq draws TeX maths in real maths fonts, in the page, with no browser and no network. You
 write TeX; the page keeps the TeX as plain text.
 
 ## Put one in
@@ -45,7 +45,7 @@ drawn in the page's own font, kept together as one word so they join and read in
 
 ## When it cannot
 
-If the TeX is wrong, or something it does not know, NoteCraft tries a smaller engine of its own,
+If the TeX is wrong, or something it does not know, NoteWaraq tries a smaller engine of its own,
 and what that cannot read stays visible as text. A formula never disappears and never stops the
 page from drawing.
 
@@ -58,7 +58,7 @@ the smaller one.
 - Packages and anything that is not maths: chemistry (`\ce`), TikZ, and the like.
 - A visual formula editor. You edit the TeX.
 - Every corner of LaTeX. KaTeX's own list of what it supports is the guide: if KaTeX does not draw
-  it, NoteCraft will not either. NoteCraft has not been checked against all of that list.
+  it, NoteWaraq will not either. NoteWaraq has not been checked against all of that list.
 
 The fonts are the KaTeX faces, 514 KB, under the SIL Open Font License; see `ATTRIBUTION.md`.
 How the engine is built into the app is in [the architecture notes](../architecture.md).

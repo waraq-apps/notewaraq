@@ -25,7 +25,7 @@ TEST_CASES = [
 ]
 
 FONTS = {
-    'Amiri': 'C:/dev/p-NoteCraft/.repos/o-NoteCraft/SKILLS/nc-uiux-bidi/references/samples/Amiri-Regular.ttf',
+    'Amiri': 'C:/dev/p-NoteWaraq/.repos/o-NoteWaraq/SKILLS/nc-uiux-bidi/references/samples/Amiri-Regular.ttf',
     'Noto Sans Arabic': 'C:/Windows/Fonts/NotoSansArabic-Regular.ttf',
     'Liberation Sans': 'C:/Windows/Fonts/LiberationSans-Regular.ttf',
 }
@@ -137,8 +137,8 @@ def create_docx_3fonts():
         # Add page break between font sections
         doc.add_page_break()
 
-    doc.save('wordcraft_rtl_test_samples_3fonts.docx')
-    print('[OK] Created: wordcraft_rtl_test_samples_3fonts.docx')
+    doc.save('wordwaraq_rtl_test_samples_3fonts.docx')
+    print('[OK] Created: wordwaraq_rtl_test_samples_3fonts.docx')
 
 if __name__ == '__main__':
     print("=" * 70)

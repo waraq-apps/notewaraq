@@ -2,13 +2,13 @@
 //! the page as ordinary words.
 //!
 //! The calendar is a file the person chose (`.ics`, as every calendar exports and every
-//! invitation carries), read with `notecraft_formats::ics`. NoteWaraq connects to no calendar
+//! invitation carries), read with `notewaraq_formats::ics`. NoteWaraq connects to no calendar
 //! service and sends nothing; the file is only read. What goes on the page is text the person
 //! can change like any other: nothing on the page stays tied to the calendar.
 
-use notecraft_formats::Block;
-use notecraft_formats::ics::{Event, Occurrence, When};
-use notecraft_formats::markdown::Span;
+use notewaraq_formats::Block;
+use notewaraq_formats::ics::{Event, Occurrence, When};
+use notewaraq_formats::markdown::Span;
 
 /// The largest calendar file read, in bytes.
 pub const MAX_FILE: u64 = 8 * 1024 * 1024;
@@ -17,16 +17,16 @@ pub const MAX_FILE: u64 = 8 * 1024 * 1024;
 /// named for a time on a zone's clock, and as the day alone for a whole day.
 pub fn when_text(w: &When, offset: i32) -> String {
     match w {
-        When::Utc(secs) => notecraft_model::time::long_from_iso_at(&notecraft_model::time::iso_from_secs(*secs), offset).unwrap_or_default(),
+        When::Utc(secs) => notewaraq_model::time::long_from_iso_at(&notewaraq_model::time::iso_from_secs(*secs), offset).unwrap_or_default(),
         When::Local { secs, zone } => {
-            let iso = notecraft_model::time::iso_from_secs(*secs);
-            let shown = notecraft_model::time::long_from_iso_at(iso.trim_end_matches('Z'), 0).unwrap_or_default();
+            let iso = notewaraq_model::time::iso_from_secs(*secs);
+            let shown = notewaraq_model::time::long_from_iso_at(iso.trim_end_matches('Z'), 0).unwrap_or_default();
             match zone {
                 Some(zone) => format!("{shown} ({zone})"),
                 None => shown,
             }
         }
-        When::Day(day) => notecraft_model::time::date_from_iso(&notecraft_model::time::iso_from_secs(day * 86_400)).unwrap_or_default(),
+        When::Day(day) => notewaraq_model::time::date_from_iso(&notewaraq_model::time::iso_from_secs(day * 86_400)).unwrap_or_default(),
     }
 }
 
@@ -99,15 +99,15 @@ pub fn details(event: &Event, o: &Occurrence, offset: i32) -> Vec<Block> {
             Vec::new(),
         ));
     }
-    if let Some(organizer) = event.organizer.as_ref().map(notecraft_formats::ics::Person::shown).filter(|o| !o.is_empty()) {
+    if let Some(organizer) = event.organizer.as_ref().map(notewaraq_formats::ics::Person::shown).filter(|o| !o.is_empty()) {
         out.push(line(crate::tl_id!("ui.meeting_organizer"), &organizer));
     }
-    let people: Vec<String> = event.attendees.iter().map(notecraft_formats::ics::Person::shown).filter(|p| !p.is_empty()).collect();
+    let people: Vec<String> = event.attendees.iter().map(notewaraq_formats::ics::Person::shown).filter(|p| !p.is_empty()).collect();
     if !people.is_empty() {
         out.push(line(crate::tl_id!("ui.meeting_participants"), &people.join(", ")));
     }
     if event.rule.is_some() {
-        let how = if notecraft_formats::ics::repeats_followed(event) {
+        let how = if notewaraq_formats::ics::repeats_followed(event) {
             crate::tl_id!("ui.meeting_repeats")
         } else {
             crate::tl_id!("ui.meeting_repeats_not_followed")
@@ -152,7 +152,7 @@ impl Choice {
         match std::fs::read(file) {
             Ok(bytes) => {
                 let text = String::from_utf8_lossy(&bytes);
-                self.events = notecraft_formats::ics::parse(&text);
+                self.events = notewaraq_formats::ics::parse(&text);
                 if self.events.is_empty() {
                     self.error = Some(crate::tl_id!("ui.meeting_file_has_no_events").to_string());
                 }
@@ -163,7 +163,7 @@ impl Choice {
 
     /// The meetings on the day shown, earliest first.
     pub fn today(&self, offset: i32) -> Vec<Occurrence> {
-        notecraft_formats::ics::between(&self.events, self.day * 86_400, (self.day + 1) * 86_400, offset)
+        notewaraq_formats::ics::between(&self.events, self.day * 86_400, (self.day + 1) * 86_400, offset)
     }
 }
 
@@ -174,8 +174,8 @@ mod tests {
     #[test]
     fn details_name_only_what_the_file_has_and_keep_the_zone_it_said() {
         let file = "BEGIN:VEVENT\nSUMMARY:Planning\nDTSTART;TZID=Europe/Berlin:20261123T091500\nDTEND;TZID=Europe/Berlin:20261123T100000\nATTENDEE;CN=Ada:mailto:ada@example.org\nDESCRIPTION:Budget\\n\\nHiring\nEND:VEVENT\n";
-        let events = notecraft_formats::ics::parse(file);
-        let day = notecraft_formats::ics::between(&events, 0, i64::MAX / 2, 0);
+        let events = notewaraq_formats::ics::parse(file);
+        let day = notewaraq_formats::ics::between(&events, 0, i64::MAX / 2, 0);
         let blocks = details(&events[0], &day[0], 3_600);
         let text: Vec<String> = blocks.iter().map(plain_text).collect();
         assert_eq!(text[0], "Planning");
@@ -187,8 +187,8 @@ mod tests {
     #[test]
     fn a_utc_meeting_is_shown_on_the_persons_clock() {
         let file = "BEGIN:VEVENT\nSUMMARY:Call\nDTSTART:20261123T230000Z\nDTEND:20261124T000000Z\nURL:javascript:alert(1)\nEND:VEVENT\n";
-        let events = notecraft_formats::ics::parse(file);
-        let all = notecraft_formats::ics::between(&events, 0, i64::MAX / 2, 3_600);
+        let events = notewaraq_formats::ics::parse(file);
+        let all = notewaraq_formats::ics::between(&events, 0, i64::MAX / 2, 3_600);
         let text: Vec<String> = details(&events[0], &all[0], 3_600).iter().map(plain_text).collect();
         assert_eq!(text[1], "When: Tuesday, 24 November 2026, 00:00 to 01:00");
         assert_eq!(text.len(), 2, "a link that is not a web address is not put on the page: {text:?}");

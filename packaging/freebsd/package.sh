@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build and package NoteCraft for FreeBSD:
+# Build and package NoteWaraq for FreeBSD:
 #
-#   $DIST/notecraft-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree:
-#       notecraft-<version>-freebsd-<arch>/{bin, share/applications, share/icons,
-#       share/metainfo, share/doc/notecraft, share/notecraft/demo}
+#   $DIST/notewaraq-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree:
+#       notewaraq-<version>-freebsd-<arch>/{bin, share/applications, share/icons,
+#       share/metainfo, share/doc/notewaraq, share/notewaraq/demo}
 #
 # Install by copying the tree's contents into /usr/local, e.g.:
-#   tar -xzf notecraft-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
+#   tar -xzf notewaraq-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
 #
 # Usage: packaging/freebsd/package.sh [--skip-build]
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 LINUX="$ROOT/packaging/linux"
-APP_ID="com.alientechsoftware.notecraft"
+APP_ID="com.alientechsoftware.notewaraq"
 VERSION="$(tr -d '\r' < "$ROOT/Cargo.toml" | sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\([^"]*\)"$/\1/p' | head -n 1)"
 [[ -n "$VERSION" ]] || { echo "could not read workspace package version from Cargo.toml" >&2; exit 1; }
 
@@ -38,47 +38,47 @@ esac
 
 DIST="${DIST:-$ROOT/dist/freebsd}"
 WORK="${CARGO_TARGET_DIR:-$ROOT/target}/freebsd-package"
-BASENAME="notecraft-$VERSION-freebsd-$ARCH"
+BASENAME="notewaraq-$VERSION-freebsd-$ARCH"
 STAGE="$WORK/$BASENAME"
 
-echo "==> NoteCraft $VERSION for FreeBSD $ARCH"
+echo "==> NoteWaraq $VERSION for FreeBSD $ARCH"
 mkdir -p "$DIST"
 rm -rf "$WORK"
 
 if [ "$SKIP_BUILD" = 0 ]; then
-    (cd "$ROOT" && cargo build --release --locked -p notecraft)
+    (cd "$ROOT" && cargo build --release --locked -p notewaraq)
 fi
 
-BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release/notecraft"
+BIN="${CARGO_TARGET_DIR:-$ROOT/target}/release/notewaraq"
 [ -x "$BIN" ] || { echo "release binary not found: $BIN" >&2; exit 1; }
 
 mkdir -p \
     "$STAGE/bin" \
     "$STAGE/share/applications" \
     "$STAGE/share/metainfo" \
-    "$STAGE/share/doc/notecraft" \
-    "$STAGE/share/notecraft/demo/welcome-to-notecraft"
+    "$STAGE/share/doc/notewaraq" \
+    "$STAGE/share/notewaraq/demo/welcome-to-notewaraq"
 
-install -m 755 "$BIN" "$STAGE/bin/notecraft"
-VOICE_STAGE="$STAGE/share/notecraft/voice"
+install -m 755 "$BIN" "$STAGE/bin/notewaraq"
+VOICE_STAGE="$STAGE/share/notewaraq/voice"
 cmake "-DBIN_DIR=$VOICE_STAGE" "-DMODEL_DIR=$VOICE_STAGE" \
     "-DWORK_DIR=${CARGO_TARGET_DIR:-$ROOT/target}/transcription-package" -P "$ROOT/packaging/stage-transcription.cmake"
-strip "$STAGE/bin/notecraft" 2>/dev/null || true
+strip "$STAGE/bin/notewaraq" 2>/dev/null || true
 install -m 644 "$LINUX/$APP_ID.desktop" "$STAGE/share/applications/$APP_ID.desktop"
 install -m 644 "$LINUX/$APP_ID.metainfo.xml" "$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 
 for size in 32 64 128 256 512; do
     mkdir -p "$STAGE/share/icons/hicolor/${size}x${size}/apps"
-    install -m 644 "$ROOT/assets/brand/notecraft-$size.png" \
+    install -m 644 "$ROOT/assets/brand/notewaraq-$size.png" \
         "$STAGE/share/icons/hicolor/${size}x${size}/apps/$APP_ID.png"
 done
 
-install -m 644 "$ROOT/LICENSE-MIT" "$STAGE/share/doc/notecraft/LICENSE-MIT"
-install -m 644 "$ROOT/LICENSE-APACHE" "$STAGE/share/doc/notecraft/LICENSE-APACHE"
-install -m 644 "$ROOT/NOTICE" "$STAGE/share/doc/notecraft/NOTICE"
+install -m 644 "$ROOT/LICENSE-MIT" "$STAGE/share/doc/notewaraq/LICENSE-MIT"
+install -m 644 "$ROOT/LICENSE-APACHE" "$STAGE/share/doc/notewaraq/LICENSE-APACHE"
+install -m 644 "$ROOT/NOTICE" "$STAGE/share/doc/notewaraq/NOTICE"
 
 DEMO_SOURCE="$ROOT/docs/demo/DemoNotebook"
-DEMO_DEST="$STAGE/share/notecraft/demo/welcome-to-notecraft"
+DEMO_DEST="$STAGE/share/notewaraq/demo/welcome-to-notewaraq"
 for path in html/_node.toml html/00-start/welcome/index.html cmgfm/_node.toml cmgfm/00-start/welcome/index.md; do
     [ -f "$DEMO_SOURCE/$path" ] || { echo "required demo file missing: $path" >&2; exit 1; }
 done
@@ -87,5 +87,5 @@ cp -R "$DEMO_SOURCE/." "$DEMO_DEST/"
 tar -C "$WORK" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
 echo "wrote $DIST/$BASENAME.tar.gz"
 
-"$STAGE/bin/notecraft" --version
+"$STAGE/bin/notewaraq" --version
 echo "==> done: $DIST"

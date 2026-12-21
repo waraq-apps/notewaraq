@@ -23,9 +23,9 @@ Status: written 2026-10-19 from decisions by the owner. Each item says whether i
 
 ## 1.1 The canonical content model and its mappings
 
-There is one semantic content model, `notecraft_formats::markdown::{Block, Span}`, shared by
+There is one semantic content model, `notewaraq_formats::markdown::{Block, Span}`, shared by
 HTML pages, CMGFM pages, and the egui editor. Despite its module name, it is not a Markdown-only
-model. `notecraft_model` owns notebook metadata and layout types such as `Container`; it does not
+model. `notewaraq_model` owns notebook metadata and layout types such as `Container`; it does not
 own rich-text blocks. The editor is not a browser DOM: HTML is one persisted serialization, and
 the UI reads it into the shared model before drawing or editing it.
 
@@ -91,7 +91,7 @@ font-formatting support.
    page is made to name it (section 5.4). Hiding strokes a person drew because a line was lost
    would be the worse answer.
 4. **Metadata lives in the head.** Title, id, order, times, direction, the paper and
-   colour the page is drawn on, and whether the page is locked read only (`notecraft:read-only`
+   colour the page is drawn on, and whether the page is locked read only (`notewaraq:read-only`
    in HTML, `read-only: true` in Markdown; absent means editable). The title is in
    the head alone: a new page does not repeat it in its body, and a page that does - an
    older one, or one written by hand - has that heading left out of the live view, because
@@ -105,7 +105,7 @@ font-formatting support.
    nothing, save it: the folder is the same. Close the window and read the folder: it says what
    the window showed. Each kind of content has a test for this.
 6. **A new kind of page content** must (a) be named in the page file, (b) have its reader and
-   writer in `notecraft_formats`, so the store, the engine and the window share one, (c) appear
+   writer in `notewaraq_formats`, so the store, the engine and the window share one, (c) appear
    in the code view's list, and (d) have a round-trip test. Content the page file does not name
    is not finished.
 
@@ -122,7 +122,7 @@ position among the page's blocks:
 
 ```text
 Markdown   justify: 4, 11:high, 15:low
-HTML       <meta name="notecraft:justify" content="4, 11:high, 15:low">
+HTML       <meta name="notewaraq:justify" content="4, 11:high, 15:low">
 ```
 
 Each number may carry a strength after a colon: `low`, `medium` or `high`, which are Word's
@@ -136,8 +136,8 @@ height of 18 (each at most 200, a whole number of points). Spacing entries start
 a reader from before they existed finds no block number there and skips them, and the justified
 paragraphs on the same line read the way they always did.
 
-The reader and writer are `notecraft_model::justify`; the store reads and writes it in
-`notecraft_store::page` (`justified`, `set_justified`) and the command is `page.justify`.
+The reader and writer are `notewaraq_model::justify`; the store reads and writes it in
+`notewaraq_store::page` (`justified`, `set_justified`) and the command is `page.justify`.
 
 **Why there and not in the words.** Three places were weighed.
 
@@ -147,7 +147,7 @@ The reader and writer are `notecraft_model::justify`; the store reads and writes
 | The two formats stay the same page | yes | no: an HTML page could carry `style="text-align: justify"` and the Markdown copy could not, so the two would say different things | yes, but both formats would carry a marker no other program knows |
 | Another program reading the file | sees plain sentences, and one metadata line it may ignore | sees a `style` it may or may not honour | sees a stray character in the middle of the words |
 | What a block editor must learn | nothing: the blocks are unchanged | a new attribute on every block, through the reader, the writer and the model | a new escape in the inline parser |
-| When blocks are rearranged outside NoteCraft | a number may find the wrong paragraph | travels with the block | travels with the block |
+| When blocks are rearranged outside NoteWaraq | a number may find the wrong paragraph | travels with the block | travels with the block |
 
 The last row is the price, and it is the price the width of a table's column already pays
 (`crates/model/src/tablecols.rs` says so in its own note). The worst it does is justify a
@@ -194,7 +194,7 @@ changes when that lands, not before.
 
 ## 3. The live view
 
-- It draws the blocks and boxes that were read from the page file (`notecraft_formats::boxes`).
+- It draws the blocks and boxes that were read from the page file (`notewaraq_formats::boxes`).
 - An edit changes the blocks. The body is then written again from the blocks and boxes, and saved
   to the page file by the autosave.
 - Undo and Redo go through the page's history: whole states of the page (body, blocks, boxes and
@@ -228,7 +228,7 @@ in section 8.
   - HTML and Markdown: shown as text, and editable.
   - Other text: shown as text, read-only.
   - Pictures: shown as pictures.
-  - Ink files: drawn as strokes by NoteCraft's own painter, with the SVG text one click away, and
+  - Ink files: drawn as strokes by NoteWaraq's own painter, with the SVG text one click away, and
     that text **can be typed in** (owner, 2026-10-19, changing the line above that every file but
     the page's own is read-only: a person debugging ink needs it, and the view warns that the pen's
     readings are in that file).
@@ -264,8 +264,8 @@ It says what is built, what is decided but not built, and what is open.
 - **It is ordinary SVG.** A browser or an editor draws it. Each stroke is one `<path>`. The path's
   `d` is a **filled outline** of the stroke, because SVG has no variable-width stroke: the outline
   is what any other program draws.
-- **The pen's own readings are kept beside the outline**, in NoteCraft's namespace
-  (`xmlns:nc="https://notecraft.org/ns/ink"`) on the same path: `nc:tool` (`pen`, `pencil` or
+- **The pen's own readings are kept beside the outline**, in NoteWaraq's namespace
+  (`xmlns:nc="https://notewaraq.org/ns/ink"`) on the same path: `nc:tool` (`pen`, `pencil` or
   `highlighter`), `nc:width`, `nc:gain` when it is not 1, and `nc:dabs`, a list of `x,y,pressure`
   readings. Other programs ignore an attribute in a namespace they do not know. The readings are
   what lets a stroke be rubbed out in part or smoothed later, and an outline alone cannot do that.
@@ -285,7 +285,7 @@ It says what is built, what is decided but not built, and what is open.
 - **Saving:** the ink file is written after each change: a stroke finished, erased, moved or
   deleted.
 - **The page names its ink** with one image line (shown below). It is added the first time the page
-  is drawn on and taken out when the ink is gone. NoteCraft does not draw that line as a picture; it draws the layer. The
+  is drawn on and taken out when the ink is gone. NoteWaraq does not draw that line as a picture; it draws the layer. The
   line is there so the page's words and what is on it agree, and so another program that opens the
   page can see the handwriting.
 
@@ -310,7 +310,7 @@ It says what is built, what is decided but not built, and what is open.
    and again after every change to it, so deleting the box that held the line repairs it at once
    rather than leaving the page silent about a drawing that is still there. An SVG counts as ink
    because it carries the ink namespace, not because of its name, so a picture of the owner's own
-   is never adopted. `notecraft_store::page::ink_files` lists them; `NoteCraftApp::name_ink` keeps
+   is never adopted. `notewaraq_store::page::ink_files` lists them; `NoteWaraqApp::name_ink` keeps
    the text in step.
 2. **Translucent strokes show dark spots at bends.** A stroke is drawn as a strip of triangles that
    each carry the stroke's opacity. Where the strip folds, two triangles overlap and blend twice.
@@ -397,7 +397,7 @@ text does not name.
 | The page file is editable whole, head included | 2026-10-19 | yes |
 | Ink is a file the page links to, not inline text; a setting is being weighed | current behaviour | yes, with the faults in 5.2 |
 | The folder decides what ink a page has: the page's text is made to name every ink file beside it, and none that is gone | 2026-10-19 | yes |
-| A page can be locked read only. The lock is an attribute of the page object (`Page.read_only`) written as a head line (`notecraft:read-only` / `read-only: true`), so it travels with the file; a locked page opens with its words unchanged and refuses edits. Set from the navigator's page menu and empty-space menus through the `page.read_only` command (issue #441) | 2026-11-23 | yes |
+| A page can be locked read only. The lock is an attribute of the page object (`Page.read_only`) written as a head line (`notewaraq:read-only` / `read-only: true`), so it travels with the file; a locked page opens with its words unchanged and refuses edits. Set from the navigator's page menu and empty-space menus through the `page.read_only` command (issue #441) | 2026-11-23 | yes |
 | Which paragraphs are justified is a line in the page's head, by block number, and the stretching happens when the page is drawn so the words in the file are the writer's own (section 2.1) | 2026-10-19 | yes |
 
 Known faults are listed in 5.2.

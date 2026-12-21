@@ -230,7 +230,7 @@ pub fn read_saved(picture: &Path) -> Option<Saved> {
 
 /// The saved text and lines of an already-parsed OCR file of this format.
 fn parse_saved(value: &serde_json::Value) -> Option<Saved> {
-    if value.get("schema")?.as_str()? != "notecraft.ocr" || value.get("version")?.as_u64()? != FORMAT_VERSION {
+    if value.get("schema")?.as_str()? != "notewaraq.ocr" || value.get("version")?.as_u64()? != FORMAT_VERSION {
         return None;
     }
     let mut lines = Vec::new();
@@ -322,7 +322,7 @@ fn sanitize(text: &str) -> String {
     text.chars().map(|c| if c == '\t' || c == '\n' || c == '\r' { ' ' } else { c }).collect()
 }
 
-/// The OCR file as JSON: schema notecraft.ocr, version 1 (see nc-info-ocr/references/ocr-json-schema.md).
+/// The OCR file as JSON: schema notewaraq.ocr, version 1 (see nc-info-ocr/references/ocr-json-schema.md).
 fn ocr_json(picture: &Path, hash: &str, width: u32, height: u32, lines: &[Line]) -> String {
     let name = picture.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     ocr_json_named(&name, hash, width, height, lines)
@@ -343,10 +343,10 @@ fn ocr_json_named(name: &str, hash: &str, width: u32, height: u32, lines: &[Line
         serde_json::json!([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
     };
     let value = serde_json::json!({
-        "schema": "notecraft.ocr",
+        "schema": "notewaraq.ocr",
         "version": FORMAT_VERSION,
         "picture": { "name": name, "sha256": hash, "width": width, "height": height },
-        "produced": { "at": at, "by": "ocrs 0.14 through notecraft-ocr" },
+        "produced": { "at": at, "by": "ocrs 0.14 through notewaraq-ocr" },
         "text": text.join("\n"),
         "lines": lines.iter().zip(&text).map(|(l, t)| serde_json::json!({
             "text": t,
@@ -660,7 +660,7 @@ c", quad, None,
             .expect("line"),
         ];
         let json: serde_json::Value = serde_json::from_str(&ocr_json(Path::new("/x/p.png"), "hash", 10, 4, &lines)).expect("json");
-        assert_eq!(json["schema"], "notecraft.ocr");
+        assert_eq!(json["schema"], "notewaraq.ocr");
         assert_eq!(json["version"], 1);
         assert_eq!(json["picture"]["sha256"], "hash");
         assert_eq!(json["lines"][0]["text"], "a b c", "a tab or a break is one space");

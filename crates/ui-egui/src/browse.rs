@@ -107,7 +107,7 @@ impl Browser {
         };
         for entry in read.flatten() {
             let name = entry.file_name().to_string_lossy().into_owned();
-            // Hidden files and folders: NoteWaraq's own (.notecraft) and the system's.
+            // Hidden files and folders: NoteWaraq's own (.notewaraq) and the system's.
             if name.starts_with('.') {
                 continue;
             }

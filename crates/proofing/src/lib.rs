@@ -300,7 +300,7 @@ impl Catalog {
     }
 
     /// Everything on this computer: the languages the platform's own checker has, then
-    /// [`default_folders`] for the rest. `NOTECRAFT_DICTIONARIES` takes the place of both.
+    /// [`default_folders`] for the rest. `NOTEWARAQ_DICTIONARIES` takes the place of both.
     pub fn of_computer(user: &Path) -> Catalog {
         if let Some(folders) = folders_named() {
             return Catalog::scan(&folders);
@@ -394,15 +394,15 @@ impl Catalog {
     }
 }
 
-/// The folders `NOTECRAFT_DICTIONARIES` names, a list separated as `PATH` is. They take the place
+/// The folders `NOTEWARAQ_DICTIONARIES` names, a list separated as `PATH` is. They take the place
 /// of every other folder and of the platform's own checker, so what is checked never depends on
 /// what a machine has installed.
 fn folders_named() -> Option<Vec<PathBuf>> {
-    std::env::var_os("NOTECRAFT_DICTIONARIES").map(|list| std::env::split_paths(&list).collect())
+    std::env::var_os("NOTEWARAQ_DICTIONARIES").map(|list| std::env::split_paths(&list).collect())
 }
 
 /// The folders searched for dictionaries: the person's own first (`user`), then the system's.
-/// The ones `NOTECRAFT_DICTIONARIES` names take the place of all of them.
+/// The ones `NOTEWARAQ_DICTIONARIES` names take the place of all of them.
 pub fn default_folders(user: &Path) -> Vec<PathBuf> {
     if let Some(folders) = folders_named() {
         return folders;

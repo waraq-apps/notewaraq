@@ -52,4 +52,4 @@ references. What each object space is (for example, a page) was not decoded.
 - Property set contents and what the objects mean (needs MS-ONE).
 - The transaction log entries and the CRCs.
 - Any file with content, images, ink, sub-pages, attachments or a password.
-- Whether NoteCraft can write this format. Out of scope.
+- Whether NoteWaraq can write this format. Out of scope.

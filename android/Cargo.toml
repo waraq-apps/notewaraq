@@ -1,15 +1,15 @@
 [package]
-name = "notecraft-android"
+name = "notewaraq-android"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-description = "NoteCraft for Android: the native activity that runs the egui app in an APK"
+description = "NoteWaraq for Android: the native activity that runs the egui app in an APK"
 
 # The APK loads this library by name (android/AndroidManifest.xml, `android.app.lib_name`).
 [lib]
-name = "notecraft_android"
+name = "notewaraq_android"
 crate-type = ["cdylib", "rlib"]
 
 # The workspace lints, except one: Android's loader starts the app through an exported
@@ -31,14 +31,14 @@ zip = { workspace = true }
 log = { workspace = true }
 
 [target.'cfg(target_os = "android")'.dependencies]
-notecraft-engine = { workspace = true }
-notecraft-model = { workspace = true }
-notecraft-store = { workspace = true }
-notecraft-ui-egui = { workspace = true }
-notecraft-setup = { path = "../apps/notecraft-setup" }
+notewaraq-engine = { workspace = true }
+notewaraq-model = { workspace = true }
+notewaraq-store = { workspace = true }
+notewaraq-ui-egui = { workspace = true }
+notewaraq-setup = { path = "../apps/notewaraq-setup" }
 egui = { workspace = true }
 # accesskit: egui's tree for TalkBack (#673). The vendored accesskit_winit finds the view TalkBack
-# explores through the Java activity (vendor/accesskit_winit/NOTECRAFT.md).
+# explores through the Java activity (vendor/accesskit_winit/NOTEWARAQ.md).
 eframe = { workspace = true, default-features = false, features = ["accesskit", "android-native-activity", "default_fonts", "wgpu"] }
 # Only to turn on its Android adapter, which it leaves off by default.
 accesskit_winit = { version = "0.34", default-features = false, features = ["accesskit_android", "rwh_06"] }
@@ -49,5 +49,5 @@ pollster = "1.0"
 time = { workspace = true }
 
 [dev-dependencies]
-notecraft-store = { workspace = true }
-notecraft-setup = { path = "../apps/notecraft-setup" }
+notewaraq-store = { workspace = true }
+notewaraq-setup = { path = "../apps/notewaraq-setup" }

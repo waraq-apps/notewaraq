@@ -2,7 +2,7 @@
 
 ## Product promise
 
-NoteCraft's current product rule is local-only diagnostics. Logs and telemetry
+NoteWaraq's current product rule is local-only diagnostics. Logs and telemetry
 remain on the device and are not uploaded automatically. This rule belongs to
 `nc-prod`; this reference explains how agents must handle the resulting files.
 
@@ -16,7 +16,7 @@ Inspect and redact:
 - panic text that may include the content being processed.
 
 The runtime redactor protects telemetry field values, not every possible value
-in the application log. Never assume `notecraft.log` is safe merely because the
+in the application log. Never assume `notewaraq.log` is safe merely because the
 telemetry event writer redacts paths.
 
 ## Safe evidence bundle
@@ -24,7 +24,7 @@ telemetry event writer redacts paths.
 Prefer the smallest bundle that answers the question:
 
 1. application version and platform/build profile;
-2. relevant `notecraft.log` lines, with sensitive values redacted;
+2. relevant `notewaraq.log` lines, with sensitive values redacted;
 3. matching `manifest.json`;
 4. only the relevant `events.jsonl` records;
 5. reproduction steps and UTC timestamps;

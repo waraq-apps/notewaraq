@@ -1,4 +1,4 @@
-# NoteCraft v0.0.9
+# NoteWaraq v0.0.9
 
 **Status:** Closed (superseded by 0.0.10 as the current release; files kept, not deleted)
 **Base Branch:** `rc_0.0.9`
@@ -15,7 +15,7 @@ Version 0.0.9 focuses on three high-impact product and engineering outcomes.
   existing control and screenshot infrastructure.
 - **Internationalization** - prepare the app interface for translated catalogs, with persistent
   language selection, English fallback, and an initial language proof. Add French and Spanish
-  versions of the standalone User Assistance guides as well. Follow the ArtCraft shared catalog
+  versions of the standalone User Assistance guides as well. Follow the ArtWaraq shared catalog
   and runtime pattern; scope, estimate, and the compiler-version decision are recorded in
   [`workspace_1.md`](workspace_1.md).
 
@@ -26,7 +26,7 @@ numbers and acceptance criteria here after verifying the current list.
 
 ### Cross-platform quality gate
 
-Every pull request should build and test NoteCraft on Linux, Windows, and macOS. Packaging and
+Every pull request should build and test NoteWaraq on Linux, Windows, and macOS. Packaging and
 deployment remain separate workflows: ordinary PRs do not create installers or publish artifacts.
 Packaging runs manually, for release branches/tags, or when packaging inputs change; installation
 validation is release-only or explicitly requested.
@@ -60,6 +60,6 @@ See the private host proposal:
 - [`workspace_3.md`](workspace_3.md) - Performance markers and voted GitHub issues
 
 ## Links
-- **GitHub Issue #20:** https://github.com/AlienTechSoftware/notecraft/issues/20
-- **GitHub Issue #31:** https://github.com/AlienTechSoftware/notecraft/issues/31
+- **GitHub Issue #20:** https://github.com/AlienTechSoftware/notewaraq/issues/20
+- **GitHub Issue #31:** https://github.com/AlienTechSoftware/notewaraq/issues/31
 - **Related:** v0.0.8, v0.0.10

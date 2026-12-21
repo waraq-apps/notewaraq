@@ -1,9 +1,9 @@
-# NoteCraft architecture
+# NoteWaraq architecture
 
 Last reviewed: 2026-10-17. How the code is built today. Rules for working in the code are
 in [`AGENTS.md`](../AGENTS.md). The on-disk format is in [`folder-format.md`](folder-format.md).
 
-NoteCraft follows the layout of the other Craft apps (WordCraft, PdfCraft and their
+NoteWaraq follows the layout of the other Waraq apps (WordWaraq, PdfWaraq and their
 siblings): a Cargo workspace of small crates in layers, one command registry that every front
 end shares, a headless way to look at the UI, and gates that run with one command.
 
@@ -22,15 +22,15 @@ and nothing below L6 may depend on egui, eframe, winit or rfd.
 | L2 | `store` | Notebooks as plain folders: the tree, creating and deleting nodes, page content, attachments, settings, search, and the folder checker. |
 | L3 | `import` | Turns a folder of `.one` files into a notebook tree: finds the files, picks the newest copy of each section, converts pages to blocks, and asks the store to write them. The source is only read. |
 | L4 | `engine` | `Session` and the **command registry**. Every user-visible action is a `CommandSpec`. |
-| L5 | `mcp` | NoteCraft as an MCP server: the command registry over the Model Context Protocol, headless or against a running window. |
+| L5 | `mcp` | NoteWaraq as an MCP server: the command registry over the Model Context Protocol, headless or against a running window. |
 | L6 | `ui-egui` | The egui front end: tree with code-drawn icons, the page and how it is written on (`pagetext`), themes, math drawing. Swappable. |
-| apps | `apps/notecraft`, `apps/notecraft-cli` | The desktop window (eframe) and the command line. |
+| apps | `apps/notewaraq`, `apps/notewaraq-cli` | The desktop window (eframe) and the command line. |
 | tools | `xtask` | `cargo xtask ci` and friends. |
 
 ```text
-model  <--  formats  <--  store  <--  engine  <--  ui-egui  <--  apps/notecraft
+model  <--  formats  <--  store  <--  engine  <--  ui-egui  <--  apps/notewaraq
   ^  ^                      ^           ^
-  |  +----- math            |           +-----  mcp  <---------  apps/notecraft-cli
+  |  +----- math            |           +-----  mcp  <---------  apps/notewaraq-cli
   +------------------------ +
 ```
 
@@ -41,7 +41,7 @@ lower crates. The picture is a summary; `cargo xtask layers` is the rule.)
 
 A user-visible action is a `CommandSpec` in `crates/engine/src/commands.rs`: an id such as
 `node.create`, a label, a documented parameter list, a flag that says whether it changes the
-tree, and a `run` function. The window, `notecraft-cli run`, the control channel and the MCP
+tree, and a `run` function. The window, `notewaraq-cli run`, the control channel and the MCP
 server all dispatch by id. Programmatic calls never open dialogs. The list is in
 [`commands.md`](commands.md), and a test keeps that file in step with the registry.
 
@@ -79,7 +79,7 @@ See [`themes.md`](themes.md).
 
 ## Control channel
 
-`notecraft --control PORT` opens a loopback JSON-lines channel that can run any engine command
+`notewaraq --control PORT` opens a loopback JSON-lines channel that can run any engine command
 and drive the window (click, type, theme, screenshot). The same methods run against an
 off-screen window in `ui_shot` and in the tests. See [`control-protocol.md`](control-protocol.md).
 
@@ -126,13 +126,13 @@ imported page is the same as a typed one. The window's Import runs it through
 `import::notebook`, which brings one notebook folder in as one notebook and hands only the
 sections it cannot read to the OfficeIMO bridge. `crates/onenote` reads both encodings of a section: the desktop
 revision store, and the OneDrive packaging ([MS-ONESTORE] 2.8) through
-`packaged.rs`, into the same object spaces, so nothing after the reader knows which it was. Run it with `notecraft-cli import onenote`; see
+`packaged.rs`, into the same object spaces, so nothing after the reader knows which it was. Run it with `notewaraq-cli import onenote`; see
 [`how-to/move-your-notes.md`](how-to/move-your-notes.md).
 
 The optional OfficeIMO path is an external bridge, not a Rust dependency. The resolver looks
-for `NOTECRAFT_OFFICEIMO_BRIDGE` first, then for a pinned platform artifact under the NoteCraft
+for `NOTEWARAQ_OFFICEIMO_BRIDGE` first, then for a pinned platform artifact under the NoteWaraq
 data directory. The bridge receives `--source`, `--out` and `--format html|cmgfm`; its output can
-then be checked as a normal NoteCraft folder by the existing store checks. Artifact download and
+then be checked as a normal NoteWaraq folder by the existing store checks. Artifact download and
 checksum metadata are release tooling, not an implicit network operation during Cargo builds.
 
 ## Equations and diagrams
@@ -180,11 +180,11 @@ project was designed against is kept out of this repository.
 
 ## Optional reusable voice libraries
 
-`craft-voice-core` (layer 1) owns pure session transitions, full-replacement
+`waraq-voice-core` (layer 1) owns pure session transitions, full-replacement
 transcript revisions, bounds and provider capabilities. It has no dependencies.
-`craft-voice-runtime` (layer 3) owns bounded audio conversion, optional CPAL capture,
+`waraq-voice-runtime` (layer 3) owns bounded audio conversion, optional CPAL capture,
 background decoding, private job files and the local whisper-cli adapter. Neither
-library depends on NoteCraft or egui. Its `transcribe` example is a second consumer.
+library depends on NoteWaraq or egui. Its `transcribe` example is a second consumer.
 
 The engine owns pure voice state and emits typed effects. Voice commands require a
 code-only LocalUi origin, except metadata-only status. CLI and MCP parameters cannot

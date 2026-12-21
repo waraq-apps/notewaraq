@@ -3,19 +3,19 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use notecraft_formats::ink::InkData;
-use notecraft_import::{Options, run};
-use notecraft_model::PageFormat;
-use notecraft_store::testing::TempDir;
+use notewaraq_formats::ink::InkData;
+use notewaraq_import::{Options, run};
+use notewaraq_model::PageFormat;
+use notewaraq_store::testing::TempDir;
 
 const SAMPLES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/3p/onenote.rs/samples/joplin");
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 fn pages_with(root: &Path, file: &str, out: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(root).expect("dir").flatten() {
         let path = entry.path();
-        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notecraft") {
+        if !path.is_dir() || path.file_name().is_some_and(|n| n == ".notewaraq") {
             continue;
         }
         if path.join(file).exists() {

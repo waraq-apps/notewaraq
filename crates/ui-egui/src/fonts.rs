@@ -23,16 +23,16 @@ pub const ARABIC_NAME: &str = "noto-naskh-arabic";
 
 /// The faces NoteWaraq bundles, in fallback order, with their bytes. The bytes live in the
 /// text crate so the window and the text layer share one copy.
-pub const BUNDLED: [(&str, &[u8]); 4] = notecraft_text::fonts::ALL;
+pub const BUNDLED: [(&str, &[u8]); 4] = notewaraq_text::fonts::ALL;
 
 pub fn named_family(name: &str) -> egui::FontFamily {
-    egui::FontFamily::Name(format!("notecraft-system-font:{name}").into())
+    egui::FontFamily::Name(format!("notewaraq-system-font:{name}").into())
 }
 
-pub fn page_families(blocks: &[notecraft_formats::Block]) -> BTreeSet<String> {
-    use notecraft_formats::Block;
+pub fn page_families(blocks: &[notewaraq_formats::Block]) -> BTreeSet<String> {
+    use notewaraq_formats::Block;
     let mut families = BTreeSet::new();
-    let mut collect = |spans: &[notecraft_formats::markdown::Span]| {
+    let mut collect = |spans: &[notewaraq_formats::markdown::Span]| {
         families.extend(spans.iter().filter_map(|span| span.font_family.clone()));
     };
     for block in blocks {
@@ -203,8 +203,8 @@ fn start_loading(ctx: &egui::Context, catalog: std::sync::Arc<system::Catalog>, 
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 pub fn ensure_page_fonts(ctx: &egui::Context, families: &BTreeSet<String>) -> Vec<String> {
     keep_awake(ctx);
-    let id = egui::Id::new("notecraft-page-font-results");
-    let seen = egui::Id::new("notecraft-page-font-generation");
+    let id = egui::Id::new("notewaraq-page-font-results");
+    let seen = egui::Id::new("notewaraq-page-font-generation");
     let generation = GENERATION.load(std::sync::atomic::Ordering::Relaxed);
     let mut results = ctx.data(|data| data.get_temp::<std::collections::BTreeMap<String, bool>>(id).unwrap_or_default());
     // A newer catalogue read may have the font a failed request was missing: ask again.
@@ -298,9 +298,9 @@ pub fn definitions() -> egui::FontDefinitions {
     }
     // Where there is no system emoji face, NoteWaraq's own Twemoji colour font is the last resort. It goes
     // before our other faces, which stay last in order.
-    fonts.font_data.insert("twemoji-mozilla".to_owned(), Arc::new(egui::FontData::from_static(notecraft_text::fonts::EMOJI)));
+    fonts.font_data.insert("twemoji-mozilla".to_owned(), Arc::new(egui::FontData::from_static(notewaraq_text::fonts::EMOJI)));
     // Noto Emoji, the monochrome face, comes after the colour one for the symbols that have no colour face.
-    fonts.font_data.insert("noto-emoji-mono".to_owned(), Arc::new(egui::FontData::from_static(notecraft_text::fonts::EMOJI_MONO)));
+    fonts.font_data.insert("noto-emoji-mono".to_owned(), Arc::new(egui::FontData::from_static(notewaraq_text::fonts::EMOJI_MONO)));
     for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
         fonts.families.entry(family.clone()).or_default().push("twemoji-mozilla".to_owned());
         fonts.families.entry(family).or_default().push("noto-emoji-mono".to_owned());
@@ -317,7 +317,7 @@ pub fn definitions() -> egui::FontDefinitions {
     fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "inter".to_owned());
     // The KaTeX maths faces, each in a family of its own, `katex-<face>`: an equation names the
     // face a glyph comes from, and nothing falls back to them or from them.
-    for (face, bytes) in notecraft_text::katex::FACES {
+    for (face, bytes) in notewaraq_text::katex::FACES {
         let name = format!("katex-{face}");
         fonts.font_data.insert(name.clone(), Arc::new(egui::FontData::from_static(bytes)));
         fonts.families.insert(egui::FontFamily::Name(name.clone().into()), vec![name]);
@@ -337,7 +337,7 @@ pub fn installed(ctx: &egui::Context) -> bool {
 }
 
 fn installed_id() -> egui::Id {
-    egui::Id::new("notecraft-fonts-installed")
+    egui::Id::new("notewaraq-fonts-installed")
 }
 
 /// Installs them unless this context already has them.
@@ -353,7 +353,7 @@ mod tests {
 
     #[test]
     fn page_font_requests_cover_tables_and_report_missing_families() {
-        use notecraft_formats::markdown::{Block, Span};
+        use notewaraq_formats::markdown::{Block, Span};
         let named = |text: &str, name: &str| Span { text: text.into(), font_family: Some(name.into()), ..Span::default() };
         let blocks = vec![
             Block::Paragraph(vec![named("text", "No such NoteWaraq family 928474")], Vec::new()),

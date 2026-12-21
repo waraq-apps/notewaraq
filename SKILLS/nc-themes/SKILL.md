@@ -1,6 +1,6 @@
 ---
 name: nc-themes
-description: Design and implement NoteCraft theme tokens, contrast, state colors, and modal surfaces across all supported themes.
+description: Design and implement NoteWaraq theme tokens, contrast, state colors, and modal surfaces across all supported themes.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,7 +11,7 @@ metadata:
 
 ## Job to be done
 
-Design and verify NoteCraft theme behavior across tokens, contrast, states, dialogs, and supported themes.
+Design and verify NoteWaraq theme behavior across tokens, contrast, states, dialogs, and supported themes.
 
 Use this skill for colors, surfaces, typography contrast, borders, hover states, dialogs, and
 visual regressions.

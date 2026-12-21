@@ -1,6 +1,6 @@
 # Developer workflow timing
 
-NoteCraft measures the time spent in its build and test gates so a slower developer workflow is
+NoteWaraq measures the time spent in its build and test gates so a slower developer workflow is
 visible. This is a timing benchmark of the real validation commands, not a microbenchmark of app
 code.
 

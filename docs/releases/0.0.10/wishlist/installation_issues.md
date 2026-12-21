@@ -2,4 +2,4 @@
 
 ## Wishlist items
 
-- Our installation is still very different than the rest of ArtCraft apps
+- Our installation is still very different than the rest of ArtWaraq apps

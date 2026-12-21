@@ -1,7 +1,7 @@
 //! Source ranges of supported local links and media. Export can rewrite destinations
 //! without serializing the surrounding page or changing its rich text and layout.
 
-use notecraft_model::PageFormat;
+use notewaraq_model::PageFormat;
 use std::ops::Range;
 
 pub struct Reference {
@@ -361,9 +361,9 @@ mod tests {
 
     #[test]
     fn destinations_keep_source_ranges_without_treating_code_as_content() {
-        let text = "<!-- <img src='secret'> --><p><A HREF = 'notecraft:/book/page?id=42#anchor'>go</A><img src=assets/pic.png></p><pre><img src='example'></pre>";
+        let text = "<!-- <img src='secret'> --><p><A HREF = 'notewaraq:/book/page?id=42#anchor'>go</A><img src=assets/pic.png></p><pre><img src='example'></pre>";
         let refs = in_text(PageFormat::Html, text);
-        assert_eq!(refs.iter().map(|r| r.target.as_str()).collect::<Vec<_>>(), ["notecraft:/book/page?id=42#anchor", "assets/pic.png"]);
+        assert_eq!(refs.iter().map(|r| r.target.as_str()).collect::<Vec<_>>(), ["notewaraq:/book/page?id=42#anchor", "assets/pic.png"]);
         assert_eq!(&text[refs[0].range.clone()], refs[0].target);
         let text = "`[example](missing)`\n```\n![code](secret)\n```\n![日本語](assets/a(b).png) [link](<../other page/>)\n";
         let refs = in_text(PageFormat::Cmgfm, text);

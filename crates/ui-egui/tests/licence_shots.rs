@@ -3,7 +3,7 @@
 //! empty data folder. Written to `WARAQ_SHOTS` when it is set.
 
 use egui_kittest::Harness;
-use notecraft_store::testing::TempDir;
+use notewaraq_store::testing::TempDir;
 use std::path::PathBuf;
 use std::sync::Arc;
 use waraq_licence::net::NoNetwork;

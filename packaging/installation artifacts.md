@@ -11,17 +11,17 @@ Every distribution has two logically separate artifacts:
 
 1. **Application binaries and bundled source content**: executable code plus the two generated
    Welcome notebook formats, deployed to the platform's normal application location.
-2. **Managed Welcome notebook**: a per-user copy in the target user's normal `NoteCraft`
+2. **Managed Welcome notebook**: a per-user copy in the target user's normal `NoteWaraq`
    notebooks folder, created or replaced by the app only after the user chooses Yes.
 
-Each installer carries the generated content with the app so NoteCraft can provision it without a
+Each installer carries the generated content with the app so NoteWaraq can provision it without a
 separate setup download or network request. The content remains ordinary notebook files; it is not
 executable code.
 
 The authored notebook source is `docs/demo/scripts/content`. `cargo xtask demo` generates the
 official HTML and CMGFM notebooks under `docs/demo/DemoNotebook`, each with all 13 languages.
 Both are built, bundled, and tested for parity. Installers use this generated source, never
-`my-notebooks/welcome-notebook` or another local test copy. NoteCraft supports both formats for
+`my-notebooks/welcome-notebook` or another local test copy. NoteWaraq supports both formats for
 the Welcome notebook and for notebooks created or opened by users.
 
 ## Separation of responsibility
@@ -34,10 +34,10 @@ The running app owns the per-user copy after the user confirms:
   are reset. It is one dialog with five pages and Next at the bottom right: the welcome page with
   the brand banner; the local logging level; the page format, HTML or CommonMark + GFM, saved as the
   default; whether to create the demo notebook in that format; and a thank-you page with Finish.
-- Upgrades preserve the first-use completion state and saved preferences. Run NoteCraft with
+- Upgrades preserve the first-use completion state and saved preferences. Run NoteWaraq with
   `--first-use` to reopen the wizard with the saved settings. The package ships the generated
   editions as the wizard's source.
-- On Yes on the demo page, create or completely replace only `welcome-to-notecraft` from the bundled
+- On Yes on the demo page, create or completely replace only `welcome-to-notewaraq` from the bundled
   edition for the chosen format when Finish is pressed. The edition's notebook folder becomes the
   managed notebook, so the notebook list finds it, and the Welcome page opens. The other format is
   not installed.
@@ -49,32 +49,32 @@ The running app owns the per-user copy after the user confirms:
 
 Desktop apps copy the chosen edition from the installed package or app bundle into the selected
 user notebook root only after Yes in step 3. The desktop setup launcher installs nothing; it starts
-NoteCraft. Android and the browser have separate startup paths; each must
+NoteWaraq. Android and the browser have separate startup paths; each must
 ask for confirmation before replacing a user's Welcome notebook. Android
 app-specific storage follows Android's normal uninstall lifecycle.
 
 ## Platform installation contract
 
 The expected notebook destination is the platform's normal user notebook location. Desktop setup
-uses the app's saved notebook root when present, otherwise its current Documents/NoteCraft default.
+uses the app's saved notebook root when present, otherwise its current Documents/NoteWaraq default.
 On Android, it is the same app-specific
-`NoteCraft` folder used for notebooks created on-device. Use platform APIs to find these locations;
+`NoteWaraq` folder used for notebooks created on-device. Use platform APIs to find these locations;
 do not guess a home or storage path when the platform provides an API.
 
 | Platform | Application binaries | User Assistance notebook | Installation owner |
 |---|---|---|---|
-| Website demo | Browser app (JavaScript and WebAssembly) | `/NoteCraft/welcome-to-notecraft`, containing HTML and CMGFM | Browser prompt must ask before copying from the two-format archive |
-| Windows | Normal per-machine or per-user app location | Current user's Documents/NoteCraft/welcome-to-notecraft | First-use wizard copies the chosen edition from the package's bundled source after Yes |
-| Linux | Normal package or portable-app location | Current user's Documents/NoteCraft/welcome-to-notecraft | First-use wizard copies the chosen edition from the package's bundled source after Yes |
-| macOS | `NoteCraft.app` copied to Applications | Current user's Documents/NoteCraft/welcome-to-notecraft | First-use wizard copies the chosen edition from app resources after Yes |
-| Android | Installed APK application package | App-specific external files/NoteCraft/welcome-to-notecraft | APK startup must ask before copying the asset formats |
+| Website demo | Browser app (JavaScript and WebAssembly) | `/NoteWaraq/welcome-to-notewaraq`, containing HTML and CMGFM | Browser prompt must ask before copying from the two-format archive |
+| Windows | Normal per-machine or per-user app location | Current user's Documents/NoteWaraq/welcome-to-notewaraq | First-use wizard copies the chosen edition from the package's bundled source after Yes |
+| Linux | Normal package or portable-app location | Current user's Documents/NoteWaraq/welcome-to-notewaraq | First-use wizard copies the chosen edition from the package's bundled source after Yes |
+| macOS | `NoteWaraq.app` copied to Applications | Current user's Documents/NoteWaraq/welcome-to-notewaraq | First-use wizard copies the chosen edition from app resources after Yes |
+| Android | Installed APK application package | App-specific external files/NoteWaraq/welcome-to-notewaraq | APK startup must ask before copying the asset formats |
 
 The browser archive contains both directories under `docs/demo/DemoNotebook`, is version-checked
-in the website workflow, and is loaded under the same `/NoteCraft` root as other browser notebooks.
+in the website workflow, and is loaded under the same `/NoteWaraq` root as other browser notebooks.
 The generic engine sample remains a separate sample notebook and is not the release Welcome
 notebook.
 
-The Android app unpacks both editions from the APK asset `welcome-to-notecraft.zip` into its
+The Android app unpacks both editions from the APK asset `welcome-to-notewaraq.zip` into its
 internal storage once per app version (application data, like the desktop's `demo` folder), then
 runs the same first-use wizard, which asks before copying the chosen edition into the notebooks
 folder (`android/src/welcome.rs`).
@@ -83,8 +83,8 @@ folder (`android/src/welcome.rs`).
 
 Desktop packages carry a CPU-only Whisper executable, the quantized multilingual base model
 (about 57 MiB), and their licenses. Windows MSI and portable ZIP put them in the voice folder next
-to NoteCraft. macOS uses Contents/Helpers for the executable and Contents/Resources/voice for the
-model and licenses. Linux and FreeBSD put all three under share/notecraft/voice, relative to the
+to NoteWaraq. macOS uses Contents/Helpers for the executable and Contents/Resources/voice for the
+model and licenses. Linux and FreeBSD put all three under share/notewaraq/voice, relative to the
 installation prefix. Flatpak uses the same layout under /app.
 
 Packaging builds the recognizer with CMake 3.20 or later from a checksum-pinned source archive,
@@ -122,7 +122,7 @@ required.
 For each supported artifact and platform, signoff proves:
 
 1. The package contains both generated formats and all 13 languages.
-2. App startup creates or replaces only `welcome-to-notecraft` in the platform notebook root.
+2. App startup creates or replaces only `welcome-to-notewaraq` in the platform notebook root.
 3. A sentinel sibling notebook stays byte-for-byte unchanged.
 4. Both format variants retain their page tree, assets, and metadata.
 5. Yes in step 3 replaces the managed Welcome notebook with the chosen edition only; No preserves
@@ -134,6 +134,6 @@ For each supported artifact and platform, signoff proves:
 8. A failed replacement is reported and does not replace the existing copy with a partial notebook.
 
 Run `cargo xtask demo-check` and
-`cargo test -p notecraft-formats --test format_parity` for the source outputs. Then inspect the
+`cargo test -p notewaraq-formats --test format_parity` for the source outputs. Then inspect the
 final installer artifacts and installed result. Package staging alone does not prove deployment
 to the user's notebook folder.

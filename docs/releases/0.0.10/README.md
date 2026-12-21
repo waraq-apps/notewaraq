@@ -1,4 +1,4 @@
-# NoteCraft v0.0.10
+# NoteWaraq v0.0.10
 
 **Status:** In progress: the Android build, packaging and phone layout exist (see Progress)  
 **Base Branch:** `next`  
@@ -6,7 +6,7 @@
 
 ## Scope
 
-Version 0.0.10 introduces Android platform support, making NoteCraft available on mobile devices with the same cross-platform architecture established in v0.0.7-v0.0.9.
+Version 0.0.10 introduces Android platform support, making NoteWaraq available on mobile devices with the same cross-platform architecture established in v0.0.7-v0.0.9.
 
 ### Deliverables
 - Android app packaging (APK/AAB)

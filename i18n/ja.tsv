@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	ソースとして保持されるMermaidダイアグラム
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	新しいノートブックは{folder}内のフォルダで、その中にセクションとページが1つずつ含まれます。
 @id	ui.a_new_page_in_this_section	このセクションに新しいページ
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	ページの横にスプレッドシートを新規作成し、GridCraftで開きます
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	ページの横にスプレッドシートを新規作成し、SheetsWaraqで開きます
 @id	ui.a_numbered_list	番号付きリスト
 @id	ui.a_page_here	ここにページを作成
 @id	ui.a_row_above_the_caret_s	カーソルの上の行
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	テーブル：サイズを選択
 @id	ui.a_tag_goes_on_a_line_of_text	タグはテキストの行に適用されます
 @id	ui.a_to_do_box_on_this_line_ctrl_1	この行にチェックボックス（Ctrl+1）
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraqのツアー。専用のページに表示されます。初回起動時に空のノートブックフォルダに追加されます；これを再度実行すると、追加するか、まだ存在する場合は開きます。
-@id	ui.about_notecraft	NoteWaraqについて
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraqのツアー。専用のページに表示されます。初回起動時に空のノートブックフォルダに追加されます；これを再度実行すると、追加するか、まだ存在する場合は開きます。
+@id	ui.about_notewaraq	NoteWaraqについて
 @id	ui.accent_accent	アクセント：{accent}
 @id	ui.accept	承諾
 @id	ui.add	追加
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	すべて{folder}内に保存されます
 @id	ui.always_on_top	常に最前面に表示
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	TeXで記述された数式：開始するものを選択
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	アプリ設定がリセットされました。すべてのデフォルトを適用するにはNoteWaraqを再起動してください。
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	アプリ設定がリセットされました。すべてのデフォルトを適用するにはNoteWaraqを再起動してください。
 @id	ui.appearance	外観
 @id	ui.append_link	リンクを追加
 @id	ui.application_preferences	アプリケーション設定
@@ -81,8 +81,8 @@
 @id	ui.bullets	箇条書き
 @id	ui.cancel	キャンセル
 @id	ui.cancel_import	インポートをキャンセル
-@id	ui.cannot_open_gridcraft_error	GridCraftを開けません：{error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	GridCraftでテーブルを開けません：{error}
+@id	ui.cannot_open_sheetswaraq_error	SheetsWaraqを開けません：{error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	SheetsWaraqでテーブルを開けません：{error}
 @id	ui.cannot_save_the_pasted_picture_error	貼り付けた画像を保存できません：{error}
 @id	ui.cannot_write_name_error	{name}に書き込めません：{error}
 @id	ui.cannot_write_the_drawing_error	描画を保存できません：{error}
@@ -98,7 +98,7 @@
 @id	ui.choose_a_section_to_see_its_pages	ページを表示するセクションを選択します。
 @id	ui.choose_a_symbol_to_insert_at_the_caret	カーソルに挿入する記号を選択
 @id	ui.choose_how_to_insert_a_picture	画像の挿入方法を選択
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	NoteWaraqがローカルで記録する内容を選択します。データは自動的にアップロードされません。
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	NoteWaraqがローカルで記録する内容を選択します。データは自動的にアップロードされません。
 @id	ui.chosen_for_this_page	このページ用に選択されました
 @id	ui.circle	円
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	すべてのローカルテレメトリセッションとエクスポートされたテレメトリZIPファイルをクリアしますか？
@@ -132,7 +132,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	お問い合わせ
 @id	ui.convert	変換
-@id	ui.convert_to_gridcraft_2	\nGridCraftに変換
+@id	ui.convert_to_sheetswaraq_2	\nSheetsWaraqに変換
 @id	ui.copied	コピーしました
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	ファイルをコピーし、印刷ページごとに画像を1つ挿入します。
 @id	ui.copy	コピー
@@ -257,7 +257,7 @@
 @id	ui.green	緑
 @id	ui.green_2	緑色
 @id	ui.grey	灰色
-@id	ui.gridcraft_is_not_installed	GridCraft がインストールされていません
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq がインストールされていません
 @id	ui.help	ヘルプ
 @id	ui.hide	非表示
 @id	ui.hide_everything_but_the_page	ページ以外のすべてを非表示にする
@@ -337,7 +337,7 @@
 @id	ui.local_diagnostics	ローカル診断
 @id	ui.local_diagnostics_and_usage	ローカル診断と使用状況
 @id	ui.logging_folder_folder	ログフォルダー: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	ログとテレメトリはこのデバイス上に留まります。NoteWaraq はそれらを自動的に送信しません。
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	ログとテレメトリはこのデバイス上に留まります。NoteWaraq はそれらを自動的に送信しません。
 @id	ui.magenta	マゼンタ
 @id	ui.make_subpage	サブページにする
 @id	ui.make_the_page_larger	ページを大きくする
@@ -380,12 +380,12 @@
 @id	ui.name_2	名前
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} はまだ構築されていません。今後の予定についてはロードマップをご覧ください。
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} はこのページのフォルダ内のファイルになりました
-@id	ui.name_is_open_in_gridcraft	{name} が GridCraft で開かれています
+@id	ui.name_is_open_in_sheetswaraq	{name} が SheetsWaraq で開かれています
 @id	ui.name_not_used_by_the_page	{name}: ページで使用されていません
 @id	ui.narrow	狭くする
 @id	ui.narrow_ruled	罫線あり（狭）
-@id	ui.new_gridcraft_spreadsheet	新しい GridCraft スプレッドシート
-@id	ui.new_gridcraft_spreadsheet_not_installed	新しい GridCraft スプレッドシート（インストールされていません）
+@id	ui.new_sheetswaraq_spreadsheet	新しい SheetsWaraq スプレッドシート
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	新しい SheetsWaraq スプレッドシート（インストールされていません）
 @id	ui.new_notebook	新しいノートブック
 @id	ui.new_notebook_2	新しいノートブック...
 @id	ui.new_page	新しいページ
@@ -406,7 +406,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	ノートブックはまだありません。「新しいノートブック」を使用してください。
 @id	ui.no_pages_in_this_section_yet	このセクションにはまだページがありません。
 @id	ui.no_pages_match	一致するページはありません。
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	保存されたバージョンはまだありません。NoteWaraq はページが変更されるたびにコピーを保持します。
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	保存されたバージョンはまだありません。NoteWaraq はページが変更されるたびにコピーを保持します。
 @id	ui.none	なし
 @id	ui.normal_view	通常\n表示
 @id	ui.not_built	構築されていません
@@ -433,11 +433,11 @@
 @id	ui.notebooks_folder_folder	ノートブックフォルダ: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	開いたノートブックがここに表示されます。
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq はこのページで参照されていない添付ファイルを見つけました:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq は生成されたアイコンのない添付ファイルを見つけました:
-@id	ui.notecraft_ruled	NoteWaraq 罫線
-@id	ui.notecraft_squares	NoteWaraq 四角形
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq はこのページで参照されていない添付ファイルを見つけました:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq は生成されたアイコンのない添付ファイルを見つけました:
+@id	ui.notewaraq_ruled	NoteWaraq 罫線
+@id	ui.notewaraq_squares	NoteWaraq 四角形
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	ノートをプレーンなフォルダとして保存します。ページを開くか、ノートブックを作成して開始してください。
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path} に何もありません: リンクは存在しないページまたはファイルを指しています
 @id	ui.nothing_here_can_show_this_kind_of_file	ここではこの種類のファイルを表示できません。
@@ -557,7 +557,7 @@
 @id	ui.replay	再生
 @id	ui.reset_app_preferences	アプリ設定をリセット
 @id	ui.reset_app_preferences_2	アプリ設定をリセット...
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteWaraqの保存された設定を既定値に戻しますか？
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	NoteWaraqの保存された設定を既定値に戻しますか？
 @id	ui.reset_preferences	設定をリセット
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	テーマ、レイアウト、リボンの選択、およびその他の保存されたNoteWaraqの設定を既定値にリセットします。
 @id	ui.restore	復元
@@ -638,7 +638,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	テキストの読み方向
-@id	ui.thank_you_for_trying_notecraft	NoteWaraqをお試しいただきありがとうございます！
+@id	ui.thank_you_for_trying_notewaraq	NoteWaraqをお試しいただきありがとうございます！
 @id	ui.that_file_has_nothing_in_it_to_put_back	このファイルには復元する内容がありません
 @id	ui.that_file_is_not_in_this_page_s_folder	このファイルは現在のページフォルダ内にありません
 @id	ui.that_is_not_something_a_page_can_hold	これはページが保持できない形式です
@@ -650,7 +650,7 @@
 @id	ui.the_file_could_not_be_opened_error	ファイルを開けません: {error}
 @id	ui.the_file_is_gone	ファイルが存在しません
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	ファイルはディスクから削除されました。元に戻してもファイルは復元されません。
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	ファイルは安全です。NoteWaraqはページの末尾にリンクを追加できます。
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	ファイルは安全です。NoteWaraqはページの末尾にリンクを追加できます。
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	ファイルを添付できませんでした: 添付コマンドが予期しない結果を返しました。
 @id	ui.the_folder_could_not_be_opened_error	フォルダを開けません: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	フォーマットはページ作成時に設定されます
@@ -658,7 +658,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	最後のツールはラックに残ります
 @id	ui.the_notebook_could_not_be_deleted_error	ノートブックを削除できません: {error}
 @id	ui.the_notebook_or_section_setting	ノートブックまたはセクションの設定
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	元のファイルはまだ安全です。NoteWaraqは隣にアイコンを再生成できます。
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	元のファイルはまだ安全です。NoteWaraqは隣にアイコンを再生成できます。
 @id	ui.the_page_beside_the_notebooks	ノートブックの隣にあるページ
 @id	ui.the_page_is_colour	このページは {colour} です
 @id	ui.the_page_is_the_theme_s_own_colour	このページはテーマの色です
@@ -687,7 +687,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	このファイルは関連付けられたアプリケーションで開かれます。
 @id	ui.this_notebook_s_recycle_bin_is_empty	このノートブックのごみ箱は空です。
 @id	ui.this_page	このページ
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	このページにはNoteWaraqがまだ編集できないマークアップが含まれているため、そのまま表示されます。
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	このページにはNoteWaraqがまだ編集できないマークアップが含まれているため、そのまま表示されます。
 @id	ui.this_page_reads_left_to_right	このページは左から右へ読みます
 @id	ui.this_page_reads_right_to_left	このページは右から左へ読みます
 @id	ui.this_paragraph_decides_from_its_own_first_letter	この段落は最初の文字から判断します
@@ -727,7 +727,7 @@
 @id	ui.undo_stroke	Undo\nstroke
 @id	ui.unread	未読
 @id	ui.updated_the_welcome_notebook	ウェルカムノートブックを更新しました
-@id	ui.use_notecraft_s_own_title_bar	NoteWaraq独自のタイトルバーを使用する
+@id	ui.use_notewaraq_s_own_title_bar	NoteWaraq独自のタイトルバーを使用する
 @id	ui.use_the_system_title_bar	システムのタイトルバーを使用する
 @id	ui.version_version_alpha	バージョン {version} (アルファ)
 @id	ui.very_large	非常に大きい
@@ -736,7 +736,7 @@
 @id	ui.views	ビュー
 @id	ui.warn	警告
 @id	ui.web_site_to_visit	訪問するウェブサイト
-@id	ui.welcome_to_notecraft	NoteWaraqへようこそ
+@id	ui.welcome_to_notewaraq	NoteWaraqへようこそ
 @id	ui.what_should_happen_to_this_file	このファイルに何を行うべきですか？
 @id	ui.what_to_add	追加する内容
 @id	ui.wide	広い
@@ -744,7 +744,7 @@
 @id	ui.window	ウィンドウ
 @id	ui.write_anywhere_on_the_page	ページ上のどこにでも書き込む
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	ペン読み取りなしで描画を再作成し、送信する
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	表を書き出してGridCraftで開く
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	表を書き出してSheetsWaraqで開く
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	黄色

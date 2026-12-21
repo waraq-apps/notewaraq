@@ -1,6 +1,6 @@
 ---
 name: nc-info-search
-description: Architecture and design reference for NoteCraft's search: today's plain scan, and the planned hybrid search (keyword BM25 plus semantic embeddings, merged with reciprocal rank fusion), covering what is indexed, where the index lives, the candidate engines and models with their licences, and the open decisions. Use before changing search, adding an index, choosing an embedding model, or deciding on any search dependency.
+description: Architecture and design reference for NoteWaraq's search: today's plain scan, and the planned hybrid search (keyword BM25 plus semantic embeddings, merged with reciprocal rank fusion), covering what is indexed, where the index lives, the candidate engines and models with their licences, and the open decisions. Use before changing search, adding an index, choosing an embedding model, or deciding on any search dependency.
 license: MIT
 metadata:
   version: "0.0.20261122"

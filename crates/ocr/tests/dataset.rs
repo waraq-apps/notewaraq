@@ -1,7 +1,7 @@
 //! Tests for the MVP 1 dataset: the manifest, the truth files and the smoke run.
 //!
 //! The smoke set is checked in under `tests/fixtures/mvp-smoke`: its pictures and manifest. The
-//! larger private dataset is read from `NOTECRAFT_OCR_DATASET` when it is set. Tests that need
+//! larger private dataset is read from `NOTEWARAQ_OCR_DATASET` when it is set. Tests that need
 //! ground truth a person has not verified yet, or the models, are ignored; run them with
 //! `--ignored` once both are in place.
 //!
@@ -11,7 +11,7 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-use notecraft_ocr::{Line, OcrsReader};
+use notewaraq_ocr::{Line, OcrsReader};
 
 /// Splits one CSV record into its fields. A quoted field may hold commas and doubled quotes.
 fn split_record(line: &str) -> Vec<String> {
@@ -72,7 +72,7 @@ fn parse_manifest(text: &str) -> Vec<Row> {
 }
 
 fn dataset() -> PathBuf {
-    std::env::var_os("NOTECRAFT_OCR_DATASET")
+    std::env::var_os("NOTEWARAQ_OCR_DATASET")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join("fixtures").join("mvp-smoke"))
 }
@@ -140,10 +140,10 @@ fn every_printed_row_has_its_truth_file() {
 /// The smoke set for printed OCR: each picture reads without error, and every box lies inside
 /// its picture (criterion A3 on new pictures).
 #[test]
-#[ignore = "needs NOTECRAFT_OCR_MODELS; run with --ignored"]
+#[ignore = "needs NOTEWARAQ_OCR_MODELS; run with --ignored"]
 fn the_printed_smoke_pictures_read_and_their_boxes_are_inside() {
     let root = dataset();
-    let models = std::env::var_os("NOTECRAFT_OCR_MODELS").map(PathBuf::from).expect("set NOTECRAFT_OCR_MODELS");
+    let models = std::env::var_os("NOTEWARAQ_OCR_MODELS").map(PathBuf::from).expect("set NOTEWARAQ_OCR_MODELS");
     let engine = OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx")).expect("models load");
     let rows = load_manifest(&root);
     let smoke: Vec<&Row> = rows.iter().filter(|r| r.split == "smoke" && r.category == "printed-ocr").collect();

@@ -5,7 +5,7 @@ questions).
 
 ## Context
 
-NoteCraft copies and pastes many kinds of content: plain text, HTML, RTF, images, NoteCraft's own
+NoteWaraq copies and pastes many kinds of content: plain text, HTML, RTF, images, NoteWaraq's own
 page format, and URLs, as well as formats that other programs register under their own names. The
 app must read and write every format a platform offers, and it must work with the clipboard the user
 shares with other programs.
@@ -17,7 +17,7 @@ so that they can run beside other tests.
 
 1. **egui's clipboard only.** egui's copy writes text, and its paste event delivers text. This is
    the simplest option, and it needs no new code.
-   - Rejected. egui offers text and nothing else. RTF, images, HTML, NoteCraft's own format and URLs
+   - Rejected. egui offers text and nothing else. RTF, images, HTML, NoteWaraq's own format and URLs
      cannot be read or written through it, so copy and paste would work for text only.
 2. **arboard for every format.** The crate already in the build reads and writes text, HTML and
    images.
@@ -36,7 +36,7 @@ so that they can run beside other tests.
 The clipboard is a boundary in the application, not a call scattered through it.
 
 - The app holds one clipboard object, supplied at startup. The object is a trait that works in
-  formats: it reads and writes named formats carried as bytes, so RTF, HTML, images, NoteCraft's own
+  formats: it reads and writes named formats carried as bytes, so RTF, HTML, images, NoteWaraq's own
   format, URLs and registered formats all go through the same boundary.
 - Each platform has its own backend behind the trait. The Windows backend uses every format the
   Windows clipboard offers. Other platforms get their own backends later, and until then the app
@@ -62,6 +62,6 @@ The clipboard is a boundary in the application, not a call scattered through it.
 
 - **The Windows backend's dependency:** raw Win32 calls, the `windows` crate, or `clipboard-win`.
   The owner decides, and the licence goes in `ATTRIBUTION.md` before the code lands.
-- **The format list:** which registered formats NoteCraft owns (its own page format and the URL
+- **The format list:** which registered formats NoteWaraq owns (its own page format and the URL
   formats) and how they are named.
 - **Other platforms:** macOS and Linux backends, when they are built.

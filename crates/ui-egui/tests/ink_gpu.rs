@@ -5,8 +5,8 @@ use egui::{Color32, vec2};
 use egui_kittest::Harness;
 use egui_kittest::wgpu::{WgpuTestRenderer, create_render_state, default_wgpu_setup};
 use egui_wgpu::{RenderState, Renderer, RendererOptions};
-use notecraft_ink::{Dab, Rgb, Stroke, Tool};
-use notecraft_ui_egui::inkpad::{Pad, Pen, show};
+use notewaraq_ink::{Dab, Rgb, Stroke, Tool};
+use notewaraq_ui_egui::inkpad::{Pad, Pen, show};
 
 const SIZE: f32 = 400.0;
 
@@ -42,9 +42,9 @@ fn picture(on_card: bool, scrolled: f32, zoom: f32) -> image::RgbaImage {
     let mut state = base.clone();
     state.renderer = std::sync::Arc::new(egui::mutex::RwLock::new(Renderer::new(&base.device, base.target_format, RendererOptions::PREDICTABLE)));
     let installed = state.clone();
-    let tokens = notecraft_ui_egui::theme::Tokens::for_theme(notecraft_ui_egui::theme::Theme {
-        mode: notecraft_ui_egui::theme::Mode::Light,
-        accent: notecraft_ui_egui::theme::Accent::Default,
+    let tokens = notewaraq_ui_egui::theme::Tokens::for_theme(notewaraq_ui_egui::theme::Theme {
+        mode: notewaraq_ui_egui::theme::Mode::Light,
+        accent: notewaraq_ui_egui::theme::Accent::Default,
     });
     let mut h = Harness::builder().with_size(vec2(SIZE, SIZE)).renderer(WgpuTestRenderer::from_render_state(state)).build_ui_state(
         move |ui, pad: &mut Pad| {
@@ -52,13 +52,13 @@ fn picture(on_card: bool, scrolled: f32, zoom: f32) -> image::RgbaImage {
             ui.set_clip_rect(screen);
             ui.painter().rect_filled(screen, 0.0, Color32::WHITE);
             let body = egui::Rect::from_min_size(egui::pos2(0.0, -scrolled), vec2(SIZE, 5000.0));
-            let pen = Pen { pointer: notecraft_ui_egui::ribbon::Pointer::Write, ..Pen::default() };
+            let pen = Pen { pointer: notewaraq_ui_egui::ribbon::Pointer::Write, ..Pen::default() };
             show(ui, body, body, body.min, pad, pen, 1.0, &tokens, zoom, false);
         },
         page(dir.path()),
     );
     if on_card {
-        notecraft_ui_egui::inkgpu::install(&installed, &h.ctx);
+        notewaraq_ui_egui::inkgpu::install(&installed, &h.ctx);
     }
     h.run();
     static READBACK: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -71,7 +71,7 @@ fn ink_on_the_graphics_card_looks_as_it_does_through_the_painter() {
     for (scrolled, zoom) in [(0.0, 1.0), (150.0, 1.0), (0.0, 0.5), (60.0, 1.75)] {
         let painted = picture(false, scrolled, zoom);
         let carded = picture(true, scrolled, zoom);
-        if let Some(dir) = std::env::var_os("NOTECRAFT_UI_VISUAL_DIR") {
+        if let Some(dir) = std::env::var_os("NOTEWARAQ_UI_VISUAL_DIR") {
             let _ = painted.save(std::path::Path::new(&dir).join(format!("ink-painter-{scrolled}-{zoom}.png")));
             let _ = carded.save(std::path::Path::new(&dir).join(format!("ink-card-{scrolled}-{zoom}.png")));
         }

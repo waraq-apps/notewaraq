@@ -194,7 +194,7 @@ pub fn install(render_state: &egui_wgpu::RenderState, ctx: &egui::Context) {
 }
 
 fn on_id() -> egui::Id {
-    egui::Id::new("notecraft-ink-on-the-graphics-card")
+    egui::Id::new("notewaraq-ink-on-the-graphics-card")
 }
 
 /// Whether ink is drawn by the graphics card in this window.

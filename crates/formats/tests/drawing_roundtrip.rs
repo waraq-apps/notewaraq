@@ -1,6 +1,6 @@
 //! RFC 0003: a drawing block reads back the same from CommonMark and from HTML.
 
-use notecraft_formats::{Block, blocks_to_html, blocks_to_markdown, html, markdown};
+use notewaraq_formats::{Block, blocks_to_html, blocks_to_markdown, html, markdown};
 
 fn drawing() -> Block {
     Block::Drawing {

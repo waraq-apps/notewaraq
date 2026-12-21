@@ -1,7 +1,7 @@
-# NoteCraft OCR lab
+# NoteWaraq OCR lab
 
 A developer tool for testing and labelling OCR. It runs the product's own OCR code
-(`notecraft-ocr`) on a folder of test pictures, shows what the engine reads over each picture, and lets
+(`notewaraq-ocr`) on a folder of test pictures, shows what the engine reads over each picture, and lets
 you draw and correct the true boxes and text. It is never shipped.
 
 ## Start it
@@ -12,12 +12,12 @@ run.cmd --ocr-lab
 
 Flags are passed through: `--folder <dir>` for the test pictures, `--models <dir>` for the OCR model
 folder. Without flags it reopens the last folder and models. You can also run
-`cargo run -p notecraft-ocr-lab`.
+`cargo run -p notewaraq-ocr-lab`.
 
 Headless, with no window, for scripts:
 
 ```bash
-cargo run -p notecraft-ocr-lab -- --check --folder <dir> --models <dir>
+cargo run -p notewaraq-ocr-lab -- --check --folder <dir> --models <dir>
 ```
 
 It prints one line per picture and exits 1 if any picture fails.
@@ -133,7 +133,7 @@ is a decision, not an oversight; a translation would need a reason to ship.
 ## Checks
 
 ```bash
-cargo test -p notecraft-ocr-lab
+cargo test -p notewaraq-ocr-lab
 cargo xtask ocr-check
 ```
 

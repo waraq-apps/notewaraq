@@ -285,7 +285,7 @@ pub fn readable_on(fg: Color32, bg: Color32, min: f32, dark: bool) -> Color32 {
 /// faint and stronger lines as the theme's, `(rule, strong)`, leaning towards the colour
 /// instead of the accent, so they stay quiet behind the words in every theme. `None` is the
 /// theme's own lines.
-pub fn rule_lines_in(t: &Tokens, colour: Option<notecraft_model::NodeColor>) -> (Color32, Color32) {
+pub fn rule_lines_in(t: &Tokens, colour: Option<notewaraq_model::NodeColor>) -> (Color32, Color32) {
     let Some(colour) = colour else { return (t.rule_line, t.rule_line_strong) };
     let (r, g, b) = colour.rgb(t.editor.r() < 128);
     let towards = Color32::from_rgb(r, g, b);
@@ -505,7 +505,7 @@ mod tests {
         for theme in Theme::all() {
             let t = theme.tokens();
             assert_eq!(rule_lines_in(&t, None), (t.rule_line, t.rule_line_strong));
-            for c in notecraft_model::NodeColor::ALL {
+            for c in notewaraq_model::NodeColor::ALL {
                 let (line, strong) = rule_lines_in(&t, Some(c));
                 let name = format!("{} {c:?}", theme.label());
                 for (what, got, min) in [("line", line, 1.2), ("strong line", strong, 1.7)] {

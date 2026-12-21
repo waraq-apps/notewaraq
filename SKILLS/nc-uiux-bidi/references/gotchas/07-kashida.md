@@ -30,8 +30,8 @@ In order of preference:
 |-----|---------|--------|-------|------|
 | **Word** | Search/Find kashida | ✅ Supported | N/A | Part of Find & Replace (Match kashida checkbox) |
 | **OneNote** | Search/Find kashida | ❌ Not documented | N/A | No kashida support in search documented |
-| **NoteCraft** | Search kashida matching | ❌ Missing | Gap #5 (diacritic-aware search) | Includes kashida variants |
-| **Wordcraft** | Search kashida matching | ❌ Missing | Gap #16 (RTL completeness) | Part of diacritic handling |
+| **NoteWaraq** | Search kashida matching | ❌ Missing | Gap #5 (diacritic-aware search) | Includes kashida variants |
+| **Wordwaraq** | Search kashida matching | ❌ Missing | Gap #16 (RTL completeness) | Part of diacritic handling |
 
 **What's Actually Missing (Corrected):**
 - **NOT** kashida justification formatting (that's complex, rarely used)
@@ -40,12 +40,12 @@ In order of preference:
   - Match options: with/without kashida
   - Allows users to find Arabic text variants
 
-**NoteCraft Details:**
-- Engine: `notecraft_text::kashida` exists (for justification, if implemented)
+**NoteWaraq Details:**
+- Engine: `notewaraq_text::kashida` exists (for justification, if implemented)
 - Missing: Search normalization that treats kashida as optional
 - Effort: 2-3 days (covered in diacritic-aware search gap)
 
-**Wordcraft Details:**
+**Wordwaraq Details:**
 - Status: kashida matching not in Find & Replace
 - Part of gap #16 (RTL completeness)
 - Part of 7-11 hour estimate for gap #16
@@ -104,5 +104,5 @@ pub fn justify_arabic(text: &str, target_width: f32) -> String {
   - Word has "Match kashida" checkbox in Find/Replace
 - Arabic Typography: https://en.wikipedia.org/wiki/Kashida
 - Unicode Tatweel: https://www.unicode.org/reports/tr9/#Explicit_Formatting_Characters
-- NoteCraft code: `crates/text/src/kashida.rs`
-- Wordcraft gap #16: RTL completeness (7-11 hours)
+- NoteWaraq code: `crates/text/src/kashida.rs`
+- Wordwaraq gap #16: RTL completeness (7-11 hours)

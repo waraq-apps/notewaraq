@@ -2,18 +2,18 @@
 # Installs the APK android/build.sh wrote on a running emulator or phone and exercises it
 # (issue #676): launch, the first-use wizard, the Welcome notebook, typing into a page,
 # saving and reopening, and switching between Type and Draw. It finds what it taps through
-# the accessibility tree NoteCraft gives TalkBack, so it does not depend on the screen size.
+# the accessibility tree NoteWaraq gives TalkBack, so it does not depend on the screen size.
 #
 #   bash android/smoke.sh                  # the APK for the device's own ABI, from dist/android
 #   bash android/smoke.sh path/to/app.apk  # a given APK
 #
-# An x86_64 emulator runs the arm64 APK through ARM translation, where NoteCraft offers no
-# accessibility tree (NoteCraftActivity.getAccessibilityHost). There the check stops after
+# An x86_64 emulator runs the arm64 APK through ARM translation, where NoteWaraq offers no
+# accessibility tree (NoteWaraqActivity.getAccessibilityHost). There the check stops after
 # launch: it installs, starts, and checks the window opened without a crash. Build the x86_64
-# APK (NOTECRAFT_ANDROID_ABI=x86_64 bash android/build.sh) to exercise the editor on one.
+# APK (NOTEWARAQ_ANDROID_ABI=x86_64 bash android/build.sh) to exercise the editor on one.
 #
-# Needs adb on PATH (or under ANDROID_HOME) and python3. It uninstalls NoteCraft first, which
-# deletes NoteCraft's own storage on the device: run it on a test device or emulator only.
+# Needs adb on PATH (or under ANDROID_HOME) and python3. It uninstalls NoteWaraq first, which
+# deletes NoteWaraq's own storage on the device: run it on a test device or emulator only.
 # The results, with the build and the device, go to dist/android/smoke-report.txt (or
 # SMOKE_REPORT).
 set -Eeuo pipefail
@@ -23,7 +23,7 @@ SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
 command -v adb >/dev/null || PATH="$SDK/platform-tools:$PATH"
 VERSION="$(tr -d '\r' < "$ROOT/Cargo.toml" | sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\([^"]*\)"$/\1/p' | head -n 1)"
 DIST="${DIST:-$ROOT/dist/android}"
-PACKAGE=com.alientechsoftware.notecraft
+PACKAGE=com.alientechsoftware.notewaraq
 REPORT="${SMOKE_REPORT:-$DIST/smoke-report.txt}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -35,14 +35,14 @@ case "$abi" in
     arm64-v8a) arch=arm64 ;;
     *) echo "unsupported device ABI: $abi" >&2; exit 1 ;;
 esac
-APK="${1:-$DIST/notecraft-$VERSION-android-$arch.apk}"
+APK="${1:-$DIST/notewaraq-$VERSION-android-$arch.apk}"
 [[ -s "$APK" ]] || { echo "missing package: $APK" >&2; exit 1; }
 translated=false
 [[ "$abi" == x86_64 && "$APK" == *arm64* ]] && translated=true
 
 mkdir -p "$DIST"
 {
-    echo "NoteCraft Android smoke check"
+    echo "NoteWaraq Android smoke check"
     echo "APK: $(basename "$APK") ($(sha256sum "$APK" | cut -c1-16))"
     echo "Device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r')), $abi"
     [[ "$translated" == true ]] && echo "The arm64 APK runs through ARM translation: launch only."
@@ -53,7 +53,7 @@ fail() {
     echo "FAIL $*" | tee -a "$REPORT"
     # Keep the startup messages even when emulator services fill the last few hundred lines.
     adb logcat -b main -b system -b crash -d -v threadtime -s \
-        'NoteCraft:V' 'AndroidRuntime:E' 'NativeActivity:V' 'ActivityTaskManager:I' \
+        'NoteWaraq:V' 'AndroidRuntime:E' 'NativeActivity:V' 'ActivityTaskManager:I' \
         'WindowManager:W' 'DEBUG:F' 'libc:F' 'libEGL:W' 'EGL_emulation:W' \
         > "$DIST/smoke-logcat.txt" 2>&1 || true
     adb exec-out screencap -p > "$DIST/smoke-failure.png" 2>/dev/null || true
@@ -64,23 +64,23 @@ fail() {
     exit 1
 }
 
-# Fails when NoteCraft is not running or crashed since the log was cleared.
+# Fails when NoteWaraq is not running or crashed since the log was cleared.
 alive() {
     local crash
     crash="$(adb logcat -b crash -d 2>/dev/null || true)"
     if grep -Fq -e "Process: $PACKAGE, PID:" -e ">>> $PACKAGE <<<" <<< "$crash"; then
-        fail "$1: NoteCraft crashed"
+        fail "$1: NoteWaraq crashed"
     fi
-    [[ -n "$(adb shell pidof "$PACKAGE" | tr -d '\r')" ]] || fail "$1: NoteCraft is not running"
+    [[ -n "$(adb shell pidof "$PACKAGE" | tr -d '\r')" ]] || fail "$1: NoteWaraq is not running"
 }
 
 # Waits for the ready marker, failing immediately if the native activity reports an error.
 wait_for_window() {
     local i logs stage="$1"
     for ((i = 0; i < 90; i++)); do
-        if logs="$(adb logcat -d -s NoteCraft:I)"; then
-            if grep -Fq -e "NoteCraft stopped:" -e "NoteCraft could not start:" <<< "$logs"; then
-                fail "$stage: NoteCraft reported a startup error"
+        if logs="$(adb logcat -d -s NoteWaraq:I)"; then
+            if grep -Fq -e "NoteWaraq stopped:" -e "NoteWaraq could not start:" <<< "$logs"; then
+                fail "$stage: NoteWaraq reported a startup error"
             fi
             if grep -Fq "window ready" <<< "$logs"; then
                 return 0
@@ -95,9 +95,9 @@ wait_for_window() {
 # even when adb itself returns zero; neither is a substitute for the app's ready marker.
 start_activity() {
     local stage="$1" outcome
-    if ! outcome="$(adb shell am start -W -n "$PACKAGE/.NoteCraftActivity" 2>&1)"; then
+    if ! outcome="$(adb shell am start -W -n "$PACKAGE/.NoteWaraqActivity" 2>&1)"; then
         printf '%s\n' "$outcome" | tee -a "$REPORT"
-        fail "$stage: Activity Manager could not start NoteCraft"
+        fail "$stage: Activity Manager could not start NoteWaraq"
     fi
     printf '%s\n' "$outcome" | tee -a "$REPORT"
     if grep -qE '^(Error|Exception)(:| )' <<< "$outcome"; then
@@ -108,8 +108,8 @@ start_activity() {
 # The accessibility tree, as uiautomator reads it, in $WORK/ui.xml.
 dump() {
     # A failed dump must not let the previous screen satisfy the next assertion.
-    adb shell 'rm -f /sdcard/notecraft-ui.xml && uiautomator dump /sdcard/notecraft-ui.xml' >/dev/null 2>&1 &&
-        adb pull /sdcard/notecraft-ui.xml "$WORK/ui.xml" >/dev/null 2>&1 || : > "$WORK/ui.xml"
+    adb shell 'rm -f /sdcard/notewaraq-ui.xml && uiautomator dump /sdcard/notewaraq-ui.xml' >/dev/null 2>&1 &&
+        adb pull /sdcard/notewaraq-ui.xml "$WORK/ui.xml" >/dev/null 2>&1 || : > "$WORK/ui.xml"
 }
 
 # Prints "x y" for the centre of the first node whose text or description is $1 (exactly, or
@@ -207,10 +207,10 @@ done
 alive "wizard"
 pass "wizard: finished"
 
-shown "Welcome to NoteCraft" prefix || fail "the Welcome notebook did not open"
+shown "Welcome to NoteWaraq" prefix || fail "the Welcome notebook did not open"
 pass "the Welcome notebook opened"
 
-# Type into the page title and check it is saved: reopen NoteCraft and look for the words.
+# Type into the page title and check it is saved: reopen NoteWaraq and look for the words.
 WORDS="smoke check"
 tap "Title"
 adb shell input keyevent KEYCODE_MOVE_END

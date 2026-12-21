@@ -1,4 +1,4 @@
-use craft_voice_runtime::whisper::{parse_segments, parse_transcript};
+use waraq_voice_runtime::whisper::{parse_segments, parse_transcript};
 
 #[test]
 fn segment_review_keeps_provider_offsets_without_inventing_them() {
@@ -18,8 +18,8 @@ fn segment_review_keeps_provider_offsets_without_inventing_them() {
 }
 
 #[cfg(any(unix, windows))]
-use craft_voice_runtime::whisper::wait_child;
-use craft_voice_runtime::{Cancellation, WhisperConfig};
+use waraq_voice_runtime::whisper::wait_child;
+use waraq_voice_runtime::{Cancellation, WhisperConfig};
 #[cfg(any(unix, windows))]
 use std::time::{Duration, Instant};
 

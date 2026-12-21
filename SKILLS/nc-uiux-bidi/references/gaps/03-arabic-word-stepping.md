@@ -4,7 +4,7 @@
 
 ## Status
 
-**NoteCraft GAP** - Ctrl+arrow treats space as word boundary (English model)
+**NoteWaraq GAP** - Ctrl+arrow treats space as word boundary (English model)
 
 ## Problem
 

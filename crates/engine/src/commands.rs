@@ -2,14 +2,14 @@
 
 use crate::error::EngineError;
 use crate::session::Session;
-use notecraft_model::{Dir, NodeColor, NodeKind, PageFormat};
-use notecraft_store::backup::{self, Snapshot};
-use notecraft_store::check::Report;
-use notecraft_store::page::Page;
-use notecraft_store::page::Version;
-use notecraft_store::recycle::Recycled;
-use notecraft_store::tags::Tagged;
-use notecraft_store::{StoreError, assets, check, ops, page, page_templates, recycle, search, tags, tree};
+use notewaraq_model::{Dir, NodeColor, NodeKind, PageFormat};
+use notewaraq_store::backup::{self, Snapshot};
+use notewaraq_store::check::Report;
+use notewaraq_store::page::Page;
+use notewaraq_store::page::Version;
+use notewaraq_store::recycle::Recycled;
+use notewaraq_store::tags::Tagged;
+use notewaraq_store::{StoreError, assets, check, ops, page, page_templates, recycle, search, tags, tree};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -61,7 +61,7 @@ pub enum Output {
     Report(Report),
     Count(usize),
     /// Spoken words found in approved transcripts, and the recordings with none (issue #550).
-    Spoken(notecraft_store::spoken::Found),
+    Spoken(notewaraq_store::spoken::Found),
 }
 
 pub struct CommandSpec {
@@ -177,7 +177,7 @@ fn node_place(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let path = s.resolve(req(p, "path")?)?;
     let before = p.get("before").filter(|b| !b.trim().is_empty()).map(|b| s.resolve(b)).transpose()?;
     // A notebook goes among the open notebooks, wherever each is kept: the window's own order.
-    if notecraft_store::tree::read_node(&path).is_some_and(|n| n.kind == NodeKind::Notebook) {
+    if notewaraq_store::tree::read_node(&path).is_some_and(|n| n.kind == NodeKind::Notebook) {
         return Ok(Output::Path(s.place_notebook(&path, before.as_deref())?));
     }
     Ok(Output::Path(ops::place_node(&path, &s.resolve(req(p, "to")?)?, before.as_deref())?))
@@ -192,11 +192,11 @@ fn export_prepare(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let node = s.resolve(req(p, "path")?)?;
     let snapshot_path = p.get("snapshot_path").map(|path| s.resolve(path)).transpose()?;
     let snapshot = match (snapshot_path.as_deref(), p.get("body")) {
-        (Some(path), Some(body)) => Some(notecraft_store::export::Snapshot { path, body, ink: p.get("ink").map(String::as_str) }),
+        (Some(path), Some(body)) => Some(notewaraq_store::export::Snapshot { path, body, ink: p.get("ink").map(String::as_str) }),
         (None, None) => None,
         _ => return Err(EngineError::BadParam("snapshot_path and body must be supplied together".into())),
     };
-    let prepared = notecraft_store::export::prepare(&node, snapshot)?;
+    let prepared = notewaraq_store::export::prepare(&node, snapshot)?;
     let summary = serde_json::json!({
         "title": prepared.title, "pages": prepared.pages, "bytes": prepared.bytes,
         "files": prepared.files, "formats": prepared.formats,
@@ -429,23 +429,23 @@ fn calendar_events(_s: &mut Session, p: &Params) -> Result<Output, EngineError> 
         return Err(EngineError::BadParam("the calendar file is too large".into()));
     }
     let text = std::fs::read(&file).map_err(|e| EngineError::BadParam(format!("{}: {e}", file.display())))?;
-    let events = notecraft_formats::ics::parse(&String::from_utf8_lossy(&text));
+    let events = notewaraq_formats::ics::parse(&String::from_utf8_lossy(&text));
     let day = match p.get("day") {
-        Some(d) => notecraft_model::time::secs_from_iso(&format!("{}T00:00:00Z", d.trim()))
+        Some(d) => notewaraq_model::time::secs_from_iso(&format!("{}T00:00:00Z", d.trim()))
             .ok_or_else(|| EngineError::BadParam(format!("not a day: {d} (write it as 2026-11-23)")))?,
-        None => (notecraft_model::time::now_secs() + i64::from(notecraft_model::time::local_offset())).div_euclid(86_400) * 86_400,
+        None => (notewaraq_model::time::now_secs() + i64::from(notewaraq_model::time::local_offset())).div_euclid(86_400) * 86_400,
     };
-    let offset = notecraft_model::time::local_offset();
-    let lines: Vec<String> = notecraft_formats::ics::between(&events, day, day + 86_400, offset)
+    let offset = notewaraq_model::time::local_offset();
+    let lines: Vec<String> = notewaraq_formats::ics::between(&events, day, day + 86_400, offset)
         .iter()
         .map(|o| {
             let at = match &o.start {
-                notecraft_formats::ics::When::Utc(s) => notecraft_model::time::iso_from_secs(*s),
-                notecraft_formats::ics::When::Local { secs, zone } => {
-                    let iso = notecraft_model::time::iso_from_secs(*secs);
+                notewaraq_formats::ics::When::Utc(s) => notewaraq_model::time::iso_from_secs(*s),
+                notewaraq_formats::ics::When::Local { secs, zone } => {
+                    let iso = notewaraq_model::time::iso_from_secs(*secs);
                     format!("{} {}", iso.trim_end_matches('Z'), zone.as_deref().unwrap_or("floating"))
                 }
-                notecraft_formats::ics::When::Day(d) => notecraft_model::time::iso_from_secs(d * 86_400).chars().take(10).collect(),
+                notewaraq_formats::ics::When::Day(d) => notewaraq_model::time::iso_from_secs(d * 86_400).chars().take(10).collect(),
             };
             format!("{at}\t{}", events.get(o.event).map(|e| e.summary.as_str()).unwrap_or_default())
         })
@@ -476,14 +476,14 @@ fn task_create(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     }
     let due = match p.get("due").map(|d| d.trim()).filter(|d| !d.is_empty()) {
         Some(d) => {
-            Some(notecraft_formats::ics::parse_date(d).ok_or_else(|| EngineError::BadParam(format!("not a day: {d} (write it as 2026-12-04)")))?)
+            Some(notewaraq_formats::ics::parse_date(d).ok_or_else(|| EngineError::BadParam(format!("not a day: {d} (write it as 2026-12-04)")))?)
         }
         None => None,
     };
     let mut roots = vec![s.root().to_path_buf()];
     roots.extend(s.opened_elsewhere().iter().cloned());
     let link = p.get("link").is_none_or(|l| l.trim() != "false");
-    let url = if link { notecraft_store::links::page_uri(&roots, &page).unwrap_or_default() } else { String::new() };
+    let url = if link { notewaraq_store::links::page_uri(&roots, &page).unwrap_or_default() } else { String::new() };
     let notes = p.get("notes").map(|n| n.trim()).unwrap_or_default();
     // Most task lists show the notes and not the link, so the link is in the notes as well.
     let page_title = tree::read_node(&page).map(|n| n.title).filter(|t| !t.trim().is_empty()).unwrap_or_else(|| tree::UNTITLED_PAGE.to_string());
@@ -492,13 +492,13 @@ fn task_create(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         (true, false) => format!("From the NoteWaraq page {page_title}: {url}"),
         (false, false) => format!("{notes}\n\nFrom the NoteWaraq page {page_title}: {url}"),
     };
-    let todo = notecraft_formats::ics::Todo {
-        uid: format!("{}@notecraft", notecraft_model::id::new_id()),
+    let todo = notewaraq_formats::ics::Todo {
+        uid: format!("{}@notewaraq", notewaraq_model::id::new_id()),
         summary: title.clone(),
         description,
         url,
         due,
-        stamp: notecraft_model::time::now_secs(),
+        stamp: notewaraq_model::time::now_secs(),
     };
     let folder = PathBuf::from(req(p, "folder")?);
     std::fs::create_dir_all(&folder).map_err(|e| StoreError::io("create", &folder, e))?;
@@ -509,15 +509,15 @@ fn task_create(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         file = folder.join(format!("{name}-{n}.ics"));
         n += 1;
     }
-    std::fs::write(&file, notecraft_formats::ics::write_todo(&todo)).map_err(|e| StoreError::io("write", &file, e))?;
+    std::fs::write(&file, notewaraq_formats::ics::write_todo(&todo)).map_err(|e| StoreError::io("write", &file, e))?;
     Ok(Output::Path(file))
 }
 
 /// Everyone named as having changed a page in the open notebooks, with how many pages each
 /// changed, then the pages nobody named (issue #292).
 fn authors_list(s: &mut Session, _p: &Params) -> Result<Output, EngineError> {
-    let pages = notecraft_store::authors::pages(&notecraft_store::tree::load_notebooks(s.root()));
-    let (named, unknown) = notecraft_store::authors::names(&pages);
+    let pages = notewaraq_store::authors::pages(&notewaraq_store::tree::load_notebooks(s.root()));
+    let (named, unknown) = notewaraq_store::authors::names(&pages);
     let mut lines: Vec<String> = named.iter().map(|(name, n)| format!("{name}\t{n}")).collect();
     lines.push(format!("(unknown)\t{unknown}"));
     Ok(Output::Text(lines.join("\n")))
@@ -525,9 +525,9 @@ fn authors_list(s: &mut Session, _p: &Params) -> Result<Output, EngineError> {
 
 /// The pages one person changed, or with `author` left out the pages whose author is unknown.
 fn authors_find(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
-    let pages = notecraft_store::authors::pages(&notecraft_store::tree::load_notebooks(s.root()));
+    let pages = notewaraq_store::authors::pages(&notewaraq_store::tree::load_notebooks(s.root()));
     let who = p.get("author").map(String::as_str).filter(|a| !a.trim().is_empty());
-    let found = notecraft_store::authors::by(&pages, who);
+    let found = notewaraq_store::authors::by(&pages, who);
     Ok(Output::Text(found.iter().map(|p| p.page.to_string_lossy().into_owned()).collect::<Vec<_>>().join("\n")))
 }
 
@@ -537,8 +537,8 @@ fn page_save(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     // A name given notes who saved the change, in the same write (issue #292).
     let author = p.get("author").map(String::as_str).filter(|a| !a.trim().is_empty());
     let expected = p.get("expected_body").map(String::as_str);
-    let columns = p.get("columns").map(|line| notecraft_model::tablecols::parse(line));
-    let justified = p.get("justify").map(|line| notecraft_model::justify::parse(line));
+    let columns = p.get("columns").map(|line| notewaraq_model::tablecols::parse(line));
+    let justified = p.get("justify").map(|line| notewaraq_model::justify::parse(line));
     let timestamp = page::save_body_with_layout(&path, body, expected, author, columns.as_ref(), justified.as_ref())?;
     Ok(Output::Text(timestamp))
 }
@@ -567,7 +567,7 @@ fn page_attach(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
 
 /// Prepares one editor insertion and preserves the exact audio snapshot it describes.
 fn page_transcript(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
-    use notecraft_formats::markdown::{Block, Span};
+    use notewaraq_formats::markdown::{Block, Span};
 
     let path = s.resolve(req(p, "path")?)?;
     let page = page::load_page(&path)?;
@@ -575,7 +575,7 @@ fn page_transcript(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         return Err(EngineError::BadParam("the page is read-only".into()));
     }
     let text = req(p, "text")?;
-    if text.trim().is_empty() || text.len() > craft_voice_core::MAX_TRANSCRIPT_BYTES {
+    if text.trim().is_empty() || text.len() > waraq_voice_core::MAX_TRANSCRIPT_BYTES {
         return Err(EngineError::BadParam("enter a transcript of at most 64 KiB".into()));
     }
     let source = Path::new(req(p, "source")?);
@@ -594,8 +594,8 @@ fn page_transcript(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
             .map(|line| Block::Paragraph(vec![Span { text: line.into(), ..Span::default() }], Vec::new())),
     );
     let snippet = match page.format {
-        PageFormat::Html => notecraft_formats::render::blocks_to_html(&blocks),
-        PageFormat::Cmgfm => notecraft_formats::render::blocks_to_markdown(&blocks),
+        PageFormat::Html => notewaraq_formats::render::blocks_to_html(&blocks),
+        PageFormat::Cmgfm => notewaraq_formats::render::blocks_to_markdown(&blocks),
     };
     Ok(Output::Text(snippet))
 }
@@ -646,7 +646,7 @@ fn draw_with_touch_set(s: &mut Session, p: &Params) -> Result<Output, EngineErro
 
 /// The picture file names a page holds (png, jpg and jpeg), in name order.
 fn picture_names(page: &std::path::Path) -> Vec<String> {
-    let mut names: Vec<String> = notecraft_store::assets::list(page)
+    let mut names: Vec<String> = notewaraq_store::assets::list(page)
         .into_iter()
         .map(|(name, _)| name)
         .filter(|name| {
@@ -668,8 +668,8 @@ fn ocr_refresh(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     })?;
     // The models are loaded the first time something has to be read: a page whose pictures and
     // handwriting are as they were when last read reads nothing, and does not wait for them.
-    let mut loaded: Option<std::sync::Arc<notecraft_ocr::OcrsReader>> = None;
-    let mut reader = || -> Result<std::sync::Arc<notecraft_ocr::OcrsReader>, EngineError> {
+    let mut loaded: Option<std::sync::Arc<notewaraq_ocr::OcrsReader>> = None;
+    let mut reader = || -> Result<std::sync::Arc<notewaraq_ocr::OcrsReader>, EngineError> {
         if let Some(reader) = &loaded {
             return Ok(std::sync::Arc::clone(reader));
         }
@@ -680,18 +680,18 @@ fn ocr_refresh(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let (mut read, mut unchanged) = (0usize, 0usize);
     for name in picture_names(&page) {
         let picture = page.join("assets").join(&name);
-        if notecraft_ocr::current_text(&picture).map_err(|e| EngineError::BadParam(format!("{name}: {e:?}")))?.is_some() {
+        if notewaraq_ocr::current_text(&picture).map_err(|e| EngineError::BadParam(format!("{name}: {e:?}")))?.is_some() {
             unchanged += 1;
             continue;
         }
-        match notecraft_ocr::refresh_companion(reader()?.as_ref(), &picture) {
-            Ok(notecraft_ocr::Refresh::Rewritten) => read += 1,
-            Ok(notecraft_ocr::Refresh::Unchanged) => unchanged += 1,
+        match notewaraq_ocr::refresh_companion(reader()?.as_ref(), &picture) {
+            Ok(notewaraq_ocr::Refresh::Rewritten) => read += 1,
+            Ok(notewaraq_ocr::Refresh::Unchanged) => unchanged += 1,
             Err(e) => return Err(EngineError::BadParam(format!("{name}: {e:?}"))),
         }
     }
     // The page's handwriting (issue #549), for search to find.
-    for name in notecraft_store::page::ink_files(&page) {
+    for name in notewaraq_store::page::ink_files(&page) {
         if refresh_ink(&page, &name, &mut reader)? {
             read += 1;
         } else {
@@ -715,16 +715,16 @@ pub fn ink_companion(page: &std::path::Path, name: &str) -> std::path::PathBuf {
 fn refresh_ink(
     page: &std::path::Path,
     name: &str,
-    reader: &mut impl FnMut() -> Result<std::sync::Arc<notecraft_ocr::OcrsReader>, EngineError>,
+    reader: &mut impl FnMut() -> Result<std::sync::Arc<notewaraq_ocr::OcrsReader>, EngineError>,
 ) -> Result<bool, EngineError> {
     let failed = |e: String| EngineError::BadParam(format!("{name}: {e}"));
     let bytes = std::fs::read(page.join(name)).map_err(|e| failed(e.to_string()))?;
-    let hash = notecraft_ocr::fingerprint(&bytes);
+    let hash = notewaraq_ocr::fingerprint(&bytes);
     let companion = ink_companion(page, name);
-    if notecraft_ocr::saved_at(&companion, &hash).is_some() {
+    if notewaraq_ocr::saved_at(&companion, &hash).is_some() {
         return Ok(false);
     }
-    let (drawing, _) = notecraft_ink::svg::read(&String::from_utf8_lossy(&bytes)).map_err(|e| failed(format!("{e:?}")))?;
+    let (drawing, _) = notewaraq_ink::svg::read(&String::from_utf8_lossy(&bytes)).map_err(|e| failed(format!("{e:?}")))?;
     let lines = match crate::ink_picture::draw(&drawing.strokes) {
         None => Vec::new(),
         Some(drawn) => {
@@ -737,16 +737,16 @@ fn refresh_ink(
                 .map(|line| {
                     let quad = line.quad.map(|p| {
                         let (x, y) = to_page(p.x, p.y);
-                        notecraft_ocr::Point { x, y }
+                        notewaraq_ocr::Point { x, y }
                     });
-                    notecraft_ocr::Line::new(line.text, quad, line.confidence)
+                    notewaraq_ocr::Line::new(line.text, quad, line.confidence)
                 })
                 .collect::<Result<Vec<_>, _>>()
                 .map_err(|e| failed(e.to_string()))?
         }
     };
     std::fs::create_dir_all(page.join("assets")).map_err(|e| failed(e.to_string()))?;
-    notecraft_ocr::write_companion(&companion, name, &hash, &lines).map_err(|e| failed(e.to_string()))?;
+    notewaraq_ocr::write_companion(&companion, name, &hash, &lines).map_err(|e| failed(e.to_string()))?;
     Ok(true)
 }
 
@@ -775,14 +775,14 @@ impl std::fmt::Display for PictureTextError {
 /// models in `models` (the setting `ocr_models`). The picture is never changed; its companions are
 /// written as when its page is opened. Takes no session, so the window can run it off its own thread.
 pub fn picture_text(models: Option<&std::path::Path>, picture: &std::path::Path) -> Result<String, PictureTextError> {
-    let failed = |e: notecraft_ocr::OcrError| PictureTextError::Failed(e.to_string());
-    if let Some(text) = notecraft_ocr::current_text(picture).map_err(failed)? {
+    let failed = |e: notewaraq_ocr::OcrError| PictureTextError::Failed(e.to_string());
+    if let Some(text) = notewaraq_ocr::current_text(picture).map_err(failed)? {
         return Ok(text.trim_end().to_string());
     }
     let models = models.ok_or(PictureTextError::NotSetUp)?;
     let reader = cached_ocr_reader(models).map_err(|e| PictureTextError::Failed(e.to_string()))?;
-    notecraft_ocr::refresh_companion(reader.as_ref(), picture).map_err(failed)?;
-    let text = notecraft_ocr::current_text(picture).map_err(failed)?.unwrap_or_default();
+    notewaraq_ocr::refresh_companion(reader.as_ref(), picture).map_err(failed)?;
+    let text = notewaraq_ocr::current_text(picture).map_err(failed)?.unwrap_or_default();
     Ok(text.trim_end().to_string())
 }
 
@@ -813,22 +813,22 @@ pub fn models_setting(s: &Session) -> Option<std::path::PathBuf> {
     set
 }
 
-fn cached_ocr_reader(models: &std::path::Path) -> Result<std::sync::Arc<notecraft_ocr::OcrsReader>, EngineError> {
+fn cached_ocr_reader(models: &std::path::Path) -> Result<std::sync::Arc<notewaraq_ocr::OcrsReader>, EngineError> {
     use std::sync::{Arc, Mutex, OnceLock};
     #[cfg(target_arch = "wasm32")]
     {
         // The browser reads its models once, from the site, and keeps them for every picture.
-        static WEB: OnceLock<Arc<notecraft_ocr::OcrsReader>> = OnceLock::new();
+        static WEB: OnceLock<Arc<notewaraq_ocr::OcrsReader>> = OnceLock::new();
         let _ = models;
         if let Some(reader) = WEB.get() {
             return Ok(Arc::clone(reader));
         }
         let reader =
-            Arc::new(notecraft_ocr::OcrsReader::from_web_models().map_err(|e| EngineError::BadParam(format!("the OCR models did not load: {e:?}")))?);
+            Arc::new(notewaraq_ocr::OcrsReader::from_web_models().map_err(|e| EngineError::BadParam(format!("the OCR models did not load: {e:?}")))?);
         let _ = WEB.set(Arc::clone(&reader));
         return Ok(reader);
     }
-    static CACHE: OnceLock<Mutex<Option<(std::path::PathBuf, Arc<notecraft_ocr::OcrsReader>)>>> = OnceLock::new();
+    static CACHE: OnceLock<Mutex<Option<(std::path::PathBuf, Arc<notewaraq_ocr::OcrsReader>)>>> = OnceLock::new();
     let cache = CACHE.get_or_init(|| Mutex::new(None));
     let mut slot = cache.lock().unwrap_or_else(|e| e.into_inner());
     if let Some((folder, reader)) = slot.as_ref()
@@ -837,7 +837,7 @@ fn cached_ocr_reader(models: &std::path::Path) -> Result<std::sync::Arc<notecraf
         return Ok(Arc::clone(reader));
     }
     let reader = Arc::new(
-        notecraft_ocr::OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx"))
+        notewaraq_ocr::OcrsReader::from_model_files(&models.join("text-detection.onnx"), &models.join("text-recognition.onnx"))
             .map_err(|e| EngineError::BadParam(format!("the OCR models did not load: {e:?}")))?,
     );
     *slot = Some((models.to_path_buf(), Arc::clone(&reader)));
@@ -848,7 +848,7 @@ fn cached_ocr_reader(models: &std::path::Path) -> Result<std::sync::Arc<notecraf
 fn alt_set(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let page = s.resolve(req(p, "path")?)?;
     let text = p.get("text").map(String::as_str).unwrap_or("");
-    notecraft_store::assets::set_alt_text(&page, req(p, "picture")?, text)?;
+    notewaraq_store::assets::set_alt_text(&page, req(p, "picture")?, text)?;
     Ok(Output::None)
 }
 
@@ -869,7 +869,7 @@ fn search_query(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
 /// the recording and the time each was said, and the recordings in the scope with no timed
 /// transcript to search. Refused while the audio search setting is off.
 fn search_spoken(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
-    use notecraft_store::spoken;
+    use notewaraq_store::spoken;
     if s.settings.get(spoken::SETTING).as_deref().map(str::trim) != Some("true") {
         return Err(EngineError::BadParam(format!("searching spoken words is off; set {} to true to turn it on", spoken::SETTING)));
     }
@@ -902,7 +902,7 @@ fn tags_find(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         Some(_) => return Err(EngineError::BadParam("unchecked must be true or false".into())),
     };
     let want = match p.get("tag").map(|t| t.trim()).filter(|t| !t.is_empty()) {
-        Some(t) => Some(notecraft_model::Tag::parse(t).ok_or_else(|| EngineError::BadParam(format!("there is no tag called {t}")))?),
+        Some(t) => Some(notewaraq_model::Tag::parse(t).ok_or_else(|| EngineError::BadParam(format!("there is no tag called {t}")))?),
         None => None,
     };
     // Without a scope, every open notebook: the ones opened from another folder too.
@@ -941,14 +941,14 @@ fn page_direction(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
 fn page_containers(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let path = s.resolve(req(p, "path")?)?;
     let Some(want) = p.get("boxes") else {
-        return Ok(Output::Text(notecraft_model::container::write(&page::containers(&path)?)));
+        return Ok(Output::Text(notewaraq_model::container::write(&page::containers(&path)?)));
     };
-    let boxes = notecraft_model::container::parse(want);
+    let boxes = notewaraq_model::container::parse(want);
     if boxes.is_empty() && !want.trim().is_empty() {
         return Err(EngineError::BadParam("boxes is x,y,width,blocks per container, separated by semicolons".into()));
     }
     page::set_containers(&path, &boxes)?;
-    Ok(Output::Text(notecraft_model::container::write(&boxes)))
+    Ok(Output::Text(notewaraq_model::container::write(&boxes)))
 }
 
 /// A page's sheet (issue #269). Auto is no sheet: the page grows with its content.
@@ -959,11 +959,11 @@ fn page_paper_size(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         let paper = if want.is_empty() || want.eq_ignore_ascii_case("auto") {
             None
         } else {
-            Some(notecraft_model::paper::Paper::parse(want).ok_or_else(|| EngineError::BadParam(format!("'{want}' is not a paper size")))?)
+            Some(notewaraq_model::paper::Paper::parse(want).ok_or_else(|| EngineError::BadParam(format!("'{want}' is not a paper size")))?)
         };
         page::set_paper_size(&path, paper)?;
     }
-    Ok(Output::Text(page::paper_size(&path)?.map_or_else(|| "auto".to_string(), notecraft_model::paper::Paper::write)))
+    Ok(Output::Text(page::paper_size(&path)?.map_or_else(|| "auto".to_string(), notewaraq_model::paper::Paper::write)))
 }
 
 fn page_paper(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
@@ -980,7 +980,7 @@ fn page_paper(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
         let want = want.trim();
         let want = (!want.is_empty() && want != "none").then_some(want);
         if let Some(c) = want
-            && notecraft_model::NodeColor::parse(c).is_none()
+            && notewaraq_model::NodeColor::parse(c).is_none()
         {
             return Err(EngineError::BadParam(format!("'{c}' is not one of the page colours")));
         }
@@ -999,7 +999,7 @@ fn page_paper(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     };
     let (paper, colour) = (keep(paper, was_paper), keep(colour, was_colour));
     if let Some(c) = colour.as_deref()
-        && notecraft_model::NodeColor::parse(c).is_none()
+        && notewaraq_model::NodeColor::parse(c).is_none()
     {
         return Err(EngineError::BadParam(format!("'{c}' is not one of the page colours")));
     }
@@ -1011,16 +1011,16 @@ fn page_paper(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
 fn page_columns(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let path = s.resolve(req(p, "path")?)?;
     let Some(want) = p.get("widths") else {
-        return Ok(Output::Text(notecraft_model::tablecols::write(&page::table_columns(&path)?)));
+        return Ok(Output::Text(notewaraq_model::tablecols::write(&page::table_columns(&path)?)));
     };
-    let widths = notecraft_model::tablecols::parse(want);
+    let widths = notewaraq_model::tablecols::parse(want);
     if widths.is_empty() && !want.trim().is_empty() {
         return Err(EngineError::BadParam(
             "widths is block:w,w,w per table, separated by semicolons, with a ! for a table whose borders are hidden, and block@row.column=l|c|r~colour for aligned and shaded cells".into(),
         ));
     }
     page::set_table_columns(&path, &widths)?;
-    Ok(Output::Text(notecraft_model::tablecols::write(&widths)))
+    Ok(Output::Text(notewaraq_model::tablecols::write(&widths)))
 }
 
 fn page_read_only(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
@@ -1040,16 +1040,16 @@ fn page_read_only(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
 fn page_justify(s: &mut Session, p: &Params) -> Result<Output, EngineError> {
     let path = s.resolve(req(p, "path")?)?;
     let Some(want) = p.get("blocks") else {
-        return Ok(Output::Text(notecraft_model::justify::write(&page::justified(&path)?)));
+        return Ok(Output::Text(notewaraq_model::justify::write(&page::justified(&path)?)));
     };
-    let marked = notecraft_model::justify::parse(want);
+    let marked = notewaraq_model::justify::parse(want);
     if marked.is_empty() && !want.trim().is_empty() {
         return Err(EngineError::BadParam(
             "blocks is the paragraphs' positions among the page's blocks, separated by commas, each with an optional :low, :medium or :high, or a spacing such as s3=6/12/18".into(),
         ));
     }
     page::set_justified(&path, &marked)?;
-    Ok(Output::Text(notecraft_model::justify::write(&marked)))
+    Ok(Output::Text(notewaraq_model::justify::write(&marked)))
 }
 
 /// Opens a notebook that lives outside the notebooks folder, keeping the open ones.
@@ -1372,7 +1372,7 @@ boxes (optional): x,y,width,blocks per container, separated by semicolons. The c
         id: "page.paper",
         label: "The paper a page is drawn on, the colour behind it and the colour of its lines",
         params: "path (required): the page
-paper (optional): none, narrow, college, standard, wide, grid-small, grid-medium, grid-large, grid-huge, craft-lines, craft-grid
+paper (optional): none, narrow, college, standard, wide, grid-small, grid-medium, grid-large, grid-huge, waraq-lines, waraq-grid
 color (optional): purple, blue, teal, green, yellow, orange, red, magenta, gray, or none
 rules (optional): the colour of the rule and grid lines, one of the same colours, or none for the theme's own grey. Without paper or color, the page's own are reported, followed by the lines' colour when it has one",
         changes_tree: false,
@@ -1559,7 +1559,7 @@ pub fn registry() -> &'static [CommandSpec] {
 #[cfg(test)]
 fn commands_markdown() -> String {
     let mut out = String::from(
-        "# Commands\n\nGenerated from the command registry. Do not edit by hand: run\n`UPDATE_DOCS=1 cargo test -p notecraft-engine commands_doc` to refresh it.\n\
+        "# Commands\n\nGenerated from the command registry. Do not edit by hand: run\n`UPDATE_DOCS=1 cargo test -p notewaraq-engine commands_doc` to refresh it.\n\
          Every front end (window, `notewaraq-cli run`, the control channel) uses these ids.\n\n",
     );
     for c in REGISTRY {
@@ -1580,8 +1580,8 @@ fn commands_markdown() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::Settings;
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::Settings;
+    use notewaraq_store::testing::TempDir;
 
     /// A reviewed export is independent of later source edits and cancellation writes nothing.
     #[test]
@@ -1596,7 +1596,7 @@ mod tests {
         let out = t.path().join("out");
         std::fs::create_dir(&out).expect("destination");
         let dest = out.to_string_lossy().to_string();
-        let ink = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notecraft.org/ns/ink\"><path d=\"M0 0 L2 2\"/></svg>";
+        let ink = "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:nc=\"https://notewaraq.org/ns/ink\"><path d=\"M0 0 L2 2\"/></svg>";
         s.run(
             "export.prepare",
             &p(&[("path", &path), ("snapshot_path", &path), ("body", "<p><strong>Unsaved</strong></p><img src=\"ink.svg\">"), ("ink", ink)]),
@@ -1718,15 +1718,15 @@ mod tests {
         };
         let file = path_of(made(&mut s, &[("title", "Send the totals: Q4/2026"), ("due", "2026-12-04"), ("notes", "Check row 7")]).expect("task"));
         assert_eq!(file.file_name().and_then(|n| n.to_str()), Some("Send the totals Q4 2026.ics"));
-        let todo = notecraft_formats::ics::parse_todos(&std::fs::read_to_string(&file).expect("read")).pop().expect("a task");
+        let todo = notewaraq_formats::ics::parse_todos(&std::fs::read_to_string(&file).expect("read")).pop().expect("a task");
         assert_eq!(todo.summary, "Send the totals: Q4/2026");
-        assert_eq!(todo.due, notecraft_formats::ics::parse_date("2026-12-04"));
-        assert!(todo.url.starts_with("notecraft:/") && todo.url.contains("budget"), "{}", todo.url);
+        assert_eq!(todo.due, notewaraq_formats::ics::parse_date("2026-12-04"));
+        assert!(todo.url.starts_with("notewaraq:/") && todo.url.contains("budget"), "{}", todo.url);
         assert!(todo.description.starts_with("Check row 7") && todo.description.contains(&todo.url));
         assert_eq!(std::fs::read_to_string(tree::page_file(&page).expect("file").1).expect("read"), before, "the page is not changed");
         let again = path_of(made(&mut s, &[("title", "Send the totals: Q4/2026"), ("link", "false")]).expect("again"));
         assert_ne!(again, file, "a second task does not overwrite the first");
-        let todo = notecraft_formats::ics::parse_todos(&std::fs::read_to_string(&again).expect("read")).pop().expect("a task");
+        let todo = notewaraq_formats::ics::parse_todos(&std::fs::read_to_string(&again).expect("read")).pop().expect("a task");
         assert!(todo.url.is_empty() && todo.due.is_none());
         assert!(made(&mut s, &[("title", " ")]).is_err(), "a task needs a title");
         assert!(made(&mut s, &[("title", "x"), ("due", "next friday")]).is_err(), "a due day is a date");
@@ -1819,7 +1819,7 @@ mod tests {
         assert_eq!(text_of(s.run("authors.find", &p(&[("author", "Ada")])).expect("find")), path);
         assert_eq!(text_of(s.run("authors.find", &Params::new()).expect("find")), "", "no page is unknown now");
         s.run("page.save", &p(&[("path", &path), ("body", "<p>Hello again</p>")])).expect("save without a name");
-        assert_eq!(notecraft_store::authors::of(&page).names, ["Ada"], "a save with no name leaves the names as they were");
+        assert_eq!(notewaraq_store::authors::of(&page).names, ["Ada"], "a save with no name leaves the names as they were");
     }
 
     /// Issue #283: the meetings of one day in a calendar file, read and nothing written.
@@ -1857,12 +1857,12 @@ mod tests {
         let tree = s.tree();
         let section = tree.first().and_then(|n| n.children.first()).expect("a section");
         assert_eq!(section.info.title, FIRST_SECTION);
-        assert_eq!(section.info.kind, notecraft_model::NodeKind::Section);
+        assert_eq!(section.info.kind, notewaraq_model::NodeKind::Section);
         let page = section.children.first().expect("a page");
         assert_eq!(page.info.title, tree::UNTITLED_PAGE);
-        assert_eq!(page.info.kind, notecraft_model::NodeKind::Page);
+        assert_eq!(page.info.kind, notewaraq_model::NodeKind::Page);
         assert!(page.children.is_empty());
-        assert_eq!(tree.first().map(notecraft_store::Node::count), Some(3), "the notebook, the section and the page");
+        assert_eq!(tree.first().map(notewaraq_store::Node::count), Some(3), "the notebook, the section and the page");
         // The page is real: its title and the date it was started, like a new OneNote page.
         match s.run("page.load", &p(&[("path", page.path.to_str().expect("utf8"))])).expect("load") {
             Output::Page(pg) => {
@@ -1878,7 +1878,7 @@ mod tests {
         // The page follows the notebook's format.
         let md = path_of(s.run("notebook.create", &p(&[("name", "Notes"), ("format", "cmgfm")])).expect("nb"));
         assert!(
-            md.join(notecraft_model::names::slug(FIRST_SECTION)).join(notecraft_model::names::slug(tree::UNTITLED_PAGE)).join("index.md").is_file()
+            md.join(notewaraq_model::names::slug(FIRST_SECTION)).join(notewaraq_model::names::slug(tree::UNTITLED_PAGE)).join("index.md").is_file()
         );
         // `empty=true` is the way to skip it.
         let bare = path_of(s.run("notebook.create", &p(&[("name", "Bare"), ("empty", "true")])).expect("nb"));
@@ -2024,7 +2024,7 @@ mod tests {
     fn show_picture(s: &mut Session, page: &str, name: &str) {
         s.attach_bytes(page, name, b"not really a picture").expect("picture");
         let body = format!("<p>Notes</p><img src=\"assets/{name}\">");
-        notecraft_store::page::save_body(std::path::Path::new(page), &body).expect("the page shows the picture");
+        notewaraq_store::page::save_body(std::path::Path::new(page), &body).expect("the page shows the picture");
     }
 
     #[test]
@@ -2033,7 +2033,7 @@ mod tests {
         let (mut s, page) = one_page(&t);
         show_picture(&mut s, &page, "receipt.png");
         s.run("alt.set", &p(&[("path", &page), ("picture", "receipt.png"), ("text", "  a bakery receipt  ")])).expect("alt text");
-        let body = || notecraft_store::page::load_page(std::path::Path::new(&page)).expect("the page").body;
+        let body = || notewaraq_store::page::load_page(std::path::Path::new(&page)).expect("the page").body;
         assert!(body().contains(r#"<img src="assets/receipt.png" alt="a bakery receipt">"#), "trimmed, in the img tag: {}", body());
         assert!(!std::path::Path::new(&page).join("assets").join("receipt.png.alt.txt").exists(), "no alt file beside the picture");
         s.run("alt.set", &p(&[("path", &page), ("picture", "receipt.png"), ("text", "")])).expect("cleared");
@@ -2062,7 +2062,7 @@ mod tests {
             other => panic!("{other:?}"),
         };
         assert_eq!(hits.len(), 1, "the page with the picture is found by its alt text");
-        assert_eq!(hits[0].source, notecraft_store::search::Source::Alt);
+        assert_eq!(hits[0].source, notewaraq_store::search::Source::Alt);
     }
 
     #[test]
@@ -2074,11 +2074,11 @@ mod tests {
     }
 
     /// The real OCR job on a picture in the repository's demo art: the first run reads it, the
-    /// second run keeps the result. Needs NOTECRAFT_OCR_MODELS (the folder with the two ONNX files).
+    /// second run keeps the result. Needs NOTEWARAQ_OCR_MODELS (the folder with the two ONNX files).
     #[test]
-    #[ignore = "needs NOTECRAFT_OCR_MODELS; run with --ignored"]
+    #[ignore = "needs NOTEWARAQ_OCR_MODELS; run with --ignored"]
     fn ocr_reads_a_picture_once_and_keeps_it_when_it_is_unchanged() {
-        let models = std::env::var("NOTECRAFT_OCR_MODELS").expect("set NOTECRAFT_OCR_MODELS");
+        let models = std::env::var("NOTEWARAQ_OCR_MODELS").expect("set NOTEWARAQ_OCR_MODELS");
         let t = TempDir::new("engine-ocr-run");
         let (mut s, page) = one_page(&t);
         s.settings.set("ocr_models", &models).expect("the models setting");
@@ -2095,10 +2095,10 @@ mod tests {
     /// reader boundary the OCR crate has for engines to plug into.
     struct Receipt;
 
-    impl notecraft_ocr::PictureReader for Receipt {
-        fn read_picture(&self, _path: &std::path::Path) -> Result<Vec<notecraft_ocr::Line>, notecraft_ocr::OcrError> {
-            let corner = notecraft_ocr::Point { x: 0.0, y: 0.0 };
-            Ok(vec![notecraft_ocr::Line::new("Sourdough 6.00", [corner; 4], None)?, notecraft_ocr::Line::new("Flat white 4.50", [corner; 4], None)?])
+    impl notewaraq_ocr::PictureReader for Receipt {
+        fn read_picture(&self, _path: &std::path::Path) -> Result<Vec<notewaraq_ocr::Line>, notewaraq_ocr::OcrError> {
+            let corner = notewaraq_ocr::Point { x: 0.0, y: 0.0 };
+            Ok(vec![notewaraq_ocr::Line::new("Sourdough 6.00", [corner; 4], None)?, notewaraq_ocr::Line::new("Flat white 4.50", [corner; 4], None)?])
         }
     }
 
@@ -2110,7 +2110,7 @@ mod tests {
         let err = s.run("ocr.text", &p(&[("path", &page), ("picture", "receipt.png")])).expect_err("never read, no models");
         assert!(format!("{err:?}").contains("ocr_models"), "the message says how to set it up: {err:?}");
         let picture = std::path::Path::new(&page).join("assets").join("receipt.png");
-        notecraft_ocr::refresh_companion(&Receipt, &picture).expect("read when the page was opened");
+        notewaraq_ocr::refresh_companion(&Receipt, &picture).expect("read when the page was opened");
         let text = text_of(s.run("ocr.text", &p(&[("path", &page), ("picture", "assets/receipt.png")])).expect("the text"));
         assert_eq!(text, "Sourdough 6.00\nFlat white 4.50");
         assert_eq!(std::fs::read(&picture).expect("the picture"), b"not really a picture", "the picture is not changed");
@@ -2119,13 +2119,13 @@ mod tests {
     }
 
     /// Writes a page's ink file with one stroke drawn with `tool` across (100, 50) to (180, 50).
-    fn write_ink(page: &str, tool: notecraft_ink::Tool) -> std::path::PathBuf {
-        let mut drawing = notecraft_ink::Drawing::new(600.0, 800.0);
-        let mut stroke = notecraft_ink::Stroke::new(tool, notecraft_ink::Rgb::BLACK, 3.0);
-        stroke.dabs = vec![notecraft_ink::Dab::new(100.0, 50.0, 1.0), notecraft_ink::Dab::new(180.0, 50.0, 1.0)];
+    fn write_ink(page: &str, tool: notewaraq_ink::Tool) -> std::path::PathBuf {
+        let mut drawing = notewaraq_ink::Drawing::new(600.0, 800.0);
+        let mut stroke = notewaraq_ink::Stroke::new(tool, notewaraq_ink::Rgb::BLACK, 3.0);
+        stroke.dabs = vec![notewaraq_ink::Dab::new(100.0, 50.0, 1.0), notewaraq_ink::Dab::new(180.0, 50.0, 1.0)];
         drawing.strokes.push(stroke);
         let file = std::path::Path::new(page).join("ink.svg");
-        std::fs::write(&file, notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("the ink file");
+        std::fs::write(&file, notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("the ink file");
         file
     }
 
@@ -2138,12 +2138,12 @@ mod tests {
         let models = t.path().join("models");
         std::fs::create_dir_all(&models).expect("the models folder");
         s.settings.set("ocr_models", &models.to_string_lossy()).expect("the models setting");
-        let ink = write_ink(&page, notecraft_ink::Tool::Highlighter);
+        let ink = write_ink(&page, notewaraq_ink::Tool::Highlighter);
         let first = text_of(s.run("ocr.refresh", &p(&[("path", &page)])).expect("first read"));
         assert_eq!(first, "1 read, 0 unchanged");
         let companion = ink_companion(std::path::Path::new(&page), "ink.svg");
-        let hash = notecraft_ocr::fingerprint(&std::fs::read(&ink).expect("the ink"));
-        let saved = notecraft_ocr::saved_at(&companion, &hash).expect("the reading is kept with the ink's fingerprint");
+        let hash = notewaraq_ocr::fingerprint(&std::fs::read(&ink).expect("the ink"));
+        let saved = notewaraq_ocr::saved_at(&companion, &hash).expect("the reading is kept with the ink's fingerprint");
         assert_eq!(saved.text, "");
         assert!(saved.lines.is_empty());
         let second = text_of(s.run("ocr.refresh", &p(&[("path", &page)])).expect("second read"));
@@ -2158,7 +2158,7 @@ mod tests {
         let models = t.path().join("models");
         std::fs::create_dir_all(&models).expect("the models folder");
         s.settings.set("ocr_models", &models.to_string_lossy()).expect("the models setting");
-        write_ink(&page, notecraft_ink::Tool::Pen);
+        write_ink(&page, notewaraq_ink::Tool::Pen);
         let err = s.run("ocr.refresh", &p(&[("path", &page)])).expect_err("the models folder is empty");
         assert!(!format!("{err:?}").is_empty());
         assert!(!ink_companion(std::path::Path::new(&page), "ink.svg").exists(), "no reading is kept for writing that was not read");
@@ -2375,7 +2375,7 @@ mod tests {
             }
             other => panic!("{other:?}"),
         }
-        let info = notecraft_store::tree::read_node(&page).expect("node info");
+        let info = notewaraq_store::tree::read_node(&page).expect("node info");
         assert_eq!(info.title, "Untitled page", "the tree shows the same fallback");
         assert_eq!(info.order, 40, "an untitled page still takes the order it was asked for");
         let text = std::fs::read_to_string(page.join("index.md")).expect("page file");
@@ -2729,7 +2729,7 @@ mod tests {
         let body = "<p><a href=\"assets/Talk.wav\">Talk.wav</a></p><p>[00:02:03.400 - 00:02:07.000] Ship the importer next</p>";
         s.run("page.save", &p(&[("path", &page.to_string_lossy()), ("body", body)])).expect("save");
         assert!(s.run("search.spoken", &p(&[("q", "importer")])).is_err(), "off until it is turned on");
-        settings.set(notecraft_store::spoken::SETTING, "true").expect("setting");
+        settings.set(notewaraq_store::spoken::SETTING, "true").expect("setting");
         let Output::Spoken(found) = s.run("search.spoken", &p(&[("q", "importer")])).expect("search") else { panic!("spoken") };
         assert_eq!(found.clips.len(), 1);
         assert_eq!((found.clips[0].recording.as_str(), found.clips[0].start_ms), ("assets/Talk.wav", 123_400));

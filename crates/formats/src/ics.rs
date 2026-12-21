@@ -449,7 +449,7 @@ pub struct Todo {
     pub uid: String,
     pub summary: String,
     pub description: String,
-    /// Where the task came from: the note's own `notecraft:` link.
+    /// Where the task came from: the note's own `notewaraq:` link.
     pub url: String,
     /// The day it is due, as days since 1970, or `None` for no date.
     pub due: Option<i64>,
@@ -700,10 +700,10 @@ mod todo_tests {
 
     fn todo() -> Todo {
         Todo {
-            uid: "abc@notecraft".into(),
+            uid: "abc@notewaraq".into(),
             summary: "Send the budget, v2; check totals".into(),
             description: "Line one\nLine two with a back\\slash".into(),
-            url: "notecraft:/Work/Plans/Budget?id=0123".into(),
+            url: "notewaraq:/Work/Plans/Budget?id=0123".into(),
             due: parse_date("2026-12-04"),
             stamp: 1_796_066_703,
         }

@@ -89,7 +89,7 @@ pub struct Release {
     pub assets: Vec<Asset>,
 }
 
-/// Where the newest release is read from. GitHub today; the shared `craft-update` crate can take
+/// Where the newest release is read from. GitHub today; the shared `waraq-update` crate can take
 /// its place later without the File screen changing (ADR 0002).
 pub trait ReleaseSource {
     fn latest(&self) -> Result<Release, String>;
@@ -222,7 +222,7 @@ fn starts_with_ignore_case(path: &Path, prefix: &Path) -> bool {
     path.starts_with(&format!("{prefix}\\"))
 }
 
-/// The `.app` folder an executable sits in: `/Applications/NoteWaraq.app/Contents/MacOS/notecraft`
+/// The `.app` folder an executable sits in: `/Applications/NoteWaraq.app/Contents/MacOS/notewaraq`
 /// gives `/Applications/NoteWaraq.app`.
 pub fn bundle_of(exe: &Path) -> Option<PathBuf> {
     exe.ancestors().find(|p| p.extension().is_some_and(|e| e == "app")).map(Path::to_path_buf)
@@ -306,7 +306,7 @@ pub fn download_root(os: &str, temp: &Path, xdg_cache: Option<PathBuf>, home: Op
             .unwrap_or_else(|| temp.to_path_buf()),
         _ => temp.to_path_buf(),
     };
-    base.join("notecraft-update")
+    base.join("notewaraq-update")
 }
 
 /// A path written into a POSIX shell script, quoted so spaces and quotes stay part of it.
@@ -409,7 +409,7 @@ mod net {
             return;
         }
         set(&status, &ctx, Status::Checking);
-        let spawned = std::thread::Builder::new().name("notecraft-update".into()).spawn({
+        let spawned = std::thread::Builder::new().name("notewaraq-update".into()).spawn({
             let (ctx, status) = (ctx.clone(), status.clone());
             move || {
                 let end = run(&ctx, &status).unwrap_or_else(|e| {
@@ -642,8 +642,8 @@ mod tests {
 
     /// GitHub's answer for v0.0.8, cut down to the fields used. Real data, not made up.
     const RELEASE: &str = include_str!("../tests/fixtures/release-latest.json");
-    const SUMS: &str = "3db9d6248d84d08a57e76052944215c1c01c66a1bc47f4b5ec327ddbb8c6b825  notecraft-0.0.8-windows-x64.msi\n\
-                        a2c7d71e9b452c172ca6db899368118619bfead70f95b502dccc7785272f9a2c  notecraft-0.0.8-windows-x64-portable.zip\n";
+    const SUMS: &str = "3db9d6248d84d08a57e76052944215c1c01c66a1bc47f4b5ec327ddbb8c6b825  notewaraq-0.0.8-windows-x64.msi\n\
+                        a2c7d71e9b452c172ca6db899368118619bfead70f95b502dccc7785272f9a2c  notewaraq-0.0.8-windows-x64-portable.zip\n";
 
     fn release() -> Release {
         parse_release(&serde_json::from_str(RELEASE).expect("fixture parses")).expect("a release")
@@ -666,9 +666,9 @@ mod tests {
     }
 
     #[test]
-    fn only_notecraft_release_files_are_downloaded() {
+    fn only_notewaraq_release_files_are_downloaded() {
         assert!(is_release_download("https://github.com/waraq-apps/notewaraq/releases/download/v0.0.8/SHA256SUMS.txt"));
-        assert!(!is_release_download("https://github.com/someone-else/notecraft/releases/download/v0.0.8/x.msi"));
+        assert!(!is_release_download("https://github.com/someone-else/notewaraq/releases/download/v0.0.8/x.msi"));
         assert!(!is_release_download("https://example.com/waraq-apps/notewaraq/releases/download/v1/x.msi"));
         assert!(!is_release_download("http://github.com/waraq-apps/notewaraq/releases/download/v1/x.msi"));
         assert!(!is_release_download("https://github.com/waraq-apps/notewaraq/releases/download/../../x"));
@@ -683,20 +683,20 @@ mod tests {
 
     #[test]
     fn downloads_go_to_a_folder_of_this_users_own() {
-        let dir = notecraft_store::testing::TempDir::new("update-download-root");
+        let dir = notewaraq_store::testing::TempDir::new("update-download-root");
         // Path::is_absolute uses the host's rules, even when testing the Linux policy.
         let root = dir.path().canonicalize().expect("absolute test folder");
         let temp = root.join("temp");
         let home = root.join("home");
         let cache = home.join(".c");
-        assert_eq!(download_root("linux", &temp, Some(cache.clone()), Some(home.clone())), cache.join("notecraft-update"));
-        assert_eq!(download_root("linux", &temp, None, Some(home.clone())), home.join(".cache").join("notecraft-update"));
-        assert_eq!(download_root("linux", &temp, Some("relative".into()), Some(home.clone())), home.join(".cache").join("notecraft-update"));
-        assert_eq!(download_root("linux", &temp, Some("relative".into()), None), temp.join("notecraft-update"));
-        assert_eq!(download_root("linux", &temp, None, Some("relative".into())), temp.join("notecraft-update"));
-        assert_eq!(download_root("linux", &temp, None, None), temp.join("notecraft-update"));
+        assert_eq!(download_root("linux", &temp, Some(cache.clone()), Some(home.clone())), cache.join("notewaraq-update"));
+        assert_eq!(download_root("linux", &temp, None, Some(home.clone())), home.join(".cache").join("notewaraq-update"));
+        assert_eq!(download_root("linux", &temp, Some("relative".into()), Some(home.clone())), home.join(".cache").join("notewaraq-update"));
+        assert_eq!(download_root("linux", &temp, Some("relative".into()), None), temp.join("notewaraq-update"));
+        assert_eq!(download_root("linux", &temp, None, Some("relative".into())), temp.join("notewaraq-update"));
+        assert_eq!(download_root("linux", &temp, None, None), temp.join("notewaraq-update"));
         for os in ["windows", "macos"] {
-            assert_eq!(download_root(os, &temp, Some(cache.clone()), Some(home.clone())), temp.join("notecraft-update"));
+            assert_eq!(download_root(os, &temp, Some(cache.clone()), Some(home.clone())), temp.join("notewaraq-update"));
         }
     }
 
@@ -714,11 +714,11 @@ mod tests {
     fn each_install_gets_its_own_file() {
         let r = release();
         let name = |i: Install, arch: &str| asset_for(i, arch, &r).map(|a| a.name.clone());
-        assert_eq!(name(Install::WindowsMsi, "x86_64").as_deref(), Some("notecraft-0.0.8-windows-x64.msi"));
-        assert_eq!(name(Install::WindowsPortable, "x86_64").as_deref(), Some("notecraft-0.0.8-windows-x64-portable.zip"));
-        assert_eq!(name(Install::LinuxAppImage, "x86_64").as_deref(), Some("notecraft-0.0.8-linux-x86_64.AppImage"));
-        assert_eq!(name(Install::LinuxDeb, "x86_64").as_deref(), Some("notecraft-0.0.8-linux-x86_64.deb"));
-        assert_eq!(name(Install::LinuxRpm, "x86_64").as_deref(), Some("notecraft-0.0.8-linux-x86_64.rpm"));
+        assert_eq!(name(Install::WindowsMsi, "x86_64").as_deref(), Some("notewaraq-0.0.8-windows-x64.msi"));
+        assert_eq!(name(Install::WindowsPortable, "x86_64").as_deref(), Some("notewaraq-0.0.8-windows-x64-portable.zip"));
+        assert_eq!(name(Install::LinuxAppImage, "x86_64").as_deref(), Some("notewaraq-0.0.8-linux-x86_64.AppImage"));
+        assert_eq!(name(Install::LinuxDeb, "x86_64").as_deref(), Some("notewaraq-0.0.8-linux-x86_64.deb"));
+        assert_eq!(name(Install::LinuxRpm, "x86_64").as_deref(), Some("notewaraq-0.0.8-linux-x86_64.rpm"));
         // v0.0.8 had no ARM Linux or macOS files: those installs are sent to the releases page.
         assert_eq!(name(Install::LinuxAppImage, "aarch64"), None);
         assert_eq!(name(Install::MacApp, "aarch64"), None);
@@ -727,12 +727,12 @@ mod tests {
     }
 
     #[test]
-    fn the_install_kind_follows_where_notecraft_runs_from() {
+    fn the_install_kind_follows_where_notewaraq_runs_from() {
         let windows = |exe: &str| Machine { os: "windows", exe: exe.into(), program_files: vec![r"C:\Program Files".into()], ..Machine::default() };
-        assert_eq!(Install::of(&windows(r"C:\Program Files\NoteWaraq\notecraft.exe")), Install::WindowsMsi);
-        assert_eq!(Install::of(&windows(r"c:\program files\NoteWaraq\notecraft.exe")), Install::WindowsMsi);
-        assert_eq!(Install::of(&windows(r"C:\Program Files Extra\notecraft.exe")), Install::WindowsPortable);
-        assert_eq!(Install::of(&windows(r"D:\Tools\notecraft\notecraft.exe")), Install::WindowsPortable);
+        assert_eq!(Install::of(&windows(r"C:\Program Files\NoteWaraq\notewaraq.exe")), Install::WindowsMsi);
+        assert_eq!(Install::of(&windows(r"c:\program files\NoteWaraq\notewaraq.exe")), Install::WindowsMsi);
+        assert_eq!(Install::of(&windows(r"C:\Program Files Extra\notewaraq.exe")), Install::WindowsPortable);
+        assert_eq!(Install::of(&windows(r"D:\Tools\notewaraq\notewaraq.exe")), Install::WindowsPortable);
         let linux = |exe: &str, appimage: Option<&str>, debian: bool, redhat: bool| Machine {
             os: "linux",
             exe: exe.into(),
@@ -741,23 +741,23 @@ mod tests {
             redhat,
             ..Machine::default()
         };
-        assert_eq!(Install::of(&linux("/tmp/.mount_x/usr/bin/notecraft", Some("/home/a/NoteWaraq.AppImage"), true, false)), Install::LinuxAppImage);
-        assert_eq!(Install::of(&linux("/usr/bin/notecraft", None, true, false)), Install::LinuxDeb);
-        assert_eq!(Install::of(&linux("/usr/bin/notecraft", None, false, true)), Install::LinuxRpm);
-        assert_eq!(Install::of(&linux("/home/a/notecraft/notecraft", None, true, false)), Install::Other);
-        let mac = Machine { os: "macos", exe: "/Applications/NoteWaraq.app/Contents/MacOS/notecraft".into(), ..Machine::default() };
+        assert_eq!(Install::of(&linux("/tmp/.mount_x/usr/bin/notewaraq", Some("/home/a/NoteWaraq.AppImage"), true, false)), Install::LinuxAppImage);
+        assert_eq!(Install::of(&linux("/usr/bin/notewaraq", None, true, false)), Install::LinuxDeb);
+        assert_eq!(Install::of(&linux("/usr/bin/notewaraq", None, false, true)), Install::LinuxRpm);
+        assert_eq!(Install::of(&linux("/home/a/notewaraq/notewaraq", None, true, false)), Install::Other);
+        let mac = Machine { os: "macos", exe: "/Applications/NoteWaraq.app/Contents/MacOS/notewaraq".into(), ..Machine::default() };
         assert_eq!(Install::of(&mac), Install::MacApp);
         assert_eq!(bundle_of(&mac.exe), Some(PathBuf::from("/Applications/NoteWaraq.app")));
-        assert_eq!(Install::of(&Machine { os: "macos", exe: "/Users/a/target/release/notecraft".into(), ..Machine::default() }), Install::Other);
+        assert_eq!(Install::of(&Machine { os: "macos", exe: "/Users/a/target/release/notewaraq".into(), ..Machine::default() }), Install::Other);
     }
 
     #[test]
     fn the_checksum_list_gives_each_files_digest() {
         assert_eq!(
-            sha256_from_sums(SUMS, "notecraft-0.0.8-windows-x64.msi").as_deref(),
+            sha256_from_sums(SUMS, "notewaraq-0.0.8-windows-x64.msi").as_deref(),
             Some("3db9d6248d84d08a57e76052944215c1c01c66a1bc47f4b5ec327ddbb8c6b825")
         );
-        assert_eq!(sha256_from_sums(SUMS, "notecraft-0.0.8-windows-x64"), None);
+        assert_eq!(sha256_from_sums(SUMS, "notewaraq-0.0.8-windows-x64"), None);
         assert_eq!(sha256_from_sums("abc *f.zip\n", "f.zip"), None, "not a digest");
         let starred = "A2C7D71E9B452C172CA6DB899368118619BFEAD70F95B502DCCC7785272F9A2C *f.zip";
         assert_eq!(sha256_from_sums(starred, "f.zip").as_deref(), Some("a2c7d71e9b452c172ca6db899368118619bfead70f95b502dccc7785272f9a2c"));
@@ -765,7 +765,7 @@ mod tests {
 
     #[test]
     fn a_files_digest_is_its_sha256() {
-        let dir = notecraft_store::testing::TempDir::new("update-sha256");
+        let dir = notewaraq_store::testing::TempDir::new("update-sha256");
         let file = dir.path().join("abc.txt");
         std::fs::write(&file, b"abc").expect("write");
         assert_eq!(sha256_file(&file).expect("hash"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
@@ -774,14 +774,14 @@ mod tests {
     #[test]
     fn a_zip_unpacks_inside_its_folder_only() {
         use std::io::Write;
-        let dir = notecraft_store::testing::TempDir::new("update-unzip");
+        let dir = notewaraq_store::testing::TempDir::new("update-unzip");
         let zip_path = dir.path().join("portable.zip");
         {
             let mut w = zip::ZipWriter::new(std::fs::File::create(&zip_path).expect("zip"));
             let opts = zip::write::SimpleFileOptions::default();
-            w.start_file("notecraft-1.0.0-windows-x64-portable/notecraft.exe", opts).expect("entry");
+            w.start_file("notewaraq-1.0.0-windows-x64-portable/notewaraq.exe", opts).expect("entry");
             w.write_all(b"new exe").expect("write");
-            w.start_file("notecraft-1.0.0-windows-x64-portable/demo/a.txt", opts).expect("entry");
+            w.start_file("notewaraq-1.0.0-windows-x64-portable/demo/a.txt", opts).expect("entry");
             w.write_all(b"a").expect("write");
             w.start_file("../escaped.txt", opts).expect("entry");
             w.write_all(b"no").expect("write");
@@ -790,8 +790,8 @@ mod tests {
         let out = dir.path().join("out");
         unzip(&zip_path, &out).expect("unzip");
         let root = unpacked_root(&out);
-        assert_eq!(root, out.join("notecraft-1.0.0-windows-x64-portable"));
-        assert_eq!(std::fs::read(root.join("notecraft.exe")).expect("exe"), b"new exe");
+        assert_eq!(root, out.join("notewaraq-1.0.0-windows-x64-portable"));
+        assert_eq!(std::fs::read(root.join("notewaraq.exe")).expect("exe"), b"new exe");
         assert!(root.join("demo/a.txt").is_file());
         assert!(!dir.path().join("escaped.txt").exists(), "an entry naming a parent folder is skipped");
     }
@@ -800,11 +800,11 @@ mod tests {
     fn paths_in_scripts_keep_spaces_quotes_and_percent_signs() {
         assert_eq!(sh_quote(Path::new("/home/a b/it's.AppImage")), r"'/home/a b/it'\''s.AppImage'");
         assert_eq!(cmd_quote(Path::new(r"C:\Users\100% me\x.msi")), r#""C:\Users\100%% me\x.msi""#);
-        let msi = msi_script(42, Path::new(r"C:\T\n.msi"), Path::new(r"C:\Program Files\NoteWaraq\notecraft.exe"));
+        let msi = msi_script(42, Path::new(r"C:\T\n.msi"), Path::new(r"C:\Program Files\NoteWaraq\notewaraq.exe"));
         assert!(msi.contains("PID eq 42"), "{msi}");
         assert!(msi.contains(r#"msiexec /i "C:\T\n.msi" /passive /norestart"#), "{msi}");
-        assert!(msi.ends_with("start \"\" \"C:\\Program Files\\NoteWaraq\\notecraft.exe\"\r\n"), "{msi}");
-        let portable = portable_script(7, Path::new(r"C:\T\u\p"), Path::new(r"D:\nc"), Path::new(r"D:\nc\notecraft.exe"));
+        assert!(msi.ends_with("start \"\" \"C:\\Program Files\\NoteWaraq\\notewaraq.exe\"\r\n"), "{msi}");
+        let portable = portable_script(7, Path::new(r"C:\T\u\p"), Path::new(r"D:\nc"), Path::new(r"D:\nc\notewaraq.exe"));
         assert!(portable.contains(r#"robocopy "C:\T\u\p" "D:\nc" /E"#), "{portable}");
         let mac = mac_script(9, Path::new("/tmp/N.dmg"), Path::new("/Applications/NoteWaraq.app"));
         assert!(mac.contains("kill -0 9"), "{mac}");
@@ -816,7 +816,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn the_appimage_script_waits_then_swaps_and_starts_the_new_file() {
-        let dir = notecraft_store::testing::TempDir::new("update-appimage");
+        let dir = notewaraq_store::testing::TempDir::new("update-appimage");
         let target = dir.path().join("NoteWaraq one.AppImage");
         let marker = dir.path().join("started");
         std::fs::write(&target, "old").expect("old");

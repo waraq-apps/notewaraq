@@ -1,6 +1,6 @@
 ---
 name: nc-uiux-dialogs
-description: Create and review NoteCraft themed modal dialogs, confirmations, progress dialogs, privacy prompts, and error surfaces.
+description: Create and review NoteWaraq themed modal dialogs, confirmations, progress dialogs, privacy prompts, and error surfaces.
 license: MIT
 metadata:
   version: "0.0.20261024"
@@ -11,7 +11,7 @@ metadata:
 
 ## Job to be done
 
-Design and verify NoteCraft modal dialogs with themed surfaces, explicit focus paths, safe actions, and documented dismissal.
+Design and verify NoteWaraq modal dialogs with themed surfaces, explicit focus paths, safe actions, and documented dismissal.
 
 Use this skill for any modal, confirmation, progress, privacy, warning, or error dialog.
 

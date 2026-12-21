@@ -11,16 +11,16 @@ the ribbon makes the drawing workflow feel unlike OneNote or hides the differenc
 working tool and a planned tool.
 
 The target is the OneNote-like layout shown in the issue screenshots: compact, grouped, and
-visually calm, with the drawing tools as the focal point. NoteCraft should become familiar to
+visually calm, with the drawing tools as the focal point. NoteWaraq should become familiar to
 someone who already knows OneNote without copying proprietary assets or source code.
 
-## Current NoteCraft state
+## Current NoteWaraq state
 
 The current implementation is in `crates/ui-egui/src/ribbon.rs` (`draw_tab`). It already has
 the right broad grouping:
 
 - **Undo:** Undo stroke and a planned Redo stroke.
-- **Selection:** Select, Lasso Select, and NoteCraft's Type mode.
+- **Selection:** Select, Lasso Select, and NoteWaraq's Type mode.
 - **Drawing Tools:** eraser, the configurable pen rack, Add, and sensitivity.
 - **Input Mode:** a planned Panning Hand.
 - **Stencils:** a planned Ruler.
@@ -77,7 +77,7 @@ explain its unavailable state, or be removed until the underlying command exists
 
 The supplied OneNote screenshot is the visual reference for this work. Do not commit copied
 Microsoft artwork, proprietary icons, or screenshots unless their provenance and redistribution
-rights are recorded. Prefer NoteCraft's code-drawn icons and theme tokens, plus links to public
+rights are recorded. Prefer NoteWaraq's code-drawn icons and theme tokens, plus links to public
 Microsoft documentation. If a local comparison image is added later, record its source in
 `ATTRIBUTION.md` and keep it in this skill's `references/` folder.
 

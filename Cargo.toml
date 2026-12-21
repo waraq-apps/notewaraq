@@ -1,8 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "apps/*", "tools/ocr-lab", "android", "xtask", "docs/demo/scripts"]
-default-members = ["crates/*", "apps/notecraft", "apps/notecraft-cli", "apps/notecraft-setup", "xtask"]
-# Patched dependencies, not ours: kept out so their own tests run from their folders (NOTECRAFT.md in each).
+default-members = ["crates/*", "apps/notewaraq", "apps/notewaraq-cli", "apps/notewaraq-setup", "xtask"]
+# Patched dependencies, not ours: kept out so their own tests run from their folders (NOTEWARAQ.md in each).
 exclude = ["vendor/winit", "vendor/accesskit_winit", "vendor/eframe"]
 
 [workspace.package]
@@ -10,7 +10,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/AlienTechSoftware/notecraft"
+repository = "https://github.com/waraq-apps/notewaraq"
 publish = false
 
 [workspace.dependencies]
@@ -19,27 +19,27 @@ waraq-licence = { git = "https://github.com/waraq-apps/waraq-licence", tag = "v1
 # The shared Waraq icon set (public repository, no dependencies of its own).
 # The shared look (tokens: colours, radii, sizes). The same revision the licence screens use.
 waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "d4955fb27703b362435a21f391d104008275d7fb" }
-waraq-icons = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.0" }
-craft-voice-core = { path = "crates/voice-core" }
-craft-voice-runtime = { path = "crates/voice-runtime" }
-notecraft-model = { path = "crates/model" }
-notecraft-math = { path = "crates/math" }
-notecraft-diagram = { path = "crates/diagram" }
-notecraft-ink = { path = "crates/ink" }
-notecraft-formats = { path = "crates/formats" }
-notecraft-search = { path = "crates/search" }
-notecraft-ocr = { path = "crates/ocr" }
-notecraft-text = { path = "crates/text" }
-notecraft-proofing = { path = "crates/proofing" }
-notecraft-onenote = { path = "crates/onenote" }
-notecraft-import = { path = "crates/import" }
-notecraft-store = { path = "crates/store" }
-notecraft-engine = { path = "crates/engine" }
-notecraft-mcp = { path = "crates/mcp" }
-notecraft-ui-egui = { path = "crates/ui-egui" }
-craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "92d392cff132eaf53e13afff77f38b5c11b73aa0" }
+waraq-icons = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+waraq-voice-core = { path = "crates/voice-core" }
+waraq-voice-runtime = { path = "crates/voice-runtime" }
+notewaraq-model = { path = "crates/model" }
+notewaraq-math = { path = "crates/math" }
+notewaraq-diagram = { path = "crates/diagram" }
+notewaraq-ink = { path = "crates/ink" }
+notewaraq-formats = { path = "crates/formats" }
+notewaraq-search = { path = "crates/search" }
+notewaraq-ocr = { path = "crates/ocr" }
+notewaraq-text = { path = "crates/text" }
+notewaraq-proofing = { path = "crates/proofing" }
+notewaraq-onenote = { path = "crates/onenote" }
+notewaraq-import = { path = "crates/import" }
+notewaraq-store = { path = "crates/store" }
+notewaraq-engine = { path = "crates/engine" }
+notewaraq-mcp = { path = "crates/mcp" }
+notewaraq-ui-egui = { path = "crates/ui-egui" }
+waraq-i18n = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
 
-# Versions match the sibling Craft apps (storytold/wordcraft).
+# Versions match the sibling Waraq apps (storytold/wordwaraq).
 eframe = "0.37"
 egui = { version = "0.37", features = ["default_fonts"] }
 # Colour emoji (COLR fonts) are drawn only when epaint has its colour-font rendering on; without it the
@@ -65,7 +65,7 @@ rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "t
 # The system clipboard: HTML plus its plain-text alternative, pictures and files. Keep
 # Wayland data-control enabled so rich clipboard writes reach native Wayland applications.
 arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
-# The log facade. The app routes it into its log file (apps/notecraft/src/applog.rs).
+# The log facade. The app routes it into its log file (apps/notewaraq/src/applog.rs).
 log = "0.4"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 ocrs = { version = "0.14", default-features = false, features = ["rten", "onnx"] }
@@ -77,20 +77,20 @@ cab = "0.6"
 onenote_parser = "=2.1.0"
 typed-path = "0.12.3"
 # JPEG XL pictures (issue #29): a pure Rust decoder. It plugs into `image` through image's decoding
-# hooks, so egui_extras' loader draws a .jxl like any other picture. Decoding only; NoteCraft never
+# hooks, so egui_extras' loader draws a .jxl like any other picture. Decoding only; NoteWaraq never
 # writes JPEG XL.
 jxl-oxide = { version = "0.12", default-features = false, features = ["image"] }
 hayro = { version = "=0.5.0", default-features = false, features = ["embed-fonts"] }
 # A drop-in SystemTime/Instant: std's own panics with "time not implemented on this
 # platform" on wasm32-unknown-unknown, which has no clock. This is std's types everywhere
-# else and Date.now() there, with no wasm-bindgen glue needed in notecraft-model itself.
+# else and Date.now() there, with no wasm-bindgen glue needed in notewaraq-model itself.
 web-time = "1.1"
 # The user's UTC offset, read once when the desktop app starts, so timestamps are shown on
 # the user's clock. Already in the tree through zip; only the app names it.
 time = { version = "0.3", default-features = false, features = ["std", "local-offset"] }
 
 # Mermaid 0.3.1 uses std::time::Instant in its layout metrics on the ordinary render path.
-# Those metrics are discarded by NoteCraft, but Instant::now() panics on wasm32-unknown-unknown.
+# Those metrics are discarded by NoteWaraq, but Instant::now() panics on wasm32-unknown-unknown.
 # Keep the upstream crate local until its WASM-safe timer fix is released.
 [patch.crates-io]
 mermaid-rs-renderer = { path = "vendor/mermaid-rs-renderer" }
@@ -108,8 +108,8 @@ egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6efc317490
 egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
 eframe = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
 winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
-# accesskit_winit 0.34.2 finds TalkBack's view only under GameActivity; NoteCraft's NativeActivity
-# names its own (#673). See its NOTECRAFT.md.
+# accesskit_winit 0.34.2 finds TalkBack's view only under GameActivity; NoteWaraq's NativeActivity
+# names its own (#673). See its NOTEWARAQ.md.
 accesskit_winit = { path = "vendor/accesskit_winit" }
 
 [workspace.lints.rust]

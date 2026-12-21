@@ -4,7 +4,7 @@ Research date: 2026-10-31
 
 ## Executive summary
 
-The ArtCraft applications do not appear to use one external, cross-platform
+The ArtWaraq applications do not appear to use one external, cross-platform
 desktop automation product such as Appium, pywinauto, dogtail, SikuliX, or
 Robot Framework for their ordinary UI tests.
 
@@ -22,13 +22,13 @@ Rust/egui applications:
 6. Add a smaller external smoke-test layer later, if needed, using Windows UI
    Automation and Linux AT-SPI against the compiled application.
 
-For NoteCraft, the first implementation should therefore follow the existing
-ArtCraft pattern rather than start with pywinauto or dogtail. External
+For NoteWaraq, the first implementation should therefore follow the existing
+ArtWaraq pattern rather than start with pywinauto or dogtail. External
 platform drivers remain useful for release smoke tests and for proving that
 the packaged binary is accessible to real desktop tools, but they should not
 replace the fast, deterministic in-process suite.
 
-## NoteCraft test-first rule
+## NoteWaraq test-first rule
 
 Starting with version 0.0.7, new UI behavior and user-facing behavior follow a
 test-driven workflow:
@@ -52,21 +52,21 @@ regression test.
 The original question was whether there is a well-maintained open-source
 cross-platform tool for simulating users and manipulating desktop UI, with
 Windows and Linux as the initial targets. The follow-up question was whether
-the other ArtCraft applications already use one of the proposed tools.
+the other ArtWaraq applications already use one of the proposed tools.
 
 The answer has two parts:
 
 - For arbitrary applications from outside the process, Windows and Linux
   have different native accessibility systems. A universal tool is less
   mature than the web ecosystem.
-- For the ArtCraft Rust/egui applications, the existing codebase already has
+- For the ArtWaraq Rust/egui applications, the existing codebase already has
   a better application-specific foundation: `egui_kittest` plus AccessKit.
 
 ## Evidence inspected
 
-### NoteCraft checkout
+### NoteWaraq checkout
 
-The NoteCraft checkout already contains the same core dependencies and test
+The NoteWaraq checkout already contains the same core dependencies and test
 patterns:
 
 - The workspace manifest lists `egui_kittest = "0.36"` with `wgpu` and
@@ -87,13 +87,13 @@ patterns:
 The current UI test file is explicit about the intended boundary: it drives
 the real window headlessly, asserts on behavior and pixels, and does not
 commit golden screenshots. This is the closest local precedent for a
-NoteCraft UI testing strategy.
+NoteWaraq UI testing strategy.
 
-### Craft Launcher checkout
+### Waraq Launcher checkout
 
-The ArtCraft Launcher has a concrete implementation in:
+The ArtWaraq Launcher has a concrete implementation in:
 
-- [`crates/ui-egui/tests/ui.rs`](../../../../craft-launcher/crates/ui-egui/tests/ui.rs)
+- [`crates/ui-egui/tests/ui.rs`](../../../../waraq-launcher/crates/ui-egui/tests/ui.rs)
 
 The test module imports:
 
@@ -140,34 +140,34 @@ The Storytold mirror contains the same pattern across many applications.
 The following manifests were found to use `egui_kittest`, commonly with
 `wgpu` and `snapshot` features:
 
-- `cadcraft/crates/ui-egui/Cargo.toml`
-- `deckcraft/crates/ui-egui/Cargo.toml`
-- `designcraft/crates/ui-egui/Cargo.toml`
-- `effectcraft/crates/ui-egui/Cargo.toml`
-- `filmcraft/crates/ui-egui/Cargo.toml`
-- `gridcraft/crates/ui-egui/Cargo.toml`
-- `lightcraft/crates/ui-egui/Cargo.toml`
-- `pdfcraft/crates/ui-egui/Cargo.toml`
-- `photocraft/crates/ui-egui/Cargo.toml`
-- `soundcraft/crates/ui-egui/Cargo.toml`
-- `vectorcraft/crates/ui-egui/Cargo.toml`
-- `wordcraft/crates/ui-egui/Cargo.toml`
-- `3p/mailcraft/crates/ui-egui/Cargo.toml`
-- `craft-ai-integrations/crates/ai-egui/Cargo.toml`
-- `craft-libs/crates/ui/Cargo.toml`
+- `cadwaraq/crates/ui-egui/Cargo.toml`
+- `deckwaraq/crates/ui-egui/Cargo.toml`
+- `designwaraq/crates/ui-egui/Cargo.toml`
+- `effectwaraq/crates/ui-egui/Cargo.toml`
+- `filmwaraq/crates/ui-egui/Cargo.toml`
+- `sheetswaraq/crates/ui-egui/Cargo.toml`
+- `lightwaraq/crates/ui-egui/Cargo.toml`
+- `pdfwaraq/crates/ui-egui/Cargo.toml`
+- `photowaraq/crates/ui-egui/Cargo.toml`
+- `soundwaraq/crates/ui-egui/Cargo.toml`
+- `vectorwaraq/crates/ui-egui/Cargo.toml`
+- `wordwaraq/crates/ui-egui/Cargo.toml`
+- `3p/mailwaraq/crates/ui-egui/Cargo.toml`
+- `waraq-ai-integrations/crates/ai-egui/Cargo.toml`
+- `waraq-libs/crates/ui/Cargo.toml`
 
 The desktop application manifests also commonly enable AccessKit through
 eframe. Examples include:
 
-- `cadcraft/apps/cadcraft/Cargo.toml`
-- `effectcraft/apps/effectcraft/Cargo.toml`
-- `filmcraft/apps/filmcraft/Cargo.toml`
-- `gridcraft/apps/gridcraft/Cargo.toml`
-- `pdfcraft/apps/pdfcraft/Cargo.toml`
-- `photocraft/apps/photocraft/Cargo.toml`
-- `soundcraft/apps/soundcraft/Cargo.toml`
-- `vectorcraft/apps/vectorcraft/Cargo.toml`
-- `wordcraft/apps/wordcraft/Cargo.toml`
+- `cadwaraq/apps/cadwaraq/Cargo.toml`
+- `effectwaraq/apps/effectwaraq/Cargo.toml`
+- `filmwaraq/apps/filmwaraq/Cargo.toml`
+- `sheetswaraq/apps/sheetswaraq/Cargo.toml`
+- `pdfwaraq/apps/pdfwaraq/Cargo.toml`
+- `photowaraq/apps/photowaraq/Cargo.toml`
+- `soundwaraq/apps/soundwaraq/Cargo.toml`
+- `vectorwaraq/apps/vectorwaraq/Cargo.toml`
+- `wordwaraq/apps/wordwaraq/Cargo.toml`
 
 A typical desktop feature set is:
 
@@ -188,10 +188,10 @@ The exact feature list differs by application, but the important facts are
 that AccessKit is enabled and Linux X11/Wayland support is considered at the
 application boundary.
 
-## What the shared Craft UI library contributes
+## What the shared Waraq UI library contributes
 
 The tagged reference,
-[`craft-libs/crates/ui/README.md`](../../../../storytold/craft-libs/crates/ui/README.md),
+[`waraq-libs/crates/ui/README.md`](../../../../storytold/waraq-libs/crates/ui/README.md),
 describes reusable egui components and their accessibility contracts.
 
 ### Accessible controls
@@ -238,7 +238,7 @@ stable `push_id` value. This matters for both accessibility and testing:
 
 The shared library has visual regression tests in:
 
-[`craft-libs/crates/ui/tests/visual_regression.rs`](../../../../storytold/craft-libs/crates/ui/tests/visual_regression.rs)
+[`waraq-libs/crates/ui/tests/visual_regression.rs`](../../../../storytold/waraq-libs/crates/ui/tests/visual_regression.rs)
 
 Those tests use `egui_kittest` and a wgpu test renderer. They compare
 independently painted references and rendered output, including geometry and
@@ -257,7 +257,7 @@ This is complementary to semantic interaction tests:
 
 ### `egui_kittest`
 
-Best first choice for NoteCraft's own egui UI.
+Best first choice for NoteWaraq's own egui UI.
 
 Strengths:
 
@@ -446,11 +446,11 @@ It is reasonable when:
 - one reporting system must coordinate web, mobile, and desktop tests;
 - the organization already standardizes on Robot Framework.
 
-It is not needed for the initial NoteCraft UI suite. Rust tests with
+It is not needed for the initial NoteWaraq UI suite. Rust tests with
 `egui_kittest` are closer to the code and provide stronger type and state
 integration.
 
-## Recommended NoteCraft test pyramid
+## Recommended NoteWaraq test pyramid
 
 ### Level 1: pure command and engine tests
 
@@ -469,7 +469,7 @@ Examples:
 
 ### Level 2: in-process semantic UI tests
 
-Use `egui_kittest::Harness` against the real `NoteCraftApp`.
+Use `egui_kittest::Harness` against the real `NoteWaraqApp`.
 
 Tests should prefer:
 
@@ -546,7 +546,7 @@ They should not duplicate every in-process scenario.
 
 ### Immediate
 
-1. Keep `egui_kittest` as the primary NoteCraft UI manipulation library.
+1. Keep `egui_kittest` as the primary NoteWaraq UI manipulation library.
 2. Keep the existing wgpu and snapshot features available for visual tests.
 3. Enable AccessKit in the native eframe application target.
 4. Add accessible names, roles, values, actions, selection, and stable IDs
@@ -556,7 +556,7 @@ They should not duplicate every in-process scenario.
 ### Next
 
 1. Create a small Windows smoke-test prototype with pywinauto and the
-   packaged NoteCraft executable.
+   packaged NoteWaraq executable.
 2. Create a Linux smoke-test prototype with AT-SPI in one pinned CI image.
 3. Test the same short user journey on both platforms.
 4. Record the exact OS, desktop, display-server, scaling, and runtime
@@ -573,7 +573,7 @@ They should not duplicate every in-process scenario.
 
 ## Decision
 
-The best starting stack for NoteCraft is:
+The best starting stack for NoteWaraq is:
 
 ```text
 Rust/egui in-process tests:    egui_kittest
@@ -584,7 +584,7 @@ Linux external smoke tests:   AT-SPI, likely dogtail or a direct client
 Visual fallback:               SikuliX only when semantic access is impossible
 ```
 
-This follows the tooling already used by the ArtCraft applications, keeps
+This follows the tooling already used by the ArtWaraq applications, keeps
 the fast and deterministic tests close to the Rust code, and still leaves a
 clear path to verify the final Windows and Linux binaries through their
 native accessibility systems.
@@ -596,8 +596,8 @@ native accessibility systems.
   test exists.
 - The sibling repository was treated as read-only.
 - The evidence strongly supports `egui_kittest`, AccessKit, and offscreen
-  rendering as the established ArtCraft pattern.
+  rendering as the established ArtWaraq pattern.
 - The external pywinauto and dogtail recommendation is a proposed
-  integration layer, not a claim that ArtCraft already uses those tools.
+  integration layer, not a claim that ArtWaraq already uses those tools.
 - Platform accessibility behavior should be validated on real Windows and
   Linux environments before being described as certified support.

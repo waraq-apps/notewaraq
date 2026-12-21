@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Decision record and cost analysis for evaluating onenote.rs alongside the existing NoteCraft importers.">
+  <meta name="description" content="Decision record and cost analysis for evaluating onenote.rs alongside the existing NoteWaraq importers.">
   <title>ADR 0.0.9: Evaluate onenote.rs as an import backend</title>
   <style>
     :root {
@@ -124,7 +124,7 @@
 </head>
 <body>
   <header class="hero">
-    <p class="eyebrow">NoteCraft / Release 0.0.9 / Architecture decision record</p>
+    <p class="eyebrow">NoteWaraq / Release 0.0.9 / Architecture decision record</p>
     <h1>Evaluate onenote.rs as the sole import backend</h1>
     <p>Evaluate a migration from the current import implementations to one Rust import path. Compare behavior before cutover, but ship only one production importer. This record authorizes evaluation only; it does not approve a production migration.</p>
     <div class="pills">
@@ -162,13 +162,13 @@
 
       <section id="context">
         <h2>Context</h2>
-        <p class="lede">The current UI routes imports through OfficeIMO. The CLI also exposes the in-repository <code>notecraft-onenote</code> parser and an OfficeIMO command. The target state is one shared production importer for the UI and CLI.</p>
+        <p class="lede">The current UI routes imports through OfficeIMO. The CLI also exposes the in-repository <code>notewaraq-onenote</code> parser and an OfficeIMO command. The target state is one shared production importer for the UI and CLI.</p>
         <ul>
-          <li><strong>In-repository parser:</strong> <code>import onenote</code> uses <code>notecraft-onenote</code> for a folder tree of <code>.one</code> sections.</li>
-          <li><strong><a href="https://github.com/EvotecIT/OfficeIMO">OfficeIMO project</a>:</strong> the UI and CLI can invoke its separately packaged bridge. The Windows packaging script stages its self-contained runtime beside NoteCraft.</li>
+          <li><strong>In-repository parser:</strong> <code>import onenote</code> uses <code>notewaraq-onenote</code> for a folder tree of <code>.one</code> sections.</li>
+          <li><strong><a href="https://github.com/EvotecIT/OfficeIMO">OfficeIMO project</a>:</strong> the UI and CLI can invoke its separately packaged bridge. The Windows packaging script stages its self-contained runtime beside NoteWaraq.</li>
           <li><strong><a href="https://github.com/msiemens/onenote.rs">onenote.rs project</a>:</strong> the local checkout exposes parsing for <code>.one</code> and <code>.onetoc2</code>; its <code>onepkg</code> Cargo feature enables <code>.onepkg</code> archive parsing.</li>
         </ul>
-        <p>The candidate's public model includes section color and content types for rich text, tables, images, embedded files, and ink. That model still needs to be mapped to NoteCraft's page, asset, color, and report behavior. API support alone is not proof of end-to-end fidelity.</p>
+        <p>The candidate's public model includes section color and content types for rich text, tables, images, embedded files, and ink. That model still needs to be mapped to NoteWaraq's page, asset, color, and report behavior. API support alone is not proof of end-to-end fidelity.</p>
         <div class="diagram" role="img" aria-label="Mermaid diagram showing evaluation of onenote.rs as a replacement for both current routes">
           <pre class="mermaid">flowchart LR
     subgraph E[Evaluation builds only]
@@ -232,11 +232,11 @@
               <tr>
                 <td>2. Consolidate on OfficeIMO</td>
                 <td>Already integrated into the UI and CLI bridge flow. Avoids adopting a new parser dependency and preserves its existing import behavior.</td>
-                <td>Keeps the separately packaged .NET runtime and its Windows payload. The CLI and other supported platforms would need one shared supported route. Its feature coverage still needs verification against NoteCraft requirements.</td>
+                <td>Keeps the separately packaged .NET runtime and its Windows payload. The CLI and other supported platforms would need one shared supported route. Its feature coverage still needs verification against NoteWaraq requirements.</td>
               </tr>
               <tr>
                 <td>3. Build and maintain our own parser <span class="tag con">Least favorable</span></td>
-                <td>Maximum control over behavior and roadmap. Can follow NoteCraft's clean-room process and avoid taking a third-party parser dependency.</td>
+                <td>Maximum control over behavior and roadmap. Can follow NoteWaraq's clean-room process and avoid taking a third-party parser dependency.</td>
                 <td>Largest engineering and long-term maintenance cost. We must implement and test more of the file formats ourselves, close current gaps such as notebook TOC/package parsing and content fidelity, and carry all compatibility fixes.</td>
               </tr>
             </tbody>
@@ -303,7 +303,7 @@
             <thead><tr><th>Work item</th><th>Planning range</th><th>Cost driver</th><th>Evidence to collect</th></tr></thead>
             <tbody>
               <tr><td>Dependency and license review</td><td>0.5-1 engineer day</td><td>MPL-2.0 distribution obligations, full dependency tree, notices, upstream policy.</td><td>Approved notice plan; dependency and license inventory.</td></tr>
-              <tr><td>Adapter and format mapping</td><td>1-3 engineer days</td><td>Translate parser model into NoteCraft pages, assets, hierarchy, colors, and reports.</td><td>Synthetic fixture parity report with explicit unsupported cases.</td></tr>
+              <tr><td>Adapter and format mapping</td><td>1-3 engineer days</td><td>Translate parser model into NoteWaraq pages, assets, hierarchy, colors, and reports.</td><td>Synthetic fixture parity report with explicit unsupported cases.</td></tr>
               <tr><td>Single-backend cutover and old-path removal</td><td>2-5 additional engineer days after the spike</td><td>Route UI/CLI through one importer, remove OfficeIMO packaging and the old parser integration, update notices, and verify one production path.</td><td>Full CI and release package checks; owner review.</td></tr>
               <tr><td>Focused evaluation spike</td><td>2-4 engineer days total</td><td>Dependency build, synthetic comparisons, sample corpus structure counts, and Windows package comparison.</td><td>Go/no-go memo; no production dual-backend support.</td></tr>
               <tr><td>Full single-backend migration</td><td>4-9 engineer days total after the spike</td><td>Adapter and cutover work, all tests, supported platform packages, documentation, and release checks.</td><td>Full CI and package checks; owner review.</td></tr>
@@ -344,16 +344,16 @@
           <table>
             <thead><tr><th>Layer</th><th>Coverage</th><th>Method and acceptance</th></tr></thead>
             <tbody>
-              <tr><td>Unit tests</td><td>Parser-to-NoteCraft mapping for page titles, timestamps, hierarchy, reading order, text marks, lists, tables, links, color, images, files, ink, and unsupported content. Error mapping for malformed, truncated, encrypted, missing, and oversized inputs.</td><td>Use the real parser and deterministic test data; no mocks for parser, filesystem, or platform behavior. Assert semantic output and explicit warnings.</td></tr>
-              <tr><td>Functional import tests</td><td>Folder discovery, `.one` sections, `.onetoc2` hierarchy and color association, optional `.onepkg` extraction, collisions, damaged neighboring sections, cancellation, and read-only source behavior.</td><td>Import into isolated temporary folders using the real import pipeline. Reload the result with NoteCraft storage and verify node tree, page content, assets, counts, and report. Run all existing importer tests.</td></tr>
-              <tr><td>Cross-parser comparison</td><td>Current in-repository parser, current OfficeIMO route, and candidate output on the same supported synthetic cases.</td><td>Compare normalized NoteCraft results. Differences must be explained and accepted by requirement; parser success alone is not parity. This comparison is development-only, not a shipped backend selector.</td></tr>
+              <tr><td>Unit tests</td><td>Parser-to-NoteWaraq mapping for page titles, timestamps, hierarchy, reading order, text marks, lists, tables, links, color, images, files, ink, and unsupported content. Error mapping for malformed, truncated, encrypted, missing, and oversized inputs.</td><td>Use the real parser and deterministic test data; no mocks for parser, filesystem, or platform behavior. Assert semantic output and explicit warnings.</td></tr>
+              <tr><td>Functional import tests</td><td>Folder discovery, `.one` sections, `.onetoc2` hierarchy and color association, optional `.onepkg` extraction, collisions, damaged neighboring sections, cancellation, and read-only source behavior.</td><td>Import into isolated temporary folders using the real import pipeline. Reload the result with NoteWaraq storage and verify node tree, page content, assets, counts, and report. Run all existing importer tests.</td></tr>
+              <tr><td>Cross-parser comparison</td><td>Current in-repository parser, current OfficeIMO route, and candidate output on the same supported synthetic cases.</td><td>Compare normalized NoteWaraq results. Differences must be explained and accepted by requirement; parser success alone is not parity. This comparison is development-only, not a shipped backend selector.</td></tr>
               <tr><td>Platform and release checks</td><td>Windows, macOS, and Linux paths, Unicode names, path limits, package contents, binary sizes, and startup/import behavior.</td><td>Run the repository quality gate and supported-target CI. Build comparable current and candidate-only release artifacts; retain the exact commands and byte counts.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>Comprehensive synthetic corpus</h3>
-        <p>Generate small deterministic files from Microsoft's published format specifications and NoteCraft's own test builders. Each case should have a stable identifier, stated feature, expected semantic assertions, and generation recipe. Prefer focused cases that isolate one behavior, plus a small number of composed notebook cases that prove interactions between features.</p>
+        <p>Generate small deterministic files from Microsoft's published format specifications and NoteWaraq's own test builders. Each case should have a stable identifier, stated feature, expected semantic assertions, and generation recipe. Prefer focused cases that isolate one behavior, plus a small number of composed notebook cases that prove interactions between features.</p>
         <div class="grid-2">
           <div class="tile">
             <h3>Valid content and metadata</h3>
@@ -382,7 +382,7 @@
           <li>The <a href="https://github.com/msiemens/onenote.rs/blob/master/LICENSE">onenote.rs parser code</a> is MPL-2.0, but its samples have separate terms. Its <a href="https://github.com/msiemens/onenote.rs/blob/master/crates/parser/tests/samples/joplin/LICENSE">Joplin corpus</a> is AGPL-3.0-or-later; do not copy it into this dataset. The <a href="https://github.com/msiemens/onenote.rs/blob/master/crates/parser/tests/samples/onenote-2016/LICENSE">OneNote 2016 sample set</a> identifies MIT-licensed material from Microsoft's Interop-TestSuites. Other root samples lack clear per-file provenance in the inspected tree.</li>
           <li><a href="https://github.com/EvotecIT/OfficeIMO/blob/master/LICENSE">OfficeIMO's library</a> is MIT, but its current <a href="https://github.com/EvotecIT/OfficeIMO/blob/master/OfficeIMO.OneNote.Tests/Fixtures/SOURCE.md">fixture provenance file</a> assigns fixture-specific terms: five files copied from Apache Tika under Apache-2.0 with its license and notice, one handwriting file from onenote.rs under MPL-2.0, and a generated synthetic .onepkg. It explicitly excludes the AGPL Joplin samples.</li>
           <li>MIT and Apache-2.0 files may be candidates for separate redistribution when the exact asset is covered and its license and notices are retained. A recognition README is useful attribution but does not replace those terms. MPL or AGPL assets, and samples with unclear provenance, stay out pending review.</li>
-          <li>The one2html repository is MIT-licensed but its checked-out tree contains no OneNote binary samples. The ConvertOneNote2MarkDown repository is GPL-3.0 and likewise had no tracked .one, .onetoc2, or .onepkg fixtures. Do not copy implementation code from either project into NoteCraft.</li>
+          <li>The one2html repository is MIT-licensed but its checked-out tree contains no OneNote binary samples. The ConvertOneNote2MarkDown repository is GPL-3.0 and likewise had no tracked .one, .onetoc2, or .onepkg fixtures. Do not copy implementation code from either project into NoteWaraq.</li>
         </ul>
         <p class="small">Before admitting any public binary fixture, verify its exact source revision, license scope, privacy, and compatibility with NoteCraft's clean-room boundary. Keep cleared public assets separate from generated synthetic fixtures, with per-file provenance, hash, license, copyright, and notice entries. A spec-driven Rust generator is the preferred route for broad coverage; public fixtures are supplemental.</p>
       </section>
@@ -393,13 +393,13 @@
           <table>
             <thead><tr><th>Question</th><th>Why it matters</th><th>How to resolve</th></tr></thead>
             <tbody>
-              <tr><td>Can onenote.rs meet the required fidelity?</td><td>Different content models can lose or reorder information even when parsing succeeds. There is no shipped fallback after cutover.</td><td>Same synthetic fixtures, compare normalized NoteCraft output, and require the acceptance gates before switching.</td></tr>
-              <tr><td>How does MPL-2.0 apply to this distribution?</td><td>NoteCraft binaries and notices have their own license terms.</td><td>Review MPL text, crate notices, distribution form, and modifications before shipping; seek legal review if needed.</td></tr>
+              <tr><td>Can onenote.rs meet the required fidelity?</td><td>Different content models can lose or reorder information even when parsing succeeds. There is no shipped fallback after cutover.</td><td>Same synthetic fixtures, compare normalized NoteWaraq output, and require the acceptance gates before switching.</td></tr>
+              <tr><td>How does MPL-2.0 apply to this distribution?</td><td>NoteWaraq binaries and notices have their own license terms.</td><td>Review MPL text, crate notices, distribution form, and modifications before shipping; seek legal review if needed.</td></tr>
               <tr><td>What current code is removed?</td><td>The UI uses OfficeIMO while the CLI also offers the in-repository parser; removing only one leaves multiple production routes.</td><td>On a passing cutover, route UI and CLI through onenote.rs and remove both old routes and their packaging/dependency wiring.</td></tr>
               <tr><td>What is the exact binary-size delta?</td><td>Rust linking may add code to both app and CLI, across platforms.</td><td>Build same-revision packages with and without the dependency and record exact sizes.</td></tr>
               <tr><td>What if the new parser fails after cutover?</td><td>There is no second parser to retry, so users need a reliable error and the team needs a supported rollback release path.</td><td>Fail clearly, preserve the source, and fix forward or deliberately roll back the release. Do not silently invoke a second backend.</td></tr>
               <tr><td>Can we use the candidate's test corpus?</td><td>It includes AGPL-3.0-or-later Joplin material, MIT OfficeDev material, and files without a clear per-file notice in the local tree.</td><td>Prefer the synthetic corpus. Clear every third-party file individually, preserve its license and notice, and review privacy before copying.</td></tr>
-              <tr><td>Does the parser meet NoteCraft's clean-room boundary?</td><td>The product is described as clean-room and spec-based.</td><td>Review provenance and implementation claims; keep NoteCraft's adapter grounded in product requirements and public specifications.</td></tr>
+              <tr><td>Does the parser meet NoteWaraq's clean-room boundary?</td><td>The product is described as clean-room and spec-based.</td><td>Review provenance and implementation claims; keep NoteWaraq's adapter grounded in product requirements and public specifications.</td></tr>
               <tr><td>Is upstream maintenance adequate?</td><td>A parser dependency becomes part of import reliability and release security.</td><td>Review release cadence, issue response, advisory process, supported Rust version, and pinned revision policy.</td></tr>
             </tbody>
           </table>
@@ -411,7 +411,7 @@
         <div class="grid-2">
           <div class="tile">
             <h3><a href="https://github.com/EvotecIT/OfficeIMO">OfficeIMO</a></h3>
-            <p>We recognize the OfficeIMO maintainers and contributors for their open-source Office and OneNote libraries. NoteCraft's current bridge is built on this project; the proposed cutover would remove the bridge from shipped packages only after the replacement passes its gates.</p>
+            <p>We recognize the OfficeIMO maintainers and contributors for their open-source Office and OneNote libraries. NoteWaraq's current bridge is built on this project; the proposed cutover would remove the bridge from shipped packages only after the replacement passes its gates.</p>
             <p class="small">Project license: <a href="https://github.com/EvotecIT/OfficeIMO/blob/master/LICENSE">MIT</a>.</p>
           </div>
           <div class="tile">
@@ -426,17 +426,17 @@
       <section id="sources">
         <h2>Evidence and sources</h2>
         <ul>
-          <li><strong>Verified in this checkout:</strong> <code>crates/import/src/lib.rs</code> uses <code>notecraft-onenote</code>; <code>crates/import/src/officeimo.rs</code> locates and invokes the external bridge; the CLI and UI expose OfficeIMO routes.</li>
+          <li><strong>Verified in this checkout:</strong> <code>crates/import/src/lib.rs</code> uses <code>notewaraq-onenote</code>; <code>crates/import/src/officeimo.rs</code> locates and invokes the external bridge; the CLI and UI expose OfficeIMO routes.</li>
           <li><strong>Verified in the local candidate checkout:</strong> <a href="https://github.com/msiemens/onenote.rs">onenote.rs</a>, version 2.1.0, workspace license MPL-2.0; parser feature <code>onepkg</code> enables the optional <code>cab</code> dependency; default feature is <code>native-fs</code>.</li>
-          <li><strong>Existing integration:</strong> <a href="https://github.com/EvotecIT/OfficeIMO">OfficeIMO</a> is the project behind NoteCraft's currently packaged bridge.</li>
-          <li><strong>Verified local package figures:</strong> <code>dist/release/notecraft-0.0.8-windows-x64.msi</code> is 71,909,664 bytes (68.6 MiB); portable ZIP is 97,949,525 bytes (93.4 MiB). The local OfficeIMO bridge build directory totals 94,944,161 bytes (90.5 MiB) across 196 files.</li>
-          <li><strong>Limit:</strong> these package files are existing local artifacts and were not freshly rebuilt for this ADR. The candidate has not been integrated, run against NoteCraft tests, or measured in a release package.</li>
-          <li><strong>Test data:</strong> do not copy personal notebook files or third-party parser fixtures into the NoteCraft repository without a specific provenance and license check.</li>
+          <li><strong>Existing integration:</strong> <a href="https://github.com/EvotecIT/OfficeIMO">OfficeIMO</a> is the project behind NoteWaraq's currently packaged bridge.</li>
+          <li><strong>Verified local package figures:</strong> <code>dist/release/notewaraq-0.0.8-windows-x64.msi</code> is 71,909,664 bytes (68.6 MiB); portable ZIP is 97,949,525 bytes (93.4 MiB). The local OfficeIMO bridge build directory totals 94,944,161 bytes (90.5 MiB) across 196 files.</li>
+          <li><strong>Limit:</strong> these package files are existing local artifacts and were not freshly rebuilt for this ADR. The candidate has not been integrated, run against NoteWaraq tests, or measured in a release package.</li>
+          <li><strong>Test data:</strong> do not copy personal notebook files or third-party parser fixtures into the NoteWaraq repository without a specific provenance and license check.</li>
         </ul>
         <p class="small">This ADR is an evaluation proposal. It does not claim feature parity, security review, license approval, performance, package-size impact, or production readiness.</p>
       </section>
     </main>
   </div>
-  <footer>NoteCraft ADR 0.0.9-01. The HTML content and SVG charts are in this file; the Mermaid diagram is rendered from embedded source using a pinned Mermaid CDN module.</footer>
+  <footer>NoteWaraq ADR 0.0.9-01. The HTML content and SVG charts are in this file; the Mermaid diagram is rendered from embedded source using a pinned Mermaid CDN module.</footer>
 </body>
 </html>

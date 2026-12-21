@@ -4,12 +4,12 @@
 //! timestamp under its (empty) title.
 
 use crate::html::escape;
-use notecraft_model::kv::quote;
-use notecraft_model::time::long_from_iso;
+use notewaraq_model::kv::quote;
+use notewaraq_model::time::long_from_iso;
 
 /// `title` is `None` for a page that has not been named yet: the "Add Page" case. No
 /// `title` key is written at all, so the page reads back as untitled wherever one is read
-/// (`notecraft_store::tree::read_node`, `notecraft_store::tree::raw_title`) rather than
+/// (`notewaraq_store::tree::read_node`, `notewaraq_store::tree::raw_title`) rather than
 /// carrying the word "Untitled" as if a writer had typed it. A page is always free to be
 /// given a real title later, which writes the key in for the first time.
 pub fn markdown_page(title: Option<&str>, id: &str, order: u32, now: &str) -> String {
@@ -29,7 +29,7 @@ pub fn html_page(title: Option<&str>, id: &str, order: u32, now: &str) -> String
     let title_line = title.map(|t| format!("<title>{}</title>\n", escape(t))).unwrap_or_default();
     let stamp = escape(&long_from_iso(now).unwrap_or_else(|| now.to_string()));
     format!(
-        "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n{title_line}<meta name=\"notecraft:id\" content=\"{id}\">\n<meta name=\"notecraft:order\" content=\"{order}\">\n<meta name=\"notecraft:created\" content=\"{now}\">\n<meta name=\"notecraft:updated\" content=\"{now}\">\n</head>\n<body>\n<p class=\"page-date\">{stamp}</p>\n</body>\n</html>\n"
+        "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n{title_line}<meta name=\"notewaraq:id\" content=\"{id}\">\n<meta name=\"notewaraq:order\" content=\"{order}\">\n<meta name=\"notewaraq:created\" content=\"{now}\">\n<meta name=\"notewaraq:updated\" content=\"{now}\">\n</head>\n<body>\n<p class=\"page-date\">{stamp}</p>\n</body>\n</html>\n"
     )
 }
 
@@ -62,7 +62,7 @@ mod tests {
 
         let html = html_page(None, "abc", 20, "2026-10-17T00:00:00Z");
         assert!(!html.contains("<title>"), "no title element at all:\n{html}");
-        assert!(html.contains("name=\"notecraft:id\" content=\"abc\""), "the other metadata is still there");
+        assert!(html.contains("name=\"notewaraq:id\" content=\"abc\""), "the other metadata is still there");
     }
 
     #[test]
@@ -80,7 +80,7 @@ not a time
     fn html_page_escapes_the_title() {
         let page = html_page(Some("A <b> & C"), "abc", 10, "2026-10-17T00:00:00Z");
         assert!(page.contains("<title>A &lt;b&gt; &amp; C</title>"));
-        assert!(page.contains("name=\"notecraft:id\" content=\"abc\""));
+        assert!(page.contains("name=\"notewaraq:id\" content=\"abc\""));
         assert!(page.contains("<body>"));
     }
 }

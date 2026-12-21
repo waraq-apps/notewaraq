@@ -43,7 +43,7 @@ One section, 3 pages, 8,079 strokes, all read.
 
 - A stroke is a highlighter when its raster operation is 9 or its transparency is 128 or more.
   The file read had neither.
-- A stroke with no colour is drawn in NoteCraft's black.
+- A stroke with no colour is drawn in NoteWaraq's black.
 - A drawing's scaling thickens or thins its pen as well as moving its points: the width is
   multiplied by the mean of the two scales (the square root of their product).
 - Ink inside an outline is placed from the outline's offset.

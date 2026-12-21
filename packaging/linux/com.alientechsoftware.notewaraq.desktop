@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NoteWaraq
+GenericName=Note Taking Application
+Comment=Notes as plain files in plain folders
+Exec=notewaraq %U
+TryExec=notewaraq
+Icon=com.alientechsoftware.notewaraq
+Terminal=false
+StartupNotify=true
+Categories=Office;Utility;
+MimeType=x-scheme-handler/notewaraq;

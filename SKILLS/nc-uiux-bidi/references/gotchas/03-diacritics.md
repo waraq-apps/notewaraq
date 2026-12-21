@@ -29,7 +29,7 @@ The marks are combining characters (U+064E-U+065F for Arabic harakat).
 
 ## Solution
 
-**NoteCraft fixed this 2026-10-19:**
+**NoteWaraq fixed this 2026-10-19:**
 - Parley returns clusters; skip marks in cursor stepping
 - Add logic to "jump over" combining mark ranges
 - Unicode categories: Mark, Nonspacing (Mn), Spacing Combining (Mc), Enclosing (Me)
@@ -65,6 +65,6 @@ if char_at_offset.is_mark() {
 
 ## References
 
-- NoteCraft test: `crates/ui-egui/tests/rtl_quality.rs::a_step_never_lands_between_a_letter_and_its_diacritic`
+- NoteWaraq test: `crates/ui-egui/tests/rtl_quality.rs::a_step_never_lands_between_a_letter_and_its_diacritic`
 - Unicode Categories: https://www.unicode.org/reports/tr44/#General_Category
 - Unicode Text Segmentation: https://www.unicode.org/reports/tr29/ (UAX #29, grapheme clusters)

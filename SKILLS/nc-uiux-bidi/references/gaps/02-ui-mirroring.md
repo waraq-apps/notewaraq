@@ -4,8 +4,8 @@
 
 ## Current Status
 
-- **Wordcraft:** Not documented, assumes LTR UI
-- **NoteCraft:** GAP - page direction doesn't affect UI
+- **Wordwaraq:** Not documented, assumes LTR UI
+- **NoteWaraq:** GAP - page direction doesn't affect UI
 
 ## Questions
 
@@ -85,5 +85,5 @@ scrollbar.position = match ui_dir {
 
 ## References
 
-- NoteCraft code: `crates/ui-egui/src/app.rs`
+- NoteWaraq code: `crates/ui-egui/src/app.rs`
 - Gotcha: [[04-directions-separate.md]]

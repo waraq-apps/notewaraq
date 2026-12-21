@@ -2,7 +2,7 @@
 
 - Date: 2026-10-31
 - Status: INVESTIGATED; fix not implemented
-- Issue: https://github.com/AlienTechSoftware/notecraft/issues/22
+- Issue: https://github.com/AlienTechSoftware/notewaraq/issues/22
 - Release target: 0.0.8
 
 ## Summary

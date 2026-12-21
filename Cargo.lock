@@ -1236,44 +1236,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "craft-i18n"
-version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
-dependencies = [
- "fixed_decimal",
- "icu_decimal",
- "icu_locale_core",
- "icu_locale_fallback",
- "icu_normalizer",
- "icu_plurals",
- "icu_properties",
- "icu_provider",
- "icu_provider_adapters",
- "icu_provider_blob",
- "log",
- "objc2-foundation 0.3.2",
- "sys-locale",
- "unicode-bidi",
- "windows-registry",
- "writeable",
-]
-
-[[package]]
-name = "craft-print"
-version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=60ede99985ef1e5df87a2aca66ed538eb23dec99#60ede99985ef1e5df87a2aca66ed538eb23dec99"
-dependencies = [
- "craft-winprint-gdi",
- "log",
- "miniz_oxide 0.9.1",
- "roxmltree 0.21.2",
- "tempfile",
- "winprint",
- "winsafe",
-]
-
-[[package]]
-name = "craft-update"
+name = "waraq-update"
 version = "0.1.0"
 dependencies = [
  "chrono",
@@ -1296,21 +1259,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "craft-voice-core"
+name = "waraq-voice-core"
 version = "0.1.0"
 
 [[package]]
-name = "craft-voice-runtime"
+name = "waraq-voice-runtime"
 version = "0.1.0"
 dependencies = [
  "cpal",
- "craft-voice-core",
+ "waraq-voice-core",
  "serde_json",
  "tempfile",
 ]
 
 [[package]]
-name = "craft-winprint-gdi"
+name = "waraq-winprint-gdi"
 version = "0.1.0"
 source = "git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f#64e7afd4d1483512385012c340ecaaaf0f3beb7f"
 dependencies = [
@@ -3848,19 +3811,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft"
+name = "notewaraq"
 version = "0.1.0"
 dependencies = [
- "craft-update",
+ "waraq-update",
  "eframe",
  "egui",
  "image",
  "log",
- "notecraft-engine",
- "notecraft-model",
- "notecraft-setup",
- "notecraft-store",
- "notecraft-ui-egui",
+ "notewaraq-engine",
+ "notewaraq-model",
+ "notewaraq-setup",
+ "notewaraq-store",
+ "notewaraq-ui-egui",
  "raw-window-handle",
  "rfd",
  "serde_json",
@@ -3871,7 +3834,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-android"
+name = "notewaraq-android"
 version = "0.1.0"
 dependencies = [
  "accesskit_winit",
@@ -3879,11 +3842,11 @@ dependencies = [
  "eframe",
  "egui",
  "log",
- "notecraft-engine",
- "notecraft-model",
- "notecraft-setup",
- "notecraft-store",
- "notecraft-ui-egui",
+ "notewaraq-engine",
+ "notewaraq-model",
+ "notewaraq-setup",
+ "notewaraq-store",
+ "notewaraq-ui-egui",
  "pollster 1.0.1",
  "time",
  "winit",
@@ -3891,82 +3854,82 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-cli"
+name = "notewaraq-cli"
 version = "0.1.0"
 dependencies = [
- "notecraft-engine",
- "notecraft-import",
- "notecraft-mcp",
- "notecraft-store",
+ "notewaraq-engine",
+ "notewaraq-import",
+ "notewaraq-mcp",
+ "notewaraq-store",
  "serde_json",
  "winresource",
 ]
 
 [[package]]
-name = "notecraft-demo"
+name = "notewaraq-demo"
 version = "0.1.0"
 dependencies = [
- "notecraft-formats",
- "notecraft-ink",
- "notecraft-model",
- "notecraft-store",
+ "notewaraq-formats",
+ "notewaraq-ink",
+ "notewaraq-model",
+ "notewaraq-store",
 ]
 
 [[package]]
-name = "notecraft-diagram"
+name = "notewaraq-diagram"
 version = "0.1.0"
 dependencies = [
  "mermaid-rs-renderer",
 ]
 
 [[package]]
-name = "notecraft-engine"
+name = "notewaraq-engine"
 version = "0.1.0"
 dependencies = [
- "craft-voice-core",
+ "waraq-voice-core",
  "image",
- "notecraft-formats",
- "notecraft-ink",
- "notecraft-model",
- "notecraft-ocr",
- "notecraft-store",
+ "notewaraq-formats",
+ "notewaraq-ink",
+ "notewaraq-model",
+ "notewaraq-ocr",
+ "notewaraq-store",
  "serde_json",
 ]
 
 [[package]]
-name = "notecraft-formats"
+name = "notewaraq-formats"
 version = "0.1.0"
 dependencies = [
- "notecraft-model",
+ "notewaraq-model",
 ]
 
 [[package]]
-name = "notecraft-import"
+name = "notewaraq-import"
 version = "0.1.0"
 dependencies = [
  "cab",
- "notecraft-formats",
- "notecraft-ink",
- "notecraft-model",
- "notecraft-onenote",
- "notecraft-store",
+ "notewaraq-formats",
+ "notewaraq-ink",
+ "notewaraq-model",
+ "notewaraq-onenote",
+ "notewaraq-store",
  "onenote_parser",
  "typed-path 0.12.4",
 ]
 
 [[package]]
-name = "notecraft-ink"
+name = "notewaraq-ink"
 version = "0.1.0"
 
 [[package]]
-name = "notecraft-input-language"
+name = "notewaraq-input-language"
 version = "0.1.0"
 dependencies = [
  "windows-sys 0.61.2",
 ]
 
 [[package]]
-name = "notecraft-math"
+name = "notewaraq-math"
 version = "0.1.0"
 dependencies = [
  "ratex-font",
@@ -3976,23 +3939,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-mcp"
+name = "notewaraq-mcp"
 version = "0.1.0"
 dependencies = [
- "notecraft-engine",
- "notecraft-store",
+ "notewaraq-engine",
+ "notewaraq-store",
  "serde_json",
 ]
 
 [[package]]
-name = "notecraft-model"
+name = "notewaraq-model"
 version = "0.1.0"
 dependencies = [
  "web-time",
 ]
 
 [[package]]
-name = "notecraft-ocr"
+name = "notewaraq-ocr"
 version = "0.1.0"
 dependencies = [
  "image",
@@ -4004,15 +3967,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-ocr-lab"
+name = "notewaraq-ocr-lab"
 version = "0.1.0"
 dependencies = [
  "eframe",
  "egui",
  "image",
- "notecraft-ink",
- "notecraft-ocr",
- "notecraft-ui-egui",
+ "notewaraq-ink",
+ "notewaraq-ocr",
+ "notewaraq-ui-egui",
  "rfd",
  "serde",
  "serde_json",
@@ -4022,11 +3985,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-onenote"
+name = "notewaraq-onenote"
 version = "0.1.0"
 
 [[package]]
-name = "notecraft-proofing"
+name = "notewaraq-proofing"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
@@ -4037,7 +4000,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-search"
+name = "notewaraq-search"
 version = "0.1.0"
 dependencies = [
  "unicode-normalization",
@@ -4047,48 +4010,46 @@ dependencies = [
 ]
 
 [[package]]
-name = "notecraft-setup"
+name = "notewaraq-setup"
 version = "0.1.0"
 dependencies = [
- "notecraft-store",
+ "notewaraq-store",
  "rfd",
 ]
 
 [[package]]
-name = "notecraft-store"
+name = "notewaraq-store"
 version = "0.1.0"
 dependencies = [
  "argon2",
  "chacha20poly1305",
  "log",
- "notecraft-formats",
- "notecraft-ink",
- "notecraft-model",
- "notecraft-search",
+ "notewaraq-formats",
+ "notewaraq-ink",
+ "notewaraq-model",
+ "notewaraq-search",
  "serde_json",
  "sha2",
  "zeroize",
 ]
 
 [[package]]
-name = "notecraft-text"
+name = "notewaraq-text"
 version = "0.1.0"
 dependencies = [
- "notecraft-model",
+ "notewaraq-model",
  "parley",
 ]
 
 [[package]]
-name = "notecraft-ui-egui"
+name = "notewaraq-ui-egui"
 version = "0.1.0"
 dependencies = [
  "arboard",
  "clipboard-win",
- "craft-i18n",
- "craft-print",
- "craft-update",
- "craft-voice-core",
- "craft-voice-runtime",
+ "waraq-update",
+ "waraq-voice-core",
+ "waraq-voice-runtime",
  "egui",
  "egui-wgpu",
  "egui_extras",
@@ -4101,18 +4062,18 @@ dependencies = [
  "jni 0.22.4",
  "jxl-oxide",
  "log",
- "notecraft-diagram",
- "notecraft-engine",
- "notecraft-formats",
- "notecraft-import",
- "notecraft-ink",
- "notecraft-input-language",
- "notecraft-math",
- "notecraft-model",
- "notecraft-ocr",
- "notecraft-proofing",
- "notecraft-store",
- "notecraft-text",
+ "notewaraq-diagram",
+ "notewaraq-engine",
+ "notewaraq-formats",
+ "notewaraq-import",
+ "notewaraq-ink",
+ "notewaraq-input-language",
+ "notewaraq-math",
+ "notewaraq-model",
+ "notewaraq-ocr",
+ "notewaraq-proofing",
+ "notewaraq-store",
+ "notewaraq-text",
  "rfd",
  "rustix 1.1.5",
  "semver",

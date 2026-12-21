@@ -1,42 +1,42 @@
 [package]
-name = "notecraft-ui-egui"
+name = "notewaraq-ui-egui"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-description = "NoteCraft egui front end. Swappable: nothing below it depends on egui"
+description = "NoteWaraq egui front end. Swappable: nothing below it depends on egui"
 
 [lints]
 workspace = true
 
 [features]
 default = []
-voice = ["dep:craft-voice-core", "dep:craft-voice-runtime", "craft-voice-runtime/microphone"]
+voice = ["dep:waraq-voice-core", "dep:waraq-voice-runtime", "waraq-voice-runtime/microphone"]
 
 [dependencies]
 # Clears typed section passwords from memory once they are used (issue #523).
 zeroize = "1"
-craft-voice-core = { workspace = true, optional = true }
-craft-voice-runtime = { workspace = true, optional = true }
-craft-i18n = { workspace = true }
+waraq-voice-core = { workspace = true, optional = true }
+waraq-voice-runtime = { workspace = true, optional = true }
+waraq-i18n = { workspace = true }
 epaint = { workspace = true }
-notecraft-input-language = { path = "../input-language" }
-notecraft-model = { workspace = true }
-notecraft-ink = { workspace = true }
-notecraft-text = { workspace = true }
-notecraft-proofing = { workspace = true }
+notewaraq-input-language = { path = "../input-language" }
+notewaraq-model = { workspace = true }
+notewaraq-ink = { workspace = true }
+notewaraq-text = { workspace = true }
+notewaraq-proofing = { workspace = true }
 sys-locale = "0.3"
 waraq-icons = { workspace = true }
 waraq-egui-kit = { workspace = true }
-notecraft-math = { workspace = true }
-notecraft-formats = { workspace = true }
-notecraft-store = { workspace = true }
-notecraft-engine = { workspace = true }
-notecraft-import = { workspace = true }
+notewaraq-math = { workspace = true }
+notewaraq-formats = { workspace = true }
+notewaraq-store = { workspace = true }
+notewaraq-engine = { workspace = true }
+notewaraq-import = { workspace = true }
 egui = { workspace = true }
 egui_extras = { workspace = true }
-notecraft-diagram = { workspace = true }
+notewaraq-diagram = { workspace = true }
 image = { workspace = true }
 jxl-oxide = { workspace = true }
 hayro = { workspace = true }
@@ -53,7 +53,7 @@ unicode-segmentation = "1"
 web-time = { workspace = true }
 
 [target.'cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))'.dependencies]
-craft-voice-runtime = { workspace = true }
+waraq-voice-runtime = { workspace = true }
 tempfile = "3"
 
 [target.'cfg(all(unix, not(target_os = "android")))'.dependencies]
@@ -87,30 +87,30 @@ ureq = { version = "3", default-features = false, features = ["rustls", "platfor
 egui_kittest = { workspace = true }
 # Copy Text from Picture's tests write a picture's text as if the page had been read, through
 # the OCR crate's reader boundary, so they need no model files.
-notecraft-ocr = { workspace = true }
+notewaraq-ocr = { workspace = true }
 # The icon tests share one offscreen GPU device instead of building one per picture.
 egui-wgpu = "0.37"
 # Live captions' tests script what the recogniser says (issue #300).
-craft-voice-core = { workspace = true }
+waraq-voice-core = { workspace = true }
 # The activation screen's gate picture (tests/licence_shots.rs).
 waraq-licence = { workspace = true }
 
 
 
-# The update check and prompt, copied from craft-libs (MIT OR Apache-2.0); see crates/craft-update/README.md.
+# The update check and prompt, copied from waraq-libs (MIT OR Apache-2.0); see crates/waraq-update/README.md.
 # Desktop only: the web build has no installed copy to update, and the TLS stack does not build for wasm32.
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
-craft-update = { path = "../craft-update" }
+waraq-update = { path = "../waraq-update" }
 # Ink drawn by the graphics card (`src/inkgpu.rs`); the same egui-wgpu eframe draws the window with.
 egui-wgpu = "0.37"
 
 # File > Print lists the printers and sends its PDF to the chosen one (issue #168) with the suite's
-# shared print crate from craft-libs, as PdfCraft and DesignCraft use it: CUPS on macOS and Linux,
+# shared print crate from waraq-libs, as PdfWaraq and DesignWaraq use it: CUPS on macOS and Linux,
 # and on Windows in this process (EnumPrinters, then Windows.Data.Pdf drawn into the XPS print
-# API), with no viewer, script or other program started. Pinned later than craft-i18n for the
+# API), with no viewer, script or other program started. Pinned later than waraq-i18n for the
 # Windows fixes: a multi-threaded Direct2D factory, since Windows.Data.Pdf draws on threads of its
 # own (#605), and sheets drawn at the job's resolution rather than about 96 dpi (#761). The
 # Windows backend's `pdfium` download is off; its crate still compiles reqwest and sigstore as
 # build dependencies, which download nothing.
 [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
-craft-print = { git = "https://github.com/storytold/craft-libs", rev = "60ede99985ef1e5df87a2aca66ed538eb23dec99" }
+waraq-print = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }

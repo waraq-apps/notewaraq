@@ -3,7 +3,7 @@
 ## Startup failure
 
 1. Run the same binary with `--version` to separate discovery from startup.
-2. Locate the settings path and read the newest `notecraft.log`.
+2. Locate the settings path and read the newest `notewaraq.log`.
 3. Check the first error, not only the final message. Startup failures often
    involve paths, graphics, window creation, clipboard, or settings parsing.
 4. Check whether a panic backtrace or graphics/window-library warning appears.

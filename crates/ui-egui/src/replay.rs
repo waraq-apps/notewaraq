@@ -7,7 +7,7 @@
 //! with a short pause between strokes, rather than with invented timings. Replay only paints;
 //! it never changes the drawing, the page or undo.
 
-use notecraft_ink::{Drawing, Stroke};
+use notewaraq_ink::{Drawing, Stroke};
 
 /// How fast the pen moves in a replay at normal speed, in page points a second.
 pub const PACE: f32 = 260.0;
@@ -139,7 +139,7 @@ impl Replay {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_ink::{Dab, Rgb, Tool};
+    use notewaraq_ink::{Dab, Rgb, Tool};
 
     fn line(x: f32, len: f32) -> Stroke {
         let mut s = Stroke::new(Tool::Pen, Rgb::BLACK, 2.0);

@@ -1,6 +1,6 @@
 # WSL2 development
 
-NoteCraft builds on WSL2 with the pinned Rust toolchain and the Linux desktop
+NoteWaraq builds on WSL2 with the pinned Rust toolchain and the Linux desktop
 development packages. WSLg provides the display sockets needed by the app, but
 an agent-launched process may not have the same compositor access as an
 interactive WSL terminal.
@@ -32,7 +32,7 @@ run the application as root.
 
 ```bash
 cargo build -p xtask
-cargo build -p notecraft
+cargo build -p notewaraq
 cargo test --workspace
 ```
 
@@ -57,15 +57,15 @@ ls -l /mnt/wslg 2>/dev/null | head
 Launch normally first:
 
 ```bash
-cargo run -p notecraft
+cargo run -p notewaraq
 ```
 
 If Wayland reports `Connection(NoCompositor)`, retry through X11:
 
 ```bash
-env -u WAYLAND_DISPLAY WINIT_UNIX_BACKEND=x11 cargo run -p notecraft
+env -u WAYLAND_DISPLAY WINIT_UNIX_BACKEND=x11 cargo run -p notewaraq
 ```
 
-A successful compile or a process reaching `Running target/debug/notecraft`
+A successful compile or a process reaching `Running target/debug/notewaraq`
 does not prove that a window was visible. Confirm the window from an
 interactive WSL terminal with WSLg, and report build and UI results separately.

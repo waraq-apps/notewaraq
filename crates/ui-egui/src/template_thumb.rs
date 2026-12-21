@@ -212,7 +212,7 @@ pub fn plain_words(text: &str, html: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::page_templates::BUILT_IN;
+    use notewaraq_store::page_templates::BUILT_IN;
 
     #[test]
     fn headings_bullets_and_checks_are_read_from_the_words() {

@@ -1,6 +1,6 @@
 # Screenshot audit
 
-Every picture NoteCraft ships, what made it, where it is used, and when it was last checked.
+Every picture NoteWaraq ships, what made it, where it is used, and when it was last checked.
 Update this file in the same change that regenerates a picture. `nc-ua` owns it.
 
 Capture mechanics are owned by [`nc-uiux-testing`](../nc-uiux-testing/SKILL.md);
@@ -55,7 +55,7 @@ checked into scratch: it produces a picture and writes nothing into the repo.
 |---|---|---|
 | `cargo xtask screenshots` → `readme-screens.jsonl` → `ui_shot` | `docs/images/*.png` (section A) | yes |
 | `crates/ui-egui/examples/ui_shot.rs` | any picture a script asks for | the code only |
-| `crates/ui-egui/tests/icons_visual.rs` (with `NOTECRAFT_UI_VISUAL_DIR`) | before, after and difference pictures per icon | no, written to a folder you choose |
+| `crates/ui-egui/tests/icons_visual.rs` (with `NOTEWARAQ_UI_VISUAL_DIR`) | before, after and difference pictures per icon | no, written to a folder you choose |
 | `crates/ui-egui/tests/ui.rs` failing visual tests | `*.diff.png` and `*.new.png` next to the test picture | no, git-ignored |
 | `scripts/capture-window.ps1` | a picture of a window on the desktop (Windows only) | the code only; not used for shipped pictures |
 

@@ -1,7 +1,7 @@
 # Demo data does not persist after reload
 
 **Status:** Implemented locally; awaiting deployment
-**Area:** `notecraft.cloud/demo`
+**Area:** `notewaraq.cloud/demo`
 
 ## Problem
 

@@ -2,7 +2,7 @@
 
 **What:** In mixed-direction text, user doesn't know if next character is LTR or RTL.
 
-**Status:** **Nobody does this.** NoteCraft's owner said it's a feature nobody has. This is a competitive differentiator.
+**Status:** **Nobody does this.** NoteWaraq's owner said it's a feature nobody has. This is a competitive differentiator.
 
 ## Problem
 
@@ -69,7 +69,7 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece],
 
 ## Impact
 
-**HIGH** - This is the "best RTL experience" differentiator for NoteCraft. A writer of Arabic/Hebrew would choose NoteCraft partly for this feature.
+**HIGH** - This is the "best RTL experience" differentiator for NoteWaraq. A writer of Arabic/Hebrew would choose NoteWaraq partly for this feature.
 
 ## Effort
 
@@ -77,6 +77,6 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece],
 
 ## References
 
-- NoteCraft owner vision: `AGENTS.md` (2026-10-19)
-- NoteCraft code: `crates/ui-egui/src/bidi.rs::runs()`
+- NoteWaraq owner vision: `AGENTS.md` (2026-10-19)
+- NoteWaraq code: `crates/ui-egui/src/bidi.rs::runs()`
 - parley: next_run() or equivalent method

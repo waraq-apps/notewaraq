@@ -11,19 +11,19 @@ case "$ARCH" in
   *) echo "test-stale.sh expects aarch64 or x86_64" >&2; exit 2 ;;
 esac
 SOURCE="$SOURCE_ROOT/$TARGET/release"
-for file in notecraft notecraft-cli .notecraft-osx-provenance; do
+for file in notewaraq notewaraq-cli .notewaraq-osx-provenance; do
   [[ -f "$SOURCE/$file" ]] || { echo "run package.sh for $ARCH before test-stale.sh: missing $SOURCE/$file" >&2; exit 1; }
 done
 
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/notecraft-stale.XXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/notewaraq-stale.XXXXXX")"
 trap 'rm -rf -- "$WORK"' EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 DEST="$WORK/target/$TARGET/release"
 mkdir -p "$DEST"
-cp "$SOURCE/notecraft" "$SOURCE/notecraft-cli" "$SOURCE/.notecraft-osx-provenance" "$DEST/"
-RECORD="$DEST/.notecraft-osx-provenance"
+cp "$SOURCE/notewaraq" "$SOURCE/notewaraq-cli" "$SOURCE/.notewaraq-osx-provenance" "$DEST/"
+RECORD="$DEST/.notewaraq-osx-provenance"
 
 expect_rejection() {
   if CARGO_TARGET_DIR="$WORK/target" DIST="$WORK/dist" "$ROOT/packaging/OSX/package.sh" --arch "$ARCH" --no-build > "$WORK/output" 2>&1; then
@@ -37,13 +37,13 @@ expect_rejection() {
   fi
 }
 
-{ printf '0.0.0-stale\n'; tail -n +2 "$SOURCE/.notecraft-osx-provenance"; } > "$RECORD"
+{ printf '0.0.0-stale\n'; tail -n +2 "$SOURCE/.notewaraq-osx-provenance"; } > "$RECORD"
 expect_rejection
-cp "$SOURCE/.notecraft-osx-provenance" "$RECORD"
-printf 'changed' >> "$DEST/notecraft"
+cp "$SOURCE/.notewaraq-osx-provenance" "$RECORD"
+printf 'changed' >> "$DEST/notewaraq"
 expect_rejection
-cp "$SOURCE/.notecraft-osx-provenance" "$RECORD"
-cp "$SOURCE/notecraft" "$DEST/notecraft"
-printf 'changed' >> "$DEST/notecraft-cli"
+cp "$SOURCE/.notewaraq-osx-provenance" "$RECORD"
+cp "$SOURCE/notewaraq" "$DEST/notewaraq"
+printf 'changed' >> "$DEST/notewaraq-cli"
 expect_rejection
 echo "stale version and changed binary rejected for $ARCH"

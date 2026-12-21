@@ -1,4 +1,4 @@
-use craft_voice_core::{MAX_TRANSCRIPT_BYTES, State, Transcript, VoiceError, VoiceSession};
+use waraq_voice_core::{MAX_TRANSCRIPT_BYTES, State, Transcript, VoiceError, VoiceSession};
 
 fn recording() -> (VoiceSession, u64) {
     let mut s = VoiceSession::default();

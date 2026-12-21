@@ -1,6 +1,6 @@
 # Platform UI automation boundaries
 
-NoteCraft's application-level control protocol and `egui_kittest` harness are
+NoteWaraq's application-level control protocol and `egui_kittest` harness are
 the default cross-platform test layers. External automation is a fallback for
 claims that require a real desktop integration.
 

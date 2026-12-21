@@ -125,7 +125,7 @@ mod desktop {
 
         #[test]
         fn a_model_is_kept_only_when_its_checksum_matches() {
-            let t = notecraft_store::testing::TempDir::new("speech-model");
+            let t = notewaraq_store::testing::TempDir::new("speech-model");
             let target = t.path().join(NAME);
             // SHA-256 of "abc".
             let abc = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";

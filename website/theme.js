@@ -1,4 +1,4 @@
-// The 14 NoteCraft themes (light/dark x 7 accents) — accent hex values are a direct
+// The 14 NoteWaraq themes (light/dark x 7 accents) — accent hex values are a direct
 // port of crates/ui-egui/src/theme.rs's color math, matching the app exactly. See
 // AGENTS.md for how to regenerate this if theme.rs changes.
 const ACCENT_ORDER = ["default", "red", "green", "yellow", "blue", "gray", "purple"];
@@ -9,7 +9,7 @@ const THEME_ACCENTS = {
   "dark-default": "#b085e8", "dark-red": "#ff8a80", "dark-green": "#6cd08a",
   "dark-yellow": "#f2c94c", "dark-blue": "#8fb8ff", "dark-gray": "#b4bcc8", "dark-purple": "#b085e8",
 };
-const STORAGE_KEY = "notecraft-theme";
+const STORAGE_KEY = "notewaraq-theme";
 const DEFAULT_THEME = "dark-default";
 
 function currentTheme() {

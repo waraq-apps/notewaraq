@@ -2,7 +2,7 @@
 
 use crate::error::{Result, StoreError};
 use crate::tree;
-use notecraft_model::{NodeKind, id::new_id, kv, time::iso_now};
+use notewaraq_model::{NodeKind, id::new_id, kv, time::iso_now};
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 
@@ -24,11 +24,11 @@ fn canonical(path: &Path) -> Result<PathBuf> {
 }
 
 fn bin(notebook: &Path) -> PathBuf {
-    notebook.join(".notecraft").join("recycle-bin")
+    notebook.join(".notewaraq").join("recycle-bin")
 }
 
 fn checked_bin(notebook: &Path, create: bool) -> Result<PathBuf> {
-    let meta = notebook.join(".notecraft");
+    let meta = notebook.join(".notewaraq");
     if create && !meta.exists() {
         fs::create_dir(&meta).map_err(|e| StoreError::io("create", &meta, e))?;
     }

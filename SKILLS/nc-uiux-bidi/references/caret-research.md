@@ -1,15 +1,15 @@
-# Caret research: how the Craft apps move the caret (2026-11-12)
+# Caret research: how the Waraq apps move the caret (2026-11-12)
 
 Sources read, with the place each fact came from:
 
-- `storytold/wordcraft`: `crates/engine/src/cmd/caret.rs` (commands), `crates/layout/src/hit.rs`
+- `storytold/wordwaraq`: `crates/engine/src/cmd/caret.rs` (commands), `crates/layout/src/hit.rs`
   (`vertical`, hit testing), `crates/doc/src/cluster.rs` (cluster rules), `docs/typing-parity.md`
   (Editing keys table, Complex scripts, Text direction).
-- `storytold/craft-libs`: `crates/text/README.md` ("shaping, glyph mirroring and caret placement stay
+- `storytold/waraq-libs`: `crates/text/README.md` ("shaping, glyph mirroring and caret placement stay
   in each application"). No shared caret or editing crate was found.
-- `storytold/craft-wiki`: user-facing app docs only. No caret design was found.
+- `storytold/waraq-wiki`: user-facing app docs only. No caret design was found.
 
-## What WordCraft does
+## What WordWaraq does
 
 1. **The caret is a logical position.** A `Pos` names a story, a path and a character offset. Every
    command takes and returns a `Pos`. The UI only draws it.
@@ -30,7 +30,7 @@ Sources read, with the place each fact came from:
 7. **The rules are written down and tested.** `docs/typing-parity.md` lists each key, Word's result,
    and the test that checks it.
 
-## What NoteCraft does today
+## What NoteWaraq does today
 
 - The page editor draws each text block with egui's text field. egui owns the caret, the line layout
   and the hit testing. Our code reads and sets the caret through `Caret { block, text, selection,
@@ -43,7 +43,7 @@ Sources read, with the place each fact came from:
 
 ## Conclusion
 
-WordCraft's approach works because one model owns the caret and the layout answers the questions.
-NoteCraft has two owners. Copying WordCraft's engine would be large. Copying its rules is cheap.
+WordWaraq's approach works because one model owns the caret and the layout answers the questions.
+NoteWaraq has two owners. Copying WordWaraq's engine would be large. Copying its rules is cheap.
 
 See `caret-options.md` for the options.

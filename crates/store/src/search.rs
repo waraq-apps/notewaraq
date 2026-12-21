@@ -2,8 +2,8 @@
 
 use crate::page::load_page;
 use crate::tree::{child_dirs, page_file, read_node};
-use notecraft_formats::{boxes, html, render};
-use notecraft_model::PageFormat;
+use notewaraq_formats::{boxes, html, render};
+use notewaraq_model::PageFormat;
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -130,7 +130,7 @@ fn ink_fingerprint(path: &Path) -> std::io::Result<String> {
 fn read_ocr_json(path: &Path, ink: Option<&Path>) -> Option<OcrReading> {
     let text = std::fs::read_to_string(path).ok()?;
     let value: serde_json::Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).ok()?;
-    if value.get("schema")?.as_str()? != "notecraft.ocr" || value.get("version")?.as_u64()? != 1 {
+    if value.get("schema")?.as_str()? != "notewaraq.ocr" || value.get("version")?.as_u64()? != 1 {
         return None;
     }
     // Do not index erased or edited handwriting from an older OCR snapshot. This hash is
@@ -302,7 +302,7 @@ struct PageTexts {
 
 fn texts_of(dir: &Path) -> PageTexts {
     let pieces = pieces_of(dir);
-    let words = pieces.iter().flat_map(|piece| notecraft_search::tokenize(&piece.text)).collect();
+    let words = pieces.iter().flat_map(|piece| notewaraq_search::tokenize(&piece.text)).collect();
     PageTexts { pieces, words }
 }
 
@@ -312,7 +312,7 @@ struct Built {
     pages: Vec<std::sync::Arc<PageTexts>>,
     /// For each unit of the index: the page and the piece within it.
     units: Vec<(usize, usize)>,
-    index: notecraft_search::Index,
+    index: notewaraq_search::Index,
 }
 
 #[derive(Default)]
@@ -370,10 +370,10 @@ fn built_for(pages: &[PathBuf]) -> std::sync::Arc<Built> {
     for (page, page_texts) in texts.iter().enumerate() {
         for (piece, text) in page_texts.pieces.iter().enumerate() {
             units.push((page, piece));
-            texts_in_order.push(notecraft_search::Unit { id: texts_in_order.len().to_string(), text: text.text.clone() });
+            texts_in_order.push(notewaraq_search::Unit { id: texts_in_order.len().to_string(), text: text.text.clone() });
         }
     }
-    let index = notecraft_search::Index::build(&texts_in_order);
+    let index = notewaraq_search::Index::build(&texts_in_order);
     let built = std::sync::Arc::new(Built { key: settled.clone().unwrap_or_default(), pages: texts, units, index });
     if settled.is_some() {
         let mut cache = cache();
@@ -399,7 +399,7 @@ fn ranked_pages(mut pages: Vec<PathBuf>, query: &str, limit: usize) -> Vec<Ranke
     // A page qualifies when every word of the query appears somewhere on it: its title, its text,
     // its alt text or the text read from its pictures. The ranking then orders the matches.
     let wanted: Vec<String> = {
-        let mut words = notecraft_search::tokenize(query);
+        let mut words = notewaraq_search::tokenize(query);
         words.sort();
         words.dedup();
         words
@@ -416,7 +416,7 @@ fn ranked_pages(mut pages: Vec<PathBuf>, query: &str, limit: usize) -> Vec<Ranke
         let boxes: Vec<Quad> = piece
             .lines
             .iter()
-            .filter(|(words, _)| notecraft_search::tokenize(words).iter().any(|w| wanted.contains(w)))
+            .filter(|(words, _)| notewaraq_search::tokenize(words).iter().any(|w| wanted.contains(w)))
             .map(|(_, quad)| *quad)
             .collect();
         best.push(Ranked {
@@ -438,7 +438,7 @@ fn ranked_pages(mut pages: Vec<PathBuf>, query: &str, limit: usize) -> Vec<Ranke
 
 /// Byte ranges of whole words in a displayed excerpt that match the query.
 pub fn snippet_matches(snippet: &str, query: &str) -> Vec<std::ops::Range<usize>> {
-    notecraft_search::match_ranges(snippet, &notecraft_search::tokenize(query)).collect()
+    notewaraq_search::match_ranges(snippet, &notewaraq_search::tokenize(query)).collect()
 }
 
 /// A short, single-line snippet of `text`, lowercased as the search has always shown them, centred on
@@ -446,7 +446,7 @@ pub fn snippet_matches(snippet: &str, query: &str) -> Vec<std::ops::Range<usize>
 fn snippet_around(text: &str, wanted: &[String]) -> String {
     const WIDTH: usize = 120;
     let flat = text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase();
-    let first = notecraft_search::match_ranges(&flat, wanted).next().map_or(0, |range| range.start);
+    let first = notewaraq_search::match_ranges(&flat, wanted).next().map_or(0, |range| range.start);
     let chars: Vec<char> = flat.chars().collect();
     let at = flat[..first].chars().count();
     let start = at.saturating_sub(WIDTH / 3).min(chars.len().saturating_sub(WIDTH));
@@ -461,7 +461,7 @@ mod tests {
             lines.iter().map(|(text, polygon)| serde_json::json!({ "text": text, "polygon": polygon, "confidence": null })).collect();
         let joined: Vec<&str> = lines.iter().map(|(text, _)| *text).collect();
         serde_json::json!({
-            "schema": "notecraft.ocr", "version": 1,
+            "schema": "notewaraq.ocr", "version": 1,
             "picture": { "name": "receipt.png", "sha256": "test", "width": 0, "height": 0 },
             "produced": { "at": 0, "by": "test" },
             "text": joined.join("\n"), "lines": items, "bounds": null, "alt": null,
@@ -478,7 +478,7 @@ mod tests {
     use crate::page::save_body;
     use crate::settings::Settings;
     use crate::testing::TempDir;
-    use notecraft_model::NodeKind;
+    use notewaraq_model::NodeKind;
 
     fn fixture(t: &TempDir) -> PathBuf {
         let s = Settings::at(t.path().join("s.toml"));
@@ -746,11 +746,11 @@ mod tests {
         let nb = ops::create_notebook(&root, "NB", None, &s).expect("nb");
         let a = ops::create_node(&nb, "Errands", NodeKind::Page, Some(PageFormat::Cmgfm), &s).expect("a");
         save_body(&a, "# Errands\n\nTyped notes.\n").expect("save");
-        let mut drawing = notecraft_ink::Drawing::new(600.0, 800.0);
-        let mut stroke = notecraft_ink::Stroke::new(notecraft_ink::Tool::Pen, notecraft_ink::Rgb::BLACK, 3.0);
-        stroke.dabs = vec![notecraft_ink::Dab::new(100.0, 50.0, 1.0), notecraft_ink::Dab::new(180.0, 50.0, 1.0)];
+        let mut drawing = notewaraq_ink::Drawing::new(600.0, 800.0);
+        let mut stroke = notewaraq_ink::Stroke::new(notewaraq_ink::Tool::Pen, notewaraq_ink::Rgb::BLACK, 3.0);
+        stroke.dabs = vec![notewaraq_ink::Dab::new(100.0, 50.0, 1.0), notewaraq_ink::Dab::new(180.0, 50.0, 1.0)];
         drawing.strokes.push(stroke);
-        std::fs::write(a.join("ink.svg"), notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("ink");
+        std::fs::write(a.join("ink.svg"), notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("ink");
         let assets = a.join("assets");
         std::fs::create_dir_all(&assets).expect("assets");
         let mut reading: serde_json::Value = serde_json::from_str(&ocr_json_for(&[
@@ -799,9 +799,9 @@ mod tests {
         let (root, page) = ink_fixture(&t);
         assert_eq!(ranked(&root, &[], "marmalade", 10).len(), 1);
         let ink = page.join("ink.svg");
-        let (mut drawing, _) = notecraft_ink::svg::read(&std::fs::read_to_string(&ink).expect("ink")).expect("drawing");
+        let (mut drawing, _) = notewaraq_ink::svg::read(&std::fs::read_to_string(&ink).expect("ink")).expect("drawing");
         drawing.strokes[0].dabs[0].x += 10.0;
-        std::fs::write(&ink, notecraft_ink::svg::write(&drawing, notecraft_ink::svg::Flavour::Editable)).expect("changed ink");
+        std::fs::write(&ink, notewaraq_ink::svg::write(&drawing, notewaraq_ink::svg::Flavour::Editable)).expect("changed ink");
         assert!(ranked(&root, &[], "marmalade", 10).is_empty(), "an old reading no longer describes the ink");
         assert_eq!(ranked(&root, &[], "typed", 10)[0].source, Source::Page);
     }
@@ -826,14 +826,14 @@ mod tests {
         assert!(ranked(&root, &[], "sourdough", 10).is_empty(), "the index is rebuilt from the files that remain");
     }
 
-    /// A6 and A7 on the POC notebook. Set NOTECRAFT_OCR_POC_ROOT to the folder that holds the
+    /// A6 and A7 on the POC notebook. Set NOTEWARAQ_OCR_POC_ROOT to the folder that holds the
     /// POC notebook (the private test set); run with --ignored.
     fn poc_root() -> PathBuf {
-        std::env::var_os("NOTECRAFT_OCR_POC_ROOT").map(PathBuf::from).expect("set NOTECRAFT_OCR_POC_ROOT to the folder holding the POC notebook")
+        std::env::var_os("NOTEWARAQ_OCR_POC_ROOT").map(PathBuf::from).expect("set NOTEWARAQ_OCR_POC_ROOT to the folder holding the POC notebook")
     }
 
     #[test]
-    #[ignore = "needs NOTECRAFT_OCR_POC_ROOT; run with --ignored"]
+    #[ignore = "needs NOTEWARAQ_OCR_POC_ROOT; run with --ignored"]
     fn a6_sourdough_finds_the_receipt_page() {
         let hits = ranked(&poc_root(), &[], "sourdough", 10);
         let hit = hits.iter().find(|h| h.path.ends_with("receipt-photo")).expect("the receipt page is found");
@@ -841,7 +841,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs NOTECRAFT_OCR_POC_ROOT; run with --ignored"]
+    #[ignore = "needs NOTEWARAQ_OCR_POC_ROOT; run with --ignored"]
     fn a7_an_alt_text_word_finds_the_page_with_the_picture() {
         let hits = ranked(&poc_root(), &[], "tuesday", 10);
         let hit = hits.iter().find(|h| h.path.ends_with("receipt-photo")).expect("the receipt page is found");

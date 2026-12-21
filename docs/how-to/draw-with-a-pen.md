@@ -1,6 +1,6 @@
 # Draw with a pen
 
-NoteCraft takes ink on the page itself, anywhere on it, over the words and between them.
+NoteWaraq takes ink on the page itself, anywhere on it, over the words and between them.
 Open the **Draw** tab and pick a pen. That is all: there is no sheet to insert first.
 
 ## Write on it
@@ -90,7 +90,7 @@ A page with ink names it, at the end of its words:
 ```
 
 That line is how the page's source and the page itself stay in step, and how another
-program opening the folder finds your handwriting at all. NoteCraft does not draw it as a
+program opening the folder finds your handwriting at all. NoteWaraq does not draw it as a
 picture in the middle of the words; it draws the ink as a layer over the whole page, so
 the line takes no room here. The line appears the first time you draw and goes when the
 page is rubbed clean.
@@ -105,7 +105,7 @@ Linux under X11 the windowing layer does not report tablet pressure events, so a
 draws like a mouse; see [gaps](../gaps.md). To see what your pen is reporting:
 
 ```sh
-cargo run -p notecraft --example pen_check
+cargo run -p notewaraq --example pen_check
 ```
 
 ## What is in the file
@@ -116,7 +116,7 @@ Two things, in one file:
   draws a pressure stroke as a filled shape, and so do we. Any browser opens the file and
   shows your handwriting.
 - **The pen's own readings**, in a namespace of ours (`nc:dabs`), on the same shapes. Other
-  programs ignore them. NoteCraft reads them back, which is what lets it rub out one stroke
+  programs ignore them. NoteWaraq reads them back, which is what lets it rub out one stroke
   of an old drawing, or redraw it at another size, long after it was made.
 
 **Save picture** writes the ink again next to it, as `ink-picture.svg`, with the readings

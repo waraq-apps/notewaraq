@@ -1,6 +1,6 @@
 //! Voice commands are pure state transitions; only the local host executes effects.
 use crate::{EngineError, Output, Params, Session};
-use craft_voice_core::{State, Transcript};
+use waraq_voice_core::{State, Transcript};
 use std::fmt;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -61,12 +61,12 @@ fn field<'a>(p: &'a Params, key: &'static str) -> Result<&'a str, EngineError> {
 fn number(p: &Params, key: &'static str) -> Result<u64, EngineError> {
     field(p, key)?.parse().map_err(|_| EngineError::BadParam(format!("{key} must be a whole number")))
 }
-fn error(e: craft_voice_core::VoiceError) -> EngineError {
+fn error(e: waraq_voice_core::VoiceError) -> EngineError {
     EngineError::BadParam(e.to_string())
 }
 
 impl Session {
-    pub fn voice(&self) -> &craft_voice_core::VoiceSession {
+    pub fn voice(&self) -> &waraq_voice_core::VoiceSession {
         &self.voice
     }
 

@@ -1,4 +1,4 @@
-# NoteCraft v0.0.8 Release Candidate  -  Feature Planning
+# NoteWaraq v0.0.8 Release Candidate  -  Feature Planning
 
 **Status:** Planning  
 **Target Release:** Q4 2026 or Q1 2027  
@@ -15,7 +15,7 @@ This section lists NEW FEATURES for v0.0.8.
 
 #### 1. Localization & i18n System (with RTL UI Mirroring)
 **IMPORTANT:** RTL language support requires SEPARATE MIRRORING BRANCH (very involved)
-- [ ] Design NoteCraft's i18n architecture (independent vs launcher integration)
+- [ ] Design NoteWaraq's i18n architecture (independent vs launcher integration)
 - [ ] Support 10+ languages (minimum parity with v0.0.7 launcher)
 - [ ] Locale selector in UI
 - [ ] RTL-aware locale handling
@@ -23,7 +23,7 @@ This section lists NEW FEATURES for v0.0.8.
   - [ ] Right-aligned components
   - [ ] Mirrored icons and controls
   - [ ] RTL-first responsive design
-- **Blocker:** Need clarity on i18n integration with ArtCraft Launcher
+- **Blocker:** Need clarity on i18n integration with ArtWaraq Launcher
 
 ### 🟡 P1: High Priority (Should Have)
 
@@ -101,13 +101,13 @@ These are continuous improvements tracked separately:
 - [ ] All P0 items complete
 - [ ] 80% of P1 items complete
 - [ ] Release notes with RTL/i18n improvements
-- [ ] ArtCraft Launcher compatibility verified
+- [ ] ArtWaraq Launcher compatibility verified
 
 ---
 
 ## Dependencies & Blockers
 
-1. **i18n Architecture Decision:** Clarify if NoteCraft will use launcher's i18n system or standalone
+1. **i18n Architecture Decision:** Clarify if NoteWaraq will use launcher's i18n system or standalone
 2. **RTL Spec Finalization:** Define exact caret behavior targets (reference app: OneNote/Obsidian/Notion)
 3. **OneNote Format Research:** Complete remaining OneNote file format documentation
 
@@ -129,7 +129,7 @@ These are continuous improvements tracked separately:
 ## Review & Updates
 
 **Last Updated:** 2026-10-30  
-**Next Review:** After v0.0.7 is live on ArtCraft Launcher  
+**Next Review:** After v0.0.7 is live on ArtWaraq Launcher  
 **Owner Approval:** Pending
 
 ---

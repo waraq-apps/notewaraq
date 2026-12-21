@@ -1,4 +1,4 @@
-# NoteCraft developer guide
+# NoteWaraq developer guide
 
 This is the short entry point for contributors. The detailed, authoritative CI/CD
 rules live in [`SKILLS/nc-devx/SKILL.md`](SKILLS/nc-devx/SKILL.md). Read that file
@@ -14,10 +14,10 @@ can launch it through [`setup.android.ps1`](SKILLS/nc-devx/scripts/setup.android
 ## Fork and clone
 
 ```bash
-# Fork AlienTechSoftware/notecraft on GitHub first, then clone your fork:
-git clone https://github.com/<your-username>/notecraft.git
-cd notecraft
-git remote add upstream https://github.com/AlienTechSoftware/notecraft.git
+# Fork AlienTechSoftware/notewaraq on GitHub first, then clone your fork:
+git clone https://github.com/<your-username>/notewaraq.git
+cd notewaraq
+git remote add upstream https://github.com/AlienTechSoftware/notewaraq.git
 git fetch upstream
 ```
 
@@ -65,7 +65,7 @@ and the focused tests for the change, and report the exact commands and results.
 OCR is not needed to build or run the app. To work on it:
 
 - `cargo xtask ocr-check` runs the OCR lab's tests, and the headless read of the smoke pictures
-  when the models are set (`NOTECRAFT_OCR_MODELS`, the folder with the two ONNX files).
+  when the models are set (`NOTEWARAQ_OCR_MODELS`, the folder with the two ONNX files).
 - `.\SKILLS\nc-devx\scripts\setup.ps1 -OcrModels` fetches the models into
   `tools\ocr-lab\local\models` and checks them. They are about 12 MB and their weights are
   CC BY-SA 4.0, so the fetch is opt-in.
@@ -80,7 +80,7 @@ OCR is not needed to build or run the app. To work on it:
 The build output in `target\` can grow large. Run these from the repository root:
 
 - `cargo clean` removes all of `target\`. The next build is a full rebuild, which is slow.
-- `cargo clean -p notecraft` removes only the `notecraft` crate's output and keeps the compiled
+- `cargo clean -p notewaraq` removes only the `notewaraq` crate's output and keeps the compiled
   dependencies, so the next build is faster.
 
 Neither command touches the local settings, notebooks or OCR models under `tools\ocr-lab\local\`.

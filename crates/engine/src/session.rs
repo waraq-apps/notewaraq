@@ -1,13 +1,13 @@
 use crate::commands::{self, Output, Params};
 use crate::error::EngineError;
-use notecraft_store::tree::{self, Node};
-use notecraft_store::{Settings, StoreError};
+use notewaraq_store::tree::{self, Node};
+use notewaraq_store::{Settings, StoreError};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 
 /// A notebooks folder, the settings, and a cached copy of the tree.
 pub struct Session {
-    pub(crate) voice: craft_voice_core::VoiceSession,
+    pub(crate) voice: waraq_voice_core::VoiceSession,
     pub(crate) invocation_origin: crate::InvocationOrigin,
     root: PathBuf,
     /// Notebooks kept somewhere else and opened anyway. A notebook is a folder, so one can
@@ -19,7 +19,7 @@ pub struct Session {
     pub settings: Settings,
     tree: Vec<Node>,
     /// The content explicitly prepared for review; writes always use this exact snapshot.
-    pub(crate) export: Option<notecraft_store::export::Prepared>,
+    pub(crate) export: Option<notewaraq_store::export::Prepared>,
 }
 
 /// How the settings file keeps the list. A vertical bar cannot appear in a Windows path and
@@ -36,7 +36,7 @@ impl Session {
     pub fn new(root: &Path, settings: Settings) -> Result<Session, EngineError> {
         // The person's own tags are part of how every page is read (issue #259).
         if let Some(tags) = settings.custom_tags() {
-            notecraft_model::tag::set_custom(&tags);
+            notewaraq_model::tag::set_custom(&tags);
         }
         std::fs::create_dir_all(root).map_err(|e| StoreError::io("create", root, e))?;
         let root = std::fs::canonicalize(root).map_err(|e| StoreError::io("open", root, e))?;
@@ -71,7 +71,7 @@ impl Session {
         Ok(())
     }
 
-    pub fn reviewed_export(&self) -> Option<&notecraft_store::export::Prepared> {
+    pub fn reviewed_export(&self) -> Option<&notewaraq_store::export::Prepared> {
         self.export.as_ref()
     }
 
@@ -89,7 +89,7 @@ impl Session {
         self.extra.retain(|p| p.is_dir());
         for path in &self.extra {
             if let Some(node) = tree::load_tree(path)
-                && node.info.kind == notecraft_store::NodeKind::Notebook
+                && node.info.kind == notewaraq_store::NodeKind::Notebook
                 && !self.tree.iter().any(|n| n.path == node.path)
             {
                 self.tree.push(node);
@@ -145,10 +145,10 @@ impl Session {
         let path = std::fs::canonicalize(path).map_err(|_| StoreError::NotFound(path.display().to_string()))?;
         if tree::read_node(&path).is_none() {
             let title = tree::folder_name(&path);
-            notecraft_store::ops::initialize_notebook(&path, &title, None, &self.settings)?;
+            notewaraq_store::ops::initialize_notebook(&path, &title, None, &self.settings)?;
         }
         let info = tree::read_node(&path).ok_or_else(|| EngineError::BadParam(format!("{} is not a notebook", path.display())))?;
-        if info.kind != notecraft_store::NodeKind::Notebook {
+        if info.kind != notewaraq_store::NodeKind::Notebook {
             return Err(EngineError::BadParam(format!("{} is a {}, not a notebook", path.display(), info.kind.label().to_lowercase())));
         }
         if !path.starts_with(&self.root) && !self.extra.contains(&path) {
@@ -165,7 +165,7 @@ impl Session {
     pub fn close_notebook(&mut self, path: &Path) -> bool {
         let canon = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
         if canon.starts_with(&self.root) {
-            if self.closed.contains(&canon) || !tree::read_node(&canon).is_some_and(|n| n.kind == notecraft_store::NodeKind::Notebook) {
+            if self.closed.contains(&canon) || !tree::read_node(&canon).is_some_and(|n| n.kind == notewaraq_store::NodeKind::Notebook) {
                 return false;
             }
             self.closed.push(canon);
@@ -201,7 +201,7 @@ impl Session {
         let p = Path::new(path);
         let joined = if p.is_absolute() { p.to_path_buf() } else { self.root.join(p) };
         let canon = std::fs::canonicalize(&joined).map_err(|_| StoreError::NotFound(path.to_string()))?;
-        let notebook = canon.ancestors().find(|a| tree::read_node(a).is_some_and(|n| n.kind == notecraft_store::NodeKind::Notebook));
+        let notebook = canon.ancestors().find(|a| tree::read_node(a).is_some_and(|n| n.kind == notewaraq_store::NodeKind::Notebook));
         if let Some(notebook) = notebook.map(Path::to_path_buf) {
             let known = notebook.starts_with(&self.root) || self.extra.contains(&notebook);
             if !known || self.closed.contains(&notebook) {
@@ -251,7 +251,7 @@ impl Session {
 
     /// The origin is supplied by trusted native code, never by serialized command parameters.
     pub fn run_with_origin(&mut self, id: &str, params: &Params, origin: crate::InvocationOrigin) -> Result<Output, EngineError> {
-        let writer = notecraft_store::coordination::writer(&self.root)?;
+        let writer = notewaraq_store::coordination::writer(&self.root)?;
         let _write = writer.lock().map_err(|_| StoreError::invalid("the notebook writer is unavailable"))?;
         let previous = std::mem::replace(&mut self.invocation_origin, origin);
         let result = self.run_locked(id, params);
@@ -267,14 +267,14 @@ impl Session {
         params: &Params,
         page: &Path,
         expected: &str,
-    ) -> Result<(Output, Option<notecraft_store::coordination::Snapshot>), EngineError> {
-        let writer = notecraft_store::coordination::writer(&self.root)?;
+    ) -> Result<(Output, Option<notewaraq_store::coordination::Snapshot>), EngineError> {
+        let writer = notewaraq_store::coordination::writer(&self.root)?;
         let _write = writer.lock().map_err(|_| StoreError::invalid("the notebook writer is unavailable"))?;
-        if notecraft_store::page::load_page(page)?.body != expected {
+        if notewaraq_store::page::load_page(page)?.body != expected {
             return Err(StoreError::invalid("This page changed in another window or on disk. Keep your edits as a copy or reload.").into());
         }
         let output = self.run_locked(id, params)?;
-        Ok((output, notecraft_store::coordination::Snapshot::read(page).ok()))
+        Ok((output, notewaraq_store::coordination::Snapshot::read(page).ok()))
     }
 
     fn run_locked(&mut self, id: &str, params: &Params) -> Result<Output, EngineError> {
@@ -290,7 +290,7 @@ impl Session {
     /// Returns the relative link, `assets/<name>`.
     pub fn attach_bytes(&mut self, page: &str, name: &str, bytes: &[u8]) -> Result<String, EngineError> {
         let dir = self.resolve(page)?;
-        guarded(|| notecraft_store::assets::attach_bytes(&dir, name, bytes).map_err(EngineError::from))?
+        guarded(|| notewaraq_store::assets::attach_bytes(&dir, name, bytes).map_err(EngineError::from))?
     }
 }
 
@@ -308,7 +308,7 @@ pub(crate) fn guarded<T>(f: impl FnOnce() -> T) -> Result<T, EngineError> {
 
 /// The node itself if it is a page, else the first page below it in tree order.
 fn first_page(n: &Node) -> Option<PathBuf> {
-    if n.info.kind == notecraft_store::NodeKind::Page {
+    if n.info.kind == notewaraq_store::NodeKind::Page {
         return Some(n.path.clone());
     }
     n.children.iter().find_map(first_page)
@@ -340,11 +340,11 @@ mod tests {
 
     #[test]
     fn changing_the_root_shows_the_notebooks_in_the_new_folder() {
-        let t = notecraft_store::testing::TempDir::new("session-set-root");
-        let settings = notecraft_store::Settings::at(t.path().join("settings.toml"));
+        let t = notewaraq_store::testing::TempDir::new("session-set-root");
+        let settings = notewaraq_store::Settings::at(t.path().join("settings.toml"));
         let first = t.path().join("first");
         let second = t.path().join("second");
-        notecraft_store::ops::create_notebook(&second, "Work", None, &settings).expect("second notebook");
+        notewaraq_store::ops::create_notebook(&second, "Work", None, &settings).expect("second notebook");
         let mut session = Session::new(&first, settings).expect("session");
 
         session.set_root(&second).expect("change the root");

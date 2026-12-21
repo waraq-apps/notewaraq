@@ -2,20 +2,20 @@
 
 ## Where notebooks live
 
-NoteCraft keeps every notebook in one folder. By default that is `Documents\NoteCraft` on
-Windows and `~/Documents/NoteCraft` elsewhere. To use another one:
+NoteWaraq keeps every notebook in one folder. By default that is `Documents\NoteWaraq` on
+Windows and `~/Documents/NoteWaraq` elsewhere. To use another one:
 
 ```sh
-notecraft --notebooks "D:\Notes"
+notewaraq --notebooks "D:\Notes"
 ```
 
-or set `NOTECRAFT_NOTEBOOKS` once and forget it. The folder is shown at the bottom right of the
+or set `NOTEWARAQ_NOTEBOOKS` once and forget it. The folder is shown at the bottom right of the
 window and on the File screen.
 
 ## The first notebook
 
-The first time NoteCraft starts on an empty notebooks folder it adds one for you: **Welcome to
-NoteCraft**, a tour of the app written as an ordinary notebook, and opens it on its start page.
+The first time NoteWaraq starts on an empty notebooks folder it adds one for you: **Welcome to
+NoteWaraq**, a tour of the app written as an ordinary notebook, and opens it on its start page.
 It is yours to change or delete. **File**, then **New**, then **Add the welcome notebook**
 brings it back, or opens it if it is still there.
 
@@ -50,7 +50,7 @@ Hover a row in the tree and click **+**, or right-click it and choose **Add insi
   depth. Other apps stop at three.
 
 Everything is a folder, so you can also make one in your file manager: create the folder, put a
-`_node.toml` in it (or an `index.md` for a page) and NoteCraft picks it up the next time it
+`_node.toml` in it (or an `index.md` for a page) and NoteWaraq picks it up the next time it
 reads the tree.
 
 ## Find a page
@@ -65,7 +65,7 @@ closes the results. In the source view, Ctrl+F searches the displayed file inste
 Move a notebook, section or page by moving its folder. The page keeps its pictures because they
 live inside it.
 
-Delete from the right-click menu. NoteCraft asks first and tells you how many items go with it.
+Delete from the right-click menu. NoteWaraq asks first and tells you how many items go with it.
 There is no recycle bin yet, so the deletion is real; if your notebooks folder is in a synced or
 version-controlled folder, your sync tool's own history is the undo.
 

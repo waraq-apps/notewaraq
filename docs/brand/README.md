@@ -1,6 +1,6 @@
-# NoteCraft brand
+# NoteWaraq brand
 
-The written side of NoteCraft branding: colours, logo usage, and where
+The written side of NoteWaraq branding: colours, logo usage, and where
 every brand asset lives. Image files live in `assets/brand/`; this folder
 holds the words that go with them.
 
@@ -18,10 +18,10 @@ holds the words that go with them.
 
 ## Two brands, kept separate
 
-NoteCraft and AlienTech are two different brands. The koala is NoteCraft's
+NoteWaraq and AlienTech are two different brands. The koala is NoteWaraq's
 mark; Demelien, the cyan alien, is AlienTech's mascot. The AlienTech badge
 in the README credits AlienTech Software as the project's sponsor; the Try
-NoteCraft! badge is the product's own badge. Do not use one brand's mark for
+NoteWaraq! badge is the product's own badge. Do not use one brand's mark for
 the other.
 
 ## Banners

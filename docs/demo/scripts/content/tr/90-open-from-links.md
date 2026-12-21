@@ -8,10 +8,10 @@ title: Bağlantıdan bir sayfa açmak
 
 NoteWaraq'ın bir tarayıcıdan, e-postadan, sohbetten ya da başka bir uygulamadan belirli bir defter sayfasını
 açan bağlantıları desteklemesi planlanıyor. İşletim sistemi NoteWaraq'ı başlatmak ve ona açılacak sayfayı
-vermek için `notecraft:` bağlantı türünü kullanacak. İşletim sisteminize ve tarayıcınıza bağlı olarak,
+vermek için `notewaraq:` bağlantı türünü kullanacak. İşletim sisteminize ve tarayıcınıza bağlı olarak,
 uygulama açılmadan önce onay istenebilir.
 
-Bu özellik **henüz kullanılamaz**. NoteWaraq şu anda `notecraft:` türünü işletim sisteminize kaydetmiyor ve
+Bu özellik **henüz kullanılamaz**. NoteWaraq şu anda `notewaraq:` türünü işletim sisteminize kaydetmiyor ve
 dış bir bağlantıyı sayfasına giderek işlemiyor. Bir NoteWaraq sayfa bağlantısını kopyalamak, bugün bir
 tarayıcıdan açılabileceği anlamına gelmez.
 

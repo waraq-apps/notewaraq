@@ -16,7 +16,7 @@
 @id	ui.a_mermaid_diagram_kept_as_its_source	एक Mermaid आरेख, अपने स्रोत के रूप में संरक्षित
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	एक नई नोटबुक {folder} में एक फ़ोल्डर है, जिसके अंदर एक खंड और एक पृष्ठ है।
 @id	ui.a_new_page_in_this_section	इस खंड में एक नया पृष्ठ
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	पृष्ठ के बगल में एक नई स्प्रैडशीट, GridCraft में खोली गई
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_sheetswaraq	पृष्ठ के बगल में एक नई स्प्रैडशीट, SheetsWaraq में खोली गई
 @id	ui.a_numbered_list	एक क्रमांकित सूची
 @id	ui.a_page_here	यहाँ एक पृष्ठ
 @id	ui.a_row_above_the_caret_s	केरेट के ऊपर एक पंक्ति
@@ -25,8 +25,8 @@
 @id	ui.a_table_pick_its_size	एक तालिका: इसका आकार चुनें
 @id	ui.a_tag_goes_on_a_line_of_text	एक टैग पाठ की पंक्ति पर लगाया जाता है
 @id	ui.a_to_do_box_on_this_line_ctrl_1	इस पंक्ति पर एक टू-डू बॉक्स (Ctrl+1)
-@id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq का एक दौर, इसे अपने स्वयं के पृष्ठों पर दिखाया गया है। यह पहले स्टार्टअप पर खाली नोटबुक फ़ोल्डर में जोड़ा जाता है; यह इसे फिर से जोड़ता है, या यदि यह अभी भी यहाँ है तो इसे खोलता है।
-@id	ui.about_notecraft	NoteWaraq के बारे में
+@id	ui.a_tour_of_notewaraq_shown_on_its_own_pages_it_is_add_96221451f0	NoteWaraq का एक दौर, इसे अपने स्वयं के पृष्ठों पर दिखाया गया है। यह पहले स्टार्टअप पर खाली नोटबुक फ़ोल्डर में जोड़ा जाता है; यह इसे फिर से जोड़ता है, या यदि यह अभी भी यहाँ है तो इसे खोलता है।
+@id	ui.about_notewaraq	NoteWaraq के बारे में
 @id	ui.accent_accent	एक्सेंट: {accent}
 @id	ui.accept	स्वीकार करें
 @id	ui.add	जोड़ें
@@ -51,7 +51,7 @@
 @id	ui.all_of_them_live_in_folder	वे सभी {folder} में रहते हैं
 @id	ui.always_on_top	हमेशा शीर्ष पर
 @id	ui.an_equation_written_in_tex_pick_one_to_start_from	एक समीकरण, TeX में लिखा: शुरू करने के लिए एक चुनें
-@id	ui.app_preferences_reset_restart_notecraft_to_apply_every_default	ऐप प्राथमिकताएं रीसेट हो गईं। प्रत्येक डिफ़ॉल्ट लागू करने के लिए NoteWaraq को पुनः आरंभ करें।
+@id	ui.app_preferences_reset_restart_notewaraq_to_apply_every_default	ऐप प्राथमिकताएं रीसेट हो गईं। प्रत्येक डिफ़ॉल्ट लागू करने के लिए NoteWaraq को पुनः आरंभ करें।
 @id	ui.appearance	दिखावट
 @id	ui.append_link	लिंक संलग्न करें
 @id	ui.application_preferences	ऐप प्राथमिकताएं
@@ -81,8 +81,8 @@
 @id	ui.bullets	बुलेट्स
 @id	ui.cancel	रद्द करें
 @id	ui.cancel_import	आयात रद्द करें
-@id	ui.cannot_open_gridcraft_error	GridCraft खोलने में असमर्थ: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	GridCraft में तालिका खोलने में असमर्थ: {error}
+@id	ui.cannot_open_sheetswaraq_error	SheetsWaraq खोलने में असमर्थ: {error}
+@id	ui.cannot_open_the_table_in_sheetswaraq_error	SheetsWaraq में तालिका खोलने में असमर्थ: {error}
 @id	ui.cannot_save_the_pasted_picture_error	पेस्ट की गई छवि सहेजने में असमर्थ: {error}
 @id	ui.cannot_write_name_error	{name} लिखने में असमर्थ: {error}
 @id	ui.cannot_write_the_drawing_error	ड्राइंग लिखने में असमर्थ: {error}
@@ -98,7 +98,7 @@
 @id	ui.choose_a_section_to_see_its_pages	इसके पृष्ठ देखने के लिए एक खंड चुनें।
 @id	ui.choose_a_symbol_to_insert_at_the_caret	केरेट पर डालने के लिए एक प्रतीक चुनें
 @id	ui.choose_how_to_insert_a_picture	एक छवि डालने का तरीका चुनें
-@id	ui.choose_what_notecraft_records_locally_nothing_is_upl_fc372d68e8	चुनें कि NoteWaraq स्थानीय रूप से क्या रिकॉर्ड करता है। कुछ भी स्वचालित रूप से अपलोड नहीं किया जाता है।
+@id	ui.choose_what_notewaraq_records_locally_nothing_is_upl_fc372d68e8	चुनें कि NoteWaraq स्थानीय रूप से क्या रिकॉर्ड करता है। कुछ भी स्वचालित रूप से अपलोड नहीं किया जाता है।
 @id	ui.chosen_for_this_page	इस पृष्ठ के लिए चुना गया
 @id	ui.circle	वृत्त
 @id	ui.clear_all_local_telemetry_sessions_and_exported_tele_e4f5e2340d	सभी स्थानीय टेलीमेट्री सत्र और निर्यात किए गए टेलीमेट्री ZIP फ़ाइलें साफ़ करें?
@@ -132,7 +132,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	संपर्क करें
 @id	ui.convert	रूपांतरित करें
-@id	ui.convert_to_gridcraft_2	\nGridCraft में रूपांतरित करें
+@id	ui.convert_to_sheetswaraq_2	\nSheetsWaraq में रूपांतरित करें
 @id	ui.copied	कॉपी किया गया
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	फ़ाइल की प्रतिलिपि बनाता है और प्रत्येक मुद्रित पृष्ठ के लिए एक चित्र सम्मिलित करता है।
 @id	ui.copy	प्रतिलिपि बनाएं
@@ -257,7 +257,7 @@
 @id	ui.green	हरा
 @id	ui.green_2	हरा
 @id	ui.grey	ग्रे
-@id	ui.gridcraft_is_not_installed	GridCraft स्थापित नहीं है
+@id	ui.sheetswaraq_is_not_installed	SheetsWaraq स्थापित नहीं है
 @id	ui.help	मदद
 @id	ui.hide	छुपाएं
 @id	ui.hide_everything_but_the_page	पृष्ठ को छोड़कर सब कुछ छुपाएं
@@ -337,7 +337,7 @@
 @id	ui.local_diagnostics	स्थानीय निदान
 @id	ui.local_diagnostics_and_usage	स्थानीय निदान और उपयोग
 @id	ui.logging_folder_folder	लॉगिंग फ़ोल्डर: {folder}
-@id	ui.logs_and_telemetry_stay_on_this_device_notecraft_doe_87b8387dee	लॉग और टेलीमेट्री इस डिवाइस पर ही रहेंगे। NoteWaraq उन्हें स्वतः नहीं भेजता है।
+@id	ui.logs_and_telemetry_stay_on_this_device_notewaraq_doe_87b8387dee	लॉग और टेलीमेट्री इस डिवाइस पर ही रहेंगे। NoteWaraq उन्हें स्वतः नहीं भेजता है।
 @id	ui.magenta	मैजेंटा
 @id	ui.make_subpage	उपपृष्ठ बनाएँ
 @id	ui.make_the_page_larger	पृष्ठ को बड़ा करें
@@ -380,12 +380,12 @@
 @id	ui.name_2	नाम
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} अभी बनाया नहीं गया है। आने वाली सुविधाओं के लिए रोडमैप देखें।
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} अब इस पृष्ठ की फ़ोल्डर में एक फ़ाइल है
-@id	ui.name_is_open_in_gridcraft	{name} GridCraft में खुला है
+@id	ui.name_is_open_in_sheetswaraq	{name} SheetsWaraq में खुला है
 @id	ui.name_not_used_by_the_page	{name}: पृष्ठ द्वारा उपयोग नहीं किया गया
 @id	ui.narrow	संकीर्ण
 @id	ui.narrow_ruled	संकीर्ण रेखांकित
-@id	ui.new_gridcraft_spreadsheet	नया GridCraft स्प्रेडशीट
-@id	ui.new_gridcraft_spreadsheet_not_installed	नया GridCraft स्प्रेडशीट (स्थापित नहीं)
+@id	ui.new_sheetswaraq_spreadsheet	नया SheetsWaraq स्प्रेडशीट
+@id	ui.new_sheetswaraq_spreadsheet_not_installed	नया SheetsWaraq स्प्रेडशीट (स्थापित नहीं)
 @id	ui.new_notebook	नई नोटबुक
 @id	ui.new_notebook_2	नई नोटबुक...
 @id	ui.new_page	नया पृष्ठ
@@ -406,7 +406,7 @@
 @id	ui.no_notebooks_yet_use_new_notebook	अभी तक कोई नोटबुक नहीं। "नई नोटबुक" का उपयोग करें।
 @id	ui.no_pages_in_this_section_yet	इस खंड में अभी तक कोई पृष्ठ नहीं है।
 @id	ui.no_pages_match	कोई पृष्ठ मिलान नहीं करते।
-@id	ui.no_saved_versions_yet_notecraft_keeps_a_copy_when_th_aa2e25acad	अभी तक कोई सहेजे गए संस्करण नहीं। नोटबुक बदलने पर NoteWaraq एक प्रतिलिपि रखता है।
+@id	ui.no_saved_versions_yet_notewaraq_keeps_a_copy_when_th_aa2e25acad	अभी तक कोई सहेजे गए संस्करण नहीं। नोटबुक बदलने पर NoteWaraq एक प्रतिलिपि रखता है।
 @id	ui.none	कोई नहीं
 @id	ui.normal_view	सामान्य\nदृश्य
 @id	ui.not_built	बनाया नहीं गया
@@ -433,11 +433,11 @@
 @id	ui.notebooks_folder_folder	नोटबुक्स फ़ोल्डर: {folder}
 @id	ui.notebooks_items_folder	{notebooks} · {items} | {folder}
 @id	ui.notebooks_you_open_will_appear_here	आप जो नोटबुक्स खोलेंगे, वे यहाँ दिखाई देंगी।
-@id	ui.notecraft	NoteWaraq
-@id	ui.notecraft_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq ने एक ऐसा संलग्नक पाया है जिसका इस पृष्ठ द्वारा उल्लेख नहीं किया गया:
-@id	ui.notecraft_found_an_attachment_without_its_generated_icon_name	NoteWaraq ने एक ऐसे संलग्नक को पाया जिसका उत्पन्न प्रतीक नहीं है:
-@id	ui.notecraft_ruled	NoteWaraq रेखांकित
-@id	ui.notecraft_squares	NoteWaraq वर्ग
+@id	ui.notewaraq	NoteWaraq
+@id	ui.notewaraq_found_an_attachment_that_is_not_referenced_8c0eb51257	NoteWaraq ने एक ऐसा संलग्नक पाया है जिसका इस पृष्ठ द्वारा उल्लेख नहीं किया गया:
+@id	ui.notewaraq_found_an_attachment_without_its_generated_icon_name	NoteWaraq ने एक ऐसे संलग्नक को पाया जिसका उत्पन्न प्रतीक नहीं है:
+@id	ui.notewaraq_ruled	NoteWaraq रेखांकित
+@id	ui.notewaraq_squares	NoteWaraq वर्ग
 @id	ui.notes_as_plain_folders_open_a_page_or_create_a_notebook_to_start	सादे फ़ोल्डर के रूप में नोट्स। शुरू करने के लिए एक पृष्ठ खोलें या नोटबुक बनाएं।
 @id	ui.nothing_at_path_the_link_points_to_a_page_or_file_th_18d71ccd21	{path} पर कुछ नहीं: लिंक किसी ऐसे पृष्ठ या फ़ाइल की ओर इशारा करता है जो मौजूद नहीं है
 @id	ui.nothing_here_can_show_this_kind_of_file	यहाँ यह प्रकार की फ़ाइल दिखाई नहीं दे सकती।
@@ -557,7 +557,7 @@
 @id	ui.replay	रीप्ले
 @id	ui.reset_app_preferences	ऐप प्राथमिकताओं को रीसेट करें
 @id	ui.reset_app_preferences_2	ऐप प्राथमिकताओं को रीसेट करें...
-@id	ui.reset_notecraft_s_saved_preferences_to_their_built_in_defaults	NoteWaraq की सहेजी गई प्राथमिकताओं को उनके इनबिल्ट डिफ़ॉल्ट पर रीसेट करें?
+@id	ui.reset_notewaraq_s_saved_preferences_to_their_built_in_defaults	NoteWaraq की सहेजी गई प्राथमिकताओं को उनके इनबिल्ट डिफ़ॉल्ट पर रीसेट करें?
 @id	ui.reset_preferences	प्राथमिकताएं रीसेट करें
 @id	ui.reset_themes_layout_ribbon_choices_and_other_saved_n_61cc3d1cfb	थीम्स, लेआउट, रिबन चयनों और अन्य सहेजी गई NoteWaraq प्राथमिकताओं को उनके डिफ़ॉल्ट पर रीसेट करें।
 @id	ui.restore	पुनर्स्थापित करें
@@ -638,7 +638,7 @@
 @id	ui.text_122	█
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	पाठ चला की दिशा
-@id	ui.thank_you_for_trying_notecraft	NoteWaraq का उपयोग करने के लिए धन्यवाद!
+@id	ui.thank_you_for_trying_notewaraq	NoteWaraq का उपयोग करने के लिए धन्यवाद!
 @id	ui.that_file_has_nothing_in_it_to_put_back	इस फ़ाइल में वापस रखने के लिए कुछ नहीं है
 @id	ui.that_file_is_not_in_this_page_s_folder	यह फ़ाइल इस पृष्ठ के फ़ोल्डर में नहीं है
 @id	ui.that_is_not_something_a_page_can_hold	यह वह चीज़ नहीं है जो एक पृष्ठ रख सकता है
@@ -650,7 +650,7 @@
 @id	ui.the_file_could_not_be_opened_error	फ़ाइल नहीं खोली जा सकी: {error}
 @id	ui.the_file_is_gone	फ़ाइल गायब है
 @id	ui.the_file_is_removed_from_disk_undo_does_not_bring_a_file_back	फ़ाइल डिस्क से हटा दी गई है। पूर्ववत करने से फ़ाइल वापस नहीं आएगी।
-@id	ui.the_file_is_safe_notecraft_can_append_a_link_to_it_a_c31b3d9716	फ़ाइल सुरक्षित है। NoteWaraq पृष्ठ के अंत में इसमें एक लिंक जोड़ सकता है।
+@id	ui.the_file_is_safe_notewaraq_can_append_a_link_to_it_a_c31b3d9716	फ़ाइल सुरक्षित है। NoteWaraq पृष्ठ के अंत में इसमें एक लिंक जोड़ सकता है।
 @id	ui.the_file_was_not_attached_the_attach_command_returne_beaffe0fd0	फ़ाइल संलग्न नहीं की गई: संलग्न कमांड ने अप्रत्याशित परिणाम दिया।
 @id	ui.the_folder_could_not_be_opened_error	फ़ोल्डर नहीं खोला जा सका: {error}
 @id	ui.the_format_is_set_when_the_page_is_created	पृष्ठ बनाए जाने पर प्रारूप सेट होता है
@@ -658,7 +658,7 @@
 @id	ui.the_last_tool_stays_on_the_rack	अंतिम उपकरण रैक पर बना रहता है
 @id	ui.the_notebook_could_not_be_deleted_error	नोटबुक हटाया नहीं जा सका: {error}
 @id	ui.the_notebook_or_section_setting	नोटबुक या खंड सेटिंग
-@id	ui.the_original_file_is_still_safe_notecraft_can_regene_f10ded524a	मूल फ़ाइल अभी भी सुरक्षित है। NoteWaraq इसके बगल में प्रतीक पुनः उत्पन्न कर सकता है।
+@id	ui.the_original_file_is_still_safe_notewaraq_can_regene_f10ded524a	मूल फ़ाइल अभी भी सुरक्षित है। NoteWaraq इसके बगल में प्रतीक पुनः उत्पन्न कर सकता है।
 @id	ui.the_page_beside_the_notebooks	नोटबुक्स के बगल वाला पृष्ठ
 @id	ui.the_page_is_colour	पृष्ठ {colour} है
 @id	ui.the_page_is_the_theme_s_own_colour	पृष्ठ थीम का अपना रंग है
@@ -687,7 +687,7 @@
 @id	ui.this_file_will_be_opened_by_its_associated_application	यह फ़ाइल इसके संबंधित अनुप्रयोग द्वारा खोली जाएगी।
 @id	ui.this_notebook_s_recycle_bin_is_empty	इस नोटबुक का रिसाइकिल बिन खाली है।
 @id	ui.this_page	यह पृष्ठ
-@id	ui.this_page_holds_markup_notecraft_does_not_edit_yet_s_bc3b3b6a92	यह पृष्ठ ऐसा मार्कअप धारण करता है जिसे NoteWaraq अभी संपादित नहीं करता, इसलिए इसे जैसे पढ़ा जाता है वैसा ही दिखाया गया है।
+@id	ui.this_page_holds_markup_notewaraq_does_not_edit_yet_s_bc3b3b6a92	यह पृष्ठ ऐसा मार्कअप धारण करता है जिसे NoteWaraq अभी संपादित नहीं करता, इसलिए इसे जैसे पढ़ा जाता है वैसा ही दिखाया गया है।
 @id	ui.this_page_reads_left_to_right	यह पृष्ठ बाएं से दाएं पढ़ा जाता है
 @id	ui.this_page_reads_right_to_left	यह पृष्ठ दाएं से बाएं पढ़ा जाता है
 @id	ui.this_paragraph_decides_from_its_own_first_letter	यह पैराग्राफ अपने पहले अक्षर से निर्धारित करता है
@@ -727,7 +727,7 @@
 @id	ui.undo_stroke	Stroke पूर्ववत \n
 @id	ui.unread	अपठित
 @id	ui.updated_the_welcome_notebook	स्वागत नोटबुक को अपडेट किया गया
-@id	ui.use_notecraft_s_own_title_bar	NoteWaraq का अपना शीर्ष पट्टी उपयोग करें
+@id	ui.use_notewaraq_s_own_title_bar	NoteWaraq का अपना शीर्ष पट्टी उपयोग करें
 @id	ui.use_the_system_title_bar	सिस्टम की शीर्ष पट्टी उपयोग करें
 @id	ui.version_version_alpha	संस्करण {version} (एल्फा)
 @id	ui.very_large	बहुत बड़ा
@@ -736,7 +736,7 @@
 @id	ui.views	दृश्य
 @id	ui.warn	चेतावनी
 @id	ui.web_site_to_visit	वेबसाइट जो देखनी है
-@id	ui.welcome_to_notecraft	NoteWaraq में आपका स्वागत है
+@id	ui.welcome_to_notewaraq	NoteWaraq में आपका स्वागत है
 @id	ui.what_should_happen_to_this_file	इस फ़ाइल के साथ क्या होना चाहिए?
 @id	ui.what_to_add	क्या जोड़ना है
 @id	ui.wide	चौड़ा
@@ -744,7 +744,7 @@
 @id	ui.window	विंडो
 @id	ui.write_anywhere_on_the_page	पृष्ठ पर कहीं भी लिखें
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	भेजने के लिए बिना पेन रीडिंग के फिर से चित्रण लिखें
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	तालिका को बाहर लिखें और GridCraft में खोलें
+@id	ui.write_the_table_out_and_open_it_in_sheetswaraq	तालिका को बाहर लिखें और SheetsWaraq में खोलें
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	पीला

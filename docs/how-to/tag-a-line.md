@@ -21,12 +21,12 @@ A tag has to survive being read by other tools, so it is written into the page a
 To Do is a task list item, which every Markdown reader already understands, and its box is
 ticked by clicking it on the page.
 
-The others are a marker word at the start of the line. NoteCraft draws the mark instead of the
+The others are a marker word at the start of the line. NoteWaraq draws the mark instead of the
 word, but the word is what is in the file, so your notes stay readable in any editor and
 greppable from a terminal:
 
 ```sh
-grep -rn "#important" ~/Documents/NoteCraft
+grep -rn "#important" ~/Documents/NoteWaraq
 ```
 
 A word that only looks like a tag is left alone: `#ideas for later` is ordinary text, because

@@ -7,7 +7,7 @@
 //!
 //! The file is ordinary SVG: filled outlines any browser renders, because SVG has no
 //! variable-width stroke. It also carries the pen's own readings in our namespace, which is
-//! what lets a stroke be rubbed out or redrawn later (`notecraft_ink::svg`).
+//! what lets a stroke be rubbed out or redrawn later (`notewaraq_ink::svg`).
 //!
 //! The pen writes anywhere on the page, as OneNote's does, rather than inside a box. The
 //! strokes are kept in the page body's own coordinates, measured from its top left corner,
@@ -15,7 +15,7 @@
 
 use crate::theme::Tokens;
 use egui::{Sense, Ui, vec2};
-use notecraft_ink::{Dab, Drawing, Rgb, Stroke, Tool, pick, shape, svg};
+use notewaraq_ink::{Dab, Drawing, Rgb, Stroke, Tool, pick, shape, svg};
 use std::path::{Path, PathBuf};
 
 /// What the pen is set to do, as the Draw tab has it.
@@ -630,7 +630,7 @@ pub struct FoundInInk {
 }
 
 fn found_in_ink_id() -> egui::Id {
-    egui::Id::new("notecraft-found-in-ink")
+    egui::Id::new("notewaraq-found-in-ink")
 }
 
 /// Sets, or with `None` clears, the handwriting a search found.
@@ -679,7 +679,7 @@ pub fn held_area(ctx: &egui::Context) -> Option<egui::Rect> {
 /// Where the window asks the ink layer to take the press that is down now as its own: for the
 /// one frame after a pen touching the page picked up a pen (issue #9).
 pub fn claim_press_id() -> egui::Id {
-    egui::Id::new("notecraft-ink-claim-press")
+    egui::Id::new("notewaraq-ink-claim-press")
 }
 
 /// Asks the ink layer, the next time it is drawn, to take the press that is down as its own.
@@ -1028,7 +1028,7 @@ pub fn show(
                 pad.drawing_now = Some(Stroke::with_gain(pen.tool, pen.colour, pen.width, pen.gain));
                 // Begun just outside one of the ruler's edges: the stroke is laid along it.
                 let edge = match (ruler(ui.ctx()), at) {
-                    (Some(RulerState::Placed(r)), Some((x, y))) => r.edge_near(x, y, notecraft_ink::ruler::REACH / zoom.max(0.25)),
+                    (Some(RulerState::Placed(r)), Some((x, y))) => r.edge_near(x, y, notewaraq_ink::ruler::REACH / zoom.max(0.25)),
                     _ => None,
                 };
                 ui.ctx().data_mut(|d| match edge {
@@ -1036,7 +1036,7 @@ pub fn show(
                         d.insert_temp(ruler_edge_id(), e);
                     }
                     None => {
-                        d.remove::<notecraft_ink::ruler::Edge>(ruler_edge_id());
+                        d.remove::<notewaraq_ink::ruler::Edge>(ruler_edge_id());
                     }
                 });
             }
@@ -1065,16 +1065,16 @@ pub fn show(
                 let hand = stroke.settled();
                 // Automatic Shapes (#294): not for a stroke laid along the ruler, which is
                 // straight already, and only when the stroke is plainly a shape.
-                let along_ruler = ui.ctx().data(|d| d.get_temp::<notecraft_ink::ruler::Edge>(ruler_edge_id())).is_some();
+                let along_ruler = ui.ctx().data(|d| d.get_temp::<notewaraq_ink::ruler::Edge>(ruler_edge_id())).is_some();
                 // The scratch-out gesture (#569), when it is on: a zigzag over ink rubs that ink out
                 // and leaves no stroke of its own, as one step for undo. Over no ink, or not
                 // plainly a scratch, it is a stroke like any other.
-                let scratched = if pen.scratch_out && !along_ruler && notecraft_ink::scratch::is_scratch(&hand) {
-                    notecraft_ink::scratch::scratched(&pad.drawing, &hand)
+                let scratched = if pen.scratch_out && !along_ruler && notewaraq_ink::scratch::is_scratch(&hand) {
+                    notewaraq_ink::scratch::scratched(&pad.drawing, &hand)
                 } else {
                     Vec::new()
                 };
-                let shape = if pen.auto_shapes && !along_ruler && scratched.is_empty() { notecraft_ink::recognise::recognise(&hand) } else { None };
+                let shape = if pen.auto_shapes && !along_ruler && scratched.is_empty() { notewaraq_ink::recognise::recognise(&hand) } else { None };
                 if !scratched.is_empty() {
                     pick::remove(&mut pad.drawing, &scratched);
                     // Places held before are places in the strokes as they were.
@@ -1083,7 +1083,7 @@ pub fn show(
                 } else {
                     changed = match shape {
                         Some(shape) => {
-                            let clean = notecraft_ink::recognise::redraw(&hand, shape);
+                            let clean = notewaraq_ink::recognise::redraw(&hand, shape);
                             pad.add_recognised(hand, clean, shape.id())
                         }
                         None => pad.drawing.add(hand),
@@ -1097,7 +1097,7 @@ pub fn show(
             if down {
                 if let Some((x, y)) = at {
                     let from = *pad.shape_from.get_or_insert((x, y));
-                    let dabs = notecraft_ink::shapes::trace(shape, from, (x, y), 0.6);
+                    let dabs = notewaraq_ink::shapes::trace(shape, from, (x, y), 0.6);
                     let mut stroke = Stroke::with_gain(pen.tool, pen.colour, pen.width, pen.gain);
                     for dab in dabs {
                         stroke.add(dab);
@@ -1392,7 +1392,7 @@ enum RulerGrab {
 pub enum RulerState {
     /// Turned on, but not yet placed: the next frame puts it in the middle of the view.
     Unplaced,
-    Placed(notecraft_ink::ruler::Ruler),
+    Placed(notewaraq_ink::ruler::Ruler),
 }
 
 /// The ruler, if it is out.
@@ -1413,14 +1413,14 @@ pub fn set_ruler(ctx: &egui::Context, on: bool) {
             d.remove::<RulerState>(ruler_id());
         }
         d.remove::<RulerGrab>(ruler_grab_id());
-        d.remove::<notecraft_ink::ruler::Edge>(ruler_edge_id());
+        d.remove::<notewaraq_ink::ruler::Edge>(ruler_edge_id());
     });
 }
 
 /// Paints the ruler at `ruler`, with its scale, the angle and the turning handle.
 #[allow(clippy::cast_precision_loss, clippy::cast_possible_truncation)]
-fn paint_ruler(painter: &egui::Painter, origin: egui::Pos2, zoom: f32, ruler: &notecraft_ink::ruler::Ruler, t: &Tokens) {
-    use notecraft_ink::ruler::{HANDLE_R, LENGTH, WIDTH};
+fn paint_ruler(painter: &egui::Painter, origin: egui::Pos2, zoom: f32, ruler: &notewaraq_ink::ruler::Ruler, t: &Tokens) {
+    use notewaraq_ink::ruler::{HANDLE_R, LENGTH, WIDTH};
     let put = |(x, y): (f32, f32)| origin + vec2(x * zoom, y * zoom);
     let corners: Vec<egui::Pos2> = ruler.corners().into_iter().map(put).collect();
     let body = crate::theme::mix(t.panel, t.text, 0.08).gamma_multiply(0.86);
@@ -1457,7 +1457,7 @@ fn paint_ruler(painter: &egui::Painter, origin: egui::Pos2, zoom: f32, ruler: &n
 /// The ruler's part of a frame while an ink tool is in hand (issue #293). Returns true when
 /// the ruler took the pointer this frame (it is being moved or turned), so nothing draws.
 fn ruler_frame(ui: &Ui, painter: &egui::Painter, body: egui::Rect, origin: egui::Pos2, zoom: f32, t: &Tokens, owns_pointer: bool) -> bool {
-    use notecraft_ink::ruler::Ruler;
+    use notewaraq_ink::ruler::Ruler;
     let Some(state) = ruler(ui.ctx()) else { return false };
     let zoom = zoom.max(0.01);
     let to_page = |p: egui::Pos2| ((p.x - origin.x) / zoom, (p.y - origin.y) / zoom);
@@ -1534,7 +1534,7 @@ fn ruler_frame(ui: &Ui, painter: &egui::Painter, body: egui::Rect, origin: egui:
 /// Where a reading lands with the ruler out: along the edge the stroke began beside, or
 /// where the pen is when the stroke did not begin beside it (issue #293).
 fn along_ruler(ctx: &egui::Context, x: f32, y: f32, width: f32) -> (f32, f32) {
-    let edge = ctx.data(|d| d.get_temp::<notecraft_ink::ruler::Edge>(ruler_edge_id()));
+    let edge = ctx.data(|d| d.get_temp::<notewaraq_ink::ruler::Edge>(ruler_edge_id()));
     match (ruler(ctx), edge) {
         (Some(RulerState::Placed(r)), Some(edge)) => r.along(edge, x, y, width),
         _ => (x, y),
@@ -1660,7 +1660,7 @@ fn stroke_shape(stroke: &Stroke, origin: egui::Pos2, feather: f32, step: f32) ->
         // screen point of the edge through the rest is let go. A page of long loops made millions
         // of points, most of them along stretches that are all but straight. Each edge is asked
         // for itself: the middle alone let the outside of a wide nib's sharp turn go flat.
-        let edge = |side: &[(f32, f32)]| notecraft_ink::thin::keep(&side.iter().map(|(x, y)| [*x, *y, 0.0]).collect::<Vec<_>>(), SCREEN_THIN);
+        let edge = |side: &[(f32, f32)]| notewaraq_ink::thin::keep(&side.iter().map(|(x, y)| [*x, *y, 0.0]).collect::<Vec<_>>(), SCREEN_THIN);
         let keep: Vec<bool> = edge(&left).into_iter().zip(edge(&right)).map(|(a, b)| a || b).collect();
         let mut kept = keep.iter();
         left.retain(|_| kept.next().copied().unwrap_or(true));
@@ -1855,7 +1855,7 @@ fn fewer_readings(stroke: &Stroke, zoom: f32) -> std::borrow::Cow<'_, Stroke> {
     let tolerance = 0.33 / zoom.max(0.01);
     let half = stroke.width / 2.0;
     let points: Vec<[f32; 3]> = stroke.dabs.iter().map(|d| [d.x, d.y, d.pressure * half]).collect();
-    let keep = notecraft_ink::thin::keep(&points, tolerance);
+    let keep = notewaraq_ink::thin::keep(&points, tolerance);
     let mut lean = stroke.clone();
     lean.dabs = stroke.dabs.iter().zip(keep).filter_map(|(d, k)| k.then_some(*d)).collect();
     std::borrow::Cow::Owned(lean)
@@ -2133,7 +2133,7 @@ fn keep_original(file: &Path) -> std::io::Result<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use notecraft_store::testing::TempDir;
+    use notewaraq_store::testing::TempDir;
 
     fn stroke(x: f32) -> Stroke {
         let mut s = Stroke::new(Tool::Pen, Rgb(0xd0, 0x21, 0x21), 4.0);

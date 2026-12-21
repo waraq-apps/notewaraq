@@ -1,15 +1,15 @@
 //! File > Info > Backups (issue #552): where backups go, how often and how many, Back Up Now,
 //! and a look inside each backup to copy back what was lost.
 //!
-//! The copying is `notecraft_store::backup`. This file draws the page and runs a backup off the
+//! The copying is `notewaraq_store::backup`. This file draws the page and runs a backup off the
 //! window's thread, so a large notebook does not hold up typing. One backup runs at a time for
 //! the whole app, however many note windows are open.
 
 use crate::theme::Tokens;
 use egui::{Ui, vec2};
-use notecraft_model::{NodeKind, time};
-use notecraft_store::backup::{self, Config, Outcome, Snapshot};
-use notecraft_store::tree::Node;
+use notewaraq_model::{NodeKind, time};
+use notewaraq_store::backup::{self, Config, Outcome, Snapshot};
+use notewaraq_store::tree::Node;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -309,7 +309,7 @@ pub fn start(notebooks: Vec<PathBuf>, config: &Config, manual: bool) -> bool {
         *job = Some(Job::Done { manual, outcomes: work() });
         return true;
     }
-    match std::thread::Builder::new().name("notecraft-backup".into()).spawn(work) {
+    match std::thread::Builder::new().name("notewaraq-backup".into()).spawn(work) {
         Ok(handle) => {
             *job = Some(Job::Running { manual, handle });
             true

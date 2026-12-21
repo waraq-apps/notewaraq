@@ -2,12 +2,12 @@
 //! `WARAQ_SHOTS` when it is set; the test itself only fails when a window cannot be drawn.
 
 use egui_kittest::Harness;
-use notecraft_engine::Session;
-use notecraft_engine::sample::create_sample;
-use notecraft_store::Settings;
-use notecraft_store::testing::TempDir;
-use notecraft_ui_egui::theme::Theme;
-use notecraft_ui_egui::{LOGO_PNG, NoteCraftApp};
+use notewaraq_engine::Session;
+use notewaraq_engine::sample::create_sample;
+use notewaraq_store::Settings;
+use notewaraq_store::testing::TempDir;
+use notewaraq_ui_egui::theme::Theme;
+use notewaraq_ui_egui::{LOGO_PNG, NoteWaraqApp};
 use std::path::PathBuf;
 
 mod support;
@@ -60,7 +60,7 @@ fn shot(name: &str, language: &str, size: egui::Vec2, scale: f32) {
     let end = text.get(3..).and_then(|rest| rest.find("\n---\n")).expect("front matter") + 3 + 5;
     let head = text.get(..end).expect("head").replace("Format ideas", "صفحة الاختبار");
     std::fs::write(&file, format!("{head}\n{BODY}")).expect("write");
-    let mut app = NoteCraftApp::new(session);
+    let mut app = NoteWaraqApp::new(session);
     app.set_redact_paths(true);
     app.set_theme(Theme::DEFAULT);
     app.open_path(&sample.md_page.to_string_lossy());
@@ -69,7 +69,7 @@ fn shot(name: &str, language: &str, size: egui::Vec2, scale: f32) {
         .with_pixels_per_point(scale)
         .with_accessibility_check(false)
         .renderer(support::gui::renderer())
-        .build_ui_state(|ui, app: &mut NoteCraftApp| app.show(ui), app);
+        .build_ui_state(|ui, app: &mut NoteWaraqApp| app.show(ui), app);
     for _ in 0..40 {
         h.step();
         std::thread::sleep(std::time::Duration::from_millis(25));

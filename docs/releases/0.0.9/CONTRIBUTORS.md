@@ -1,6 +1,6 @@
-# NoteCraft contributors
+# NoteWaraq contributors
 
-Thank you to everyone who has contributed code, reviews, testing, design, documentation, and ideas to NoteCraft.
+Thank you to everyone who has contributed code, reviews, testing, design, documentation, and ideas to NoteWaraq.
 
 ## v0.0.9 contributors
 

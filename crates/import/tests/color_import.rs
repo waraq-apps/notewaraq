@@ -1,18 +1,18 @@
 use std::fs;
 use std::path::Path;
 
-use notecraft_import::{Options, run};
-use notecraft_model::{NodeColor, NodeKind, PageFormat};
-use notecraft_onenote::testing::{OneNote, Toc};
-use notecraft_store::testing::TempDir;
-use notecraft_store::tree::{child_dirs, read_node};
+use notewaraq_import::{Options, run};
+use notewaraq_model::{NodeColor, NodeKind, PageFormat};
+use notewaraq_onenote::testing::{OneNote, Toc};
+use notewaraq_store::testing::TempDir;
+use notewaraq_store::tree::{child_dirs, read_node};
 
 #[path = "support/synthetic_corpus.rs"]
 mod synthetic_corpus;
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/synthetic");
 
-fn quiet(_: &notecraft_import::Event<'_>) {}
+fn quiet(_: &notewaraq_import::Event<'_>) {}
 
 fn copy_tree(source: &Path, destination: &Path) {
     fs::create_dir_all(destination).expect("create isolated fixture tree");

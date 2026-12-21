@@ -12,11 +12,11 @@
 //! one plays the recording from that moment. Clicking a WAV recording's link plays it in NoteWaraq;
 //! a video opens in the system's player.
 
-use super::NoteCraftApp;
+use super::NoteWaraqApp;
 use crate::cmdline::Command;
-use craft_voice_runtime::player::Player;
-use craft_voice_runtime::recorder::{Recorder, RecorderEvent};
-use notecraft_model::linked::{Source, clock};
+use waraq_voice_runtime::player::Player;
+use waraq_voice_runtime::recorder::{Recorder, RecorderEvent};
+use notewaraq_model::linked::{Source, clock};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Receiver;
@@ -72,7 +72,7 @@ pub(super) struct Playback {
     name: String,
 }
 
-impl NoteCraftApp {
+impl NoteWaraqApp {
     /// Insert > Record Audio or Record Video: starts recording into a new file beside the page.
     pub fn start_recording(&mut self, media: Media) {
         if let Some(recording) = &self.recording {
@@ -102,11 +102,11 @@ impl NoteCraftApp {
                 }
             },
         };
-        let stamp = notecraft_model::time::iso_now();
+        let stamp = notewaraq_model::time::iso_now();
         let when: String = stamp.get(..16).unwrap_or(&stamp).replace('T', " ").replace(':', "-");
         let title = if title.trim().is_empty() { crate::tl_id!("ui.recording_untitled").to_string() } else { title };
         let extension = if media == Media::Audio { "wav" } else { "mkv" };
-        let (link, file) = match notecraft_store::assets::reserve(&page, &format!("{title} {when}.{extension}")) {
+        let (link, file) = match notewaraq_store::assets::reserve(&page, &format!("{title} {when}.{extension}")) {
             Ok(reserved) => reserved,
             Err(e) => {
                 self.complain(&e.to_string());
@@ -316,7 +316,7 @@ impl NoteCraftApp {
             .iter()
             .filter_map(|f| f.file_name().map(|n| n.to_string_lossy().into_owned()))
             .inspect(|name| {
-                let _ = notecraft_store::assets::ensure_icon(&recording.page, name);
+                let _ = notewaraq_store::assets::ensure_icon(&recording.page, name);
             })
             .map(|name| format!("assets/{name}"))
             .collect();
@@ -342,13 +342,13 @@ impl NoteCraftApp {
         let at = at.min(ed.blocks.len());
         for (n, link) in links.iter().enumerate() {
             let name = link.trim_start_matches("assets/").to_string();
-            let span = notecraft_formats::markdown::Span { text: name, link: Some(link.clone()), ..Default::default() };
-            ed.blocks.insert(at + n, notecraft_formats::markdown::Block::Paragraph(vec![span], Vec::new()));
+            let span = notewaraq_formats::markdown::Span { text: name, link: Some(link.clone()), ..Default::default() };
+            ed.blocks.insert(at + n, notewaraq_formats::markdown::Block::Paragraph(vec![span], Vec::new()));
         }
         let marks = ed.blocks_inserted(at, links.len());
         ed.rebuild_body();
         Self::mark_dirty_from_blocks(ed);
-        ed.attachments = notecraft_store::assets::list(page);
+        ed.attachments = notewaraq_store::assets::list(page);
         Self::remember_edit(ed);
         self.save_block_marks(marks);
         true
@@ -374,7 +374,7 @@ impl NoteCraftApp {
         }
         let source = Source::recording(&recording.link, recording.seconds);
         let page = recording.page.clone();
-        match notecraft_store::paragraphs::link_written(&page, &base, &source) {
+        match notewaraq_store::paragraphs::link_written(&page, &base, &source) {
             Ok(tied) if tied > 0 => {
                 self.page_revision = crate::windows::Revision::read(&page).ok();
                 self.linked_paragraphs_changed();
@@ -575,12 +575,12 @@ fn join_parts(command: &Command, parts: Vec<PathBuf>, file: &Path) -> Vec<PathBu
 mod tests {
     use super::super::*;
     use super::{Media, Recording, Source, part_file};
-    use craft_voice_runtime::recorder::RecorderEvent;
-    use craft_voice_runtime::wav::WavWriter;
-    use notecraft_model::linked::Kind;
-    use notecraft_store::{Settings, testing::TempDir};
+    use waraq_voice_runtime::recorder::RecorderEvent;
+    use waraq_voice_runtime::wav::WavWriter;
+    use notewaraq_model::linked::Kind;
+    use notewaraq_store::{Settings, testing::TempDir};
 
-    fn app(format: PageFormat) -> (TempDir, NoteCraftApp, PathBuf) {
+    fn app(format: PageFormat) -> (TempDir, NoteWaraqApp, PathBuf) {
         let t = TempDir::new("recording");
         let settings = Settings::at(t.path().join("settings.toml"));
         settings.set("privacy_welcome_seen", "true").expect("privacy preference");
@@ -590,7 +590,7 @@ mod tests {
         let body = if format == PageFormat::Html { "<p>Agenda</p>\n<p>Last</p>\n" } else { "Agenda\n\nLast\n" };
         session.run("page.save", &params(&[("path", "lectures/new-section-1/untitled-page"), ("body", body)])).expect("page");
         let page = t.path().join("notebooks/lectures/new-section-1/untitled-page");
-        let mut app = NoteCraftApp::new(session);
+        let mut app = NoteWaraqApp::new(session);
         app.open_page(&page);
         let ed = app.editor.as_mut().expect("editor");
         ed.caret = Some(pageedit::Caret { block: 0, text: pageedit::caret_text(&ed.blocks[0]), selection: (0, 0), ..Default::default() });
@@ -600,7 +600,7 @@ mod tests {
     /// A recording in progress as the recorder would leave it, writing a real WAV file: what the
     /// microphone is, here, is the samples given.
     fn recording(page: &Path, at: usize, name: &str, samples: usize) -> Recording {
-        let (link, file) = notecraft_store::assets::reserve(page, name).expect("reserve");
+        let (link, file) = notewaraq_store::assets::reserve(page, name).expect("reserve");
         let mut writer = WavWriter::create(&file, 16000).expect("wav");
         writer.write(&vec![0.2; samples]).expect("samples");
         writer.finish().expect("finish");
@@ -634,7 +634,7 @@ mod tests {
             assert!(app.recording.is_none());
             let blocks = app.editor.as_ref().expect("editor").blocks.clone();
             assert_eq!(blocks.len(), before.len() + 1);
-            let notecraft_formats::Block::Paragraph(spans, _) = &blocks[1] else { panic!("{format:?}: a link line, got {:?}", blocks[1]) };
+            let notewaraq_formats::Block::Paragraph(spans, _) = &blocks[1] else { panic!("{format:?}: a link line, got {:?}", blocks[1]) };
             assert_eq!(spans[0].link.as_deref(), Some("assets/Lecture.wav"));
             assert!(page.join("assets/Lecture.wav").is_file());
             assert!(app.status.contains("Lecture.wav") && app.status.contains("0:02"), "{}", app.status);
@@ -680,7 +680,7 @@ mod tests {
             app.session.run("page.save", &params(&[("path", &path_str(&page)), ("body", body)])).expect("save");
             app.open_page(&page);
             app.tie_recording();
-            let linked = notecraft_store::paragraphs::linked_paragraphs(&page).expect("linked");
+            let linked = notewaraq_store::paragraphs::linked_paragraphs(&page).expect("linked");
             let tied = linked.iter().find(|p| p.source.kind == Kind::Recording).unwrap_or_else(|| panic!("{format:?}: {linked:?}"));
             assert_eq!(tied.source.recording_moment(), Some(("assets/Talk.wav", 75.2)), "{format:?}");
             assert_eq!(tied.block, 2, "the paragraph written, not the ones before");
@@ -695,7 +695,7 @@ mod tests {
         app.play_recording_moment(&Source::recording("assets/Gone.wav", 3.0));
         assert!(app.playback.is_none());
         assert!(app.status.contains("no longer beside the page"), "{}", app.status);
-        let (_, file) = notecraft_store::assets::reserve(&page, "Broken.wav").expect("reserve");
+        let (_, file) = notewaraq_store::assets::reserve(&page, "Broken.wav").expect("reserve");
         std::fs::write(&file, b"not a recording").expect("write");
         assert!(!app.play_recording(&file, 0.0));
         assert!(app.playback.is_none());

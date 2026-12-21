@@ -1,6 +1,6 @@
 # nc-dom-ser
 
-Reusable guidance for NoteCraft changes that cross the page model, HTML or
+Reusable guidance for NoteWaraq changes that cross the page model, HTML or
 CMGFM, storage, rendering, the editor, or code view.
 
 Read [SKILL.md](SKILL.md) when the skill applies. Read [AGENTS.md](AGENTS.md)

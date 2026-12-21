@@ -6,10 +6,10 @@ They contain no personal notebooks or copied third-party samples.
 Regenerate the files from the repository root:
 
 ```text
-cargo run -p notecraft-import --example generate_synthetic_fixtures
+cargo run -p notewaraq-import --example generate_synthetic_fixtures
 ```
 
-The generator is deterministic. `cargo test -p notecraft-import --test synthetic_corpus`
+The generator is deterministic. `cargo test -p notewaraq-import --test synthetic_corpus`
 checks that its output matches the checked-in files and exercises the real importer
 in HTML and CMGFM formats.
 

@@ -2,11 +2,11 @@
 
 Last reviewed: 2026-10-17.
 
-NoteCraft has 14 themes: **light and dark**, each with **seven accents**:
+NoteWaraq has 14 themes: **light and dark**, each with **seven accents**:
 
 | Accent | Light accent | Dark accent | Surfaces |
 |---|---|---|---|
-| Default | NoteCraft purple | lighter purple | neutral |
+| Default | NoteWaraq purple | lighter purple | neutral |
 | Red | red | salmon | tinted red |
 | Green | green | mint | tinted green |
 | Yellow | dark amber | yellow | tinted yellow |
@@ -63,7 +63,7 @@ the selection tint now avoids by lowering its strength until the target is met.
 - A new accent: add it to `Accent`, to `Accent::ALL`, to `id`, `label`, `base` and `tint`, and
   run the tests. The contrast tests tell you if the colours are unreadable. Regenerate the
   theme screenshots if you want one for it.
-- Changing a colour: edit `theme.rs`, run `cargo test -p notecraft-ui-egui`, look at the diffs
+- Changing a colour: edit `theme.rs`, run `cargo test -p notewaraq-ui-egui`, look at the diffs
   of the screenshot tests, and accept them if intended (see `testing.md`).
 
 ## How this compares with the apps people come from
@@ -72,5 +72,5 @@ What follows comes from web searches (support pages and articles), not from any
 specification. The Office note taking app on Windows offers an Office theme (Colorful, Dark
 Gray, Black, White) in File, Options, General, and its Windows 10 version has a light, dark or
 follow-Windows setting under Settings and Options. Notebooks and sections can be coloured, and a page can have a
-background colour (View, Page Color). NoteCraft's accents are a per-app setting; per-notebook
+background colour (View, Page Color). NoteWaraq's accents are a per-app setting; per-notebook
 and per-section colours are not built yet (see `gaps.md`).
