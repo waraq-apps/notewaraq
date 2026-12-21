@@ -1501,8 +1501,36 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
     let display_title = crate::tl!(title);
     // The controls first; the group's name and its divider are painted around whatever they
     // took, so a group is exactly as wide as it needs to be, as in Office.
-    let inner = ui
-        .scope(|ui| {
+    let mirrored = crate::i18n::current_code().starts_with("ar");
+    let inner = if mirrored {
+        // Arabic: this strip runs right to left, so the group sits against the right edge of what
+        // is left, and its own controls are laid out inside a box that wide. The width is the one
+        // the group took last frame (a first guess before that), so it settles within a frame or two.
+        let width_id = ui.id().with(("group-width", title));
+        let known: Option<f32> = ui.data(|d| d.get_temp(width_id));
+        let free = ui.available_rect_before_wrap();
+        let width = known.unwrap_or(260.0);
+        let slot = egui::Rect::from_min_max(egui::pos2(free.right() - width, free.top()), egui::pos2(free.right(), free.bottom().max(free.top() + GROUP_H)));
+        let rect = ui
+            .scope_builder(egui::UiBuilder::new().max_rect(slot).layout(egui::Layout::left_to_right(egui::Align::TOP)), |ui| {
+                ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
+                ui.horizontal_top(|ui| {
+                    ui.add_space(6.0);
+                    add(ui);
+                    ui.add_space(6.0);
+                });
+            })
+            .response
+            .rect;
+        // Sit against the right edge: the box is as wide as the group took, ending at the slot's right.
+        let rect = egui::Rect::from_min_max(egui::pos2(slot.right() - rect.width(), rect.min.y), egui::pos2(slot.right(), rect.max.y));
+        if known.is_none_or(|w| (w - rect.width()).abs() > 0.5) {
+            ui.data_mut(|d| d.insert_temp(width_id, rect.width()));
+            ui.ctx().request_repaint();
+        }
+        rect
+    } else {
+        ui.scope(|ui| {
             ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
             ui.horizontal_top(|ui| {
                 ui.add_space(6.0);
@@ -1511,7 +1539,8 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
             });
         })
         .response
-        .rect;
+        .rect
+    };
     ui.data_mut(|d| {
         let left = d.get_temp::<f32>(leftmost_id()).unwrap_or(f32::MAX);
         d.insert_temp(leftmost_id(), left.min(inner.min.x - 9.0));
@@ -1532,7 +1561,8 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
     named.widget_info(move || egui::WidgetInfo::labeled(egui::WidgetType::Label, enabled, &label));
     // A crisp divider between groups, on a whole pixel so it does not blur, and dark enough
     // to read on a light or a dark surface, the way Office separates its groups.
-    let x = (inner.max.x + 7.0).round() + 0.5;
+    // After the group in reading order: on its right, or, in Arabic, on its left.
+    let x = if mirrored { (inner.min.x - 7.0).round() + 0.5 } else { (inner.max.x + 7.0).round() + 0.5 };
     painter.line_segment(
         [egui::pos2(x, inner.min.y + 3.0), egui::pos2(x, inner.min.y + GROUP_H - 5.0)],
         egui::Stroke::new(1.0, crate::theme::mix(t.panel, t.text, 0.16)),
