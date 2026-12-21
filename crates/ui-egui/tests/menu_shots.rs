@@ -58,7 +58,8 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
             let row = h.get_all_by_label(&title).map(|n| n.rect()).max_by(|a, b| a.min.y.total_cmp(&b.min.y)).expect("page row");
             h.get_all_by_label(&title).find(|n| n.rect() == row).expect("row").click_secondary();
             settle(&mut h);
-            h.get_by_label(t_id("ui.copy")).hover();
+            // The ribbon has a Copy button too: the menu row is the wide one.
+            h.get_all_by_label(t_id("ui.copy")).max_by(|a, b| a.rect().width().total_cmp(&b.rect().width())).expect("Copy row").hover();
         }
         Menu::Submenu => {
             // The section's own row (in the tree on the left) opens a menu with a Colour row that opens a further menu.
