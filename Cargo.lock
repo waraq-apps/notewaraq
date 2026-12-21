@@ -2474,12 +2474,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f4d0e94ddd48749f06bbe4e5389fb9799a0c45bcaf00495042076ef05e3241a"
 
 [[package]]
-name = "hayro-ccitt"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2866f0d976e76497480b853d5e258dab6e4b89ecfe991124e08f15dfa8fd03ad"
-
-[[package]]
 name = "hayro-font"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2527,15 +2521,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hayro-jbig2"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "000e025850f4592ddcaee85640db70704151f2bafd43b6f431aa5b6a2c6a35a9"
-dependencies = [
- "hayro-ccitt 0.4.0",
-]
-
-[[package]]
 name = "hayro-jpeg2000"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2570,13 +2555,13 @@ dependencies = [
 [[package]]
 name = "hayro-syntax"
 version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0edeafd70aa2db743de8ede8637d07ec87db05efe69cde371d03f1b185fcef27"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
 dependencies = [
- "hayro-jbig2 0.3.1",
+ "hayro-jbig2 0.3.0",
  "hayro-jpeg2000 0.3.5",
  "rustc-hash 2.1.3",
  "smallvec",
+ "stringprep",
  "zune-jpeg",
 ]
 
@@ -3372,8 +3357,7 @@ dependencies = [
 [[package]]
 name = "kurbo"
 version = "0.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b60dfc32f652b926df6192e55525b16d186c69d47876c3ead4da5cc9f8450e2"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
 dependencies = [
  "arrayvec",
  "euclid",
@@ -6104,8 +6088,7 @@ dependencies = [
 [[package]]
 name = "skrifa"
 version = "0.44.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "819ab7d62b1d3e72d9d9dea5650bac30424f9111364bb94928dbf5ecad1baa68"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
 dependencies = [
  "bytemuck",
  "read-fonts 0.41.0",
@@ -8592,3 +8575,43 @@ dependencies = [
  "syn 3.0.9",
  "winnow",
 ]
+
+[[patch.unused]]
+name = "hayro"
+version = "0.7.1"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "hayro-cmap"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "hayro-interpret"
+version = "0.7.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "hayro-postscript"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "krilla"
+version = "0.8.2"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "linesweeper"
+version = "0.5.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "vello_common"
+version = "0.0.8"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
+
+[[patch.unused]]
+name = "vello_cpu"
+version = "0.0.8"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.6.1#14f930f33e89c4ce4f4a9e6509020ac631d3367c"
