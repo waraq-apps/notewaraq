@@ -736,7 +736,7 @@
 @id	ui.type	النوع
 @id	ui.undo	تراجع
 @id	ui.undo_ctrl_z	تراجع (Ctrl+Z)
-@id	ui.undo_stroke	تراجع \nstroke
+@id	ui.undo_stroke	تراجع عن\nالخط
 @id	ui.unread	غير مقروء
 @id	ui.updated_the_welcome_notebook	تم تحديث دفتر الترحيب
 @id	ui.use_notecraft_s_own_title_bar	استخدم شريط العنوان الخاص بـ ملاحظات ورق
@@ -2221,3 +2221,17 @@
 @id	ui.ink_to_math_language	يقرأ الحروف والأرقام والإشارات المكتوبة بخط اليد على هذا الحاسوب. اكتب الكسور والجذور وغيرها من التخطيطات بصيغة TeX. لا يُرفع شيء.
 @id	ui.attach_page_changed	فُتحت صفحة أخرى قبل إضافة الملف. افتح الصفحة وأضف الملف مرة أخرى.
 @id	ui.search_in_handwriting	في خط اليد: {words}
+@id	ui.style_heading_1	عنوان 1
+@id	ui.style_heading_2	عنوان 2
+@id	ui.style_heading_3	عنوان 3
+@id	ui.style_heading_4	عنوان 4
+@id	ui.style_heading_5	عنوان 5
+@id	ui.style_heading_6	عنوان 6
+@id	ui.style_page_title	عنوان الصفحة
+@id	ui.style_citation	اقتباس مرجعي
+@id	ui.style_code_numbered	123|شيفرة
+@id	ui.style_normal	عادي
+@id	ui.file_info	معلومات
+@id	ui.file_share	مشاركة
+@id	ui.file_export	تصدير
+@id	ui.file_about	حول

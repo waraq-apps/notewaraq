@@ -166,8 +166,20 @@ static ARABIC_MISSES: Mutex<std::collections::BTreeSet<String>> = Mutex::new(std
 const SAME_IN_ARABIC: &[&str] = &["HTML", "PDF", "Markdown", "CommonMark + GFM", "OCR", "Noto Sans", "OK", "Ctrl", "Alt", "Shift"];
 
 fn note_arabic_miss(text: &str) {
-    let letters = text.as_bytes().windows(3).any(|w| w.iter().all(u8::is_ascii_alphabetic));
-    if letters && !SAME_IN_ARABIC.iter().any(|same| text.trim() == *same) {
+    // English means: three letters in a row outside {placeholders}, and no Arabic letter at all.
+    let mut bare = String::new();
+    let mut inside = false;
+    for c in text.chars() {
+        match c {
+            '{' => inside = true,
+            '}' => inside = false,
+            _ if !inside => bare.push(c),
+            _ => {}
+        }
+    }
+    let letters = bare.as_bytes().windows(3).any(|w| w.iter().all(u8::is_ascii_alphabetic));
+    let arabic = bare.chars().any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
+    if letters && !arabic && !SAME_IN_ARABIC.iter().any(|same| text.trim() == *same) {
         ARABIC_MISSES.lock().unwrap_or_else(std::sync::PoisonError::into_inner).insert(text.to_owned());
     }
 }

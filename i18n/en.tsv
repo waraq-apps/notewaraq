@@ -2221,3 +2221,17 @@
 @id	transcribe.model_failed	The speech model could not be downloaded: {error}
 @id	ui.waraq_software	Waraq Software
 @id	ui.licence_account	Licence and account
+@id	ui.style_heading_1	Heading 1
+@id	ui.style_heading_2	Heading 2
+@id	ui.style_heading_3	Heading 3
+@id	ui.style_heading_4	Heading 4
+@id	ui.style_heading_5	Heading 5
+@id	ui.style_heading_6	Heading 6
+@id	ui.style_page_title	Page Title
+@id	ui.style_citation	Citation
+@id	ui.style_code_numbered	123|code
+@id	ui.style_normal	Normal
+@id	ui.file_info	Info
+@id	ui.file_share	Share
+@id	ui.file_export	Export
+@id	ui.file_about	About
