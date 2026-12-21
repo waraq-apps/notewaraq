@@ -37,6 +37,10 @@ def main() -> int:
             parts = line.split("\t")
             if len(parts) >= 3:
                 scan_text(f"i18n/{catalogue}.tsv#{parts[1]}", parts[2], hits)
+    # The Arabic interface calls the program «ملاحظات ورق»; the Latin name belongs to English.
+    for number, line in enumerate((ROOT / "i18n" / "ar.tsv").read_text(encoding="utf-8").splitlines(), 1):
+        if "NoteWaraq" in line:
+            hits.append(f"i18n/ar.tsv:{number}: NoteWaraq in the Arabic interface")
     book = ROOT / "docs" / "demo" / "DemoNotebook"
     for fmt in ("cmgfm", "html"):
         for lang in ("00-start", "10-en", "20-ar"):

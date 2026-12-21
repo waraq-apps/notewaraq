@@ -6892,7 +6892,8 @@ impl NoteCraftApp {
                 ui.close();
             }
         });
-        let text = title.map_or_else(|| "NoteWaraq".to_owned(), |t| format!("{t} - NoteWaraq"));
+        let name = crate::i18n::product_name();
+        let text = title.map_or_else(|| name.to_owned(), |t| format!("{t} - {name}"));
         let mut left = ui.new_child(egui::UiBuilder::new().max_rect(row).layout(egui::Layout::left_to_right(egui::Align::Center)));
         left.add_space(8.0);
         left.add(egui::Image::from_bytes("bytes://notecraft-logo", crate::LOGO_PNG).fit_to_exact_size(vec2(18.0, 18.0)));
@@ -15548,7 +15549,7 @@ impl NoteCraftApp {
                     })
                     .inner;
                 if open_whole && self.dialog.is_none() {
-                    self.dialog = Some(Dialog::Message { title: "NoteWaraq".to_string(), message: whole });
+                    self.dialog = Some(Dialog::Message { title: crate::i18n::product_name().to_string(), message: whole });
                 }
                 if let Some(ed) = self.editor.as_ref() {
                     let state = self.page_save_state(ed);
@@ -18872,7 +18873,7 @@ impl NoteCraftApp {
         if let Some(notice) = crate::filepicker::take_notice() {
             self.say(notice.clone());
             if self.dialog.is_none() {
-                self.dialog = Some(Dialog::Message { title: "NoteWaraq".to_string(), message: notice });
+                self.dialog = Some(Dialog::Message { title: crate::i18n::product_name().to_string(), message: notice });
             }
         }
         if !emoji_picker_open && !modal && !search_focused {

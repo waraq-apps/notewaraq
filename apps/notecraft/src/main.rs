@@ -424,7 +424,7 @@ fn main() -> eframe::Result {
                 app.open_path(p);
             }
             applog::info("window ready");
-            let mut name = waraq_licence::ui::AppName::new("NoteWaraq", "NoteWaraq");
+            let mut name = waraq_licence::ui::AppName::new("NoteWaraq", "ملاحظات ورق");
             if let Some(mark) = icon() {
                 name = name.with_icon(mark.rgba, mark.width, mark.height);
             }

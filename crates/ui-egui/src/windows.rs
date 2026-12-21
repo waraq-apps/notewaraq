@@ -136,7 +136,7 @@ impl Host {
             ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
             self.primary.alert(
                 "update-close",
-                "NoteWaraq",
+                crate::i18n::product_name(),
                 "Save or resolve conflicts in all note and Quick Note windows, then choose Restart to Update again.",
             );
         }
@@ -172,12 +172,12 @@ impl Host {
                 Ok(mut child) => {
                     match crate::clipboard::open() {
                         Ok(board) => child = child.with_clipboard(board),
-                        Err(e) => child.alert("clipboard-open", "NoteWaraq", &e),
+                        Err(e) => child.alert("clipboard-open", crate::i18n::product_name(), &e),
                     }
                     if self.primary.control_enabled()
                         && let Err(e) = child.start_window_control(ctx.clone())
                     {
-                        child.alert("control-open", "NoteWaraq", &e);
+                        child.alert("control-open", crate::i18n::product_name(), &e);
                     }
                     self.primary.session_mut().refresh();
                     CHILDREN.with(|views| {
@@ -189,7 +189,7 @@ impl Host {
                     ctx.request_repaint();
                 }
                 Err(e) => {
-                    self.with_view(source, |view| view.alert("window-open", "NoteWaraq", &e));
+                    self.with_view(source, |view| view.alert("window-open", crate::i18n::product_name(), &e));
                 }
             }
         }
@@ -203,7 +203,7 @@ impl Host {
         for window in &self.windows {
             let id = window.id;
             let size = if window.quick { [520.0, 440.0] } else { [1100.0, 760.0] };
-            let title = if window.quick { crate::tl_id!("ui.window_quick_title") } else { "NoteWaraq" };
+            let title = if window.quick { crate::tl_id!("ui.window_quick_title") } else { crate::i18n::product_name() };
             ctx.show_viewport_deferred(
                 id,
                 egui::ViewportBuilder::default()

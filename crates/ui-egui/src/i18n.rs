@@ -73,6 +73,11 @@ pub fn current_code() -> String {
     canonical_code(I18N.code(CURRENT.get()))
 }
 
+/// The program's name as the current language writes it: «ملاحظات ورق» in Arabic, NoteWaraq elsewhere.
+pub fn product_name() -> &'static str {
+    if current_code().starts_with("ar") && current_code() != "ar-XB" { "ملاحظات ورق" } else { "NoteWaraq" }
+}
+
 fn canonical_code(code: &str) -> String {
     match code {
         "en-xa" => "en-XA".to_string(),
