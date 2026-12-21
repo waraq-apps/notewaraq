@@ -47,3 +47,17 @@ fn menu_ribbon_and_file_rows_have_arabic_text() {
     println!("English rows in the Arabic interface: {}", missing.len());
     assert!(missing.is_empty(), "{} rows have no Arabic text:\n{}", missing.len(), missing.join("\n"));
 }
+
+#[test]
+fn every_english_text_has_an_arabic_text() {
+    let ar = arabic_ids();
+    let en = include_str!("../../../i18n/en.tsv");
+    let missing: Vec<&str> = en
+        .lines()
+        .filter_map(|l| l.strip_prefix("@id\t"))
+        .filter_map(|l| l.split('\t').next())
+        .filter(|id| !ar.contains(*id))
+        .collect();
+    println!("English texts without Arabic: {}", missing.len());
+    assert!(missing.is_empty(), "{} texts have no Arabic:\n{}", missing.len(), missing.join("\n"));
+}

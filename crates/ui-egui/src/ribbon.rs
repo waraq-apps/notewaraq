@@ -2354,7 +2354,7 @@ fn paste_buttons(ui: &mut Ui, paste: egui::Response, options: egui::Response, t:
         let (rich, plain) = if cfg!(target_os = "macos") { ("Cmd+V", "Cmd+Shift+V") } else { ("Ctrl+V", "Ctrl+Shift+V") };
         let keep = floating::menu_row_shortcut(
             ui,
-            Some(Glyph::Colour("clipboard", include_bytes!("../assets/fluent-color/clipboard.svg"))),
+            Some(Glyph::Shared("paste")),
             crate::tl_id!("ui.keep_source_formatting"),
             rich,
             t,
