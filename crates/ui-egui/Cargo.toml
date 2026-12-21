@@ -27,6 +27,7 @@ notecraft-ink = { workspace = true }
 notecraft-text = { workspace = true }
 notecraft-proofing = { workspace = true }
 sys-locale = "0.3"
+waraq-icons = { workspace = true }
 notecraft-math = { workspace = true }
 notecraft-formats = { workspace = true }
 notecraft-store = { workspace = true }

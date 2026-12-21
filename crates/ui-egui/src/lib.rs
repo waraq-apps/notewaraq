@@ -27,6 +27,7 @@ pub mod app;
 pub mod backstage;
 pub mod backups;
 pub mod bidi;
+pub mod waraq_icon;
 pub mod block_emoji;
 pub mod browse;
 pub mod clipboard;

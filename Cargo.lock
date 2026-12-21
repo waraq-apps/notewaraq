@@ -4123,6 +4123,7 @@ dependencies = [
  "ttf-parser",
  "unicode-segmentation",
  "ureq",
+ "waraq-icons",
  "web-time",
  "zeroize",
  "zip 4.6.1",
@@ -7578,6 +7579,11 @@ dependencies = [
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "waraq-icons"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.5.1#5803c5c8c58b44f5d02768cf9d761e73e2ef1927"
 
 [[package]]
 name = "waraq-licence"

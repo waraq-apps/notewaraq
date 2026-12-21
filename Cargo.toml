@@ -16,6 +16,8 @@ publish = false
 [workspace.dependencies]
 # The licence lock of the Waraq apps (private repository: CI fetches it with a read-only deploy key).
 waraq-licence = { git = "https://github.com/waraq-apps/waraq-licence", tag = "v1.2.4" }
+# The shared Waraq icon set (public repository, no dependencies of its own).
+waraq-icons = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.5.1" }
 craft-voice-core = { path = "crates/voice-core" }
 craft-voice-runtime = { path = "crates/voice-runtime" }
 notecraft-model = { path = "crates/model" }

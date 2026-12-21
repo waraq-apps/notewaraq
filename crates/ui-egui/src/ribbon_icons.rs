@@ -137,6 +137,9 @@ impl Grid {
 
 /// Draws one mark. `color` is what it is drawn in; [`Mark::color`] picks the usual one.
 pub fn paint(painter: &Painter, rect: Rect, mark: Mark, color: Color32) {
+    if crate::waraq_icon::paint_mark(painter, rect, mark, true) {
+        return;
+    }
     for s in shapes(rect, mark, color) {
         painter.add(s);
     }

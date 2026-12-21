@@ -191,6 +191,9 @@ fn shade(c: Color32, amount: f32) -> Color32 {
 }
 
 pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
+    if !crate::waraq_icon::keeps_own_drawing(icon) && crate::waraq_icon::paint_id(painter, rect, crate::waraq_icon::icon_id(icon), true) {
+        return;
+    }
     let g = Grid { rect };
     let w = rect.width().max(1.0);
     let stroke = Stroke::new((w / 14.0).max(1.2), color);
@@ -651,6 +654,9 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
 /// widget or changing layout. Icons not yet migrated fall back to NoteWaraq's
 /// native drawing, so the migration can happen incrementally.
 pub fn paint_ribbon(ui: &Ui, rect: Rect, icon: Icon, color: Color32) {
+    if crate::waraq_icon::paint_icon(ui, rect, icon) {
+        return;
+    }
     if let Some((name, bytes)) = fluent_color_asset(icon) {
         // A colour icon keeps its own colours and is only faded when its control is disabled.
         let tint = if ui.is_enabled() { Color32::WHITE } else { Color32::from_white_alpha(90) };
