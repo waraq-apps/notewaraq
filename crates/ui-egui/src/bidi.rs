@@ -127,7 +127,8 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, pa
     let mut out: Vec<Drawn> = Vec::new();
     let mut size_used = Vec2::ZERO;
     for line in split.lines {
-        let mut placed: Vec<(f32, std::sync::Arc<egui::Galley>, std::ops::Range<usize>, bool)> = Vec::new();
+        // (x, galley, bytes, rtl, how wide parley made the letters of this run)
+        let mut placed: Vec<(f32, std::sync::Arc<egui::Galley>, std::ops::Range<usize>, bool, f32)> = Vec::new();
         for run in line.runs {
             let Some(whole) = text.get(run.text.clone()) else { continue };
             // The spaces at the ends of a run are the gaps around it. They are measured and
@@ -158,7 +159,26 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, pa
             let galley = ui.fonts_mut(|f| f.layout_job(job));
             // In a right-to-left run the spaces that end it are drawn on its left.
             let before = if run.rtl { trail } else { lead };
-            placed.push((run.x + before as f32 * space, galley, inner, run.rtl));
+            let parley_width = (run.width - (lead + trail) as f32 * space).max(0.0);
+            placed.push((run.x + before as f32 * space, galley, inner, run.rtl, parley_width));
+        }
+        // egui rounds every advance to a pixel and parley does not, so an egui galley can be a few
+        // pixels wider than the run parley measured. Left alone it runs into the space before the
+        // next run ("then2026"). The runs to the right of a wide one are moved over by what it
+        // overran, so every gap parley left is still a gap; a line that was hung from the right
+        // edge is moved back by what it grew, so it still ends there.
+        placed.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let mut grown = 0.0f32;
+        for entry in &mut placed {
+            entry.0 += grown;
+            grown += (entry.1.rect.width() - entry.4).max(0.0);
+        }
+        let end = placed.iter().map(|e| e.0 + e.1.rect.width()).fold(0.0f32, f32::max);
+        if grown > 0.0 && end > max_width {
+            let back = (end - max_width).min(grown);
+            for entry in &mut placed {
+                entry.0 -= back;
+            }
         }
         // Each run starts where parley put it. That is what makes a right-to-left line hang
         // from the right edge of `max_width`, a shorter last line included, and what keeps
@@ -166,7 +186,7 @@ pub fn runs(ui: &Ui, text: &str, pieces: &[Piece], size: f32, max_width: f32, pa
         // egui galley is up to about a pixel wider than parley's run, so a run may lean that
         // far into the gap after it; it never accumulates, because the next run starts at
         // its own place, not after this one.
-        for (x, galley, range, rtl) in placed {
+        for (x, galley, range, rtl, _) in placed {
             let width = galley.rect.width();
             size_used.x = size_used.x.max(x + width);
             size_used.y = size_used.y.max(line.bottom);
@@ -842,34 +862,29 @@ mod tests {
         ctx
     }
 
-    /// Prints where each run of a mixed line lands, to find out where a space goes missing.
+    /// A run never touches the next one: a space between English and Arabic stays a space even
+    /// though egui's letters are a little wider than parley's.
     #[test]
-    fn diag_mixed_line_runs() {
+    fn a_space_between_two_runs_is_never_lost() {
         let t = Theme::DEFAULT.tokens();
         let ctx = ctx_with_fonts();
-        let mut report = String::new();
         let mut frame = ctx.run_ui(egui::RawInput::default(), |ui| {
             crate::fonts::install_once(ui.ctx());
-            for (line, page) in [
-                ("English first, then 2026 العربية, then English again.", None),
-                ("اسم البرنامج NoteWaraq يعمل مع ملفات Word و PDF دون اتصال", None),
-            ] {
+            for line in ["English first, then 2026 العربية, then English again.", "اسم البرنامج NoteWaraq يعمل مع ملفات Word و PDF دون اتصال"] {
                 let pieces = plain(line, 16.0, &t);
-                let split = split(line, 16.0, 700.0, page).unwrap();
-                for l in &split.lines {
-                    for r in &l.runs {
-                        report += &format!("parley run {:?} {:?} x={} rtl={}\n", r.text, &line[r.text.clone()], r.x, r.rtl);
+                let (mut drawn, _) = runs(ui, line, &pieces, 16.0, 700.0, None);
+                drawn.sort_by(|a, b| a.at.x.total_cmp(&b.at.x));
+                for pair in drawn.windows(2) {
+                    let end = pair[0].at.x + pair[0].galley.rect.width();
+                    let (lo, hi) = (pair[0].text.end.min(pair[1].text.end), pair[0].text.start.max(pair[1].text.start));
+                    let between = if lo <= hi { line.get(lo..hi).unwrap_or("") } else { "" };
+                    if between.contains(' ') {
+                        assert!(pair[1].at.x - end >= 2.0, "{line:?}: {:?} then {:?} leave {} between them", &line[pair[0].text.clone()], &line[pair[1].text.clone()], pair[1].at.x - end);
                     }
                 }
-                let (drawn, _) = runs(ui, line, &pieces, 16.0, 700.0, page);
-                for d in &drawn {
-                    report += &format!("drawn {:?} {:?} at={} w={} rtl={}\n", d.text, &line[d.text.clone()], d.at.x, d.galley.rect.width(), d.rtl);
-                }
-                report += &format!("space={}\n", space_width(ui, 16.0));
             }
         });
         frame.textures_delta.clear();
-        panic!("DIAGNOSTIC (expected to fail):\n{report}");
     }
 
     /// A plain Arabic line reads right to left, word by word: each word's first letter is
