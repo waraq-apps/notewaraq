@@ -197,12 +197,12 @@ pub fn show(ui: &mut Ui, config: &mut Config, enabled: Enabled, t: &Tokens) -> (
         }
         floating::menu_separator(ui, t);
         let place = if config.below { "Show Above the Ribbon" } else { "Show Below the Ribbon" };
-        if floating::menu_row(ui, Some(Glyph::Shared("pin")), place, t).clicked() {
+        if floating::menu_row(ui, Some(crate::floating::Glyph::Shared("pin")), place, t).clicked() {
             config.below = !config.below;
             changed = true;
         }
         let hide = if config.hidden { "Show Quick Access Toolbar" } else { "Hide Quick Access Toolbar" };
-        if floating::menu_row(ui, Some(Glyph::Shared("eye_off")), hide, t).clicked() {
+        if floating::menu_row(ui, Some(crate::floating::Glyph::Shared("eye_off")), hide, t).clicked() {
             config.hidden = !config.hidden;
             changed = true;
         }
