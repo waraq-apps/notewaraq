@@ -94,6 +94,19 @@ time = { version = "0.3", default-features = false, features = ["std", "local-of
 # Keep the upstream crate local until its WASM-safe timer fix is released.
 [patch.crates-io]
 mermaid-rs-renderer = { path = "vendor/mermaid-rs-renderer" }
+# The PDF library's own copies of these (same tag as waraq-libs): a dependency's patch section is not read, so the app repeats them.
+krilla = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro-interpret = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro-syntax = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro-jbig2 = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro-cmap = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+hayro-postscript = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+linesweeper = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+vello_common = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+vello_cpu = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+skrifa = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
+kurbo = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.6.1" }
 # The egui fork every Waraq app builds with (same rev as waraq-libs): it orders Arabic text and
 # carries the text direction the licence screens need.
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
