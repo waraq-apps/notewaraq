@@ -64,6 +64,20 @@ fn row_look(ui: &Ui) -> (f32, egui::Color32) {
 }
 /// The column the pictures sit in, to the left of the words.
 const ICON_COL: f32 = 30.0;
+
+/// True in an Arabic interface: the picture column is on the right and the words start there.
+fn rtl() -> bool {
+    crate::i18n::current_code().starts_with("ar")
+}
+
+/// Where the picture's centre sits in a row, and where the words start with the side they hug.
+fn row_places(rect: Rect) -> (egui::Pos2, egui::Pos2, Align2) {
+    if rtl() {
+        (egui::pos2(rect.max.x - ICON_COL / 2.0, rect.center().y), egui::pos2(rect.max.x - ICON_COL - 2.0, rect.center().y), Align2::RIGHT_CENTER)
+    } else {
+        (egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y), egui::pos2(rect.min.x + ICON_COL + 2.0, rect.center().y), Align2::LEFT_CENTER)
+    }
+}
 const GLYPH: f32 = 16.0;
 
 /// A row's or object's own menu (issue #380): it opens from the row itself, not wherever the
@@ -203,7 +217,7 @@ pub fn menu_heading(ui: &mut Ui, text: &str, t: &Tokens) {
     let shown = galley.rows.first().map(|r| r.text()).unwrap_or_default();
     let cut = shown.chars().count() < text.chars().count();
     let line = if cut { format!("{}…", shown.trim_end()) } else { text.to_owned() };
-    painter.text(egui::pos2(rect.min.x + 8.0, rect.center().y), Align2::LEFT_CENTER, line, egui::FontId::proportional(11.5), t.muted);
+    painter.text(if rtl() { egui::pos2(rect.max.x - 8.0, rect.center().y) } else { egui::pos2(rect.min.x + 8.0, rect.center().y) }, if rtl() { Align2::RIGHT_CENTER } else { Align2::LEFT_CENTER }, line, egui::FontId::proportional(11.5), t.muted);
     let name = text.to_owned();
     resp.widget_info(move || egui::WidgetInfo::labeled(egui::WidgetType::Label, true, name.clone()));
 }
@@ -214,9 +228,9 @@ pub fn menu_heading(ui: &mut Ui, text: &str, t: &Tokens) {
 // i18n-ui-text: label
 pub fn menu_submenu_row<R>(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Tokens, add: impl FnOnce(&mut Ui) -> R) -> Option<R> {
     let resp = menu_row(ui, glyph, label, t);
-    let at = egui::pos2(resp.rect.max.x - 12.0, resp.rect.center().y);
+    let (at, d) = if rtl() { (egui::pos2(resp.rect.min.x + 12.0, resp.rect.center().y), -1.0) } else { (egui::pos2(resp.rect.max.x - 12.0, resp.rect.center().y), 1.0) };
     ui.painter_at(resp.rect).add(egui::Shape::line(
-        vec![egui::pos2(at.x - 2.0, at.y - 4.0), egui::pos2(at.x + 2.0, at.y), egui::pos2(at.x - 2.0, at.y + 4.0)],
+        vec![egui::pos2(at.x - 2.0 * d, at.y - 4.0), egui::pos2(at.x + 2.0 * d, at.y), egui::pos2(at.x - 2.0 * d, at.y + 4.0)],
         egui::Stroke::new(1.3, t.muted),
     ));
     egui::containers::menu::SubMenu::new().show(ui, &resp, add).map(|r| r.inner)
@@ -246,9 +260,12 @@ pub fn menu_row(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Tokens) -> R
         painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     if let Some(glyph) = glyph {
-        glyph.paint(&painter, Rect::from_center_size(egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y), vec2(GLYPH, GLYPH)), t);
+        glyph.paint(&painter, Rect::from_center_size(row_places(rect).0, vec2(GLYPH, GLYPH)), t);
     }
-    painter.text(egui::pos2(rect.min.x + ICON_COL + 2.0, rect.center().y), Align2::LEFT_CENTER, label, egui::FontId::proportional(13.0), t.text);
+    {
+        let (_, at, anchor) = row_places(rect);
+        painter.text(at, anchor, label, egui::FontId::proportional(13.0), t.text);
+    }
     let enabled = ui.is_enabled();
     let name = label.to_string();
     resp.widget_info(move || egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, name.clone()));
@@ -271,8 +288,8 @@ pub fn menu_row_if(ui: &mut Ui, enabled: bool, glyph: Option<Glyph>, label: &str
 pub fn menu_row_shortcut(ui: &mut Ui, glyph: Option<Glyph>, label: &str, shortcut: &str, t: &Tokens) -> Response {
     let resp = menu_row(ui, glyph, label, t);
     ui.painter_at(resp.rect).text(
-        egui::pos2(resp.rect.max.x - 10.0, resp.rect.center().y),
-        Align2::RIGHT_CENTER,
+        if rtl() { egui::pos2(resp.rect.min.x + 10.0, resp.rect.center().y) } else { egui::pos2(resp.rect.max.x - 10.0, resp.rect.center().y) },
+        if rtl() { Align2::LEFT_CENTER } else { Align2::RIGHT_CENTER },
         shortcut,
         egui::FontId::proportional(12.0),
         t.muted,
@@ -300,7 +317,7 @@ pub fn menu_row_danger(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Token
     if resp.has_focus() {
         painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
-    let icon = Rect::from_center_size(egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y), vec2(GLYPH, GLYPH));
+    let icon = Rect::from_center_size(row_places(rect).0, vec2(GLYPH, GLYPH));
     match glyph {
         Some(Glyph::Mark(m)) => ribbon_icons::paint(&painter, icon, m, t.warn),
         Some(Glyph::Icon(i)) => icons::paint(&painter, icon, i, t.warn),
@@ -310,7 +327,10 @@ pub fn menu_row_danger(ui: &mut Ui, glyph: Option<Glyph>, label: &str, t: &Token
         Some(Glyph::Colour(name, bytes)) => icons::paint_colour_svg(ui, icon, name, bytes, ui.is_enabled()),
         None => {}
     }
-    painter.text(egui::pos2(rect.min.x + ICON_COL + 2.0, rect.center().y), Align2::LEFT_CENTER, label, egui::FontId::proportional(13.0), t.warn);
+    {
+        let (_, at, anchor) = row_places(rect);
+        painter.text(at, anchor, label, egui::FontId::proportional(13.0), t.warn);
+    }
     let enabled = ui.is_enabled();
     let name = label.to_string();
     resp.widget_info(move || egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, name.clone()));
@@ -338,10 +358,13 @@ pub fn menu_check_row(ui: &mut Ui, checked: bool, label: &str, t: &Tokens) -> Re
         painter.rect_stroke(rect.shrink(0.5), row_look(ui).0, egui::Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
     }
     if checked {
-        let c = egui::pos2(rect.min.x + ICON_COL / 2.0, rect.center().y);
+        let c = row_places(rect).0;
         painter.add(egui::Shape::line(vec![c + vec2(-4.5, 0.5), c + vec2(-1.5, 3.5), c + vec2(4.5, -3.5)], egui::Stroke::new(1.8, t.text)));
     }
-    painter.text(egui::pos2(rect.min.x + ICON_COL + 2.0, rect.center().y), Align2::LEFT_CENTER, label, egui::FontId::proportional(13.0), t.text);
+    {
+        let (_, at, anchor) = row_places(rect);
+        painter.text(at, anchor, label, egui::FontId::proportional(13.0), t.text);
+    }
     let enabled = ui.is_enabled();
     let name = label.to_string();
     resp.widget_info(move || egui::WidgetInfo::selected(egui::WidgetType::CheckBox, enabled, checked, name.clone()));
@@ -353,7 +376,7 @@ pub fn menu_separator(ui: &mut Ui, t: &Tokens) {
     let width = ui.available_width().min(MENU_W);
     let (rect, _) = ui.allocate_exact_size(vec2(width, 7.0), Sense::hover());
     let y = rect.center().y.round() + 0.5;
-    ui.painter().hline(rect.min.x + ICON_COL..=rect.max.x, y, egui::Stroke::new(1.0, t.rule_line));
+    ui.painter().hline(if rtl() { rect.min.x..=rect.max.x - ICON_COL } else { rect.min.x + ICON_COL..=rect.max.x }, y, egui::Stroke::new(1.0, t.rule_line));
 }
 
 /// One button on a mini toolbar.

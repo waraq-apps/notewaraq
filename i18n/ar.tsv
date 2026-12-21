@@ -845,3 +845,330 @@
 @id	transcribe.model_failed	تعذّر تنزيل نموذج الكلام: {error}
 @id	ui.waraq_software	ورق للبرمجيات
 @id	ui.licence_account	الترخيص والحساب
+@id	transcribe.tip	مراجعة نص مفرَّغ من تسجيل صوتي محلي وإدراجه في الصفحة
+@id	transcribe.title	تفريغ صوتي
+@id	ui.accessibility	إمكانية الوصول
+@id	ui.account	الحساب
+@id	ui.add_font	إضافة خط…
+@id	ui.align_left_ctrl_l	محاذاة لليسار (Ctrl+L)
+@id	ui.align_right_ctrl_r	محاذاة لليمين (Ctrl+R)
+@id	ui.all_sections	كل الأقسام
+@id	ui.always_show_ribbon	إظهار الشريط دائمًا
+@id	ui.appearance_and_language	المظهر واللغة
+@id	ui.auto_pages_have_no_edges_choose_a_size_to_see_the_sheet	الصفحة التلقائية بلا حواف. اختر مقاسًا لترى الورقة وهوامشها.
+@id	ui.auto_switch	تبديل الأدوات بين القلم ولوحة اللمس
+@id	ui.auto_switch_tip	عند التشغيل، يلتقط القلم الملامس للصفحة آخر أداة استخدمتها، وتعيدها الكتابة أو النقر بلوحة اللمس.
+@id	ui.auto_the_page_grows_with_what_is_on_it	تلقائي (تكبر الصفحة بحسب محتواها)
+@id	ui.automatic_colour	تلقائي
+@id	ui.automatic_rule_lines	خطوط تلقائية
+@id	ui.automatic_shapes_2	أشكال\nتلقائية
+@id	ui.automatic_shapes_tip	عند التشغيل، يُعاد رسم الخط أو المستطيل أو القطع الناقص أو المثلث المرسوم باليد بشكل نظيف عند رفع القلم. يعيد التراجع ما رسمته.
+@id	ui.back_up_now	نسخ احتياطي الآن
+@id	ui.backups	النسخ الاحتياطية
+@id	ui.backups_info_explainer	احتفظ بنسخ مؤرَّخة من دفاترك في مجلد تختاره، واستعد منها صفحات أو أقسامًا.
+@id	ui.bottom_margin_mm	الأسفل
+@id	ui.bullet_library	مكتبة التعداد النقطي
+@id	ui.center	توسيط
+@id	ui.centre_the_page	توسيط الصفحة
+@id	ui.centre_the_page_tip	في النافذة العريضة تقع الصفحة في الوسط. أوقف هذا لتبدأ قرب الحافة اليسرى. الصفحة ذات المقاس المحدد تبقى في الوسط.
+@id	ui.change_page_date	تغيير التاريخ والوقت…
+@id	ui.check_accessibility	فحص إمكانية الوصول
+@id	ui.check_accessibility_tip	سرد ما في هذه الصفحة مما يتعثر به قارئ الشاشة أو لوحة المفاتيح، والانتقال إلى كل عنصر
+@id	ui.check_for_updates	التحقق من التحديثات
+@id	ui.choose	اختيار…
+@id	ui.classic_ribbon	الشريط الكلاسيكي
+@id	ui.collapse_the_ribbon_ctrl_f1	طيّ الشريط (Ctrl+F1)
+@id	ui.collect_all	جمع\nالكل
+@id	ui.collect_all_tip	إعادة جمع الصناديق والحبر المتفرقة في الصفحة
+@id	ui.copy_into_this_folder	نسخ إلى هذا المجلد
+@id	ui.copy_link_to_paragraph	نسخ رابط الفقرة
+@id	ui.copy_text_from_all_printout_pages	نسخ النص من كل صفحات المطبوعة
+@id	ui.copy_text_from_picture	نسخ النص من الصورة
+@id	ui.copy_text_from_this_printout_page	نسخ النص من هذه الصفحة من المطبوعة
+@id	ui.custom_size	مقاس مخصص
+@id	ui.customize_the_ribbon_ellipsis	تخصيص الشريط…
+@id	ui.customize_the_ribbon_hint	كوّن مجموعات من الأوامر الأكثر استخدامًا وضعها في التبويبات التي تختارها.
+@id	ui.date_and_time	التاريخ والوقت
+@id	ui.delete_table_2	حذف\nالجدول
+@id	ui.delete_tool_confirm	إزالة هذه الأداة من الحامل؟ تبقى خطوطها في الصفحات.
+@id	ui.delete_tool_ellipsis	حذف الأداة...
+@id	ui.dock_to_desktop_tip	اجعل النافذة عمودًا ضيقًا على جانب الشاشة فوق النوافذ الأخرى لتدوّن بجانبها. انقر مرة أخرى لتعود.
+@id	ui.drag_to_move_around_the_page	اسحب للتنقل في الصفحة
+@id	ui.draw_with_touch	الرسم باللمس
+@id	ui.draw_with_touch_tip	عند التشغيل يرسم الإصبع بالأداة المختارة. وعند الإيقاف يحرّك الإصبع الصفحة ولا يرسم إلا القلم، فلا تترك اليد المستندة على الشاشة حبرًا.
+@id	ui.eraser_options	خيارات الممحاة
+@id	ui.find_by_author	بحث\nبالمؤلف
+@id	ui.find_by_author_tip	سرد الصفحات التي غيّرها كل شخص
+@id	ui.fit_the_date_box	ملاءمة صندوق التاريخ
+@id	ui.fit_the_date_box_tip	يكون صندوق تاريخ الصفحة الجديدة بطول تاريخه كأي صندوق آخر، بدل عشرين سطرًا فارغًا. انقر تحته لبدء صندوق آخر.
+@id	ui.flip_horizontal	قلب أفقي
+@id	ui.flip_vertical	قلب رأسي
+@id	ui.folder	مجلد
+@id	ui.follow_up_task	مهمة متابعة
+@id	ui.follow_up_task_due	الاستحقاق
+@id	ui.follow_up_task_tip	أنشئ مهمة من الكلمات المحددة بيوم استحقاق ورابط يعود إلى هذه الصفحة. تراها قبل أن تذهب إلى أي مكان.
+@id	ui.font_catalog_unavailable	تعذر سرد الخطوط المثبتة على هذا الجهاز.
+@id	ui.font_colour	لون الخط
+@id	ui.font_colour_tip	تلوين الكلمات المحددة أو ما تكتبه بعدها
+@id	ui.font_family	نوع الخط
+@id	ui.font_family_box	اسم الخط
+@id	ui.font_size_box	حجم الخط
+@id	ui.format_painter_tip	انسخ تنسيق موضع المؤشر إلى الكلمات التالية التي تختارها. انقر مرتين لتواصل التنسيق حتى Escape.
+@id	ui.full_page_off_tip	امنح الصفحة النافذة كلها (F11). الصفحة نفسها؛ يختفي فقط الدفاتر والصفحات.
+@id	ui.full_page_on_tip	إعادة الدفاتر والصفحات (F11)
+@id	ui.full_screen_mode	وضع ملء الشاشة
+@id	ui.go_to_the_next_page_changed_since_you_last_read_it	الانتقال إلى الصفحة التالية التي تغيّرت منذ آخر قراءة
+@id	ui.height_mm	الارتفاع (مم)
+@id	ui.hide_authors	إخفاء\nالمؤلفين
+@id	ui.hide_authors_tip	إخفاء من غيّر الصفحة من تحت عنوانها. تبقى الأسماء في الصفحة.
+@id	ui.hide_quick_access_toolbar	إخفاء شريط الوصول السريع
+@id	ui.highlight_colors	ألوان التمييز
+@id	ui.image_text_convert_equation	تحويل إلى معادلة
+@id	ui.image_text_convert_permanent	(!) تحويل نهائي
+@id	ui.image_text_convert_text	تحويل إلى نص
+@id	ui.image_text_detect	اكتشاف النص
+@id	ui.image_text_detect_first	اقرأ النص أولًا: اختر «اكتشاف النص» على هذه الصورة.
+@id	ui.image_text_hide	إخفاء النص المكتشف
+@id	ui.image_text_none_yet	لم يُقرأ أي نص من هذه الصورة بعد.
+@id	ui.image_text_why_equation_model	يحتاج نموذج صيغ: لم يُختر بعد.
+@id	ui.image_text_why_page_format	يحتاج قرار صيغة الصفحة: لا تخزّن الصفحة تحويل نص بعد.
+@id	ui.immersive_reader_tip	اقرأ الصفحة بخط كبير بسيط مع تركيز على السطر. لا تتغير الصفحة.
+@id	ui.ink_help_2	مساعدة\nالحبر
+@id	ui.ink_help_tip	فتح صفحة دفتر الترحيب عن الكتابة اليدوية والرسم
+@id	ui.ink_replay_2	إعادة\nالحبر
+@id	ui.ink_replay_tip	إعادة رسم حبر الصفحة خطًا خطًا بترتيب رسمه. لا تتغير الصفحة.
+@id	ui.ink_to_math_2	الحبر إلى\nمعادلة
+@id	ui.ink_to_math_tip	حوّل معادلة مكتوبة بخط اليد التقطتها إلى معادلة قابلة للتحرير. تراجعها وتصححها أولًا؛ ويبقى الحبر حتى تدرجها.
+@id	ui.ink_to_text_2	الحبر إلى\nنص
+@id	ui.ink_to_text_tip	حوّل الكتابة اليدوية التي التقطتها إلى نص قابل للتحرير. تراجع النص أولًا؛ ويبقى الحبر حتى تدرجه.
+@id	ui.insert_a_picture_from	إدراج صورة من
+@id	ui.insert_space_tip	اسحب لأسفل الصفحة لإضافة مساحة، أو لأعلى لإزالتها
+@id	ui.insert_table_2	إدراج جدول…
+@id	ui.keep_no_name	عدم حفظ اسم
+@id	ui.keep_source_formatting	الاحتفاظ بتنسيق المصدر
+@id	ui.keep_text_only	الاحتفاظ بالنص فقط
+@id	ui.keep_this_name	الاحتفاظ بهذا الاسم
+@id	ui.keep_tool	الاحتفاظ بالأداة
+@id	ui.keep_tool_tip	إبقاء الأداة على الحامل
+@id	ui.landscape	أفقي
+@id	ui.left_margin_mm	اليسار
+@id	ui.linked_notes	ملاحظات مرتبطة
+@id	ui.linked_notes_tip	دوّن ملاحظات مرتبطة بصفحة ويب أو ملف أو صفحة تقرؤها، وافتح المصدر لاحقًا
+@id	ui.list_none	بلا
+@id	ui.list_the_tagged_notes_and_go_to_them	سرد الملاحظات الموسومة والانتقال إليها
+@id	ui.live_captions_tip	عرض نصوص ما يسمعه الميكروفون، يُتعرَّف عليه على هذا الحاسوب. لا يُحفظ شيء ما لم تدرجه.
+@id	ui.loading_fonts	جارٍ تحميل الخطوط...
+@id	ui.local_notebook	دفتر محلي
+@id	ui.lock_all_sections	قفل الكل
+@id	ui.lock_all_sections_tip	قفل كل قسم محمي بكلمة مرور وغير مقفل.
+@id	ui.make_your_own_tags_with_a_name_symbol_and_colour	أنشئ وسومك الخاصة، لكل منها اسم ورمز ولون
+@id	ui.margins_mm	الهوامش (مم)
+@id	ui.mark_as_read_2	تعليم\nكمقروء
+@id	ui.mark_as_unread_2	تعليم\nكغير مقروء
+@id	ui.mark_this_page_as_read	تعليم هذه الصفحة كمقروءة
+@id	ui.mark_this_page_as_unread_to_come_back_to_it	تعليم هذه الصفحة كغير مقروءة للعودة إليها
+@id	ui.meeting_details_tip	وضع تفاصيل اجتماع من ملف تقويم في الصفحة
+@id	ui.merge_cells	دمج\nالخلايا
+@id	ui.merge_cells_tip	اجعل الخلايا المحددة خلية واحدة. تبقى كلماتها بترتيب القراءة.
+@id	ui.merge_formatting	دمج التنسيق
+@id	ui.mixed	مختلط
+@id	ui.more_tabs	مزيد من التبويبات
+@id	ui.new_docked_window	نافذة جديدة مثبتة
+@id	ui.new_docked_window_tip	افتح هذه الصفحة في نافذة ثانية مثبتة على جانب الشاشة، واترك هذه النافذة كما هي
+@id	ui.new_page_font	خط الصفحة الجديدة
+@id	ui.new_page_font_interface	خط الواجهة
+@id	ui.new_page_font_noto	Noto Sans
+@id	ui.new_page_size	حجم نص الصفحة الجديدة
+@id	ui.new_page_size_tip	يُستخدم للنص الذي تكتبه في صفحة جديدة. تحتفظ الصفحات الموجودة بحجمها.
+@id	ui.next_unread_2	التالي\nغير المقروء
+@id	ui.notebook_storage	تخزين الدفاتر
+@id	ui.notes_group	ملاحظات
+@id	ui.numbering_library	مكتبة الترقيم
+@id	ui.online_video_2	فيديو\nعلى الويب
+@id	ui.online_video_tip	ضع رابط فيديو من الويب في الصفحة
+@id	ui.open_a_page_first_save_a_copy_copies_it_its_section_or_its_notebook	افتح صفحة أولًا: «حفظ نسخة» ينسخها أو ينسخ قسمها أو دفترها.
+@id	ui.open_backups	فتح النسخ الاحتياطية
+@id	ui.open_the_releases_page	فتح صفحة الإصدارات
+@id	ui.orientation	الاتجاه
+@id	ui.outline_new_boxes	إظهار حدود الصناديق الجديدة
+@id	ui.outline_new_boxes_tip	النقر على الورقة يُظهر حواف الصندوق الجديد ومقبضه فورًا. أوقفه لترى المؤشر فقط حتى تكتب شيئًا.
+@id	ui.page_colour_tip	اللون خلف هذه الصفحة
+@id	ui.page_list_on_right	قائمة الصفحات على اليمين
+@id	ui.page_list_on_right_tip	في تخطيط التبويبات، اعرض قائمة الصفحات على يمين الصفحة بدل اليسار
+@id	ui.page_templates	قوالب\nالصفحات
+@id	ui.page_templates_tip	ابدأ صفحة جديدة من قالب، أو احتفظ بهذه الصفحة كقالب
+@id	ui.panning_hand_2	يد\nالتنقل
+@id	ui.paragraph_row	الفقرة
+@id	ui.paragraph_spacing_options	خيارات تباعد الفقرات…
+@id	ui.paste_options	طريقة اللصق
+@id	ui.point_at_the_page_without_drawing_on_it	أشِر إلى الصفحة دون الرسم عليها
+@id	ui.portable_send_hint	راجع نسخة محمولة من هذه الصفحة قبل مشاركتها
+@id	ui.portrait	عمودي
+@id	ui.pressure_off	الضغط متوقف
+@id	ui.pressure_on	الضغط يعمل
+@id	ui.pressure_sensitivity_tip	مدى استجابة القلم للضغط: كلما رفعته وضعت اليد الخفيفة حبرًا أكثر
+@id	ui.pressure_unavailable_tip_linux	لم تصل قراءات ضغط القلم إلى هذه النافذة بعد. على لينكس استخدم لوحة قلم تدعم الضغط في جلسة Wayland.
+@id	ui.pressure_unavailable_tip_other	لم تصل قراءات ضغط القلم إلى هذه النافذة بعد. استخدم قلمًا يدعم الضغط.
+@id	ui.pressure_unavailable_tip_windows	لم تصل قراءات ضغط القلم إلى هذه النافذة بعد. استخدم قلمًا يدعم الضغط مع تفعيل Windows Ink.
+@id	ui.pressure_why	لماذا؟
+@id	ui.proofing	التدقيق
+@id	ui.proofing_add_dictionaries	إضافة قواميس…
+@id	ui.proofing_add_dictionaries_tip	افتح المجلد الذي يبحث فيه «ملاحظات ورق» أيضًا عن قواميس Hunspell (.aff و .dic) ومعاجم MyThes (th_*.dat)
+@id	ui.proofing_automatic	تلقائي
+@id	ui.proofing_language	اللغة
+@id	ui.proofing_language_tip	اختر لغة التدقيق الإملائي، بمعزل عن لغة «ملاحظات ورق» نفسه
+@id	ui.proofing_languages_looking	جارٍ البحث عن القواميس…
+@id	ui.proofing_no_dictionaries	لم يُعثر على قواميس على هذا الحاسوب.
+@id	ui.put_back_the_stroke_undo_stroke_took_back	إعادة الخط الذي أزاله «تراجع عن الخط»
+@id	ui.quick_notes	ملاحظات سريعة
+@id	ui.quick_notes_go_to_the_default	تذهب الملاحظات السريعة الجديدة إلى دفتر الملاحظات السريعة.
+@id	ui.quick_notes_notebook	دفتر الملاحظات السريعة
+@id	ui.quick_notes_section	قسم الملاحظات السريعة
+@id	ui.quick_notes_section_hint	تبقى الملاحظات السريعة المحفوظة سابقًا حيث حُفظت.
+@id	ui.quick_notes_section_missing	القسم المختار للملاحظات السريعة لم يعد موجودًا. اختر قسمًا آخر من ملف > خيارات.
+@id	ui.recent_edits_2	التعديلات\nالأخيرة
+@id	ui.record_audio	تسجيل\nصوتي
+@id	ui.record_audio_tip	سجّل من الميكروفون إلى ملف بجانب هذه الصفحة
+@id	ui.record_video	تسجيل فيديو
+@id	ui.record_video_now	تسجيل فيديو من الكاميرا
+@id	ui.record_video_tip	سجّل من الكاميرا إلى ملف بجانب هذه الصفحة
+@id	ui.redo_stroke	إعادة\nالخط
+@id	ui.reset_zoom	إعادة ضبط التكبير
+@id	ui.restore_default_margins	استعادة الهوامش الافتراضية
+@id	ui.review_section_group	القسم
+@id	ui.ribbon_display_options	خيارات عرض الشريط
+@id	ui.ribbon_more_commands	مزيد من الأوامر
+@id	ui.right_margin_mm	اليمين
+@id	ui.rotate_ink	تدوير
+@id	ui.rotate_ink_tip	تدوير الحبر الملتقط أو قلبه
+@id	ui.rotate_left_90	تدوير لليسار 90°
+@id	ui.rotate_right_90	تدوير لليمين 90°
+@id	ui.rule_line_colour	لون خطوط الصفحة
+@id	ui.rule_lines	خطوط الصفحة
+@id	ui.ruler_2	مسطرة
+@id	ui.ruler_tip	ضع مسطرة على الصفحة: الحبر المرسوم على حافتها يخرج مستقيمًا. اسحبها لتحريكها، واسحب مقبضها المستدير لتدويرها، أو اضغط [ و ] (مع Shift لزاوية 15 درجة). اضغط مرة أخرى لإزالتها.
+@id	ui.save_a_copy	حفظ نسخة
+@id	ui.save_picture_as	حفظ الصورة باسم...
+@id	ui.save_the_copy	حفظ النسخة
+@id	ui.scratch_out	محو الحبر بإيماءة الشطب
+@id	ui.scratch_out_tip	اشطب بسرعة جيئة وذهابًا على حبر رسمته لمحوه. الشطب فوق بلا حبر، أو الذي ليس شطبًا واضحًا، يبقى حبرًا.
+@id	ui.screen_clip_an_area	اقتطاع جزء من الشاشة
+@id	ui.screen_clip_capture_command	أمر الالتقاط...
+@id	ui.screen_clipping	اقتطاع من الشاشة
+@id	ui.screen_clipping_tip	اختر جزءًا من الشاشة وضع صورة له في الصفحة
+@id	ui.script_arabic	العربية
+@id	ui.script_cyrillic	السيريلية
+@id	ui.script_devanagari	الديفاناغارية
+@id	ui.script_greek	اليونانية
+@id	ui.script_han	الصينية
+@id	ui.script_hangul	الكورية
+@id	ui.script_hebrew	العبرية
+@id	ui.script_kana	اليابانية
+@id	ui.script_latin	اللاتينية
+@id	ui.script_other	كتابات أخرى
+@id	ui.script_thai	التايلاندية
+@id	ui.section_password_button	كلمة المرور
+@id	ui.section_password_tip	احمِ القسم المفتوح بكلمة مرور، أو غيّر كلمة مروره.
+@id	ui.see_the_pages_changed_lately	عرض الصفحات التي تغيّرت مؤخرًا
+@id	ui.set_picture_as_background	تعيين الصورة كخلفية
+@id	ui.show_more_of_the_ribbon_to_the_left	إظهار مزيد من الشريط جهة اليسار
+@id	ui.show_more_of_the_ribbon_to_the_right	إظهار مزيد من الشريط جهة اليمين
+@id	ui.show_tabs_only	إظهار التبويبات فقط
+@id	ui.show_the_ribbon_ctrl_f1	إظهار الشريط (Ctrl+F1)
+@id	ui.simplified_ribbon	الشريط المبسّط
+@id	ui.size	الحجم
+@id	ui.snap_boxes_to_the_page_s_grid_hold_alt_to_place_one_freely	التقاط الصناديق بشبكة الصفحة عند تحريكها أو تغيير حجمها. اضغط Alt لوضع أحدها بحرية.
+@id	ui.snap_to_grid	الالتقاط بالشبكة
+@id	ui.sort_ascending_2	ترتيب\nتصاعدي
+@id	ui.sort_descending_2	ترتيب\nتنازلي
+@id	ui.sort_the_rows_by_the_caret_s_column_a_to_z	رتّب الصفوف بحسب عمود المؤشر من A إلى Z ومن 1 إلى 9. يبقى العنوان في الأعلى.
+@id	ui.sort_the_rows_by_the_caret_s_column_z_to_a	رتّب الصفوف بحسب عمود المؤشر من Z إلى A ومن 9 إلى 1. يبقى العنوان في الأعلى.
+@id	ui.spelling	التدقيق الإملائي
+@id	ui.spelling_add	إضافة إلى القاموس
+@id	ui.spelling_ignore	تجاهل
+@id	ui.spelling_no_suggestions	لا اقتراحات
+@id	ui.spelling_tip	افحص إملاء هذه الصفحة وامرّ على الكلمات الخاطئة (F7)
+@id	ui.split_cells	تقسيم\nالخلايا
+@id	ui.split_cells_tip	أعد الخلية المدموجة التي فيها المؤشر إلى خلاياها. تبقى كلماتها في الأولى.
+@id	ui.standard_colors	الألوان القياسية
+@id	ui.start_from_an_equation	ابدأ من معادلة
+@id	ui.stickers	ملصقات
+@id	ui.stickers_gallery	ملصقات
+@id	ui.stickers_tip	ضع ملصقًا على الصفحة
+@id	ui.subscript	منخفض
+@id	ui.superscript	مرتفع
+@id	ui.table_align_center	توسيط
+@id	ui.table_align_center_tip	ضع الكلمات في وسط الخلية
+@id	ui.table_align_left	محاذاة\nلليسار
+@id	ui.table_align_left_tip	حاذِ الكلمات مع يسار الخلية
+@id	ui.table_align_right	محاذاة\nلليمين
+@id	ui.table_align_right_tip	حاذِ الكلمات مع يمين الخلية
+@id	ui.table_shading	التظليل
+@id	ui.table_shading_tip	لون خلف الخلايا المحددة
+@id	ui.tabs_layout_tip	اعرض أقسام هذا الدفتر كتبويبات ملونة أعلى الصفحة. تبقى الشجرة في اللوحة الجانبية.
+@id	ui.take_a_colour_from_ink_on_the_page	التقاط لون من حبر في الصفحة
+@id	ui.take_out_of_box	إخراج من الصندوق
+@id	ui.take_the_whole_table_out	إخراج الجدول كله
+@id	ui.text_highlight_colour	لون تمييز النص
+@id	ui.text_highlight_colour_tip	ميّز الكلمات المحددة بلون، أو ما تكتبه بعدها
+@id	ui.the_sheet_this_page_is_written_for_its_size_turn_and_margins	الورقة التي كُتبت لها هذه الصفحة: حجمها واتجاهها وهوامشها
+@id	ui.theme_colors	ألوان السمة
+@id	ui.thesaurus	معجم المرادفات
+@id	ui.thesaurus_tip	ابحث عن كلمات أخرى للكلمة عند المؤشر (Shift+F7)
+@id	ui.this_notebook	هذا الدفتر
+@id	ui.this_picture	هذه الصورة
+@id	ui.this_section	هذا القسم
+@id	ui.top_margin_mm	الأعلى
+@id	ui.underline	تسطير
+@id	ui.update_checking	جارٍ البحث عن إصدار أحدث…
+@id	ui.update_manual_this_build	لا يستطيع هذا الإصدار تثبيت التحديثات بنفسه. تجد أحدث إصدار في صفحة الإصدارات.
+@id	ui.version_and_updates	الإصدار والتحديثات
+@id	ui.video_recording_command	أمر التسجيل...
+@id	ui.what_to_copy	ما يُنسخ
+@id	ui.width_mm	العرض (مم)
+@id	ui.window_new_tip	افتح الصفحة الحالية في نافذة أخرى (Ctrl+M)
+@id	ui.window_quick_tip	أنشئ ملاحظة سريعة دائمة (Ctrl+Shift+M)
+@id	ui.your_changes_are_marked_with_no_name	تعديلاتك تُعلَّم بلا اسم.
+@id	ui.your_name	الاسم
+@id	ui.your_name_on_your_changes	اسمك على تعديلاتك
+@id	ui.your_name_on_your_changes_hint	مع اسم محفوظ هنا، تدوّن كل صفحة تغيّرها من الآن اسمك، فيجد «سجل > بحث بالمؤلف» صفحاتك. يُحفظ الاسم في إعدادات هذا الحاسوب ويُكتب في الصفحات التي تغيّرها، فتحمله نسخة الصفحة. تحتفظ الصفحات التي تغيّرت قبل ذلك بما كان فيها.
+@id	ui.zoom_in_tip	تكبير الصفحة (Ctrl+Alt+=)
+@id	ui.zoom_level	مستوى التكبير
+@id	ui.zoom_out_tip	تصغير الصفحة (Ctrl+Alt+-)
+@id	ui.zoom_percent_tip	تكبير الصفحة الآن؛ اختر آخر
+@id	voice.dictate_3eaff69c	إملاء
+@id	voice.dictate_at_the_cursor_or_at_the_end_of_the_page_12635b46	إملاء عند المؤشر أو في نهاية الصفحة
+@id	voice.dictation_2a7fe421	الإملاء الصوتي
+@id	voice.dictation_setup_6be1e51d	إعداد الإملاء…
+@id	voice.dictation_setup_b70a0aa8	إعداد الإملاء
+@id	voice.finish_dictating_0f7d9f4b	إنهاء الإملاء
+@id	voice.finish_dictating_enter_esc_cancels_2151a686	إنهاء الإملاء (Enter). Esc للإلغاء.
+@id	voice.insert_or_discard_the_dictated_words_first_df8983ce	أدرج الكلمات المُملاة أو أهملها أولًا
+@id	voice.the_speech_recognizer_model_language_microphone_an_3fece2c0	مُتعرِّف الكلام والنموذج واللغة والميكروفون والاختصار المستخدمة للإملاء في الصفحات.
+@id	ui.name_options	خيارات {name}
+@id	ui.stamp_tip_example	{what}. يُدرج: {example}
+@id	ui.colour_lines	خطوط {colour}
+@id	ui.custom_paper_mm	مخصص، {w} × {h} مم
+@id	ui.modify_named_tool	تعديل {tool}
+@id	ui.thickness_now	السماكة: {size}
+@id	ui.colour_now	اللون: {colour}
+@id	ui.eraser_now	الممحاة: {eraser}
+@id	ui.proofing_automatic_is	تلقائي: {language}
+@id	ui.make_background_editable	جعل {name} قابلًا للتحرير
+@id	ui.you_are_running_version	تستخدم «ملاحظات ورق» {version}.
+@id	ui.update_up_to_date	«ملاحظات ورق» محدَّث. أحدث إصدار هو {version}.
+@id	ui.update_downloading_of	جارٍ تنزيل «ملاحظات ورق» {version}: {done} من {total} م.ب…
+@id	ui.update_downloading	جارٍ تنزيل «ملاحظات ورق» {version}: {done} م.ب…
+@id	ui.update_verifying	جارٍ مطابقة تنزيل «ملاحظات ورق» {version} مع المجموع الاختباري المنشور…
+@id	ui.update_restarting	«ملاحظات ورق» {version} جاهز. سيُغلق البرنامج الآن لتثبيته ثم يبدأ من جديد.
+@id	ui.update_handed	نُزِّل «ملاحظات ورق» {version} وفُتح في مثبّت البرامج بنظامك.
+@id	ui.update_manual	«ملاحظات ورق» {version} متاح، لكن لا يمكن تثبيته من هنا على هذا الحاسوب. نزّله من صفحة الإصدارات.
+@id	ui.update_failed	لم ينجح التحديث: {reason}
+@id	ui.scope_title	{scope}: {title}
+@id	ui.the_copy_is_a_folder_of_its_own_with_the_files_and_ink_but_not_the_saved_versions_the_original_stays_open	النسخة مجلد مستقل فيه ملفات الصفحة والصور والحبر دون النسخ المحفوظة وسلة المحذوفات. يبقى الأصل مفتوحًا دون تغيير.
+@id	ui.saved_a_copy_in_path	حُفظت نسخة في {path}
+@id	ui.could_not_save_the_copy_why	تعذر حفظ النسخة: {why}
+@id	ui.your_changes_are_marked_name	تعديلاتك تُعلَّم باسم {name}.
+@id	ui.quick_notes_go_to	تذهب الملاحظات السريعة الجديدة إلى {place}.
+@id	ui.up_to_name	حتى {name}
+@id	ui.section_group_tab	{name} (مجموعة)
