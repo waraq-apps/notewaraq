@@ -580,19 +580,18 @@ fn moved_pieces(pieces: &[Piece], text: &str, stretched: &str) -> Vec<Piece> {
 
 /// Where a character sits inside a drawn run, measured from the run's left edge.
 ///
-/// The glyphs of a shaped word do not line up with its characters one for one: a mark above
-/// a letter is its own glyph with no width. Counting only the glyphs that advance gives the
-/// characters back, which `tests/arabic_layout.rs` measures. In a run that reads right to
-/// left the characters are drawn from the right, so the count is taken from the other end.
-fn x_in_run(galley: &egui::Galley, chars_before: usize, rtl: bool) -> f32 {
+/// The glyphs of a row are in the order of the characters, one for each, and each knows which way
+/// it reads. The edge a character starts at is its left edge when it reads left to right and its
+/// right edge when it reads right to left; past the last character it is the far edge of that one.
+fn x_in_run(galley: &egui::Galley, chars_before: usize, _rtl: bool) -> f32 {
     let Some(row) = galley.rows.first() else { return 0.0 };
-    let advancing: Vec<&egui::epaint::text::Glyph> = row.glyphs.iter().filter(|g| g.advance_width > 0.0).collect();
-    let total = advancing.len();
-    let target = if rtl { total.saturating_sub(chars_before.min(total)) } else { chars_before.min(total) };
     let left = galley.rect.min.x;
-    match advancing.get(target) {
-        Some(g) => g.pos.x - left,
-        None => galley.rect.width(),
+    match row.glyphs.get(chars_before) {
+        Some(g) => (if g.is_rtl() { g.max_x() } else { g.pos.x }) - left,
+        None => match row.glyphs.last() {
+            Some(g) => (if g.is_rtl() { g.pos.x } else { g.max_x() }) - left,
+            None => galley.rect.width(),
+        },
     }
 }
 
