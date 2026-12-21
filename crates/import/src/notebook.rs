@@ -341,7 +341,7 @@ mod tests {
         packaged.splice(48..64, notecraft_onenote::FILE_FORMAT_PACKAGED.0);
         fs::write(src.join("Cloud.one"), packaged).expect("write");
         let message = import_here(&src, &notebooks, None).expect("import");
-        assert!(message.contains("Cloud") && message.contains("OneDrive format"), "{message}");
+        assert!(message.contains("Cloud") && message.contains("online format"), "{message}");
     }
 
     #[test]

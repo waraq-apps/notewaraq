@@ -847,6 +847,7 @@ mod tests {
     fn diag_mixed_line_runs() {
         let t = Theme::DEFAULT.tokens();
         let ctx = ctx_with_fonts();
+        let mut report = String::new();
         let mut frame = ctx.run_ui(egui::RawInput::default(), |ui| {
             crate::fonts::install_once(ui.ctx());
             for (line, page) in [
@@ -857,17 +858,18 @@ mod tests {
                 let split = split(line, 16.0, 700.0, page).unwrap();
                 for l in &split.lines {
                     for r in &l.runs {
-                        eprintln!("DIAG parley run {:?} {:?} x={} rtl={}", r.text, &line[r.text.clone()], r.x, r.rtl);
+                        report += &format!("parley run {:?} {:?} x={} rtl={}\n", r.text, &line[r.text.clone()], r.x, r.rtl);
                     }
                 }
                 let (drawn, _) = runs(ui, line, &pieces, 16.0, 700.0, page);
                 for d in &drawn {
-                    eprintln!("DIAG drawn {:?} {:?} at={} w={} rtl={}", d.text, &line[d.text.clone()], d.at.x, d.galley.rect.width(), d.rtl);
+                    report += &format!("drawn {:?} {:?} at={} w={} rtl={}\n", d.text, &line[d.text.clone()], d.at.x, d.galley.rect.width(), d.rtl);
                 }
-                eprintln!("DIAG space={}", space_width(ui, 16.0));
+                report += &format!("space={}\n", space_width(ui, 16.0));
             }
         });
         frame.textures_delta.clear();
+        panic!("DIAGNOSTIC (expected to fail):\n{report}");
     }
 
     /// A plain Arabic line reads right to left, word by word: each word's first letter is

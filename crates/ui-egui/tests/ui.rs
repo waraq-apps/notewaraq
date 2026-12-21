@@ -15431,13 +15431,12 @@ fn automatic_shapes_redraws_a_hand_drawn_box_and_undo_brings_it_back() {
 #[test]
 fn ink_replay_plays_the_strokes_in_order_and_changes_nothing() {
     let (_t, app, s) = sample_app("ui-ink-replay");
-    let mut h = sized_harness(app, LIGHT, egui::vec2(2000.0, 900.0));
+    let mut h = sized_harness(app, LIGHT, egui::vec2(2600.0, 900.0));
     h.state_mut().open_path(&s.html_page.to_string_lossy());
     settle(&mut h);
     h.get_by_label("Draw").click();
     pump(&mut h);
     // Nothing to replay on a page with no ink.
-    eprintln!("DIAG replay button rect: {:?}", h.get_by_label("Ink Replay").rect());
     h.get_by_label("Ink Replay").click();
     settle(&mut h);
     assert!(h.state().status().contains("no ink to replay"), "{}", h.state().status());
@@ -20806,14 +20805,12 @@ fn the_eraser_rubs_out_points_or_whole_strokes() {
 fn a_new_docked_window_docks_itself_and_leaves_this_one_alone() {
     let (_t, mut app, s) = sample_app("ui-new-docked");
     app.open_path(&s.md_page.to_string_lossy());
-    let mut h = sized_harness(app, LIGHT, egui::vec2(1500.0, 900.0));
+    let mut h = sized_harness(app, LIGHT, egui::vec2(2400.0, 900.0));
     settle(&mut h);
     h.get_by_label("View").click();
     settle(&mut h);
-    eprintln!("DIAG docked button rect: {:?}", h.get_by_label("New docked window").rect());
     h.get_by_label("New docked window").click();
     settle(&mut h);
-    eprintln!("DIAG docked status: {}", h.state().status());
     let requests = h.state_mut().take_window_requests();
     assert_eq!(requests.len(), 1);
     assert!(requests[0].docked && !requests[0].quick, "a docked window was asked for");
