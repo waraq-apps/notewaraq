@@ -22,6 +22,19 @@ pub fn take_licence_request() -> bool {
     LICENCE_REQUEST.swap(false, std::sync::atomic::Ordering::Relaxed)
 }
 
+static LICENCE_ENDED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The licence ended (or came back): every window saves its open page once, then the pages are
+/// read only. Called by the program that holds the licence lock.
+pub fn set_licence_ended(ended: bool) {
+    LICENCE_ENDED.store(ended, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Whether the licence has ended.
+pub fn licence_ended() -> bool {
+    LICENCE_ENDED.load(std::sync::atomic::Ordering::SeqCst)
+}
+
 pub mod accessibility;
 pub mod app;
 pub mod backstage;

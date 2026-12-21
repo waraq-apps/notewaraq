@@ -23,6 +23,10 @@ struct Shell {
     _input_language_watcher: Option<notecraft_ui_egui::input_language::Watcher>,
     /// The Waraq licence lock. It sits here, not in the app, so the interface tests run without it.
     gate: waraq_licence::ui::Gate,
+    /// The licence state last sent to the windows (read only after it ended).
+    licence_ended: bool,
+    /// The windows were told; the pages turn read only on the next frame, after their last save.
+    licence_pending: bool,
 }
 
 impl eframe::App for Shell {
@@ -55,6 +59,18 @@ impl eframe::App for Shell {
         }
         if notecraft_ui_egui::take_licence_request() {
             self.gate.open_account();
+        }
+        // The licence ended (or came back): every window makes its last save, then the pages are
+        // read only. The owner's licence never ends. Open, search and print keep working.
+        let ended = self.gate.is_read_only();
+        if ended != self.licence_ended {
+            self.licence_ended = ended;
+            self.licence_pending = true;
+            notecraft_ui_egui::set_licence_ended(ended);
+            ui.ctx().request_repaint();
+        } else if self.licence_pending {
+            self.licence_pending = false;
+            notecraft_store::page::set_licence_read_only(ended);
         }
         self.windows.show(ui);
     }
@@ -428,12 +444,15 @@ fn main() -> eframe::Result {
             if let Some(mark) = icon() {
                 name = name.with_icon(mark.rgba, mark.width, mark.height);
             }
-            // Refuse: the app saves as you type, so it has no read-only mode. The notes stay plain files on disk.
-            let gate = waraq_licence::ui::Gate::start(
-                waraq_licence::Config::new("note", env!("CARGO_PKG_VERSION")).policy(waraq_licence::LockPolicy::Refuse),
-                name,
-            );
-            Ok(Box::new(Shell { windows: notecraft_ui_egui::windows::Host::new(app), _input_language_watcher: input_language_watcher, gate }))
+            // When the licence ends the pages turn read only (one last save first); nothing is hidden or deleted.
+            let gate = waraq_licence::ui::Gate::start(waraq_licence::Config::new("note", env!("CARGO_PKG_VERSION")), name);
+            Ok(Box::new(Shell {
+                windows: notecraft_ui_egui::windows::Host::new(app),
+                _input_language_watcher: input_language_watcher,
+                gate,
+                licence_ended: false,
+                licence_pending: false,
+            }))
         }),
     );
     match &result {

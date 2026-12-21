@@ -55,7 +55,7 @@ jobs:
         shell: bash
         env:
           WARAQ_SHOTS: ${{ github.workspace }}/shots
-        run: cargo test --locked -p notecraft-ui-egui --test waraq_arabic --test menu_shots
+        run: cargo test --locked -p notecraft-ui-egui --test waraq_arabic --test menu_shots --test gate_shots --test licence_shots
       - uses: actions/upload-artifact@v4
         with:
           name: arabic-pictures

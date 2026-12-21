@@ -950,6 +950,19 @@ pub fn set_table_columns(dir: &Path, widths: &tablecols::Widths) -> Result<()> {
 const READ_ONLY_KEY: &str = "read-only";
 const READ_ONLY_META: &str = "notecraft:read-only";
 
+static LICENCE_READ_ONLY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The licence ended: every page then counts as locked read only, so no writer changes a page
+/// (the page files themselves stay as they are). Set by the program that holds the licence lock.
+pub fn set_licence_read_only(on: bool) {
+    LICENCE_READ_ONLY.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Whether the licence lock has made every page read only.
+pub fn licence_read_only() -> bool {
+    LICENCE_READ_ONLY.load(std::sync::atomic::Ordering::SeqCst)
+}
+
 /// Whether the page is locked read only (a page property, not a document property). The lock is
 /// written in the page's own head, so every program that reads the file sees it.
 pub fn read_only(dir: &Path) -> Result<bool> {
@@ -961,6 +974,9 @@ pub fn read_only(dir: &Path) -> Result<bool> {
 /// The lock as a page file's text says it: only the value `true` locks, so a line that is
 /// missing or says anything else leaves the page editable.
 pub(crate) fn read_only_in(format: PageFormat, text: &str) -> bool {
+    if licence_read_only() {
+        return true;
+    }
     let raw = match format {
         PageFormat::Html => html::meta(text, READ_ONLY_META),
         PageFormat::Cmgfm => frontmatter::value(&frontmatter::split_front(text).0, READ_ONLY_KEY),

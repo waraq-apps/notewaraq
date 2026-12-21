@@ -21,7 +21,7 @@
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	A new notebook is a folder in {folder}, with one section and one page inside it.
 @id	ui.a_new_page_in_this_section	A new page in this section
 @id	ui.a_new_section_in_the_chosen_notebook	A new section in the chosen notebook
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	A new spreadsheet beside the page, opened in GridCraft
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	A new spreadsheet beside the page, opened in SheetsWaraq
 @id	ui.a_numbered_list	A numbered list
 @id	ui.a_page_here	A page here
 @id	ui.a_row_above_the_caret_s	A row above the caret's
@@ -51,7 +51,7 @@
 @id	ui.added_a_tool	Added a {tool}
 @id	ui.address	Address
 @id	ui.all_backups	All backups
-@id	ui.android_no_file_picker	Android cannot show this file dialog yet. Notebooks are in Android/data/com.alientechsoftware.notecraft/files/NoteWaraq.
+@id	ui.android_no_file_picker	Android cannot show this file dialog yet. Notebooks are in the app's data folder on your device, inside Android/data.
 @id	ui.browse_access_note	Android has not let NoteWaraq into the phone's shared storage yet, so only NoteWaraq's own folders can be read. Allow "All files access" to open notebooks kept anywhere, such as a synced folder.
 @id	ui.browse_allow_access	Allow access…
 @id	ui.browse_empty	Nothing here.
@@ -212,8 +212,8 @@
 @id	ui.bullets	Bullets
 @id	ui.cancel	Cancel
 @id	ui.cancel_import	Cancel import
-@id	ui.cannot_open_gridcraft_error	Cannot open GridCraft: {error}
-@id	ui.cannot_open_the_table_in_gridcraft_error	Cannot open the table in GridCraft: {error}
+@id	ui.cannot_open_gridcraft_error	Cannot open SheetsWaraq: {error}
+@id	ui.cannot_open_the_table_in_gridcraft_error	Cannot open the table in SheetsWaraq: {error}
 @id	ui.cannot_read_the_picture_error	Cannot read the picture: {error}
 @id	ui.cannot_save_the_pasted_picture_error	Cannot save the pasted picture: {error}
 @id	ui.cannot_write_name_error	Cannot write {name}: {error}
@@ -266,7 +266,7 @@
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	Contact
 @id	ui.convert	Convert
-@id	ui.convert_to_gridcraft_2	Convert to\nGridCraft
+@id	ui.convert_to_gridcraft_2	Convert to\nSheetsWaraq
 @id	ui.copied	Copied
 @id	ui.copies_the_file_and_inserts_one_picture_for_each_printed_page	Copies the file and inserts one picture for each printed page.
 @id	ui.copy	Copy
@@ -395,7 +395,7 @@
 @id	ui.green	Green
 @id	ui.green_2	green
 @id	ui.grey	grey
-@id	ui.gridcraft_is_not_installed	GridCraft is not installed
+@id	ui.gridcraft_is_not_installed	SheetsWaraq is not installed
 @id	ui.help	Help
 @id	ui.hide	Hide
 @id	ui.hide_everything_but_the_page	Hide everything but the page
@@ -528,12 +528,12 @@
 @id	ui.name_2	Name
 @id	ui.name_is_not_built_yet_see_the_roadmap_for_what_is_coming	{name} is not built yet. See the roadmap for what is coming.
 @id	ui.name_is_now_a_file_in_this_page_s_folder	{name} is now a file in this page's folder
-@id	ui.name_is_open_in_gridcraft	{name} is open in GridCraft
+@id	ui.name_is_open_in_gridcraft	{name} is open in SheetsWaraq
 @id	ui.name_not_used_by_the_page	{name}: not used by the page
 @id	ui.narrow	Narrow
 @id	ui.narrow_ruled	Narrow ruled
-@id	ui.new_gridcraft_spreadsheet	New GridCraft Spreadsheet
-@id	ui.new_gridcraft_spreadsheet_not_installed	New GridCraft Spreadsheet (not installed)
+@id	ui.new_gridcraft_spreadsheet	New SheetsWaraq Spreadsheet
+@id	ui.new_gridcraft_spreadsheet_not_installed	New SheetsWaraq Spreadsheet (not installed)
 @id	ui.new_notebook	New notebook
 @id	ui.new_notebook_2	New notebook...
 @id	ui.new_page	New page
@@ -914,7 +914,7 @@
 @id	ui.window	Window
 @id	ui.write_anywhere_on_the_page	Write anywhere on the page
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	Write the drawing again with no pen readings in it, for sending on
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	Write the table out and open it in GridCraft
+@id	ui.write_the_table_out_and_open_it_in_gridcraft	Write the table out and open it in SheetsWaraq
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	Yellow
@@ -996,7 +996,7 @@
 @id	ui.insert_space_how	Drag down where you want more room, or up to take room away. Esc puts the tool down.
 @id	ui.pen_keys_typing	Typing (Alt+0)
 @id	ui.pen_keys_picked	Pen {number} (Alt+{number})
-@id	ui.spreadsheet_gridcraft_is_not_installed	Spreadsheet: GridCraft is not installed
+@id	ui.spreadsheet_gridcraft_is_not_installed	Spreadsheet: SheetsWaraq is not installed
 @id	ui.redo_stroke	Redo\nstroke
 @id	ui.put_back_the_stroke_undo_stroke_took_back	Put back the stroke Undo stroke took back
 @id	ui.version_and_updates	Version and updates

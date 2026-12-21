@@ -4125,6 +4125,7 @@ dependencies = [
  "ureq",
  "waraq-egui-kit",
  "waraq-icons",
+ "waraq-licence",
  "web-time",
  "zeroize",
  "zip 4.6.1",

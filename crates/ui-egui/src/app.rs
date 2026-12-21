@@ -1984,6 +1984,8 @@ pub struct NoteCraftApp {
     session: Session,
     /// Writes autosaves off the window's thread (see [`crate::saver`]).
     saver: crate::saver::Saver,
+    /// The licence's last save of this window's page has been made.
+    licence_flushed: bool,
     /// The name File > Account keeps, which every save notes in the page it changed (issues
     /// #292, #304). `None`: no name is kept and pages record nobody.
     author_name: Option<String>,
@@ -2422,6 +2424,7 @@ impl NoteCraftApp {
         NoteCraftApp {
             session,
             saver,
+            licence_flushed: false,
             author_name,
             hide_authors,
             printouts: Vec::new(),
@@ -18660,6 +18663,13 @@ impl NoteCraftApp {
     }
 
     pub fn show(&mut self, ui: &mut Ui) {
+        // The licence ended: this window's open work is saved once more, before the pages turn read only.
+        if crate::licence_ended() != self.licence_flushed {
+            if crate::licence_ended() {
+                self.save_now();
+            }
+            self.licence_flushed = crate::licence_ended();
+        }
         self.ink_text_targets.clear();
         self.take_saves(false);
         self.tick_backups(ui.ctx());
