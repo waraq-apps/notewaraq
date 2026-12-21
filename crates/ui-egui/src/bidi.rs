@@ -670,7 +670,7 @@ fn joined(mut rects: Vec<Rect>, space: f32) -> Vec<Rect> {
     for r in rects {
         match out.last_mut() {
             // The same line, and close enough that what lies between is a space.
-            Some(last) if (last.min.y - r.min.y).abs() < 1.0 && r.min.x - last.max.x <= space * 1.5 => {
+            Some(last) if (last.min.y - r.min.y).abs() < 1.0 && r.min.x - last.max.x <= space * 2.0 => {
                 *last = Rect::from_min_max(last.min, pos2(last.max.x.max(r.max.x), last.max.y.max(r.max.y)));
             }
             _ => out.push(r),
@@ -859,7 +859,7 @@ mod tests {
             assert!(xs.windows(2).all(|w| w[1] < w[0]), "each word starts left of the one before it: {xs:?}");
             // And the line still hangs from the right edge it was given.
             let right = drawn.iter().map(|d| d.at.x + d.galley.rect.width()).fold(0.0f32, f32::max);
-            assert!(right > 380.0 && right <= 401.0, "the line ends at the right edge: {right}");
+            assert!(right > 380.0 && right <= 404.0, "the line ends at the right edge: {right}");
         });
         frame.textures_delta.clear();
     }

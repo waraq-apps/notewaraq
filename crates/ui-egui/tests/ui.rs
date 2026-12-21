@@ -15437,6 +15437,7 @@ fn ink_replay_plays_the_strokes_in_order_and_changes_nothing() {
     h.get_by_label("Draw").click();
     pump(&mut h);
     // Nothing to replay on a page with no ink.
+    eprintln!("DIAG replay button rect: {:?}", h.get_by_label("Ink Replay").rect());
     h.get_by_label("Ink Replay").click();
     settle(&mut h);
     assert!(h.state().status().contains("no ink to replay"), "{}", h.state().status());
@@ -20809,8 +20810,10 @@ fn a_new_docked_window_docks_itself_and_leaves_this_one_alone() {
     settle(&mut h);
     h.get_by_label("View").click();
     settle(&mut h);
+    eprintln!("DIAG docked button rect: {:?}", h.get_by_label("New docked window").rect());
     h.get_by_label("New docked window").click();
     settle(&mut h);
+    eprintln!("DIAG docked status: {}", h.state().status());
     let requests = h.state_mut().take_window_requests();
     assert_eq!(requests.len(), 1);
     assert!(requests[0].docked && !requests[0].quick, "a docked window was asked for");
