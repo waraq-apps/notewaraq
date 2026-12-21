@@ -180,6 +180,12 @@ jobs:
           "tag=$Tag" >> $env:GITHUB_OUTPUT
           "sha=$Sha" >> $env:GITHUB_OUTPUT
           "size=$Size" >> $env:GITHUB_OUTPUT
+      - name: No "craft" anywhere in what ships (target 0)
+        shell: pwsh
+        run: |
+          Expand-Archive -Path "${{ steps.pack.outputs.zip }}" -DestinationPath scan
+          python tools/scan_ship_craft.py scan v
+          if ($LASTEXITCODE -ne 0) { throw 'the portable zip still carries the old name' }
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pack.outputs.name }}
