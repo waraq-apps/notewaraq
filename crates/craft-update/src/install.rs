@@ -383,7 +383,7 @@ pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> R
     };
     let Some(sha) = sha else {
         return Err(format!(
-            "the release publishes no checksum for {}, so it can't be verified and wasn't installed. Try again later, or report it on GitHub.",
+            "the release publishes no checksum for {}, so it can't be verified and wasn't installed. Try again later, or report it to Waraq.",
             asset.name
         ));
     };

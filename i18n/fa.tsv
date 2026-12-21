@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} دفترچه|{n} دفترچه
 @plural	{n} stroke|{n} strokes	{n} خط|{n} خط
 @id	language.name	فارسی
-@id	product.about	NoteWaraq پروژه‌ای خالص به زبان Rust است که به‌صورت باز با کد مستقل و مستندات عمومی توسعه می‌یابد. هدف آن پیوند دادن سازمان‌دهی آشنای OneNote با فایل‌های محلی و قابل‌حمل است؛ فایل‌هایی که می‌توانید بررسی، پشتیبان‌گیری و با سرویس‌ها و ابزارهای دلخواهتان همگام‌سازی کنید.
-@id	product.long_description	NoteWaraq بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است. دفترچه‌ها، بخش‌ها، صفحه‌ها، تصاویر و پیوست‌ها به‌صورت پوشه‌ها و فایل‌های معمولی روی دستگاه شما ذخیره می‌شوند. می‌توانید روش همگام‌سازی و پشتیبان‌گیری را با ابزارهایی که به آن‌ها اعتماد دارید انتخاب کنید؛ به سرور یا حساب NoteWaraq نیازی نیست.
-@id	product.short_description	NoteWaraq بازآفرینی مستقل و متن‌بازِ تجربه دفترچه‌های OneNote است که بر فایل‌های محلی تکیه دارد. یادداشت‌هایتان را روی دستگاه خود نگه دارید و با ابزارهای دلخواهتان آن‌ها را همگام‌سازی یا پشتیبان‌گیری کنید.
-@id	product.tagline	بازآفرینی مستقل تجربه دفترچه‌های OneNote؛ فایل‌های محلی و همگام‌سازی به انتخاب شما.
 @id	ui.a_bullet_list	یک فهرست گلوله‌ای
 @id	ui.a_column_left_of_the_caret_s	یک ستون در سمت چپ نشانگر
 @id	ui.a_column_right_of_the_caret_s	یک ستون در سمت راست نشانگر
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	یک فایل برای وارد کردن انتخاب کنید
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	سطح ثبت محلی را انتخاب کنید. در نسخه‌های منتشر شده، ثبت به‌طور پیش‌فرض خاموش است.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	یک دفترچه یادداشت، یک پوشه از دفترچه‌های یادداشت یا یک پوشه خالی برای یک دفترچه جدید انتخاب کنید
-@id	ui.choose_a_onenote_notebook_folder	پوشه دفترچه یادداشت OneNote را انتخاب کنید
 @id	ui.choose_a_pdf_or_office_document_to_print_out	یک سند PDF یا Office را برای چاپ انتخاب کنید
 @id	ui.choose_a_picture	یک تصویر انتخاب کنید
 @id	ui.choose_a_section_to_see_its_pages	یک بخش را انتخاب کنید تا صفحات آن را ببینید.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	وارد کردن پوشه دفترچه یادداشت
 @id	ui.important	مهم
 @id	ui.importing	در حال وارد کردن…
-@id	ui.importing_onenote	وارد کردن OneNote
 @id	ui.increase_indentation	افزایش تورفتگی
 @id	ui.increase_indentation_tab	افزایش تورفتگی (Tab)
 @id	ui.index_of_total_sections	{index} از بخش‌های {total}
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	بازرسی متن اداری
 @id	ui.ok	تأیید
 @id	ui.one_tree_of_notebooks	یک درخت از دفترچه‌ها
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive و SharePoint: ساخته نشده است. NoteWaraq را به پوشه‌ای که ابزار همگام‌سازی شما نظارت می‌کند هدایت کنید؛ همان کار را انجام می‌دهد.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	دفترچه‌های آنلاین (OneDrive، SharePoint) ساخته نشده‌اند. دفترچه‌ای در پوشه‌ای که ابزار همگام‌سازی شما نظارت می‌کند توسط آن همگام می‌شود.
 @id	ui.only_a_list_item_can_be_indented	فقط یک مورد فهرست می‌تواند تورفتگی داشته باشد
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	تنها در صورتی آن را باز کنید که به فایل و شخصی که آن را ایجاد کرده اعتماد دارید.
 @id	ui.open	باز کردن
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	متشکریم
 @id	ui.welcome_wizard_done_body	NoteWaraq آماده استفاده است. انتخاب‌های شما ذخیره شد. این راه‌اندازی تنها پس از بازنشانی تنظیمات دوباره نمایش داده می‌شود.
 @id	ui.update_prompt.available	{app} {version} با آخرین امکانات و رفع اشکال در دسترس است.
-@id	ui.check_for_updates_hint	هر بار که NoteWaraq شروع می‌شود و هنگام فشردن بررسی به‌روزرسانی، GitHub را برای نسخه‌ی جدیدتر بررسی می‌کند. تنها پس از فشردن به‌روزرسانی و راه‌اندازی مجدد دانلود و نصب می‌شود.
 @id	ui.update_check_off_at_start	هنگام راه‌اندازی به‌روزرسانی را بررسی نکن
 @id	ui.update_check_not_saved	تنظیم به‌روزرسانی ذخیره نشد: {error}
 @id	ui.update_prompt.newest_available	{app} {version} جدیدترین نسخه‌ی موجود است.

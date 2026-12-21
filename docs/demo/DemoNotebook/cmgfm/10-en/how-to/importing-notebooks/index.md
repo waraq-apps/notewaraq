@@ -1,6 +1,6 @@
 ---
 id: 42a8b62a48f81f58952a
-title: "Import OneNote into NoteWaraq"
+title: "Import notebooks into NoteWaraq"
 order: 95
 created: 2026-10-18T00:00:00Z
 updated: 2026-10-18T00:00:00Z
@@ -10,7 +10,7 @@ tags: []
 NoteWaraq can import a complete notebook folder or one importable file. The OfficeIMO bridge
 converts the source into NoteWaraq's plain folder format. The source stays unchanged.
 
-OneNote parsing is provided by [OfficeIMO](https://github.com/EvotecIT/OfficeIMO), an open-source project distributed under the [MIT license](https://github.com/EvotecIT/OfficeIMO/blob/master/LICENSE).
+Reading of the source files is provided by [OfficeIMO](https://github.com/EvotecIT/OfficeIMO), an open-source project distributed under the [MIT license](https://github.com/EvotecIT/OfficeIMO/blob/master/LICENSE).
 
 On **File > Open**, use the two import actions:
 
@@ -33,7 +33,7 @@ file and places the imported section inside it.
 ## What happens during import
 
 NoteWaraq creates the destination inside the configured notebooks folder, opens the imported
-notebook after a successful import, and adds it to Recently opened. The original OneNote files
+notebook after a successful import, and adds it to Recently opened. The original files
 are never changed. A progress dialog shows the current section and lets you cancel safely.
 
 If a notebook with the same name already exists, NoteWaraq avoids overwriting it by adding a

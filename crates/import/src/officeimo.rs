@@ -103,12 +103,12 @@ pub fn run_with_progress(
     if source.is_dir() {
         return run_folder(source, output, format, cancelled, progress);
     }
-    // A OneNote package (issue #17): unpacked into a folder named after it, which is then
+    // A notebook package (issue #17): unpacked into a folder named after it, which is then
     // imported as a notebook folder. The unpacked copy is removed when the import ends.
     if crate::package::is_package(source) {
         let scratch = crate::package::Scratch::new()?;
         let name = source.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-        let folder = scratch.path.join(crate::package::safe_name(&safe_name(&name)).unwrap_or_else(|| PathBuf::from("OneNote package")));
+        let folder = scratch.path.join(crate::package::safe_name(&safe_name(&name)).unwrap_or_else(|| PathBuf::from("notebook package")));
         crate::package::unpack(source, &folder)?;
         return run_folder(&folder, output, format, cancelled, progress);
     }

@@ -74,7 +74,7 @@ fn run_full_small_rust_corpus(source: &Path, format: PageFormat, destination: &P
     assert!(report.skipped.iter().all(|skipped| !skipped.reason.is_empty()), "all skipped samples explain why: {report}");
     assert!(report.pages > 0, "the source corpus contains imported pages: {report}");
     assert!(destination.is_dir(), "the importer creates its output tree");
-    // Since issue #19 the sections in OneNote's OneDrive packaging, most of this corpus, are
+    // Since issue #19 the sections in the online packaging, most of this corpus, are
     // read as well: every section comes in, and the tables of contents give their colours and
     // order (the three left are desktop ones this reader does not take).
     assert!(report.skipped.is_empty(), "every section imports: {:?}", report.skipped);
@@ -155,7 +155,7 @@ fn a_onepkg_package_imports_as_a_notebook_in_both_page_formats() {
         assert_eq!(report.toc_files_found, 1, "the package's table of contents is found: {report}");
         assert_eq!((report.sections_planned, report.sections_imported), (1, 1), "{report}");
         assert!(report.pages > 0, "{report}");
-        assert!(report.to_string().contains("OneNote packages unpacked: 1"), "{report}");
+        assert!(report.to_string().contains("Notebook packages unpacked: 1"), "{report}");
         let notebook = destination.join("makecab-lzx-notebook");
         assert!(
             notebook.is_dir(),
@@ -186,7 +186,7 @@ fn a_broken_package_is_reported_and_the_rest_imports() {
     fs::copy(Path::new(FIXTURES).join("officeimo").join("testOneNote2016.one"), source.join("testOneNote2016.one")).expect("section");
     let report = run(&Options::new(&source, temp.path().join("notebooks")), &mut quiet).expect("import");
     assert_eq!((report.packages, report.ignored), (0, 1), "{report}");
-    assert!(report.skipped.iter().any(|s| s.label == "broken.onepkg" && s.reason.contains("not a OneNote package")), "{:?}", report.skipped);
+    assert!(report.skipped.iter().any(|s| s.label == "broken.onepkg" && s.reason.contains("not a notebook package")), "{:?}", report.skipped);
     assert_eq!(report.sections_imported, 1, "the section beside it still imports: {report}");
 }
 
@@ -244,7 +244,7 @@ fn large_onedrive_fixture_import_is_reported() {
     run_large_rust_fixture("Large OneDrive.one");
 }
 
-/// Issue #19: sections in OneNote's OneDrive packaging ([MS-ONESTORE] 2.8) are read with their
+/// Issue #19: sections in the online packaging ([MS-ONESTORE] 2.8) are read with their
 /// pages in order, sub-pages at their levels, titles, text and pictures.
 #[test]
 fn sections_in_the_onedrive_packaging_read_with_their_pages() {

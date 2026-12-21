@@ -22,15 +22,15 @@ pub enum OneError {
     /// SharePoint, and in files downloaded from there ([MS-ONESTORE] 2.8, carried in
     /// [MS-FSSHTTPB] data elements). This reader reads the desktop revision store only.
     Packaged,
-    /// A file in the OneDrive packaging that could not be read: what went wrong.
+    /// A file in the online packaging that could not be read: what went wrong.
     PackagedUnreadable(String),
 }
 
 impl fmt::Display for OneError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            OneError::NotASection(why) => write!(f, "not a OneNote section file: {why}"),
-            OneError::NotAToc(why) => write!(f, "not a OneNote table-of-contents file: {why}"),
+            OneError::NotASection(why) => write!(f, "not a .one section file: {why}"),
+            OneError::NotAToc(why) => write!(f, "not a .one table-of-contents file: {why}"),
             OneError::NotesetFile => write!(f, "this is a notebook table of contents (.onetoc2), not a section (.one)"),
             OneError::Truncated(what) => write!(f, "the file is cut short while reading {what}"),
             OneError::Corrupt(what) => write!(f, "the file is damaged: {what}"),
@@ -38,9 +38,9 @@ impl fmt::Display for OneError {
             OneError::TooLarge(n) => write!(f, "the file is too large to import ({n} bytes)"),
             OneError::Packaged => write!(
                 f,
-                "the file is in OneNote's OneDrive packaging (FSSHTTPB), which this reader does not read yet; only the desktop format is read"
+                "the file is in the online packaging (FSSHTTPB), which this reader does not read yet; only the desktop format is read"
             ),
-            OneError::PackagedUnreadable(why) => write!(f, "the file is in OneNote's OneDrive packaging (FSSHTTPB) and could not be read: {why}"),
+            OneError::PackagedUnreadable(why) => write!(f, "the file is in the online packaging (FSSHTTPB) and could not be read: {why}"),
         }
     }
 }

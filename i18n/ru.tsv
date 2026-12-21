@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} блокнот|{n} блокнота|{n} блокнотов
 @plural	{n} stroke|{n} strokes	{n} штрих|{n} штриха|{n} штрихов
 @id	language.name	Русский
-@id	product.about	NoteWaraq — проект на Rust, разрабатываемый открыто на основе собственного кода и публичной документации. Его цель — сочетать привычную структуру OneNote с локальными переносимыми файлами, которые можно просматривать, резервировать и синхронизировать с помощью сервисов и инструментов на ваш выбор.
-@id	product.long_description	NoteWaraq — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом. Блокноты, разделы, страницы, изображения и вложения хранятся как обычные папки и файлы на вашем устройстве. Вы сами решаете, как синхронизировать и резервировать их, — с помощью инструментов, которым уже доверяете, без сервера или аккаунта NoteWaraq.
-@id	product.short_description	NoteWaraq — независимая реализация опыта работы с блокнотами OneNote с открытым исходным кодом, построенная вокруг локальных файлов. Заметки хранятся на вашем устройстве, а синхронизацию и резервное копирование вы организуете с помощью любых удобных вам инструментов.
-@id	product.tagline	Независимая реализация блокнотов OneNote — локальные файлы и синхронизация на ваших условиях.
 @id	ui.a_bullet_list	Маркированный список
 @id	ui.a_column_left_of_the_caret_s	Столбец слева от курсора
 @id	ui.a_column_right_of_the_caret_s	Столбец справа от курсора
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	Выберите файл для импорта
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Выберите уровень локального сбора данных. По умолчанию в релизных сборках логирование отключено.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Выберите блокнот, папку с блокнотами или пустую папку для нового блокнота
-@id	ui.choose_a_onenote_notebook_folder	Выберите папку блокнота OneNote
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Выберите PDF-документ или документ Office для печати
 @id	ui.choose_a_picture	Выберите изображение
 @id	ui.choose_a_section_to_see_its_pages	Выберите раздел, чтобы увидеть его страницы.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	Импорт папки блокнота
 @id	ui.important	Важно
 @id	ui.importing	Импорт…
-@id	ui.importing_onenote	Импорт OneNote
 @id	ui.increase_indentation	Увеличить отступ
 @id	ui.increase_indentation_tab	Увеличить отступ (Tab)
 @id	ui.index_of_total_sections	{index} из {total} разделов
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	Анализ текста Office
 @id	ui.ok	ОК
 @id	ui.one_tree_of_notebooks	Одно дерево блокнотов
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive и SharePoint: не реализовано. Укажите NoteWaraq на папку, которую уже отслеживает ваш инструмент синхронизации, и всё будет работать.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Онлайн-блокноты (OneDrive, SharePoint) не реализованы. Блокнот в папке, отслеживаемой вашим инструментом синхронизации, будет синхронизироваться этим инструментом.
 @id	ui.only_a_list_item_can_be_indented	Отступить можно только элемент списка
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Открывайте его только если вы доверяете файлу и человеку, который его создал.
 @id	ui.open	Открыть
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	Спасибо
 @id	ui.welcome_wizard_done_body	NoteWaraq готов к работе. Ваш выбор сохранён. Эта настройка появится снова только после сброса параметров.
 @id	ui.update_prompt.available	Доступна {app} {version} с новыми функциями и исправлениями.
-@id	ui.check_for_updates_hint	Проверяет GitHub на более новую версию при каждом запуске NoteWaraq и при нажатии «Проверить обновления». Загрузка и установка начинаются только после нажатия «Обновить и перезапустить».
 @id	ui.update_check_off_at_start	Не проверять обновления при запуске
 @id	ui.update_check_not_saved	Не удалось сохранить настройку обновлений: {error}
 @id	ui.update_prompt.newest_available	{app} {version} — самая новая доступная версия.

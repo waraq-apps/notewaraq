@@ -40,7 +40,7 @@ fn the_original_strokes_sit_beside_the_ink_layer_in_both_formats() {
         for page in &layers {
             let text = fs::read_to_string(page.join("ink-original.json")).expect("the original strokes sit beside the layer");
             let data = InkData::from_json(&text).expect("readable original");
-            assert_eq!(data.meta.get("source").map(String::as_str), Some("OneNote ink"));
+            assert_eq!(data.meta.get("source").map(String::as_str), Some("imported ink"));
             strokes += data.strokes.len();
         }
         assert_eq!(strokes, 14, "{format:?}: all 14 strokes, as read");

@@ -40,7 +40,7 @@ pub struct ChunkRef {
 }
 
 impl Header {
-    /// The header of a file in the OneDrive packaging, which has no file node lists.
+    /// The header of a file in the online packaging, which has no file node lists.
     pub(crate) fn packaged(file_type: Guid, file: Guid, ancestor: Guid, length: u64) -> Header {
         let none = ChunkRef { stp: 0, cb: 0 };
         Header { file_type, file, ancestor, transactions: 0, expected_length: length, root_list: none, transaction_log: none }
@@ -109,7 +109,7 @@ pub struct ObjectSpace {
     /// The index this space gave each GUID in `ids`, so a reference read under one group's
     /// table can be rewritten to an index that means the same thing everywhere in the space.
     canon: BTreeMap<Guid, u32>,
-    /// Whole identities by index, for a file in the OneDrive packaging, where a reference
+    /// Whole identities by index, for a file in the online packaging, where a reference
     /// names its object exactly rather than through a GUID table ([`crate::packaged`]).
     exact: BTreeMap<u32, ExtendedGuid>,
     exact_of: BTreeMap<ExtendedGuid, u32>,
@@ -1642,7 +1642,7 @@ mod tests {
         let mut wrong_format = simple();
         wrong_format.splice(48..64, [0u8; 16]);
         assert!(matches!(read_header(&wrong_format), Err(OneError::NotASection(_))));
-        // A section in OneNote's OneDrive packaging is named for what it is (issue #19).
+        // A section in the online packaging is named for what it is (issue #19).
         let mut packaged = simple();
         packaged.splice(48..64, crate::guid::FILE_FORMAT_PACKAGED.0);
         assert_eq!(read_header(&packaged).err(), Some(OneError::Packaged));

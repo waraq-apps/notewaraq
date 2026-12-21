@@ -8,8 +8,7 @@ tags: []
 ---
 
 NoteWaraq has no sync of its own and no account. A notebook is a folder of small files, so put
-your notebooks folder where your sync tool already looks: OneDrive, Dropbox, Google Drive,
-iCloud Drive, Syncthing, a network share or a git repository. None of them has to understand
+your notebooks folder where your sync tool already looks: a cloud-drive folder, a sync service, a network share or a git repository. None of them has to understand
 NoteWaraq. They copy files.
 
 ## Why it works

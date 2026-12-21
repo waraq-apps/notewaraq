@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} cuaderno|{n} cuadernos
 @plural	{n} stroke|{n} strokes	{n} trazo|{n} trazos
 @id	language.name	Español
-@id	product.about	NoteWaraq es un proyecto escrito íntegramente en Rust y desarrollado de forma abierta a partir de código propio, escrito de manera independiente, y documentación pública. Su objetivo es combinar la organización familiar de OneNote con archivos locales y portátiles que puedes inspeccionar, respaldar y sincronizar con los servicios y herramientas que elijas.
-@id	product.long_description	NoteWaraq es una recreación independiente y de código abierto de la experiencia de cuadernos de OneNote, desarrollada mediante un proceso de sala limpia. Guarda cuadernos, secciones, páginas, imágenes y archivos adjuntos como carpetas y archivos normales en tu dispositivo. Elige cómo sincronizarlos y hacer copias de seguridad con herramientas en las que ya confías, sin necesitar un servidor ni una cuenta de NoteWaraq.
-@id	product.short_description	NoteWaraq es una recreación independiente y de código abierto de la experiencia de cuadernos de OneNote, desarrollada mediante un método de ingeniería de sala limpia y centrada en archivos locales. Mantén tus notas en tu dispositivo y sincronízalas o haz copias de seguridad con las herramientas que elijas.
-@id	product.tagline	Una recreación independiente de OneNote: archivos locales y sincronización a tu manera.
 @id	ui.a_bullet_list	Una lista con viñetas
 @id	ui.a_column_left_of_the_caret_s	Una columna a la izquierda del cursor
 @id	ui.a_column_right_of_the_caret_s	Una columna a la derecha del cursor
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	Elegir un archivo para importar
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Elige el nivel de registro local. El registro está desactivado por defecto en las versiones de lanzamiento.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Elige un cuaderno, una carpeta de cuadernos o una carpeta vacía para un nuevo cuaderno
-@id	ui.choose_a_onenote_notebook_folder	Elige la carpeta del cuaderno de OneNote
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Elige un documento PDF u Office para imprimir
 @id	ui.choose_a_picture	Elige una imagen
 @id	ui.choose_a_section_to_see_its_pages	Elige una sección para ver sus páginas.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	Importar carpeta del cuaderno
 @id	ui.important	Importante
 @id	ui.importing	Importando…
-@id	ui.importing_onenote	Importando OneNote
 @id	ui.increase_indentation	Aumentar sangría
 @id	ui.increase_indentation_tab	Aumentar sangría (Tab)
 @id	ui.index_of_total_sections	{index} de {total} secciones
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	Inspección de texto de oficina
 @id	ui.ok	Aceptar
 @id	ui.one_tree_of_notebooks	Un árbol de cuadernos
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive y SharePoint: no compilados. Señala NoteWaraq a una carpeta que tu herramienta de sincronización ya vigila y es lo mismo.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Los cuadernos en línea (OneDrive, SharePoint) no están compilados. Un cuaderno en una carpeta que tu herramienta de sincronización vigila se sincroniza por ella.
 @id	ui.only_a_list_item_can_be_indented	Solo un elemento de lista puede estar sangrado
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Ábrelo solo si confías en el archivo y en la persona que lo creó.
 @id	ui.open	Abrir
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	Gracias
 @id	ui.welcome_wizard_done_body	NoteWaraq está listo para usar. Tus opciones están guardadas. Esta configuración solo volverá a aparecer si restableces las preferencias.
 @id	ui.update_prompt.available	{app} {version} está disponible con las últimas novedades y correcciones.
-@id	ui.check_for_updates_hint	Consulta GitHub por una versión más reciente cada vez que se inicia NoteWaraq y cuando pulsas Buscar actualizaciones. Solo se descarga e instala cuando pulsas Actualizar y reiniciar.
 @id	ui.update_check_off_at_start	No buscar actualizaciones al iniciar
 @id	ui.update_check_not_saved	No se pudo guardar el ajuste de actualizaciones: {error}
 @id	ui.update_prompt.newest_available	{app} {version} es la versión más reciente disponible.

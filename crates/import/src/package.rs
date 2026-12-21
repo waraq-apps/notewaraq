@@ -1,4 +1,4 @@
-//! OneNote packages: a `.onepkg` file is a notebook packed into a Windows cabinet file, almost
+//! Notebook packages: a `.onepkg` file is a notebook packed into a Windows cabinet file, almost
 //! always LZX compressed, with the notebook's `.onetoc2` and its `.one` sections inside and the
 //! section groups as folders (issue #17). A package is unpacked into a folder of its own and
 //! imported from there like any other notebook folder.
@@ -16,7 +16,7 @@ pub const MAX_FILES: usize = 10_000;
 /// The most bytes one package may unpack to, all files together.
 pub const MAX_BYTES: u64 = 4 * 1024 * 1024 * 1024;
 
-/// True when `path` names a OneNote package.
+/// True when `path` names a notebook package.
 pub fn is_package(path: &Path) -> bool {
     path.is_file() && path.extension().is_some_and(|e| e.eq_ignore_ascii_case("onepkg"))
 }
@@ -45,7 +45,7 @@ pub fn safe_name(name: &str) -> Option<PathBuf> {
 /// holds a name that is not a safe path, or holds more than [`MAX_FILES`] or [`MAX_BYTES`].
 pub fn unpack(package: &Path, into: &Path) -> Result<usize, String> {
     let file = fs::File::open(package).map_err(|e| format!("cannot open the package: {e}"))?;
-    let mut cabinet = cab::Cabinet::new(file).map_err(|e| format!("not a OneNote package: {e}"))?;
+    let mut cabinet = cab::Cabinet::new(file).map_err(|e| format!("not a notebook package: {e}"))?;
     let entries: Vec<(String, u64)> =
         cabinet.folder_entries().flat_map(|folder| folder.file_entries().map(|f| (f.name().to_string(), u64::from(f.uncompressed_size())))).collect();
     if entries.len() > MAX_FILES {

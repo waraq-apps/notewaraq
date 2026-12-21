@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} bloc-notes|{n} blocs-notes
 @plural	{n} stroke|{n} strokes	{n} trait|{n} traits
 @id	language.name	Français
-@id	product.about	NoteWaraq est un projet entièrement écrit en Rust et développé au grand jour à partir de code écrit de manière indépendante et de documentation publique. Son objectif est d’associer l’organisation familière de OneNote à des fichiers locaux et portables que vous pouvez consulter, sauvegarder et synchroniser avec les services et outils de votre choix.
-@id	product.long_description	NoteWaraq est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche. Les carnets, sections, pages, images et pièces jointes sont conservés sous forme de dossiers et de fichiers ordinaires sur votre appareil. Vous choisissez comment les synchroniser et les sauvegarder avec les outils auxquels vous faites déjà confiance, sans serveur ni compte NoteWaraq.
-@id	product.short_description	NoteWaraq est une réimplémentation indépendante et open source de l’expérience des carnets OneNote, réalisée selon une méthode de développement en salle blanche et fondée sur des fichiers locaux. Gardez vos notes sur votre appareil, puis synchronisez-les ou sauvegardez-les avec les outils de votre choix.
-@id	product.tagline	Une recréation indépendante de OneNote : des fichiers locaux et la synchronisation de votre choix.
 @id	ui.a_bullet_list	Une liste à puces
 @id	ui.a_column_left_of_the_caret_s	Une colonne à gauche du curseur
 @id	ui.a_column_right_of_the_caret_s	Une colonne à droite du curseur
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	Choisir un fichier à importer
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Choisir un niveau de collecte local. La journalisation est désactivée par défaut dans les versions de release.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Choisissez un carnet, un dossier contenant des carnets ou un dossier vide pour créer un nouveau carnet
-@id	ui.choose_a_onenote_notebook_folder	Choisissez le dossier d'un carnet OneNote
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Choisissez un document PDF ou Office à imprimer
 @id	ui.choose_a_picture	Choisir une image
 @id	ui.choose_a_section_to_see_its_pages	Choisissez une section pour afficher ses pages.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	Importer un dossier de bloc-notes
 @id	ui.important	Important
 @id	ui.importing	Importation en cours…
-@id	ui.importing_onenote	Importation OneNote
 @id	ui.increase_indentation	Augmenter le retrait
 @id	ui.increase_indentation_tab	Augmenter le retrait (Tab)
 @id	ui.index_of_total_sections	{index} sur {total} sections
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	Inspection du texte de bureau
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	Un seul arbre de cahiers
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive et SharePoint ne sont pas encore pris en charge. Indiquez à NoteWaraq un dossier déjà surveillé par votre outil de synchronisation : le résultat est le même.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Les blocs-notes en ligne (OneDrive, SharePoint) ne sont pas encore pris en charge. Un bloc-notes placé dans un dossier surveillé par votre outil de synchronisation sera synchronisé par celui-ci.
 @id	ui.only_a_list_item_can_be_indented	Seul un élément de liste peut être indenté
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Ouvrez-le uniquement si vous faites confiance au fichier et à son créateur.
 @id	ui.open	Ouvrir
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	Merci
 @id	ui.welcome_wizard_done_body	NoteWaraq est prêt à l'emploi. Vos choix sont enregistrés. Cette configuration ne réapparaîtra qu'après une réinitialisation des préférences.
 @id	ui.update_prompt.available	{app} {version} est disponible avec les dernières nouveautés et corrections.
-@id	ui.check_for_updates_hint	Vérifie GitHub pour une version plus récente à chaque démarrage de NoteWaraq, et lorsque vous appuyez sur Rechercher des mises à jour. Elle ne se télécharge et ne s'installe qu'après que vous appuyez sur Mettre à jour et redémarrer.
 @id	ui.update_check_off_at_start	Ne pas rechercher les mises à jour au démarrage
 @id	ui.update_check_not_saved	Le réglage de mise à jour n'a pas pu être enregistré : {error}
 @id	ui.update_prompt.newest_available	{app} {version} est la version la plus récente disponible.

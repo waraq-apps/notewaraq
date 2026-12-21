@@ -129,7 +129,7 @@ struct Fs<'a> {
 
 impl<'a> Fs<'a> {
     fn new(data: &'a [u8]) -> Fs<'a> {
-        Fs { r: Reader::new(data, "the OneDrive packaging"), data }
+        Fs { r: Reader::new(data, "the online packaging"), data }
     }
 
     fn peek(&self) -> Option<u8> {
@@ -230,7 +230,7 @@ impl<'a> Fs<'a> {
     fn peek_head(&mut self) -> Result<Head> {
         let at = self.r.pos();
         let head = self.head();
-        self.r = Reader::new(self.data, "the OneDrive packaging");
+        self.r = Reader::new(self.data, "the online packaging");
         self.r.skip(at)?;
         head
     }

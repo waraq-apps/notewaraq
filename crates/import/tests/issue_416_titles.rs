@@ -1,4 +1,4 @@
-//! Issue #416: a OneNote package with empty titled pages imports every section and page.
+//! Issue #416: a notebook package with empty titled pages imports every section and page.
 
 use std::fs;
 use std::path::{Path, PathBuf};

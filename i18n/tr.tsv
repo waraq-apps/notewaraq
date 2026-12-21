@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} not defteri|{n} not defteri
 @plural	{n} stroke|{n} strokes	{n} çizgi|{n} çizgi
 @id	language.name	Türkçe
-@id	product.about	NoteWaraq; özgün, bağımsız olarak yazılmış kodlardan ve herkese açık belgelerden yararlanılarak açık şekilde geliştirilen, tamamen Rust tabanlı bir projedir. Amacı, OneNote'un tanıdık düzenini; inceleyebileceğiniz, yedekleyebileceğiniz ve seçtiğiniz hizmetler ile araçlarla eşitleyebileceğiniz yerel, taşınabilir dosyalarla birleştirmektir.
-@id	product.long_description	NoteWaraq, OneNote not defteri deneyiminin açık kaynaklı ve sıfırdan bağımsız olarak yeniden geliştirilmiş bir sürümüdür. Not defterlerini, bölümleri, sayfaları, resimleri ve ekleri cihazınızda sıradan klasörler ve dosyalar olarak saklar. Herhangi bir NoteWaraq sunucusu veya hesabı olmadan, zaten güvendiğiniz araçları kullanarak bunları nasıl eşitleyeceğinizi ve yedekleyeceğinizi seçebilirsiniz.
-@id	product.short_description	NoteWaraq, yerel dosyalar etrafında şekillenen, OneNote not defteri deneyiminin açık kaynaklı ve sıfırdan bağımsız olarak yeniden geliştirilmiş bir sürümüdür. Notlarınızı cihazınızda tutun ve seçtiğiniz araçlarla eşitleyin veya yedekleyin.
-@id	product.tagline	Yerel dosyalar ve kendi koşullarınıza göre eşitleme için sıfırdan yeniden geliştirilmiş bir OneNote deneyimi.
 @id	ui.a_bullet_list	Madde işaretli liste
 @id	ui.a_column_left_of_the_caret_s	İmlecin bulunduğu sütunun soluna bir sütun
 @id	ui.a_column_right_of_the_caret_s	İmlecin bulunduğu sütunun sağına bir sütun
@@ -159,7 +155,6 @@
 @id	ui.choose_a_file_to_import	İçe aktarılacak bir dosya seçin
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Yerel toplama düzeyini seçin. Sürüm derlemelerinde günlük kaydı varsayılan olarak kapalıdır.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Bir not defteri, not defterleri içeren bir klasör veya yeni bir not defteri için boş bir klasör seçin
-@id	ui.choose_a_onenote_notebook_folder	Bir OneNote not defteri klasörü seçin
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Yazdırılacak bir PDF veya Office belgesi seçin
 @id	ui.choose_a_picture	Bir resim seçin
 @id	ui.choose_a_section_to_see_its_pages	Sayfalarını görmek için bir bölüm seçin.
@@ -357,7 +352,6 @@
 @id	ui.import_notebook_folder	Not defteri klasörünü içe aktar
 @id	ui.important	Önemli
 @id	ui.importing	İçe aktarılıyor…
-@id	ui.importing_onenote	OneNote içe aktarılıyor
 @id	ui.increase_indentation	Girintiyi artır
 @id	ui.increase_indentation_tab	Girintiyi artır (Tab)
 @id	ui.index_of_total_sections	{index} / {total} bölüm
@@ -534,8 +528,6 @@
 @id	ui.office_text_inspection	Office metin incelemesi
 @id	ui.ok	Tamam
 @id	ui.one_tree_of_notebooks	Tek not defteri ağacı
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive ve SharePoint: geliştirilmedi. NoteWaraq'ı eşitleme aracınızın zaten izlediği bir klasöre yönlendirmeniz aynı işi görür.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Çevrimiçi not defterleri (OneDrive, SharePoint) geliştirilmedi. Eşitleme aracınızın izlediği bir klasördeki not defteri onun tarafından eşitlenir.
 @id	ui.only_a_list_item_can_be_indented	Yalnızca bir liste öğesi girintilenebilir
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Yalnızca dosyaya ve onu oluşturan kişiye güveniyorsanız açın.
 @id	ui.open	Aç
@@ -928,7 +920,6 @@
 @id	ui.version_and_updates	Sürüm ve güncellemeler
 @id	ui.you_are_running_version	NoteWaraq {version} sürümünü kullanıyorsunuz.
 @id	ui.check_for_updates	Güncellemeleri denetle
-@id	ui.check_for_updates_hint	NoteWaraq her başladığında ve Güncellemeleri denetle düğmesine bastığınızda GitHub'da daha yeni bir sürümü denetler. Yalnızca Güncelle ve yeniden başlat düğmesine basınca indirir ve kurar.
 @id	ui.update_check_off_at_start	Başlangıçta güncellemeleri denetleme
 @id	ui.update_check_not_saved	Güncelleme ayarı kaydedilemedi: {error}
 @id	ui.update_prompt.newest_available	{app} {version} mevcut en yeni sürüm.
@@ -1084,13 +1075,11 @@
 @id	ui.spacing_limits	Her değer 0 ile {max} arasında bir tam punto sayısıdır. Her paragrafın kendi değerini korumak için alanı boş bırakın.
 @id	ui.spacing_goes_on_text	Aralık; bir paragrafa, başlığa, liste öğesine veya alıntıya uygulanır
 @id	ui.paragraph_spacing_set	Paragraf aralığı ayarlandı
-@id	ui.reading_the_onenote_files	OneNote dosyaları okunuyor…
 @id	ui.the_import_stopped_unexpectedly	İçe aktarma beklenmedik şekilde durdu
 @id	ui.portable_export_title	Taşınabilir dışa aktarma ve paylaşım
 @id	ui.portable_export_explanation	Seçilen içeriği, varlıklarını ve bağlantılı yerel sayfaları içeren taşınabilir not defteri klasörünü gözden geçirin. Hazırlama işlemi veri göndermez ve kaynağı değiştirmez.
 @id	ui.portable_share_fallback	Sistem paylaşımı henüz tümleştirilmedi. Dışa aktarımı kaydedin, ardından tüm klasörü seçtiğiniz uygulamayla paylaşın. Yerel bir yol uzaktan erişim izni vermez. Hesap gerekmez.
 @id	ui.portable_open_page	Sayfasını, bölümünü veya not defterini seçmek için bir sayfa açın.
-@id	ui.portable_original_formats	Biçim: Dönüştürme olmadan özgün HTML / CMGFM dosyaları. Bu bir dışa aktarma anlık görüntüsüdür; Kopyasını Kaydet veya Yazdır değildir. Burada OneNote ve PDF dışa aktarma sunulmaz.
 @id	ui.portable_download_destination	Hedef: Tarayıcınızın indirme klasörü. Gözden geçirilen dosyalar ZIP olarak paketlenecektir. NoteWaraq'ta açmadan önce tüm klasörü arşivden çıkarın.
 @id	ui.portable_destination	Dışa aktarma hedef klasörü
 @id	ui.portable_no_overwrite	Yeni bir dışa aktarma klasörü oluşturulur. Mevcut dosyaların üzerine asla yazılmaz. Kaydedilen sürümler, geri dönüşüm kutuları ve şablonlar hariç tutulur.
@@ -1232,7 +1221,6 @@
 @id	voice.choose_a_program_and_a_model_to_finish_82dc257d	Bitirmek için bir program ve bir model seçin.
 @id	voice.choose_a_speech_model_f18c2ce5	Bir konuşma modeli seçin
 @id	voice.choose_the_speech_recognizer_and_a_model_to_start_4a44889b	Dikte etmeye başlamak için konuşma tanıyıcıyı ve bir modeli seçin.
-@id	voice.choose_whisper_cli_db09c1c2	whisper-cli seç
 @id	voice.click_where_the_words_should_go_and_choose_insert_473a713a	Sözcüklerin nereye ekleneceğini tıklayın ve yeniden Ekle'yi seçin.
 @id	voice.detect_automatically_25a36033	Otomatik algıla
 @id	voice.dictate_3eaff69c	Dikte et
@@ -1242,7 +1230,6 @@
 @id	voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2	Dikte şu anda paragrafları, başlıkları, alıntıları ve liste metinlerini destekler.
 @id	voice.dictation_discarded_2159761f	Dikte yok sayıldı.
 @id	voice.dictation_inserted_ctrl_z_takes_it_back_a6eb393d	Dikte eklendi. Ctrl+Z ile geri alabilirsiniz.
-@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dikte bu bilgisayarda whisper.cpp ile çalışır. whisper-cli programını ve indirdiğiniz bir konuşma modelini seçin. NoteWaraq bunları hiçbir zaman indirmez ve sesi hiçbir yere göndermez.
 @id	voice.dictation_setup_6be1e51d	Dikte kurulumu…
 @id	voice.dictation_setup_b70a0aa8	Dikte kurulumu
 @id	voice.discard_36fff63c	Yok say
@@ -1286,7 +1273,6 @@
 @id	voice.preview_going_place_2eeaa180	Önizleme, {place} eklenecek
 @id	voice.ready_to_insert_place_7f3f4d09	{place} eklemeye hazır
 @id	voice.recognition_took_too_long_a_smaller_model_such_as_fff73af3	Tanıma çok uzun sürdü. base veya tiny gibi daha küçük bir model daha hızlıdır.
-@id	voice.recognizer_program_whisper_cli_eb53d9da	Tanıyıcı programı (whisper-cli)
 @id	voice.refresh_56e3badc	Yenile
 @id	voice.reopen_the_app_to_start_a_new_target_sequence_907696fc	Yeni bir hedef dizisi başlatmak için uygulamayı yeniden açın.
 @id	voice.return_to_the_page_view_before_dictating_2c363339	Dikte etmeden önce sayfa görünümüne dönün.
@@ -1322,7 +1308,6 @@
 @id	voice.this_page_is_read_only_here_so_dictation_can_t_wri_47a8e613	Bu sayfa burada salt okunur olduğundan dikte içine yazamaz.
 @id	voice.try_again_042c862e	Yeniden dene
 @id	voice.try_again_a_little_closer_to_the_microphone_30f96ada	Mikrofona biraz daha yaklaşarak yeniden deneyin.
-@id	voice.where_to_get_whisper_cli_and_a_model_3b6c0fcb	whisper-cli ve bir model nereden edinilir
 @id	voice.your_system_3a1356ff	sisteminiz
 @id	voice.layout_would_shift	Bu ekleme, paragraf veya tablo düzenini kaydırabilir. Tek satır ekleyin veya sözcükleri sona eklemek için sayfanın altına tıklayın.
 @id	voice.target_changed_review_required	Sayfa veya imleç değişti. Sözcükleri gözden geçirin ve geçerli konumu kullanmak için Ekle'yi seçin.

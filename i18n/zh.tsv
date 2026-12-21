@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} 个笔记本
 @plural	{n} stroke|{n} strokes	{n} 笔
 @id	language.name	中文（简体）
-@id	product.about	NoteWaraq 是一个纯 Rust 开源项目，依据公开文档和独立编写的代码公开开发。它旨在将 OneNote 熟悉的组织方式与本地、可移植的文件结合，让你可以查看和备份笔记，并通过自己选择的服务和工具同步。
-@id	product.long_description	NoteWaraq 是开源项目，以洁净室方式独立重建 OneNote 的笔记本体验。笔记本、分区、页面、图片和附件都以普通文件夹和文件的形式保存在你的设备上。你可以使用信任的工具，自主选择同步和备份方式，无需 NoteWaraq 服务器或账户。
-@id	product.short_description	NoteWaraq 是开源项目，以洁净室方式独立重建 OneNote 笔记本体验，并以本地文件为核心。笔记保存在你的设备上，同步和备份方式由你选择。
-@id	product.tagline	独立重建 OneNote 的笔记体验：文件保存在本地，同步方式由你选择。
 @id	ui.a_bullet_list	项目符号列表
 @id	ui.a_column_left_of_the_caret_s	光标左侧的一列
 @id	ui.a_column_right_of_the_caret_s	光标右侧的一列
@@ -98,7 +94,6 @@
 @id	ui.choose_a_file_to_import	选择要导入的文件
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	选择本地集合级别。在发布版本中，日志默认关闭。
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	选择一个笔记本、一个笔记本文件夹，或一个空文件夹以创建新笔记本
-@id	ui.choose_a_onenote_notebook_folder	选择 OneNote 笔记本文件夹
 @id	ui.choose_a_pdf_or_office_document_to_print_out	选择要打印的 PDF 或 Office 文档
 @id	ui.choose_a_picture	选择图片
 @id	ui.choose_a_section_to_see_its_pages	选择一个章节以查看其页面。
@@ -284,7 +279,6 @@
 @id	ui.import_notebook_folder	导入笔记本文件夹
 @id	ui.important	重要
 @id	ui.importing	正在导入…
-@id	ui.importing_onenote	正在导入 OneNote
 @id	ui.increase_indentation	增加缩进
 @id	ui.increase_indentation_tab	增加缩进 (Tab)
 @id	ui.index_of_total_sections	{index} / {total} 个章节
@@ -458,8 +452,6 @@
 @id	ui.office_text_inspection	Office 文本检查
 @id	ui.ok	确定
 @id	ui.one_tree_of_notebooks	一个笔记本树
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive 和 SharePoint：未内置。将 NoteWaraq 指向同步工具已监控的文件夹即可实现相同效果。
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	在线笔记本（OneDrive、SharePoint）未内置。位于同步工具监控文件夹中的笔记本将由该工具同步。
 @id	ui.only_a_list_item_can_be_indented	只有列表项可以缩进
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	仅当您信任该文件及其创建者时才打开。
 @id	ui.open	打开
@@ -781,7 +773,6 @@
 @id	ui.welcome_wizard_done_title	谢谢
 @id	ui.welcome_wizard_done_body	NoteWaraq 已准备就绪。您的选择已保存。只有在重置偏好设置后，此设置才会再次出现。
 @id	ui.update_prompt.available	{app} {version} 已推出，包含最新功能和错误修复。
-@id	ui.check_for_updates_hint	每次启动 NoteWaraq 时，以及按下“检查更新”时，都会检查 GitHub 上是否有更新的版本。只有按下“更新并重启”后，才会下载并安装。
 @id	ui.update_check_off_at_start	启动时不检查更新
 @id	ui.update_check_not_saved	无法保存更新设置：{error}
 @id	ui.update_prompt.newest_available	{app} {version} 是目前可用的最新版本。

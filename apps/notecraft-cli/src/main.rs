@@ -9,7 +9,7 @@
 //! notecraft-cli search TEXT                   search all pages
 //! notecraft-cli sample                        create the sample notebooks (for trying the app)
 //! notecraft-cli open PATH [--connect PORT]    show a notebook, section or page in the window
-//! notewaraq-cli import onenote [SOURCE]       import OneNote section files (see `import onenote --help`)
+//! notewaraq-cli import notebook [SOURCE]       import OneNote section files (see `import notebook --help`)
 //! notewaraq-cli import officeimo SOURCE       import through the optional OfficeIMO bridge
 //! ```
 //! Add `--notebooks FOLDER` to use another notebooks folder (default: `NOTECRAFT_NOTEBOOKS`,
@@ -99,10 +99,10 @@ fn open_in_window(root: &Path, explicit_root: bool, connect: Option<String>, res
     Ok((format!("opening {} in a new window", display_path(&page)), true))
 }
 
-const IMPORT_HELP: &str = r"notewaraq-cli import onenote [SOURCE] [options]
+const IMPORT_HELP: &str = r"notewaraq-cli import notebook [SOURCE] [options]
 
 SOURCE is a folder of OneNote section files (.one), searched all the way down, or one .one file,
-or a OneNote package (.onepkg). A package, given alone or found in the folder, is unpacked and
+or a notebook package (.onepkg). A package, given alone or found in the folder, is unpacked and
 imported as a notebook named after it.
 Left out on Windows, it is the OneNote backup folder: %LOCALAPPDATA%\Microsoft\OneNote\16.0\Backup.
 The first folder under SOURCE becomes a notebook, folders below it section groups, each .one file a
@@ -118,7 +118,7 @@ page's assets folder. SOURCE is only read.
 
 const OFFICEIMO_HELP: &str = r"notewaraq-cli import officeimo SOURCE [options]
 
-SOURCE is one .one file, a OneNote package (.onepkg) or a folder tree. A folder, or a package's
+SOURCE is one .one file, a notebook package (.onepkg) or a folder tree. A folder, or a package's
 contents, becomes a notebook, nested folders become section groups, and .one files become
 sections. OneNote_RecycleBin is skipped.
 The bridge is selected by NOTECRAFT_OFFICEIMO_BRIDGE or the platform cache.
@@ -126,7 +126,7 @@ The bridge is selected by NOTECRAFT_OFFICEIMO_BRIDGE or the platform cache.
   --to FOLDER          write the generated notebook under this folder
   --format html|cmgfm  page format to write (default: html)";
 
-/// `import onenote`: the command line over `notecraft-import`.
+/// `import notebook`: the command line over `notecraft-import`.
 fn import_onenote(root: &Path, mut args: Vec<String>) -> Result<(String, bool), String> {
     if args.iter().any(|a| a == "--help" || a == "-h") {
         return Ok((IMPORT_HELP.to_string(), true));
@@ -149,12 +149,12 @@ fn import_onenote(root: &Path, mut args: Vec<String>) -> Result<(String, bool), 
     let mut take_switch = |name: &str| args.iter().position(|a| a == name).map(|i| args.remove(i)).is_some();
     let (all_versions, dry_run) = (take_switch("--all-versions"), take_switch("--dry-run"));
     if let Some(flag) = args.iter().find(|a| a.starts_with("--")) {
-        return Err(format!("unknown option {flag}. Try: notewaraq-cli import onenote --help"));
+        return Err(format!("unknown option {flag}. Try: notewaraq-cli import notebook --help"));
     }
     let source = match args.first() {
         Some(s) => PathBuf::from(s),
         None => notecraft_import::discover::default_source()
-            .ok_or("no source given, and the OneNote folder was not found here. Give the folder of .one files")?,
+            .ok_or("no source given, and the notebook folder was not found here. Give the folder of .one files")?,
     };
     if args.len() > 1 {
         return Err("only one source can be given".to_string());
@@ -271,9 +271,9 @@ fn run(mut args: Vec<String>) -> Result<(String, bool), String> {
     }
     if cmd == "import" {
         return match rest.first().map(String::as_str) {
-            Some("onenote") => import_onenote(&root, rest[1..].to_vec()),
+            Some("notebook" | "onenote") => import_onenote(&root, rest[1..].to_vec()),
             Some("officeimo") => import_officeimo(&root, rest[1..].to_vec()),
-            _ => Err("usage: import onenote [SOURCE] or import officeimo SOURCE. Try --help".to_string()),
+            _ => Err("usage: import notebook [SOURCE] or import officeimo SOURCE. Try --help".to_string()),
         };
     }
     if cmd == "mcp" {
@@ -311,7 +311,7 @@ fn run(mut args: Vec<String>) -> Result<(String, bool), String> {
     }
 }
 
-const HELP: &str = "notewaraq-cli commands | run ID key=value ... | tree | check NOTEBOOK | search TEXT | sample | open PATH [--connect PORT] | import onenote [SOURCE] | import officeimo SOURCE | mcp [--connect PORT]   (add --notebooks FOLDER)";
+const HELP: &str = "notewaraq-cli commands | run ID key=value ... | tree | check NOTEBOOK | search TEXT | sample | open PATH [--connect PORT] | import notebook [SOURCE] | import officeimo SOURCE | mcp [--connect PORT]   (add --notebooks FOLDER)";
 
 fn main() -> ExitCode {
     if std::env::args().nth(1).as_deref() == Some("--version") {

@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n}ノートブック
 @plural	{n} stroke|{n} strokes	{n}ストローク
 @id	language.name	日本語
-@id	product.about	NoteWaraqは、Rustのみで構築されたプロジェクトであり、独自コードと公開ドキュメントに基づいてオープンに開発されています。OneNoteの馴染みのある整理構造と、確認・バックアップ・ご自身で選んだサービスやツールでの同期が可能なローカルでポータブルなファイルを組み合わせることを目指しています。
-@id	product.long_description	NoteWaraqは、OneNoteのノートブック体験のオープンソース・クリーンルーム再実装です。ノートブック、セクション、ページ、画像、添付ファイルを、デバイス上の通常のフォルダとファイルとして管理します。ご自身が信頼しているツールを使って、同期やバックアップのやり方を自由に選べます。NoteWaraqのサーバーやアカウントは不要です。
-@id	product.short_description	NoteWaraqは、ローカルファイルを軸に構築された、OneNoteのノートブック体験のオープンソース・クリーンルーム再実装です。ノートをデバイスに保持し、ご自身で選んだツールで同期やバックアップを行えます。
-@id	product.tagline	ローカルファイルと、ご自身の条件で同期を実現する、OneNoteのクリーンルーム再実装。
 @id	ui.a_bullet_list	箇条書きリスト
 @id	ui.a_column_left_of_the_caret_s	カーソルの左の列
 @id	ui.a_column_right_of_the_caret_s	カーソルの右の列
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	インポートするファイルを選択
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	ローカルコレクションレベルを選択します。リリースビルドではデフォルトでログ記録は無効です。
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	ノートブック、ノートブックのフォルダ、または新しいノートブック用の空のフォルダを選択
-@id	ui.choose_a_onenote_notebook_folder	OneNoteノートブックフォルダを選択
 @id	ui.choose_a_pdf_or_office_document_to_print_out	印刷するPDFまたはOffice文書を選択
 @id	ui.choose_a_picture	画像を選択
 @id	ui.choose_a_section_to_see_its_pages	ページを表示するセクションを選択します。
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	ノートブックフォルダーをインポート
 @id	ui.important	重要
 @id	ui.importing	インポート中…
-@id	ui.importing_onenote	OneNote をインポート中
 @id	ui.increase_indentation	インデントを増やす
 @id	ui.increase_indentation_tab	インデントを増やす (Tab)
 @id	ui.index_of_total_sections	{total} のセクションのうち {index}
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	オフィステキストの検査
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	ノートブックの単一ツリー
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive および SharePoint: 構築されていません。NoteWaraq をすでに同期ツールが監視しているフォルダを指すように設定すると、同じようになります。
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	オンラインノートブック（OneDrive、SharePoint）は構築されていません。同期ツールが監視しているフォルダ内のノートブックはそれによって同期されます。
 @id	ui.only_a_list_item_can_be_indented	リスト項目のみがインデントできます
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	ファイルと作成者を信頼できる場合のみ開いてください。
 @id	ui.open	開く
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	ありがとうございます
 @id	ui.welcome_wizard_done_body	NoteWaraq の準備ができました。選択内容は保存されています。この設定は環境設定をリセットしたときにだけ再表示されます。
 @id	ui.update_prompt.available	{app} {version} が利用可能です。最新の機能とバグ修正が含まれています。
-@id	ui.check_for_updates_hint	NoteWaraq の起動時と「アップデートを確認」を押したときに、GitHub で新しいリリースを確認します。「アップデートして再起動」を押すまでダウンロードもインストールもしません。
 @id	ui.update_check_off_at_start	起動時にアップデートを確認しない
 @id	ui.update_check_not_saved	アップデートの設定を保存できませんでした: {error}
 @id	ui.update_prompt.newest_available	{app} {version} は利用可能な最新バージョンです。

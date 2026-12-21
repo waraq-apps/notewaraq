@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} מחברת|{n} מחברות|{n} מחברות
 @plural	{n} stroke|{n} strokes	{n} קו|{n} קווים|{n} קווים
 @id	language.name	עברית
-@id	product.about	NoteWaraq הוא פרויקט Rust טהור, שמפותח בגלוי על בסיס קוד שנכתב באופן עצמאי ותיעוד ציבורי. מטרתו לשלב את הארגון המוכר של OneNote עם קבצים מקומיים וניידים שאפשר לעיין בהם, לגבות ולסנכרן באמצעות השירותים והכלים שתבחרו.
-@id	product.long_description	NoteWaraq הוא מימוש מחדש בקוד פתוח ועצמאי של חוויית המחברות של OneNote, שנעשה בשיטת clean-room. מחברות, מקטעים, עמודים, תמונות וקבצים מצורפים נשמרים כתיקיות וקבצים רגילים במכשיר שלכם. בחרו בעצמכם איך לסנכרן ולגבות אותם בעזרת כלים שאתם כבר סומכים עליהם, בלי שרת או חשבון של NoteWaraq.
-@id	product.short_description	NoteWaraq הוא מימוש מחדש בקוד פתוח ועצמאי של חוויית המחברות של OneNote, שנעשה בשיטת clean-room ומתבסס על קבצים מקומיים. שמרו את ההערות במכשיר שלכם וסנכרנו או גבו אותן בכלים שתבחרו.
-@id	product.tagline	מימוש עצמאי מחדש של חוויית OneNote: קבצים מקומיים וסנכרון לבחירתכם.
 @id	ui.a_bullet_list	רשימה עם נקודות
 @id	ui.a_column_left_of_the_caret_s	עמודה משמאל למיקום העכבר
 @id	ui.a_column_right_of_the_caret_s	עמודה מימין למיקום העכבר
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	בחירת קובץ לייבוא
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	בחירת רמת רישום מקומית. הרישום כבוי כברירת מחדל בגרסאות שחרור.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	בחירת מחברת, תיקיית מחברות או תיקייה ריקה למחברת חדשה
-@id	ui.choose_a_onenote_notebook_folder	בחירת תיקיית מחברת של OneNote
 @id	ui.choose_a_pdf_or_office_document_to_print_out	בחירת מסמך PDF או Office להדפסה
 @id	ui.choose_a_picture	בחירת תמונה
 @id	ui.choose_a_section_to_see_its_pages	בחירת קטע כדי לראות את הדפים שלו.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	ייבוא תיקיית מחברת
 @id	ui.important	חשוב
 @id	ui.importing	מייבא…
-@id	ui.importing_onenote	ייבוא OneNote
 @id	ui.increase_indentation	הגדלת הזחה
 @id	ui.increase_indentation_tab	הגדלת הזחה (Tab)
 @id	ui.index_of_total_sections	{index} מתוך {total} סעיפים
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	בדיקת טקסט אופיס
 @id	ui.ok	אישור
 @id	ui.one_tree_of_notebooks	עץ מחברות אחד
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive ו-SharePoint: טרם נבנו. הפנה את NoteWaraq לתיקייה שכבר מופקחת על ידי כלי הסינכרון שלך והיא תהיה אותו הדבר.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	מחברות מקוונות (OneDrive, SharePoint) טרם נבנו. מחברת בתיקייה שכבר מופקחת על ידי כלי הסינכרון שלך מסונכרנת על ידו.
 @id	ui.only_a_list_item_can_be_indented	רק פריט רשימה ניתן להזחה
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	פתח אותו רק אם אתה סומך על הקובץ ועל מי שיצר אותו.
 @id	ui.open	פתח
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	תודה
 @id	ui.welcome_wizard_done_body	NoteWaraq מוכן לשימוש. הבחירות שלכם נשמרו. ההגדרה הזו תופיע שוב רק אחרי איפוס ההעדפות.
 @id	ui.update_prompt.available	{app} {version} זמין עם התכונות החדשות ותיקוני השגיאות האחרונים.
-@id	ui.check_for_updates_hint	בודק ב-GitHub אם יש גרסה חדשה בכל הפעלה של NoteWaraq, וכשלוחצים על בדיקת עדכונים. ההורדה וההתקנה מתבצעות רק אחרי לחיצה על עדכון והפעלה מחדש.
 @id	ui.update_check_off_at_start	לא לבדוק עדכונים בהפעלה
 @id	ui.update_check_not_saved	לא ניתן לשמור את הגדרת העדכונים: {error}
 @id	ui.update_prompt.newest_available	{app} {version} היא הגרסה העדכנית ביותר הזמינה.

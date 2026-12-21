@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} Notebook|{n} Notebooks
 @plural	{n} stroke|{n} strokes	{n} Strich|{n} Striche
 @id	language.name	Deutsch
-@id	product.about	NoteWaraq ist ein reines Rust-Projekt, das offen auf Basis von Originalcode und öffentlicher Dokumentation entwickelt wurde. Ziel ist es, die vertraute Struktur von OneNote mit lokalen, portablen Dateien zu verbinden, die Sie einsehen, sichern und mit den Diensten und Tools Ihrer Wahl synchronisieren können.
-@id	product.long_description	NoteWaraq ist ein Open-Source-Clean-Room-Nachbau der OneNote-Notizbuch-Erfahrung. Notizbücher, Abschnitte, Seiten, Bilder und Anhänge werden als gewöhnliche Ordner und Dateien auf Ihrem Gerät gespeichert. Sie entscheiden, wie Sie sie synchronisieren und sichern – mit Tools, denen Sie bereits vertrauen, ohne NoteWaraq-Server oder Konto.
-@id	product.short_description	NoteWaraq ist ein Open-Source-Clean-Room-Nachbau der OneNote-Notizbuch-Erfahrung, entwickelt rund um lokale Dateien. Ihre Notizen bleiben auf Ihrem Gerät – Sie entscheiden, wie Sie sie synchronisieren oder sichern.
-@id	product.tagline	Eine unabhängige Clean-Room-Neuimplementierung von OneNote: lokale Dateien, Synchronisierung nach Ihrer Wahl.
 @id	ui.a_bullet_list	Eine Aufzählungsliste
 @id	ui.a_column_left_of_the_caret_s	Eine Spalte links vom Einfügemarke
 @id	ui.a_column_right_of_the_caret_s	Eine Spalte rechts vom Einfügemarke
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	Wählen Sie eine Datei zum Importieren
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Wählen Sie ein lokales Sammel-Level. Das Logging ist in Release-Builds standardmäßig deaktiviert.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Wählen Sie ein Notizbuch, einen Ordner mit Notizbüchern oder einen leeren Ordner für ein neues Notizbuch
-@id	ui.choose_a_onenote_notebook_folder	Wählen Sie einen OneNote-Notizbuchordner
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Wählen Sie ein PDF- oder Office-Dokument zum Ausdrucken
 @id	ui.choose_a_picture	Wählen Sie ein Bild
 @id	ui.choose_a_section_to_see_its_pages	Wählen Sie einen Abschnitt, um dessen Seiten zu sehen.
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	Notizbuchordner importieren
 @id	ui.important	Wichtig
 @id	ui.importing	Importiere…
-@id	ui.importing_onenote	OneNote wird importiert
 @id	ui.increase_indentation	Einrückung erhöhen
 @id	ui.increase_indentation_tab	Einrückung erhöhen (Tab)
 @id	ui.index_of_total_sections	{index} von {total} Abschnitten
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	Inspektion von Office-Texten
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	Ein Baum von Notizbüchern
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive und SharePoint: nicht implementiert. Verweisen Sie NoteWaraq auf einen Ordner, den Ihr Synchronisierungstool bereits überwacht, und es ist dasselbe.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Online-Notizbücher (OneDrive, SharePoint) sind nicht implementiert. Ein Notizbuch in einem Ordner, den Ihr Synchronisierungstool überwacht, wird von diesem synchronisiert.
 @id	ui.only_a_list_item_can_be_indented	Nur ein Listenelement kann eingerückt werden
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Öffnen Sie es nur, wenn Sie der Datei und der Person, die sie erstellt hat, vertrauen.
 @id	ui.open	Öffnen
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	Vielen Dank
 @id	ui.welcome_wizard_done_body	NoteWaraq ist einsatzbereit. Deine Auswahl ist gespeichert. Diese Einrichtung erscheint erst wieder, wenn du die Einstellungen zurücksetzt.
 @id	ui.update_prompt.available	{app} {version} ist verfügbar mit den neuesten Funktionen und Fehlerbehebungen.
-@id	ui.check_for_updates_hint	Prüft bei jedem Start von NoteWaraq und beim Drücken von Nach Updates suchen auf GitHub nach einer neueren Version. Herunterladen und Installieren erfolgen erst, wenn Sie Aktualisieren und neu starten drücken.
 @id	ui.update_check_off_at_start	Beim Start nicht nach Updates suchen
 @id	ui.update_check_not_saved	Die Update-Einstellung konnte nicht gespeichert werden: {error}
 @id	ui.update_prompt.newest_available	{app} {version} ist die neueste verfügbare Version.

@@ -162,15 +162,15 @@ fn contains_encoded_separator(rest: &str) -> bool {
 
 /// Reads `GET /repos/<repo>/releases/latest` (or one element of `/releases`).
 pub fn parse_github_release(json: &str, repo: &str) -> Result<Release, String> {
-    let v: serde_json::Value = serde_json::from_str(json).map_err(|e| format!("unreadable answer from GitHub ({e})"))?;
+    let v: serde_json::Value = serde_json::from_str(json).map_err(|e| format!("unreadable answer from the release server ({e})"))?;
     release_from_value(&v, repo)
 }
 
 /// Reads `GET /repos/<repo>/releases` and returns the newest stable (or any, with
 /// `allow_prerelease`) published release.
 pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool) -> Result<Option<Release>, String> {
-    let v: serde_json::Value = serde_json::from_str(json).map_err(|e| format!("unreadable answer from GitHub ({e})"))?;
-    let list = v.as_array().ok_or("unexpected answer from GitHub")?;
+    let v: serde_json::Value = serde_json::from_str(json).map_err(|e| format!("unreadable answer from the release server ({e})"))?;
+    let list = v.as_array().ok_or("unexpected answer from the release server")?;
     let mut best: Option<Release> = None;
     for item in list {
         if item["draft"].as_bool().unwrap_or(false) {
@@ -191,7 +191,7 @@ pub fn parse_github_release_list(json: &str, repo: &str, allow_prerelease: bool)
 
 fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, String> {
     if let Some(msg) = v["message"].as_str() {
-        return Err(if msg == "Not Found" { "no releases yet".into() } else { format!("GitHub says: {}", truncate(msg, 200)) });
+        return Err(if msg == "Not Found" { "no releases yet".into() } else { format!("the release server says: {}", truncate(msg, 200)) });
     }
     let tag = v["tag_name"].as_str().filter(|t| !t.is_empty() && t.len() <= 64).ok_or("no release found")?.to_string();
     let releases = format!("https://github.com/{repo}/releases");

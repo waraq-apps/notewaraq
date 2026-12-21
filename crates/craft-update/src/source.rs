@@ -105,7 +105,7 @@ impl GitHubSource {
                     self.store(repo, Entry { fetched_at: crate::now(), ..e.clone() });
                     Ok(Some(found(e.release)))
                 }
-                None => Err("GitHub said nothing changed, but there's no saved answer".into()),
+                None => Err("the release server said nothing changed, but there's no saved answer".into()),
             },
             Fetched::NotFound => {
                 self.store(repo, Entry { etag: None, release: None, prereleases, fetched_at: crate::now() });
@@ -163,7 +163,7 @@ impl ReleaseSource for GitHubSource {
                 Err(e) => log::warn!("{repo}: release pages: {e}"),
             }
         }
-        let why = api_error.unwrap_or_else(|| "GitHub's request limit was reached".into());
+        let why = api_error.unwrap_or_else(|| "the release server's request limit was reached".into());
         match self.cached(repo, prereleases) {
             Some(latest) => Answer { latest, source: Source::Cache },
             None => Answer { latest: LatestRelease::Failed(why), source: Source::Cache },

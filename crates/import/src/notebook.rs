@@ -84,7 +84,7 @@ pub fn import_with(
     } else {
         (source.to_path_buf(), source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default())
     };
-    let title = unique_title(notebooks, &clean_title(&name, "OneNote import"));
+    let title = unique_title(notebooks, &clean_title(&name, "Notebook import"));
     let base = if folder.is_file() { folder.parent().unwrap_or(&folder).to_path_buf() } else { folder.clone() };
 
     let mut options = Options::new(&folder, notebooks);
@@ -137,7 +137,7 @@ pub fn import_with(
             return Err("the import was cancelled before any section was brought over".to_string());
         }
         if report.sections_planned == 0 {
-            return Err(format!("no OneNote sections (.one files) were found in {}", source.display()));
+            return Err(format!("no sections (.one files) were found in {}", source.display()));
         }
         return Err(format!("no section could be imported from {}: {}", source.display(), not_imported(&report.skipped)));
     };
@@ -330,7 +330,7 @@ mod tests {
         assert!(shape.contains("Page Soup") && !shape.contains("Archive"), "{shape}");
     }
 
-    /// A section in OneNote's OneDrive packaging is named as such, not as "not a section".
+    /// A section in the online packaging is named as such, not as "not a section".
     #[test]
     fn a_section_in_the_onedrive_packaging_says_so() {
         let t = TempDir::new("nb-import-packaged");
@@ -356,7 +356,7 @@ mod tests {
         let empty = t.path().join("Empty");
         fs::create_dir_all(&empty).unwrap();
         let error = import_here(&empty, &notebooks, None).expect_err("no sections");
-        assert!(error.contains("no OneNote sections"), "{error}");
+        assert!(error.contains("no sections"), "{error}");
     }
 
     #[test]

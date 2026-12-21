@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} نوٹ بک|{n} نوٹ بکس
 @plural	{n} stroke|{n} strokes	{n} اسٹروک|{n} اسٹروکس
 @id	language.name	اردو
-@id	product.about	NoteWaraq ایک خالص Rust منصوبہ ہے، جسے عوامی دستاویزات کی بنیاد پر الگ سے لکھے گئے کوڈ کے ساتھ کھلے طور پر تیار کیا گیا ہے۔ اس کا مقصد OneNote کی مانوس تنظیم کو مقامی، قابلِ نقل فائلوں کے ساتھ جوڑنا ہے، جنہیں آپ دیکھ، محفوظ، اور اپنی پسند کی خدمات اور ٹولز سے ہم آہنگ کر سکتے ہیں۔
-@id	product.long_description	NoteWaraq، OneNote کے نوٹ بک کے تجربے کی ایک آزادانہ اور اوپن سورس تخلیقِ نو ہے۔ یہ نوٹ بکس، سیکشنز، صفحات، تصاویر اور منسلکات کو آپ کے آلے پر عام فولڈرز اور فائلوں کے طور پر محفوظ کرتا ہے۔ ہم آہنگی اور بیک اپ کے لیے اپنی پسند کے ٹولز استعمال کریں؛ NoteWaraq سرور یا اکاؤنٹ کی ضرورت نہیں۔
-@id	product.short_description	NoteWaraq، OneNote کے نوٹ بک کے تجربے کی ایک آزادانہ اور اوپن سورس تخلیقِ نو ہے، جو مقامی فائلوں پر مبنی ہے۔ اپنے نوٹس اپنے آلے پر رکھیں، اور اپنی پسند کے ٹولز سے انہیں ہم آہنگ کریں یا بیک اپ بنائیں۔
-@id	product.tagline	OneNote کے نوٹ بک کے تجربے کی آزادانہ تخلیقِ نو؛ مقامی فائلیں، ہم آہنگی آپ کی مرضی سے۔
 @id	ui.a_bullet_list	ایک بلیٹ لسٹ
 @id	ui.a_column_left_of_the_caret_s	کیئرٹ کے بائیں جانب ایک کالم
 @id	ui.a_column_right_of_the_caret_s	کیئرٹ کے دائیں جانب ایک کالم
@@ -97,7 +93,6 @@
 @id	ui.choose_a_file_to_import	درآمد کرنے کے لیے فائل منتخب کریں
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	مقامی مجموعہ کی سطح منتخب کریں۔ ریلیز بلڈز میں لاگنگ پہلے سے بند ہوتی ہے۔
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	نات بک، نات بکس کا فولڈر، یا نئی نات بک کے لیے خالی فولڈر منتخب کریں
-@id	ui.choose_a_onenote_notebook_folder	OneNote نات بک فولڈر منتخب کریں
 @id	ui.choose_a_pdf_or_office_document_to_print_out	پرنٹ آؤٹ کے لیے PDF یا Office دستاویز منتخب کریں
 @id	ui.choose_a_picture	تصویر منتخب کریں
 @id	ui.choose_a_section_to_see_its_pages	اپنے صفحات دیکھنے کے لیے ایک سیکشن منتخب کریں۔
@@ -283,7 +278,6 @@
 @id	ui.import_notebook_folder	نوٹ بک فولڈر درآمد کریں
 @id	ui.important	اہم
 @id	ui.importing	درآمد ہو رہا ہے…
-@id	ui.importing_onenote	OneNote درآمد ہو رہا ہے
 @id	ui.increase_indentation	انڈینٹیشن بڑھائیں
 @id	ui.increase_indentation_tab	انڈینٹیشن بڑھائیں (Tab)
 @id	ui.index_of_total_sections	{total} سیکشنز میں سے {index}
@@ -457,8 +451,6 @@
 @id	ui.office_text_inspection	آفس ٹیکسٹ معائنہ
 @id	ui.ok	ٹھیک ہے
 @id	ui.one_tree_of_notebooks	نوٹ بکس کا ایک درخت
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive اور SharePoint: تیار نہیں۔ NoteWaraq کو اس فولڈر کی طرف اشارہ کریں جسے آپ کا سنک ٹول پہلے سے دیکھ رہا ہے، یہ وہی چیز ہے۔
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	آن لائن نوٹ بکس (OneDrive، SharePoint) تیار نہیں ہیں۔ آپ کے سنک ٹول کے ذریعے دیکھے جانے والے فولڈر میں موجود نوٹ بک اس کے ذریعے سنک ہوتی ہے۔
 @id	ui.only_a_list_item_can_be_indented	صرف فہرست کا ایک آئٹم انڈینٹ کیا جا سکتا ہے
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	صرف اس صورت میں کھولیں جب آپ فائل اور اسے بنانے والے شخص پر بھروسہ کریں۔
 @id	ui.open	کھولیں
@@ -778,7 +770,6 @@
 @id	ui.welcome_wizard_done_title	شکریہ
 @id	ui.welcome_wizard_done_body	NoteWaraq استعمال کے لیے تیار ہے۔ آپ کا انتخاب محفوظ ہو گیا ہے۔ یہ ترتیب صرف ترجیحات دوبارہ ترتیب دینے کے بعد ظاہر ہوگی۔
 @id	ui.update_prompt.available	{app} {version} دستیاب ہے، جس میں نئی خصوصیات اور بگ کی اصلاحات شامل ہیں۔
-@id	ui.check_for_updates_hint	NoteWaraq کے ہر آغاز پر، اور جب آپ اپ ڈیٹس چیک کریں دبائیں تو GitHub پر نیا ریلیز دیکھا جاتا ہے۔ ڈاؤن لوڈ اور انسٹال صرف اس وقت ہوتا ہے جب آپ اپ ڈیٹ اور دوبارہ شروع کریں دبائیں۔
 @id	ui.update_check_off_at_start	شروع پر اپ ڈیٹس نہ چیک کریں
 @id	ui.update_check_not_saved	اپ ڈیٹ کی ترتیب محفوظ نہیں ہو سکی: {error}
 @id	ui.update_prompt.newest_available	{app} {version} دستیاب سب سے نیا ورژن ہے۔

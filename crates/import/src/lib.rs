@@ -57,8 +57,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 /// What to do when the destination already holds a section with the same name.
-/// Why a section saved in OneNote's OneDrive packaging is left out (issue #19).
-pub const PACKAGED: &str = "saved in OneNote's OneDrive format (FSSHTTPB) and could not be read";
+/// Why a section saved in the online packaging is left out (issue #19).
+pub const PACKAGED: &str = "saved in the online format (FSSHTTPB) and could not be read";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Existing {
@@ -171,7 +171,7 @@ pub struct Report {
 impl fmt::Display for Report {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mode = if self.dry_run { " (dry run, nothing written)" } else { "" };
-        writeln!(f, "OneNote import{mode}")?;
+        writeln!(f, "Notebook import{mode}")?;
         writeln!(f, "  files found: {}  sections: {}  older copies left out: {}", self.files_found, self.sections_planned, self.older_copies_left)?;
         if self.toc_files_found > 0 {
             writeln!(
@@ -181,10 +181,10 @@ impl fmt::Display for Report {
             )?;
         }
         if self.packages > 0 {
-            writeln!(f, "  OneNote packages unpacked: {}", self.packages)?;
+            writeln!(f, "  Notebook packages unpacked: {}", self.packages)?;
         }
         if self.ignored > 0 {
-            writeln!(f, "  OneNote packages that could not be unpacked: {}", self.ignored)?;
+            writeln!(f, "  Notebook packages that could not be unpacked: {}", self.ignored)?;
         }
         if !self.dry_run {
             writeln!(
@@ -240,7 +240,7 @@ pub fn run(options: &Options, progress: &mut dyn FnMut(&Event)) -> Result<Report
     }
     // A package given on its own is not a section file: what is inside it is scanned instead.
     let mut scan: Scan = if package::is_package(&options.source) { Scan::default() } else { discover::scan(&options.source) };
-    // OneNote packages: each is unpacked into a folder named after it, and what is inside is
+    // Notebook packages: each is unpacked into a folder named after it, and what is inside is
     // imported as a notebook of that name. The folder is removed when the run ends.
     let packages: Vec<PathBuf> = if package::is_package(&options.source) { vec![options.source.clone()] } else { std::mem::take(&mut scan.ignored) };
     let scratch = if packages.is_empty() { None } else { Some(package::Scratch::new()?) };
@@ -248,11 +248,11 @@ pub fn run(options: &Options, progress: &mut dyn FnMut(&Event)) -> Result<Report
     let mut failed: Vec<Skipped> = Vec::new();
     for (i, pkg) in packages.iter().enumerate() {
         let Some(scratch) = scratch.as_ref() else { break };
-        let name = clean_title(&pkg.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), "OneNote package");
+        let name = clean_title(&pkg.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), "notebook package");
         // The notebook's name is the folder's: one folder per package, under a root of its own,
         // so two packages never share a notebook folder however they are named.
         let root = scratch.path.join(i.to_string());
-        let folder = package::safe_name(&name).map_or_else(|| root.join("OneNote package"), |rel| root.join(rel));
+        let folder = package::safe_name(&name).map_or_else(|| root.join("notebook package"), |rel| root.join(rel));
         match package::unpack(pkg, &folder) {
             Ok(_) => {
                 let inner = discover::scan(&root);
@@ -345,7 +345,7 @@ fn wanted(p: &Planned, only: &[String]) -> bool {
 fn loose_notebook_name(source: &Path) -> String {
     let dir = if source.is_file() { source.parent().unwrap_or(source) } else { source };
     let name = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    if name.trim().is_empty() || name.eq_ignore_ascii_case("backup") { "OneNote import".to_string() } else { name }
+    if name.trim().is_empty() || name.eq_ignore_ascii_case("backup") { "Notebook import".to_string() } else { name }
 }
 
 /// The notebook folder a section reaches, made the first time one does, and the section
@@ -409,7 +409,7 @@ fn import_section(
     let store = match notecraft_onenote::read(&data) {
         Ok(s) => s,
         Err(OneError::Encrypted) => return Err("password protected".to_string()),
-        Err(OneError::NotASection(_)) => return Err("not a OneNote section file".to_string()),
+        Err(OneError::NotASection(_)) => return Err("not a .one section file".to_string()),
         Err(OneError::Packaged) => return Err(PACKAGED.to_string()),
         Err(OneError::PackagedUnreadable(why)) => return Err(format!("{PACKAGED}: {why}")),
         Err(OneError::TooLarge(_)) => return Err("larger than the importer can read".to_string()),
@@ -628,13 +628,13 @@ fn ink_notes(ink: &notecraft_onenote::Ink, left_out: usize) -> Vec<String> {
     let mut notes = Vec::new();
     let missing = ink.unread + left_out;
     if missing > 0 {
-        notes.push(format!("[OneNote import: {missing} pen strokes or drawings on this page were not imported.]"));
+        notes.push(format!("[Notebook import: {missing} pen strokes or drawings on this page were not imported.]"));
     }
     if ink.cut_short {
         // The page nests deeper, or holds more, than the reader follows: ink past that point
         // was not looked at, so how much is missing, if any, is not known.
         notes
-            .push("[OneNote import: this page is too deeply nested or too large to read whole. Some pen strokes or drawings may be missing.]".into());
+            .push("[Notebook import: this page is too deeply nested or too large to read whole. Some pen strokes or drawings may be missing.]".into());
     }
     notes
 }

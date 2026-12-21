@@ -75,9 +75,9 @@ pub enum Source {
 impl Source {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Feed => "ArtCraft",
-            Self::GitHubApi => "GitHub",
-            Self::GitHubPages => "GitHub (release pages)",
+            Self::Feed => "Waraq",
+            Self::GitHubApi => "release server",
+            Self::GitHubPages => "release pages",
             Self::Cache => "saved results",
         }
     }

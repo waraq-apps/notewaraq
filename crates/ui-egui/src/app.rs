@@ -7627,7 +7627,7 @@ impl NoteCraftApp {
         // All source types produce a new notebook under this parent. Progress reports the
         // actual chosen path, so the view never guesses names or collision suffixes.
         let destination = self.session.root().to_path_buf();
-        log::info!("OneNote import requested: source={} destination={}", source.display(), destination.display());
+        log::info!("Notebook import requested: source={} destination={}", source.display(), destination.display());
         let (tx, rx) = std::sync::mpsc::channel();
         let cancel = Arc::new(AtomicBool::new(false));
         let worker_cancel = Arc::clone(&cancel);
@@ -7689,7 +7689,7 @@ impl NoteCraftApp {
             match result {
                 Ok(message) => {
                     let _ = self.run("tree.refresh", &Params::new());
-                    log::info!("OneNote import succeeded: source={} destination={}", job.source.display(), job.destination.display());
+                    log::info!("Notebook import succeeded: source={} destination={}", job.source.display(), job.destination.display());
                     self.status_is_error = false;
                     self.open_notebook_from_path(&job.destination);
                     if !self.status_is_error {
@@ -7697,7 +7697,7 @@ impl NoteCraftApp {
                     }
                 }
                 Err(error) => {
-                    log::error!("OneNote import failed: source={} destination={} error={error}", job.source.display(), job.destination.display());
+                    log::error!("Notebook import failed: source={} destination={} error={error}", job.source.display(), job.destination.display());
                     self.status = crate::i18n::format_message_id("ui.could_not_import_the_notebook_error", &[("error", &error)]);
                     self.status_is_error = true;
                 }

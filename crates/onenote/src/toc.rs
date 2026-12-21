@@ -35,7 +35,7 @@ pub struct TocSection {
 /// Reads the notebook root color and direct section entries from a parsed TOC store.
 pub(crate) fn parse(store: &Store) -> Result<Toc> {
     if store.header.file_type != FILE_TYPE_TOC {
-        return Err(OneError::NotAToc("the file is not a OneNote table of contents".into()));
+        return Err(OneError::NotAToc("the file is not a .one table of contents".into()));
     }
     let Some(space) = store.spaces.first() else {
         return Err(OneError::Corrupt("the table of contents has no object space".into()));

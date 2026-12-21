@@ -59,7 +59,7 @@ impl WhisperConfig {
             return Err("choose an existing absolute path to whisper-cli".into());
         }
         if !self.model.is_absolute() || !self.model.metadata().is_ok_and(|m| m.is_file() && m.len() > 0) {
-            return Err("choose an existing local Whisper model file".into());
+            return Err("choose an existing local recognizer model file".into());
         }
         if self.language.len() > 16 || self.language.is_empty() || !self.language.chars().all(|c| c.is_ascii_alphabetic() || c == '-') {
             return Err("choose auto or a language code such as en or es".into());

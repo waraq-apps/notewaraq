@@ -31,7 +31,7 @@ pub(crate) fn original(ink: &Ink) -> Option<String> {
         return None;
     }
     let mut data = InkData::default();
-    data.meta.insert("source".into(), "OneNote ink".into());
+    data.meta.insert("source".into(), "imported ink".into());
     data.meta.insert("unread".into(), ink.unread.to_string());
     data.strokes = ink
         .strokes

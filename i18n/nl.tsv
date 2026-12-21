@@ -4,10 +4,6 @@
 @plural	{n} notebook|{n} notebooks	{n} notitieblok|{n} notitieblokken
 @plural	{n} stroke|{n} strokes	{n} penstreek|{n} penstreken
 @id	language.name	Nederlands
-@id	product.about	NoteWaraq is een project dat volledig in Rust is geschreven. Het wordt open ontwikkeld op basis van originele, onafhankelijk geschreven code en openbare documentatie. Het doel is de vertrouwde indeling van OneNote te combineren met lokale, overdraagbare bestanden die je kunt bekijken, back-uppen en synchroniseren met de diensten en hulpmiddelen van jouw keuze.
-@id	product.long_description	NoteWaraq is een opensource-reconstructie van de OneNote-notitieblokervaring, onafhankelijk ontwikkeld op basis van openbare informatie. Notitieblokken, secties, pagina’s, afbeeldingen en bijlagen worden gewoon bewaard als mappen en bestanden op je apparaat. Je kiest zelf hoe je ze synchroniseert en er back-ups van maakt, met hulpmiddelen die je al vertrouwt. Daarvoor heb je geen NoteWaraq-server of -account nodig.
-@id	product.short_description	NoteWaraq is een opensource-reconstructie van de OneNote-notitieblokervaring, gebouwd rond lokale bestanden. Bewaar je notities op je apparaat en synchroniseer ze of maak er back-ups van met de hulpmiddelen van jouw keuze.
-@id	product.tagline	Een onafhankelijke reconstructie van OneNote, met lokale bestanden en synchronisatie zoals jij dat wilt.
 @id	ui.a_bullet_list	Een lijst met opsommingstekens
 @id	ui.a_column_left_of_the_caret_s	Een kolom links van de cursor
 @id	ui.a_column_right_of_the_caret_s	Een kolom rechts van de cursor
@@ -225,7 +221,6 @@
 @id	ui.choose_a_file_to_import	Kies een bestand om te importeren
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	Kies het gewenste niveau voor lokale logboekregistratie. In releaseversies staat deze standaard uit.
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	Kies een notitieblok, een map met notitieblokken of een lege map voor een nieuw notitieblok
-@id	ui.choose_a_onenote_notebook_folder	Kies een OneNote-notitieblokmap
 @id	ui.choose_a_pdf_or_office_document_to_print_out	Kies een PDF- of Office-document om af te drukken
 @id	ui.choose_a_picture	Kies een afbeelding
 @id	ui.choose_a_section_to_see_its_pages	Kies een sectie om de pagina’s ervan te bekijken.
@@ -423,7 +418,6 @@
 @id	ui.import_notebook_folder	Notitieblokmap importeren
 @id	ui.important	Belangrijk
 @id	ui.importing	Bezig met importeren…
-@id	ui.importing_onenote	OneNote importeren
 @id	ui.increase_indentation	Inspringing vergroten
 @id	ui.increase_indentation_tab	Inspringing vergroten (Tab)
 @id	ui.index_of_total_sections	{index} van {total} secties
@@ -601,8 +595,6 @@
 @id	ui.office_text_inspection	Office-tekstinspectie
 @id	ui.ok	OK
 @id	ui.one_tree_of_notebooks	Eén structuur met alle notitieblokken
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	OneDrive en SharePoint zijn nog niet beschikbaar. Wijs NoteWaraq naar een map die je synchronisatietool al bewaakt; dat werkt op dezelfde manier.
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	Online notitieblokken (OneDrive, SharePoint) zijn nog niet beschikbaar. Een notitieblok in een map die je synchronisatietool bewaakt, wordt daarmee gesynchroniseerd.
 @id	ui.only_a_list_item_can_be_indented	Alleen een lijstitem kan worden ingesprongen
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	Open het alleen als je het bestand en de maker ervan vertrouwt.
 @id	ui.open	Openen
@@ -1001,7 +993,6 @@
 @id	ui.version_and_updates	Versie en updates
 @id	ui.you_are_running_version	Je gebruikt NoteWaraq {version}.
 @id	ui.check_for_updates	Controleren op updates
-@id	ui.check_for_updates_hint	Controleert bij het starten van NoteWaraq en wanneer je op Controleren op updates drukt of er op GitHub een nieuwere versie is. De update wordt alleen gedownload en geïnstalleerd wanneer je op Bijwerken en opnieuw starten drukt.
 @id	ui.update_check_off_at_start	Bij het opstarten niet op updates controleren
 @id	ui.update_check_not_saved	De update-instelling kon niet worden opgeslagen: {error}
 @id	ui.open_the_releases_page	Releasepagina openen
@@ -1156,13 +1147,11 @@
 @id	ui.spacing_limits	Elke waarde is een geheel aantal punten van 0 tot {max}. Laat een veld leeg om de huidige waarde van elke alinea te behouden.
 @id	ui.spacing_goes_on_text	Afstand geldt voor een alinea, kop, lijstitem of citaat
 @id	ui.paragraph_spacing_set	Alinea-afstand ingesteld
-@id	ui.reading_the_onenote_files	OneNote-bestanden lezen…
 @id	ui.the_import_stopped_unexpectedly	Het importeren is onverwacht gestopt
 @id	ui.portable_export_title	Draagbare export en delen
 @id	ui.portable_export_explanation	Bekijk een draagbare map met het geselecteerde notitieblok, bijbehorende bestanden en gekoppelde lokale pagina’s. Voorbereiden verstuurt geen gegevens en wijzigt de bron niet.
 @id	ui.portable_share_fallback	Delen via het systeem is nog niet geïntegreerd. Sla de export op en deel daarna de hele map via de app van je keuze. Een lokaal pad geeft geen toegang op afstand. Je hebt geen account nodig.
 @id	ui.portable_open_page	Open een pagina om te kiezen of je de pagina, sectie of het notitieblok wilt exporteren.
-@id	ui.portable_original_formats	Indeling: oorspronkelijke HTML- en CMGFM-bestanden, zonder conversie. Dit is een momentopname voor export, geen kopie opslaan of afdruk. Exporteren naar OneNote of PDF is hier niet mogelijk.
 @id	ui.portable_download_destination	Bestemming: de downloadmap van je browser. De gecontroleerde bestanden worden verpakt als ZIP. Pak de hele map uit voordat je deze opent in NoteWaraq.
 @id	ui.portable_destination	Doelmap voor export
 @id	ui.portable_no_overwrite	Er wordt een nieuwe exportmap gemaakt. Bestaande bestanden worden nooit overschreven. Opgeslagen versies, prullenbakken en sjablonen worden niet meegenomen.
@@ -1313,7 +1302,6 @@
 @id	voice.choose_a_program_and_a_model_to_finish_82dc257d	Kies een programma en een model om de installatie af te ronden.
 @id	voice.choose_a_speech_model_f18c2ce5	Kies een spraakmodel
 @id	voice.choose_the_speech_recognizer_and_a_model_to_start_4a44889b	Kies de spraakherkenner en een model om te beginnen met dicteren.
-@id	voice.choose_whisper_cli_db09c1c2	whisper-cli kiezen
 @id	voice.click_where_the_words_should_go_and_choose_insert_473a713a	Klik waar de tekst moet komen en kies opnieuw Invoegen.
 @id	voice.detect_automatically_25a36033	Automatisch detecteren
 @id	voice.dictate_3eaff69c	Dicteren
@@ -1323,7 +1311,6 @@
 @id	voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2	Dicteren ondersteunt momenteel alinea’s, koppen, citaten en tekst in lijsten.
 @id	voice.dictation_discarded_2159761f	Dicteren geannuleerd.
 @id	voice.dictation_inserted_ctrl_z_takes_it_back_a6eb393d	Dicteertekst ingevoegd. Druk op Ctrl+Z om dit ongedaan te maken.
-@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	Dicteren werkt op deze computer met whisper.cpp. Kies het programma whisper-cli en een spraakmodel dat je hebt gedownload. NoteWaraq downloadt deze niet en verstuurt nooit audio.
 @id	voice.dictation_setup_6be1e51d	Dicteerinstellingen…
 @id	voice.dictation_setup_b70a0aa8	Dicteerinstellingen
 @id	voice.discard_36fff63c	Verwerpen
@@ -1367,7 +1354,6 @@
 @id	voice.preview_going_place_2eeaa180	Voorbeeld, gaat naar {place}
 @id	voice.ready_to_insert_place_7f3f4d09	Klaar om in te voegen op {place}
 @id	voice.recognition_took_too_long_a_smaller_model_such_as_fff73af3	Spraakherkenning duurde te lang. Een kleiner model, zoals base of tiny, werkt sneller.
-@id	voice.recognizer_program_whisper_cli_eb53d9da	Spraakherkenningsprogramma (whisper-cli)
 @id	voice.refresh_56e3badc	Vernieuwen
 @id	voice.reopen_the_app_to_start_a_new_target_sequence_907696fc	Open de app opnieuw om een nieuwe doelreeks te starten.
 @id	voice.return_to_the_page_view_before_dictating_2c363339	Ga terug naar de pagina voordat je gaat dicteren.
@@ -1403,7 +1389,6 @@
 @id	voice.this_page_is_read_only_here_so_dictation_can_t_wri_47a8e613	Deze pagina is hier alleen-lezen, dus dicteren kan er geen tekst in plaatsen.
 @id	voice.try_again_042c862e	Opnieuw proberen
 @id	voice.try_again_a_little_closer_to_the_microphone_30f96ada	Probeer het opnieuw, iets dichter bij de microfoon.
-@id	voice.where_to_get_whisper_cli_and_a_model_3b6c0fcb	Waar je whisper-cli en een model kunt vinden
 @id	voice.your_system_3a1356ff	je systeem
 @id	voice.layout_would_shift	Deze invoeging zou de indeling van alinea’s of tabellen verschuiven. Voeg één regel in of klik onder de pagina om de woorden achteraan toe te voegen.
 @id	voice.target_changed_review_required	De pagina of cursor is gewijzigd. Controleer de woorden en kies Invoegen om de huidige positie te gebruiken.
@@ -2077,7 +2062,6 @@
 @id	ui.save_custom_groups	Opslaan
 @id	ui.live_captions_tip	Bijschriften tonen van wat de microfoon hoort. De spraak wordt op deze computer herkend. Er wordt niets bewaard tenzij je de tekst invoegt.
 @id	ui.captions_desktop_required	Livebijschriften vereisen de desktop-app. De browser- en Android-versies kunnen de microfoon niet openen.
-@id	ui.captions_no_recogniser	Er is geen spraakherkenner ingesteld. Bijschriften gebruiken het Whisper-programma dat bij NoteWaraq hoort of het programma dat is gekozen in de dicteerinstellingen.
 @id	ui.captions_nothing_to_insert	Er zijn nog geen bijschriften om in te voegen.
 @id	ui.captions_finishing	Microfoon gesloten. Laatste woorden verwerken…
 @id	ui.captions_microphone_closed	Microfoon gesloten
@@ -2101,7 +2085,6 @@
 @id	ui.captions_press_start	Druk op Starten om bijschriften te maken van wat de microfoon hoort.
 @id	ui.captions_words_appear	Woorden verschijnen enkele seconden nadat ze zijn uitgesproken.
 @id	ui.captions_copied	De bijschriften zijn gekopieerd.
-@id	ui.preview_supported_types	Pagina’s worden weergegeven voor PDF-bestanden en voor DOCX-, XLSX- en PPTX-bestanden als LibreOffice is geïnstalleerd.
 @id	ui.document_preview	Pagina’s
 @id	ui.read_only_text_extraction	Alleen-lezentekst uit het document.
 @id	ui.preview_missing_file	het bestand staat niet in de map van de pagina

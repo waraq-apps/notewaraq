@@ -168,13 +168,13 @@ impl Http {
         {
             req = req.header("Authorization", &format!("Bearer {token}"));
         }
-        let mut resp = req.call().map_err(|e| format!("couldn't reach GitHub ({})", call_failed(&e)))?;
+        let mut resp = req.call().map_err(|e| format!("couldn't reach the release server ({})", call_failed(&e)))?;
         let header = |name: &str| resp.headers().get(name).and_then(|v| v.to_str().ok()).map(str::to_string);
         let status = resp.status().as_u16();
         match status {
             200 => {
                 let etag = header("etag");
-                let text = read_text_capped(&mut resp, MAX_API).map_err(|e| format!("unreadable answer from GitHub ({e})"))?;
+                let text = read_text_capped(&mut resp, MAX_API).map_err(|e| format!("unreadable answer from the release server ({e})"))?;
                 Ok(Fetched::Body { text, etag })
             }
             304 => Ok(Fetched::NotModified),
@@ -185,10 +185,10 @@ impl Http {
                 let retry_after = header("retry-after").and_then(|r| r.trim().parse::<i64>().ok());
                 match refused_until(status, remaining.as_deref(), reset, retry_after, crate::now()) {
                     Some(reset) => Ok(Fetched::RateLimited { reset }),
-                    None => Err(format!("GitHub refused the request (HTTP {status})")),
+                    None => Err(format!("the release server refused the request (HTTP {status})")),
                 }
             }
-            s => Err(format!("GitHub answered HTTP {s}")),
+            s => Err(format!("the release server answered HTTP {s}")),
         }
     }
 

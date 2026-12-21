@@ -50,7 +50,7 @@ pub fn check_for_update(app: &App, http: &Http, current_version: &str) -> Result
     let url = format!("https://api.github.com/repos/{}/releases?per_page=30", app.repo);
     match http.get_api(&url, None)? {
         crate::http::Fetched::Body { text, .. } => offered_release(&text, app.repo, current_version),
-        crate::http::Fetched::RateLimited { .. } => Err("GitHub's request limit was reached".into()),
+        crate::http::Fetched::RateLimited { .. } => Err("the release server's request limit was reached".into()),
         crate::http::Fetched::NotModified | crate::http::Fetched::NotFound => Ok(None),
     }
 }

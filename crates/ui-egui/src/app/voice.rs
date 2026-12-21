@@ -172,7 +172,7 @@ fn explain(message: &str) -> (String, Fix) {
     if m.contains("timed out") {
         return (crate::tl_id!("voice.recognition_took_too_long_a_smaller_model_such_as_fff73af3").into(), Fix::Setup);
     }
-    if any(&["whisper-cli", "does not advertise", "recognizer exited", "whisper model", "language code"]) {
+    if any(&["whisper-cli", "does not advertise", "recognizer exited", "recognizer model", "language code"]) {
         return (crate::tl_id!("voice.the_speech_recognizer_isn_t_set_up_correctly_open_57ac2283").into(), Fix::Setup);
     }
     if m.contains("page view") {
@@ -2181,7 +2181,7 @@ mod tests {
         assert!(words.contains("can't hear your microphone"));
         assert_eq!(fix, if super::MIC_SETTINGS { Fix::MicSettings } else { Fix::Setup });
         assert_eq!(explain("choose an existing absolute path to whisper-cli").1, Fix::Setup);
-        assert_eq!(explain("choose an existing local Whisper model file").1, Fix::Setup);
+        assert_eq!(explain("choose an existing local recognizer model file").1, Fix::Setup);
         assert_eq!(explain("recognizer timed out").1, Fix::Setup);
         assert_eq!(explain("Return to the page view before dictating.").1, Fix::PageView);
         assert_eq!(explain("something unforeseen"), ("something unforeseen".to_string(), Fix::None));

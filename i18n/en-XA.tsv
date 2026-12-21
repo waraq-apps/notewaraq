@@ -4,10 +4,10 @@
 @plural	{n} notebook|{n} notebooks	$$${n} notebook@@@|$$${n} notebooks@@@
 @plural	{n} stroke|{n} strokes	$$${n} stroke@@@|$$${n} strokes@@@
 @id	language.name	English (Pseudo, LTR)
-@id	product.about	$$$NoteWaraq is a pure-Rust project developed in the open from original, independently written code and public documentation. Its goal is to pair the familiar organization of OneNote with local, portable files that you can inspect, back up, and sync with the services and tools you choose.@@@
-@id	product.long_description	$$$NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience. It keeps notebooks, sections, pages, pictures and attachments as ordinary folders and files on your device. You can choose how to sync and back them up, using tools you already trust, without a NoteWaraq server or account.@@@
-@id	product.short_description	$$$NoteWaraq is an open-source, clean-room recreation of the OneNote notebook experience, built around local files. Keep your notes on your device and sync or back them up with the tools you choose.@@@
-@id	product.tagline	$$$A clean-room OneNote recreation for local files and sync on your terms.@@@
+@id	product.about	$$$NoteWaraq is a pure-Rust project developed in the open from original, independently written code and public documentation. Its goal is to pair the familiar organization of notebooks, sections and pages with local, portable files that you can inspect, back up, and sync with the services and tools you choose.@@@
+@id	product.long_description	$$$NoteWaraq is an open-source notebook app. It keeps notebooks, sections, pages, pictures and attachments as ordinary folders and files on your device. You can choose how to sync and back them up, using tools you already trust, without a NoteWaraq server or account.@@@
+@id	product.short_description	$$$NoteWaraq keeps your notebooks, sections and pages as ordinary files on your device. Sync or back them up with the tools you choose.@@@
+@id	product.tagline	$$$Notebooks as local files, synced on your terms.@@@
 @id	ui.a_bullet_list	$$$A bullet list@@@
 @id	ui.a_column_left_of_the_caret_s	$$$A column left of the caret's@@@
 @id	ui.a_column_right_of_the_caret_s	$$$A column right of the caret's@@@
@@ -225,7 +225,7 @@
 @id	ui.choose_a_file_to_import	$$$Choose a file to import@@@
 @id	ui.choose_a_local_collection_level_logging_is_off_by_de_5dfbe386e0	$$$Choose a local collection level. Logging is off by default in release builds.@@@
 @id	ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f	$$$Choose a notebook, a folder of notebooks, or an empty folder for a new notebook@@@
-@id	ui.choose_a_onenote_notebook_folder	$$$Choose a OneNote notebook folder@@@
+@id	ui.choose_a_onenote_notebook_folder	$$$Choose a notebook folder to import@@@
 @id	ui.choose_a_pdf_or_office_document_to_print_out	$$$Choose a PDF or Office document to print out@@@
 @id	ui.choose_a_picture	$$$Choose a picture@@@
 @id	ui.choose_a_section_to_see_its_pages	$$$Choose a section to see its pages.@@@
@@ -423,7 +423,7 @@
 @id	ui.import_notebook_folder	$$$Import notebook folder@@@
 @id	ui.important	$$$Important@@@
 @id	ui.importing	$$$Importing…@@@
-@id	ui.importing_onenote	$$$Importing OneNote@@@
+@id	ui.importing_onenote	$$$Importing notebook@@@
 @id	ui.increase_indentation	$$$Increase indentation@@@
 @id	ui.increase_indentation_tab	$$$Increase indentation (Tab)@@@
 @id	ui.index_of_total_sections	$$${index} of {total} sections@@@
@@ -602,8 +602,8 @@
 @id	ui.office_text_inspection	$$$Office text inspection@@@
 @id	ui.ok	$$$OK@@@
 @id	ui.one_tree_of_notebooks	$$$One tree of notebooks@@@
-@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	$$$OneDrive and SharePoint: not built. Point NoteWaraq at a folder your sync tool already watches and it is the same thing.@@@
-@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	$$$Online notebooks (OneDrive, SharePoint) are not built. A notebook in a folder your sync tool watches is synced by it.@@@
+@id	ui.onedrive_and_sharepoint_not_built_point_notecraft_at_584930dc1b	$$$Online notebooks: not built. Point NoteWaraq at a folder your sync tool already watches and it is the same thing.@@@
+@id	ui.online_notebooks_onedrive_sharepoint_are_not_built_a_860f0281c0	$$$Online notebooks are not built. A notebook in a folder your sync tool watches is synced by it.@@@
 @id	ui.only_a_list_item_can_be_indented	$$$Only a list item can be indented@@@
 @id	ui.only_open_it_if_you_trust_the_file_and_the_person_who_created_it	$$$Only open it if you trust the file and the person who created it.@@@
 @id	ui.open	$$$Open@@@
@@ -1002,7 +1002,7 @@
 @id	ui.version_and_updates	$$$Version and updates@@@
 @id	ui.you_are_running_version	$$$You are running NoteWaraq {version}.@@@
 @id	ui.check_for_updates	$$$Check for updates@@@
-@id	ui.check_for_updates_hint	$$$Checks GitHub for a newer release each time NoteWaraq starts, and when you press Check for Updates. It downloads and installs only when you press Update and Restart.@@@
+@id	ui.check_for_updates_hint	$$$Checks for a newer release each time NoteWaraq starts, and when you press Check for Updates. It downloads and installs only when you press Update and Restart.@@@
 @id	ui.update_check_off_at_start	$$$Don't check for updates at start up@@@
 @id	ui.update_check_not_saved	$$$The update setting could not be saved: {error}@@@
 @id	ui.open_the_releases_page	$$$Open the releases page@@@
@@ -1157,13 +1157,13 @@
 @id	ui.spacing_limits	$$$Each value is a whole number of points from 0 to {max}. Leave one empty to keep what each paragraph has.@@@
 @id	ui.spacing_goes_on_text	$$$Spacing goes on a paragraph, a heading, a list item or a quote@@@
 @id	ui.paragraph_spacing_set	$$$Paragraph spacing set@@@
-@id	ui.reading_the_onenote_files	$$$Reading the OneNote files…@@@
+@id	ui.reading_the_onenote_files	$$$Reading the notebook files…@@@
 @id	ui.the_import_stopped_unexpectedly	$$$The import stopped unexpectedly@@@
 @id	ui.portable_export_title	$$$Portable export and sharing@@@
 @id	ui.portable_export_explanation	$$$Review a portable notebook folder with the selected content, its assets and linked local pages. Preparation never sends data or changes the source.@@@
 @id	ui.portable_share_fallback	$$$System sharing is not integrated yet. Save the export, then share the whole folder with your chosen app. A local path does not grant remote access. No account is required.@@@
 @id	ui.portable_open_page	$$$Open a page to choose its page, section or notebook.@@@
-@id	ui.portable_original_formats	$$$Format: original HTML / CMGFM files, with no conversion. This is an export snapshot, not Save a Copy or Print. OneNote and PDF export are not offered here.@@@
+@id	ui.portable_original_formats	$$$Format: original HTML / CMGFM files, with no conversion. This is an export snapshot, not Save a Copy or Print. PDF export is not offered here.@@@
 @id	ui.portable_download_destination	$$$Destination: your browser download folder. The reviewed files will be packaged as ZIP. Unzip the whole folder before opening it in NoteWaraq.@@@
 @id	ui.portable_destination	$$$Export destination folder@@@
 @id	ui.portable_no_overwrite	$$$A new export folder is created. Existing files are never overwritten. Saved versions, recycle bins and templates are excluded.@@@
@@ -1314,7 +1314,7 @@
 @id	voice.choose_a_program_and_a_model_to_finish_82dc257d	$$$Choose a program and a model to finish.@@@
 @id	voice.choose_a_speech_model_f18c2ce5	$$$Choose a speech model@@@
 @id	voice.choose_the_speech_recognizer_and_a_model_to_start_4a44889b	$$$Choose the speech recognizer and a model to start dictating.@@@
-@id	voice.choose_whisper_cli_db09c1c2	$$$Choose whisper-cli@@@
+@id	voice.choose_whisper_cli_db09c1c2	$$$Choose the recognizer program@@@
 @id	voice.click_where_the_words_should_go_and_choose_insert_473a713a	$$$Click where the words should go and choose Insert again.@@@
 @id	voice.detect_automatically_25a36033	$$$Detect automatically@@@
 @id	voice.dictate_3eaff69c	$$$Dictate@@@
@@ -1324,7 +1324,7 @@
 @id	voice.dictation_currently_supports_paragraphs_headings_q_4db15ad2	$$$Dictation currently supports paragraphs, headings, quotes, and list text.@@@
 @id	voice.dictation_discarded_2159761f	$$$Dictation discarded.@@@
 @id	voice.dictation_inserted_ctrl_z_takes_it_back_a6eb393d	$$$Dictation inserted. Ctrl+Z takes it back.@@@
-@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	$$$Dictation runs on this computer with whisper.cpp. Choose its whisper-cli program and a speech model you have downloaded. NoteWaraq never downloads them and never sends audio anywhere.@@@
+@id	voice.dictation_runs_on_this_computer_with_whisper_cpp_c_fe751c46	$$$Dictation runs on this computer. Choose the recognizer program and a speech model you have downloaded. NoteWaraq never sends audio anywhere.@@@
 @id	voice.dictation_setup_6be1e51d	$$$Dictation setup…@@@
 @id	voice.dictation_setup_b70a0aa8	$$$Dictation setup@@@
 @id	voice.discard_36fff63c	$$$Discard@@@
@@ -1368,7 +1368,7 @@
 @id	voice.preview_going_place_2eeaa180	$$$Preview, going {place}@@@
 @id	voice.ready_to_insert_place_7f3f4d09	$$$Ready to insert {place}@@@
 @id	voice.recognition_took_too_long_a_smaller_model_such_as_fff73af3	$$$Recognition took too long. A smaller model, such as base or tiny, is faster.@@@
-@id	voice.recognizer_program_whisper_cli_eb53d9da	$$$Recognizer program (whisper-cli)@@@
+@id	voice.recognizer_program_whisper_cli_eb53d9da	$$$Recognizer program@@@
 @id	voice.refresh_56e3badc	$$$Refresh@@@
 @id	voice.reopen_the_app_to_start_a_new_target_sequence_907696fc	$$$Reopen the app to start a new target sequence.@@@
 @id	voice.return_to_the_page_view_before_dictating_2c363339	$$$Return to the page view before dictating.@@@
@@ -1404,7 +1404,7 @@
 @id	voice.this_page_is_read_only_here_so_dictation_can_t_wri_47a8e613	$$$This page is read-only here, so dictation can't write in it.@@@
 @id	voice.try_again_042c862e	$$$Try again@@@
 @id	voice.try_again_a_little_closer_to_the_microphone_30f96ada	$$$Try again, a little closer to the microphone.@@@
-@id	voice.where_to_get_whisper_cli_and_a_model_3b6c0fcb	$$$Where to get whisper-cli and a model@@@
+@id	voice.where_to_get_whisper_cli_and_a_model_3b6c0fcb	$$$Where to get a recognizer and a model@@@
 @id	voice.your_system_3a1356ff	$$$your system@@@
 @id	voice.layout_would_shift	$$$This insertion would move paragraph or table layout. Insert one line, or click below the page to append the words.@@@
 @id	voice.target_changed_review_required	$$$The page or cursor changed. Review the words and choose Insert to use the current position.@@@
@@ -1947,7 +1947,7 @@
 @id	ui.thesaurus_word	$$$Word@@@
 @id	transcribe.title	$$$Transcribe@@@
 @id	transcribe.tip	$$$Review a transcript from local audio and insert it on the page@@@
-@id	transcribe.local_requirements	[!! Transcription runs on this device with Whisper. The speech model (57 MB) is downloaded once. WAV, FLAC, MP3 and Ogg files up to 64 MiB stay on this device. !!]
+@id	transcribe.local_requirements	$$$Transcription runs on this device. The speech model (57 MB) is downloaded once. WAV, FLAC, MP3 and Ogg files up to 64 MiB stay on this device.@@@
 @id	transcribe.bundle_missing	[!! The speech model is not on this computer yet. Download it first. !!]
 @id	transcribe.page_audio	$$$Audio attached to this page@@@
 @id	transcribe.no_audio	$$$This page has no supported audio attachments.@@@
@@ -2080,7 +2080,7 @@
 @id	ui.save_custom_groups	$$$Save@@@
 @id	ui.live_captions_tip	$$$Show captions of what your microphone hears, recognised on this computer. Nothing is kept unless you insert it.@@@
 @id	ui.captions_desktop_required	$$$Live captions need the desktop app: the browser and Android versions cannot open the microphone.@@@
-@id	ui.captions_no_recogniser	$$$No speech recogniser is set up. Captions use the Whisper program that comes with NoteWaraq, or the one chosen in dictation's settings.@@@
+@id	ui.captions_no_recogniser	$$$No speech recogniser is set up. Captions use the recogniser that comes with NoteWaraq, or the one chosen in dictation's settings.@@@
 @id	ui.captions_nothing_to_insert	$$$There are no captions to insert yet.@@@
 @id	ui.captions_finishing	$$$Microphone closed. Finishing the last words…@@@
 @id	ui.captions_microphone_closed	$$$Microphone closed@@@
@@ -2104,7 +2104,7 @@
 @id	ui.captions_press_start	$$$Press Start to caption what the microphone hears.@@@
 @id	ui.captions_words_appear	$$$Words appear a few seconds after they are said.@@@
 @id	ui.captions_copied	$$$The captions are copied.@@@
-@id	ui.preview_supported_types	$$$Pages are shown for PDF files, and for DOCX, XLSX and PPTX files when LibreOffice is installed.@@@
+@id	ui.preview_supported_types	$$$Pages are shown for PDF files, and for DOCX, XLSX and PPTX files when a compatible office program is installed.@@@
 @id	ui.document_preview	$$$Pages@@@
 @id	ui.read_only_text_extraction	$$$Read-only text taken from the document.@@@
 @id	ui.preview_missing_file	$$$the file is not in the page's folder@@@

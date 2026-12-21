@@ -84,9 +84,9 @@ pub fn offer_named(version: &str) -> Updater {
             }
             craft_update::http::Fetched::NotFound => {
                 log::warn!("update: GitHub has no release {tag}");
-                Err(format!("NoteWaraq {named} has no release on GitHub"))
+                Err(format!("NoteWaraq {named} has no release on the release server"))
             }
-            _ => Err("GitHub did not answer the release request".to_string()),
+            _ => Err("the release server did not answer the release request".to_string()),
         }
     });
     let installable = craft_update::self_update::is_self_updating(&NOTECRAFT);
