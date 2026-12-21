@@ -842,6 +842,34 @@ mod tests {
         ctx
     }
 
+    /// Prints where each run of a mixed line lands, to find out where a space goes missing.
+    #[test]
+    fn diag_mixed_line_runs() {
+        let t = Theme::DEFAULT.tokens();
+        let ctx = ctx_with_fonts();
+        let mut frame = ctx.run_ui(egui::RawInput::default(), |ui| {
+            crate::fonts::install_once(ui.ctx());
+            for (line, page) in [
+                ("English first, then 2026 العربية, then English again.", None),
+                ("اسم البرنامج NoteWaraq يعمل مع ملفات Word و PDF دون اتصال", None),
+            ] {
+                let pieces = plain(line, 16.0, &t);
+                let split = split(line, 16.0, 700.0, page).unwrap();
+                for l in &split.lines {
+                    for r in &l.runs {
+                        eprintln!("DIAG parley run {:?} {:?} x={} rtl={}", r.text, &line[r.text.clone()], r.x, r.rtl);
+                    }
+                }
+                let (drawn, _) = runs(ui, line, &pieces, 16.0, 700.0, page);
+                for d in &drawn {
+                    eprintln!("DIAG drawn {:?} {:?} at={} w={} rtl={}", d.text, &line[d.text.clone()], d.at.x, d.galley.rect.width(), d.rtl);
+                }
+                eprintln!("DIAG space={}", space_width(ui, 16.0));
+            }
+        });
+        frame.textures_delta.clear();
+    }
+
     /// A plain Arabic line reads right to left, word by word: each word's first letter is
     /// drawn to the left of the word before it.
     #[test]
