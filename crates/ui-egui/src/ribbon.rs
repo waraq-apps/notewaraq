@@ -964,8 +964,9 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
     let started = ui.data(|d| d.get_temp::<bool>(start_id)).unwrap_or(false);
     let mut jump = jump;
     if mirrored && !started && let Some(w) = natural {
+        // The scroll area clamps to the content it had last frame, so this repeats until the
+        // content is as wide as the groups are (below, where `started` is set).
         jump = jump.or(Some((w - viewport).max(0.0)));
-        ui.data_mut(|d| d.insert_temp(start_id, true));
     }
     if let Some(x) = jump {
         area = area.horizontal_scroll_offset(x);
@@ -1000,6 +1001,12 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
                 });
             }
         });
+    if mirrored && !started && natural.is_some_and(|w| out.content_size.x + 1.0 >= w) {
+        ui.data_mut(|d| d.insert_temp(start_id, true));
+    }
+    if mirrored && !started {
+        ui.ctx().request_repaint();
+    }
     let last_id = key.with("arrows-last");
     if let Some(x) = overflow_arrows(ui, &out, finger_in_hand(ui.ctx()), t) {
         // Ask for another frame only when the arrows move: asking every frame keeps the window redrawing.
