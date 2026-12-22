@@ -980,7 +980,7 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
     // groups whose controls those tests click. The pictures run and the programs leave it unset.
     static FOLD_OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     let fold_off = *FOLD_OFF.get_or_init(|| std::env::var_os("WARAQ_NO_RIBBON_FOLD").is_some());
-    let fold_from = if fold_off { usize::MAX } else { fold_from(&widths, viewport - 8.0) };
+    let fold_from = if fold_off { 0u64 } else { fold_mask(&widths, viewport - 8.0) };
     ui.data_mut(|d| {
         d.insert_temp(egui::Id::new("ribbon-group-widths"), widths_id);
         d.insert_temp(egui::Id::new("ribbon-group-index"), 0usize);
@@ -1017,7 +1017,7 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
             }
         });
     ui.data_mut(|d| {
-        d.remove::<usize>(egui::Id::new("ribbon-group-fold"));
+        d.remove::<u64>(egui::Id::new("ribbon-group-fold"));
         d.remove::<usize>(egui::Id::new("ribbon-group-index"));
         d.remove::<egui::Id>(egui::Id::new("ribbon-group-widths"));
     });
@@ -1534,20 +1534,23 @@ pub const FILE_TAB: &str = "File";
 /// How wide the button is that a folded group becomes.
 const FOLDED_W: f32 = 84.0;
 
-/// The index of the first group to fold so that the rest fit in `avail`: none (`usize::MAX`) when all fit.
-fn fold_from(widths: &[f32], avail: f32) -> usize {
-    let total: f32 = widths.iter().sum();
-    if widths.is_empty() || total <= avail {
-        return usize::MAX;
-    }
-    let n = widths.len();
-    for k in (0..n).rev() {
-        let kept: f32 = widths[..k].iter().sum();
-        if kept + (n - k) as f32 * FOLDED_W <= avail {
-            return k;
+/// Which groups fold (a bit per group) so that the tab fits in `avail`: the widest first, one at a
+/// time, so as many small groups as possible stay open.
+fn fold_mask(widths: &[f32], avail: f32) -> u64 {
+    let mut total: f32 = widths.iter().sum();
+    let mut mask = 0u64;
+    let mut order: Vec<usize> = (0..widths.len().min(64)).collect();
+    order.sort_by(|a, b| widths[*b].total_cmp(&widths[*a]));
+    for i in order {
+        if total <= avail {
+            break;
+        }
+        if widths[i] > FOLDED_W {
+            total -= widths[i] - FOLDED_W;
+            mask |= 1 << i;
         }
     }
-    0
+    mask
 }
 
 fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
@@ -1558,8 +1561,8 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
         d.insert_temp(egui::Id::new("ribbon-group-index"), i + 1);
         i
     });
-    let fold = ui.data(|d| d.get_temp::<usize>(egui::Id::new("ribbon-group-fold"))).unwrap_or(usize::MAX);
-    if widths_key.is_some() && index >= fold {
+    let fold = ui.data(|d| d.get_temp::<u64>(egui::Id::new("ribbon-group-fold"))).unwrap_or(0);
+    if widths_key.is_some() && index < 64 && fold & (1 << index) != 0 {
         let button = big_menu(ui, Icon::Shapes, title, title, t);
         let set = button.clicked().then(|| egui::SetOpenCommand::Bool(!egui::Popup::is_id_open(&button.ctx, egui::Popup::default_response_id(&button))));
         crate::floating::menu_popup(&button).open_memory(set).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
