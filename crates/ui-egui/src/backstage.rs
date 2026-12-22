@@ -280,7 +280,9 @@ pub fn show(
 ) -> Vec<Act> {
     let mut acts = Vec::new();
     egui::Frame::NONE.fill(t.panel).show(ui, |ui| {
-        ui.horizontal_top(|ui| {
+        // In Arabic the section list is on the right and the page to its left.
+        let layout = if crate::i18n::is_rtl() { egui::Layout::right_to_left(egui::Align::Min) } else { egui::Layout::left_to_right(egui::Align::Min) };
+        ui.with_layout(layout, |ui| {
             egui::ScrollArea::vertical().id_salt("file-sections").auto_shrink([true, false]).show(ui, |ui| {
                 side_bar(ui, page, t, &mut acts);
             });
@@ -339,7 +341,9 @@ fn side_bar(ui: &mut Ui, page: &str, t: &Tokens, acts: &mut Vec<Act>) {
     ui.vertical(|ui| {
         ui.set_width(width);
         ui.add_space(8.0);
-        if ui.add(egui::Button::new(crate::tl_id!("ui.back_to_the_notebook")).wrap()).clicked() {
+        // The arrow points the way back: left in English, right in Arabic.
+        let arrow = if crate::i18n::is_rtl() { "\u{2192}" } else { "\u{2190}" };
+        if ui.add(egui::Button::new(format!("{arrow}  {}", crate::tl_id!("ui.back_to_the_notebook"))).wrap()).clicked() {
             acts.push(Act::Close);
         }
         ui.add_space(8.0);
@@ -355,7 +359,8 @@ fn side_bar(ui: &mut Ui, page: &str, t: &Tokens, acts: &mut Vec<Act>) {
             let painter = ui.painter_at(rect);
             if selected {
                 painter.rect_filled(rect, 4.0, t.row_selected);
-                painter.rect_filled(egui::Rect::from_min_size(rect.min, vec2(3.0, rect.height())), 2.0, t.accent);
+                let bar_at = if crate::i18n::is_rtl() { egui::pos2(rect.max.x - 3.0, rect.min.y) } else { rect.min };
+                painter.rect_filled(egui::Rect::from_min_size(bar_at, vec2(3.0, rect.height())), 2.0, t.accent);
             } else if resp.hovered() {
                 painter.rect_filled(rect, 4.0, t.row_hover);
             }
@@ -363,17 +368,18 @@ fn side_bar(ui: &mut Ui, page: &str, t: &Tokens, acts: &mut Vec<Act>) {
                 painter.rect_stroke(rect.shrink(1.0), 4.0, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
             }
             let color = if built { t.text } else { t.muted };
+            let rtl = crate::i18n::is_rtl();
             painter.text(
-                egui::pos2(rect.min.x + 12.0, rect.center().y),
-                Align2::LEFT_CENTER,
+                if rtl { egui::pos2(rect.max.x - 12.0, rect.center().y) } else { egui::pos2(rect.min.x + 12.0, rect.center().y) },
+                if rtl { Align2::RIGHT_CENTER } else { Align2::LEFT_CENTER },
                 crate::tl!(name),
                 egui::FontId::proportional(13.5),
                 color,
             );
             if !built {
                 painter.text(
-                    egui::pos2(rect.max.x - 8.0, rect.center().y),
-                    Align2::RIGHT_CENTER,
+                    if rtl { egui::pos2(rect.min.x + 8.0, rect.center().y) } else { egui::pos2(rect.max.x - 8.0, rect.center().y) },
+                    if rtl { Align2::LEFT_CENTER } else { Align2::RIGHT_CENTER },
                     crate::tl_id!("ui.not_built_2"),
                     egui::FontId::proportional(10.0),
                     t.muted,

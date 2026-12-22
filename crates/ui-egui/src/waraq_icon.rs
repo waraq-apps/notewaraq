@@ -201,7 +201,7 @@ mod tests {
 
     #[test]
     fn the_menu_rows_use_ids_the_set_has() {
-        for id in ["palette", "folder", "format_background", "copy", "ungroup", "eye_off", "ink_to_text", "spelling", "add", "pin", "painter", "clear_format", "settings", "para_spacing", "rotate_right", "rotate_left", "flip_h", "flip_v"] {
+        for id in ["palette", "folder", "format_background", "copy", "ungroup", "eye_off", "ink_to_text", "spelling", "add", "pin", "painter", "clear_format", "settings", "para_spacing", "rotate_right", "rotate_left", "flip_h", "flip_v", "page_add", "subpage_add", "rename"] {
             assert!(waraq_icons::info(id).is_some(), "{id}");
         }
     }
