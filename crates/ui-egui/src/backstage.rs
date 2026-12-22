@@ -280,13 +280,25 @@ pub fn show(
 ) -> Vec<Act> {
     let mut acts = Vec::new();
     egui::Frame::NONE.fill(t.panel).show(ui, |ui| {
-        // In Arabic the section list is on the right and the page to its left.
-        let layout = if crate::i18n::is_rtl() { egui::Layout::right_to_left(egui::Align::Min) } else { egui::Layout::left_to_right(egui::Align::Min) };
-        ui.with_layout(layout, |ui| {
-            egui::ScrollArea::vertical().id_salt("file-sections").auto_shrink([true, false]).show(ui, |ui| {
-                side_bar(ui, page, t, &mut acts);
-            });
-            ui.add_space(14.0);
+        // In Arabic the section list is on the right and the page to its left (placed by rectangles).
+        let rtl = crate::i18n::is_rtl();
+        ui.with_layout(egui::Layout::left_to_right(egui::Align::Min), |ui| {
+            let full = ui.available_rect_before_wrap();
+            let side_w = (full.width() * 0.22).clamp(94.0, 170.0);
+            let side_rect = egui::Rect::from_min_max(egui::pos2(full.right() - side_w - 8.0, full.top()), full.right_bottom());
+            if rtl {
+                ui.allocate_rect(full, Sense::hover());
+                ui.scope_builder(egui::UiBuilder::new().max_rect(side_rect), |ui| {
+                    egui::ScrollArea::vertical().id_salt("file-sections").auto_shrink([false, false]).show(ui, |ui| {
+                        side_bar(ui, page, t, side_w, &mut acts);
+                    });
+                });
+            } else {
+                egui::ScrollArea::vertical().id_salt("file-sections").auto_shrink([true, false]).show(ui, |ui| {
+                    side_bar(ui, page, t, side_w, &mut acts);
+                });
+                ui.add_space(14.0);
+            }
             let render_page = |ui: &mut Ui| {
                 ui.set_max_width(ui.available_width().min(760.0));
                 ui.add_space(10.0);
@@ -324,15 +336,23 @@ pub fn show(
                     _ => info_page(ui, notebooks, notebooks_folder, show_path, t, &mut acts),
                 }
             };
-            // In Arabic the page's blocks sit against the right edge, next to the section list.
-            let rtl = crate::i18n::is_rtl();
-            if !matches!(page, "Share" | "Export") {
-                egui::ScrollArea::vertical().id_salt(("file-content", page)).auto_shrink([false, false]).show(ui, |ui| {
-                    if rtl {
-                        ui.with_layout(egui::Layout::top_down(egui::Align::Max), render_page);
+            if rtl {
+                // The page's blocks sit against the right edge, next to the section list.
+                let right = side_rect.left() - 14.0;
+                let width = (right - full.left()).min(760.0 + 10.0).max(100.0);
+                let page_rect = egui::Rect::from_min_max(egui::pos2(right - width, full.top()), egui::pos2(right, full.bottom()));
+                ui.scope_builder(egui::UiBuilder::new().max_rect(page_rect).layout(egui::Layout::top_down(egui::Align::Max)), |ui| {
+                    if !matches!(page, "Share" | "Export") {
+                        egui::ScrollArea::vertical().id_salt(("file-content", page)).auto_shrink([false, false]).show(ui, |ui| {
+                            ui.with_layout(egui::Layout::top_down(egui::Align::Max), render_page);
+                        });
                     } else {
                         ui.vertical(render_page);
                     }
+                });
+            } else if !matches!(page, "Share" | "Export") {
+                egui::ScrollArea::vertical().id_salt(("file-content", page)).auto_shrink([false, false]).show(ui, |ui| {
+                    ui.vertical(render_page);
                 });
             } else {
                 ui.vertical(render_page);
@@ -342,8 +362,7 @@ pub fn show(
     acts
 }
 
-fn side_bar(ui: &mut Ui, page: &str, t: &Tokens, acts: &mut Vec<Act>) {
-    let width = (ui.available_width() * 0.22).clamp(94.0, 170.0);
+fn side_bar(ui: &mut Ui, page: &str, t: &Tokens, width: f32, acts: &mut Vec<Act>) {
     ui.vertical(|ui| {
         ui.set_width(width);
         ui.add_space(8.0);
