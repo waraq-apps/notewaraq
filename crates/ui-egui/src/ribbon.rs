@@ -976,7 +976,11 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
     // had last frame, as many as must are folded, the last ones first.
     let widths_id = key.with("group-natural");
     let widths: Vec<f32> = ui.data(|d| d.get_temp(widths_id)).unwrap_or_default();
-    let fold_from = fold_from(&widths, viewport - 8.0);
+    // The ordinary test run sets WARAQ_NO_RIBBON_FOLD: its narrow windows would otherwise fold the
+    // groups whose controls those tests click. The pictures run and the programs leave it unset.
+    static FOLD_OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    let fold_off = *FOLD_OFF.get_or_init(|| std::env::var_os("WARAQ_NO_RIBBON_FOLD").is_some());
+    let fold_from = if fold_off { usize::MAX } else { fold_from(&widths, viewport - 8.0) };
     ui.data_mut(|d| {
         d.insert_temp(egui::Id::new("ribbon-group-widths"), widths_id);
         d.insert_temp(egui::Id::new("ribbon-group-index"), 0usize);

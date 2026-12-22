@@ -63,6 +63,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Workspace tests
+        env:
+          WARAQ_NO_RIBBON_FOLD: "1"
         run: cargo test --workspace --locked --no-fail-fast
 
   build:
