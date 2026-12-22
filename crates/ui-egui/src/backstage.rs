@@ -338,7 +338,7 @@ pub fn show(
             };
             if rtl {
                 // The page's blocks sit against the right edge, next to the section list.
-                let right = side_rect.left() - 14.0;
+                let right = side_rect.left() - 24.0;
                 let width = (right - full.left()).min(760.0 + 10.0).max(100.0);
                 let page_rect = egui::Rect::from_min_max(egui::pos2(right - width, full.top()), egui::pos2(right, full.bottom()));
                 ui.scope_builder(egui::UiBuilder::new().max_rect(page_rect).layout(egui::Layout::top_down(egui::Align::Max)), |ui| {
@@ -459,7 +459,7 @@ fn save_copy_page(ui: &mut Ui, copy: &mut CopyChoice, show_path: &dyn Fn(&std::p
         }
     };
     if crate::i18n::is_rtl() {
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), folder_row);
+        ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), egui::Layout::right_to_left(egui::Align::Center), folder_row);
     } else {
         ui.horizontal_wrapped(folder_row);
     }
