@@ -2237,3 +2237,6 @@
 @id	ui.file_about	About
 @id	ui.shown_notebooks_folder	<notebooks folder>
 @id	ui.shown_notebooks	<notebooks>
+@id	ui.level_none	none
+@id	ui.level_usage	usage
+@id	ui.level_warning	warning

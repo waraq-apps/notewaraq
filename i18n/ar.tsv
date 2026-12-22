@@ -2237,3 +2237,6 @@
 @id	ui.file_about	حول
 @id	ui.shown_notebooks_folder	<مجلد الدفاتر>
 @id	ui.shown_notebooks	<الدفاتر>
+@id	ui.level_none	بلا
+@id	ui.level_usage	الاستخدام
+@id	ui.level_warning	تحذير
