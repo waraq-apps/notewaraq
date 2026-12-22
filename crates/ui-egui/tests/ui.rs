@@ -16494,7 +16494,7 @@ fn file_info_opens_a_notebook_by_its_named_action_and_options_group_settings() {
         app.open_backstage_page("Info");
         let mut h = sized_harness(app, theme, egui::vec2(820.0, 760.0));
         settle(&mut h);
-        h.get_by_label("Back to the notebook");
+        h.get_by_label("\u{2190}  Back to the notebook");
         review(&mut h, &format!("file_info_{}", theme.id()));
         h.get_by_label("Open Archive").click();
         settle(&mut h);
@@ -18422,7 +18422,7 @@ fn file_search_reports_empty_results_and_opens_a_matching_page() {
     h.get_by_label_contains("kickoff notes").click();
     settle(&mut h);
     assert!(h.state().body().unwrap_or_default().contains("Kickoff notes"));
-    assert_eq!(h.query_all_by_label("Back to the notebook").count(), 0, "the matching note is visible");
+    assert_eq!(h.query_all_by_label("\u{2190}  Back to the notebook").count(), 0, "the matching note is visible");
 }
 
 #[test]
