@@ -324,9 +324,15 @@ pub fn show(
                     _ => info_page(ui, notebooks, notebooks_folder, show_path, t, &mut acts),
                 }
             };
+            // In Arabic the page's blocks sit against the right edge, next to the section list.
+            let rtl = crate::i18n::is_rtl();
             if !matches!(page, "Share" | "Export") {
                 egui::ScrollArea::vertical().id_salt(("file-content", page)).auto_shrink([false, false]).show(ui, |ui| {
-                    ui.vertical(render_page);
+                    if rtl {
+                        ui.with_layout(egui::Layout::top_down(egui::Align::Max), render_page);
+                    } else {
+                        ui.vertical(render_page);
+                    }
                 });
             } else {
                 ui.vertical(render_page);
@@ -424,14 +430,20 @@ fn save_copy_page(ui: &mut Ui, copy: &mut CopyChoice, show_path: &dyn Fn(&std::p
     }
     ui.add_space(8.0);
     ui.label(egui::RichText::new(crate::tl_id!("ui.copy_into_this_folder")).strong().color(t.text));
-    ui.horizontal_wrapped(|ui| {
+    // The row reads from the right in Arabic: the name, the field, then the button.
+    let folder_row = |ui: &mut Ui| {
         let name = ui.label(crate::tl_id!("ui.folder"));
-        ui.add(egui::TextEdit::singleline(&mut copy.folder).desired_width(ui.available_width().clamp(40.0, 420.0))).labelled_by(name.id);
+        ui.add(egui::TextEdit::singleline(&mut copy.folder).desired_width((ui.available_width() - 90.0).clamp(40.0, 420.0))).labelled_by(name.id);
         let choose = egui::Button::new(crate::tl_id!("ui.choose")).stroke(egui::Stroke::new(1.0, t.container_border));
         if ui.add(choose).clicked() {
             acts.push(Act::ChooseCopyFolder);
         }
-    });
+    };
+    if crate::i18n::is_rtl() {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), folder_row);
+    } else {
+        ui.horizontal_wrapped(folder_row);
+    }
     ui.label(
         egui::RichText::new(crate::tl_id!(
             "ui.the_copy_is_a_folder_of_its_own_with_the_files_and_ink_but_not_the_saved_versions_the_original_stays_open"

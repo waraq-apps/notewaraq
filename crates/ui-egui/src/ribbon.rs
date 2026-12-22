@@ -971,6 +971,17 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
     if let Some(x) = jump {
         area = area.horizontal_scroll_offset(x);
     }
+    // Office's last step when a tab is wider than the window: the groups at the end fold into one
+    // button each (the group's name and a chevron) that opens the group. From the widths the groups
+    // had last frame, as many as must are folded, the last ones first.
+    let widths_id = key.with("group-natural");
+    let widths: Vec<f32> = ui.data(|d| d.get_temp(widths_id)).unwrap_or_default();
+    let fold_from = fold_from(&widths, viewport - 8.0);
+    ui.data_mut(|d| {
+        d.insert_temp(egui::Id::new("ribbon-group-widths"), widths_id);
+        d.insert_temp(egui::Id::new("ribbon-group-index"), 0usize);
+        d.insert_temp(egui::Id::new("ribbon-group-fold"), fold_from);
+    });
     let out = area
         .id_salt(key)
         // The ribbon is an Office-style command band, not a document scroller.  A
@@ -1001,6 +1012,11 @@ fn command_strip(ui: &mut Ui, key: egui::Id, t: &Tokens, add: impl FnOnce(&mut U
                 });
             }
         });
+    ui.data_mut(|d| {
+        d.remove::<usize>(egui::Id::new("ribbon-group-fold"));
+        d.remove::<usize>(egui::Id::new("ribbon-group-index"));
+        d.remove::<egui::Id>(egui::Id::new("ribbon-group-widths"));
+    });
     // Done once the groups stopped changing width (they settle over a few frames) and the area has
     // grown to them: from then on the person's own scrolling is left alone.
     let prev_id = key.with("natural-prev");
@@ -1511,8 +1527,48 @@ pub const FILE_TAB: &str = "File";
 
 /// One group of the ribbon: its controls, a line on the right, and its name underneath.
 // i18n-ui-text: title
+/// How wide the button is that a folded group becomes.
+const FOLDED_W: f32 = 84.0;
+
+/// The index of the first group to fold so that the rest fit in `avail`: none (`usize::MAX`) when all fit.
+fn fold_from(widths: &[f32], avail: f32) -> usize {
+    let total: f32 = widths.iter().sum();
+    if widths.is_empty() || total <= avail {
+        return usize::MAX;
+    }
+    let n = widths.len();
+    for k in (0..n).rev() {
+        let kept: f32 = widths[..k].iter().sum();
+        if kept + (n - k) as f32 * FOLDED_W <= avail {
+            return k;
+        }
+    }
+    0
+}
+
 fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
     let display_title = crate::tl!(title);
+    let widths_key: Option<egui::Id> = ui.data(|d| d.get_temp(egui::Id::new("ribbon-group-widths")));
+    let index = ui.data_mut(|d| {
+        let i = d.get_temp::<usize>(egui::Id::new("ribbon-group-index")).unwrap_or(0);
+        d.insert_temp(egui::Id::new("ribbon-group-index"), i + 1);
+        i
+    });
+    let fold = ui.data(|d| d.get_temp::<usize>(egui::Id::new("ribbon-group-fold"))).unwrap_or(usize::MAX);
+    if widths_key.is_some() && index >= fold {
+        let button = big_menu(ui, Icon::Shapes, title, title, t);
+        let set = button.clicked().then(|| egui::SetOpenCommand::Bool(!egui::Popup::is_id_open(&button.ctx, egui::Popup::default_response_id(&button))));
+        crate::floating::menu_popup(&button).open_memory(set).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+            ui.spacing_mut().item_spacing = vec2(4.0, 3.0);
+            ui.horizontal_top(|ui| add(ui));
+        });
+        ui.data_mut(|d| {
+            let left = d.get_temp::<f32>(leftmost_id()).unwrap_or(f32::MAX);
+            d.insert_temp(leftmost_id(), left.min(button.rect.min.x - 9.0));
+        });
+        ui.add_space(4.0);
+        return;
+    }
     // The controls first; the group's name and its divider are painted around whatever they
     // took, so a group is exactly as wide as it needs to be, as in Office.
     let mirrored = crate::i18n::current_code().starts_with("ar");
@@ -1520,7 +1576,7 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
         // Arabic: this strip runs right to left, so the group sits against the right edge of what
         // is left, and its own controls are laid out inside a box that wide. The width is the one
         // the group took last frame (a first guess before that), so it settles within a frame or two.
-        let width_id = ui.id().with(("group-width", title));
+        let width_id = ui.id().with(("group-width", title, index));
         let known: Option<f32> = ui.data(|d| d.get_temp(width_id));
         let free = ui.available_rect_before_wrap();
         let width = known.unwrap_or(260.0);
@@ -1559,6 +1615,18 @@ fn group(ui: &mut Ui, title: &str, t: &Tokens, add: impl FnOnce(&mut Ui)) {
         let left = d.get_temp::<f32>(leftmost_id()).unwrap_or(f32::MAX);
         d.insert_temp(leftmost_id(), left.min(inner.min.x - 9.0));
     });
+    if let Some(key) = widths_key {
+        let mut widths: Vec<f32> = ui.data(|d| d.get_temp(key)).unwrap_or_default();
+        if widths.len() <= index {
+            widths.resize(index + 1, 0.0);
+        }
+        let w = inner.width() + 18.0;
+        if (widths[index] - w).abs() > 0.5 {
+            widths[index] = w;
+            ui.data_mut(|d| d.insert_temp(key, widths));
+            ui.ctx().request_repaint();
+        }
+    }
     let painter = ui.painter();
     painter.text(
         egui::pos2(inner.center().x, inner.min.y + GROUP_H - GROUP_NAME_Y),

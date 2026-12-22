@@ -704,8 +704,8 @@ fn shown_in(root: &Path, p: &Path, redact: bool) -> String {
         return shown(p);
     }
     match p.strip_prefix(root) {
-        Ok(rel) if rel.as_os_str().is_empty() => "<notebooks folder>".to_string(),
-        Ok(rel) => format!("<notebooks>/{}", rel.to_string_lossy().replace('\\', "/")),
+        Ok(rel) if rel.as_os_str().is_empty() => crate::tl_id!("ui.shown_notebooks_folder").to_string(),
+        Ok(rel) => format!("{}/{}", crate::tl_id!("ui.shown_notebooks"), rel.to_string_lossy().replace('\\', "/")),
         Err(_) => "<outside>".to_string(),
     }
 }

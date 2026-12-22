@@ -899,7 +899,7 @@
 @id	ui.updated_the_welcome_notebook	Updated the welcome notebook
 @id	ui.use_notewaraq_s_own_title_bar	Use NoteWaraq's own title bar
 @id	ui.use_the_system_title_bar	Use the system title bar
-@id	ui.version_version_alpha	Version {version} (alpha)
+@id	ui.version_version_alpha	Version {version}
 @id	ui.very_large	Very large
 @id	ui.very_large_squares	Very large squares
 @id	ui.view	View
@@ -2235,3 +2235,5 @@
 @id	ui.file_share	Share
 @id	ui.file_export	Export
 @id	ui.file_about	About
+@id	ui.shown_notebooks_folder	<notebooks folder>
+@id	ui.shown_notebooks	<notebooks>

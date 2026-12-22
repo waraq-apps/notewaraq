@@ -16,7 +16,7 @@ use std::path::PathBuf;
 mod support;
 
 const TABS: [&str; 6] = ["Home", "Insert", "Draw", "History", "Review", "View"];
-const FILE_PAGES: [&str; 3] = ["Info", "Save a Copy", "About"];
+const FILE_PAGES: [&str; 5] = ["Info", "Save a Copy", "Options", "Account", "About"];
 
 fn save(image: &image::RgbaImage, name: &str) {
     if let Some(dir) = std::env::var_os("WARAQ_SHOTS") {
@@ -101,7 +101,7 @@ macro_rules! home_150 {
     ($name:ident, $lang:literal, $dark:expr) => {
         #[test]
         fn $name() {
-            run($lang, $dark, 1.5, &["Home"], &[]);
+            run($lang, $dark, 1.5, &["Home", "Draw"], &[]);
         }
     };
 }
