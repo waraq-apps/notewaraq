@@ -63,7 +63,10 @@ fn shot(name: &str, language: &str, dark: bool, menu: Menu) {
         }
         Menu::Submenu => {
             // The section's own row (in the tree on the left) opens a menu with a Colour row that opens a further menu.
-            let row = h.get_all_by_label("Ideas").map(|n| n.rect()).min_by(|a, b| a.min.x.total_cmp(&b.min.x)).expect("section row");
+            // The tree is on the left, and on the right in Arabic.
+            let mut rows: Vec<_> = h.get_all_by_label("Ideas").map(|n| n.rect()).collect();
+            rows.sort_by(|a, b| a.min.x.total_cmp(&b.min.x));
+            let row = if language.starts_with("ar") { rows[rows.len() - 1] } else { rows[0] };
             h.get_all_by_label("Ideas").find(|n| n.rect() == row).expect("row").click_secondary();
             settle(&mut h);
             h.get_by_label(t_id("ui.colour")).hover();
